@@ -38,7 +38,7 @@ jobs:
       - name: Fetch packages and regenerate code
         run: |
           go get -tool github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.4.1
-          go get modernc.org/sqlite@v1.34.5 github.com/oapi-codegen/runtime@v1.1.1 golang.org/x/crypto@v0.45.0
+          go get modernc.org/sqlite@v1.34.5 github.com/oapi-codegen/runtime@v1.1.1 golang.org/x/crypto@v0.59.0
           go generate ./...
           go mod tidy
       - name: Commit the regenerated files to the branch

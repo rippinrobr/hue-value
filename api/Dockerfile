@@ -1,6 +1,6 @@
 # The API's image. Build from the repo root, so data/ is in reach:
 #   docker build -f api/Dockerfile -t hue-value-api .
-FROM golang:1.24-alpine AS build
+FROM golang:1.26-alpine AS build
 WORKDIR /src/api
 COPY api/go.mod api/go.sum ./
 RUN go mod download
@@ -11,7 +11,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/serve
 
 FROM litestream/litestream:0.3.13 AS litestream
 
-FROM alpine:3.20
+FROM alpine:3.24
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=litestream /usr/local/bin/litestream /usr/local/bin/litestream
 COPY --from=build /out/server /app/server
