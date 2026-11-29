@@ -10,10 +10,11 @@ import (
 )
 
 // handlers answers the requests described in openapi.yaml. The catalog only changes when it is
-// seeded, so it is read once and kept in memory.
+// seeded, so it is read once and kept in memory; accounts live in the database.
 type handlers struct {
-	cfg config.Config
-	cat *catalog.Catalog
+	cfg  config.Config
+	cat  *catalog.Catalog
+	acct *accounts
 }
 
 var _ apigen.StrictServerInterface = (*handlers)(nil)

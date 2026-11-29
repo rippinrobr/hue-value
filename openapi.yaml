@@ -14,6 +14,7 @@ servers:
 tags:
   - name: system
   - name: catalog
+  - name: auth
 
 paths:
   /v1/health:
@@ -190,7 +191,94 @@ paths:
               schema: { $ref: '#/components/schemas/PigmentDetail' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /v1/auth/signup:
+    post:
+      tags: [auth]
+      operationId: signUp
+      summary: Create an account and sign in to it
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignUpRequest' }
+      responses:
+        '201':
+          description: The account was created and is signed in.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409':
+          description: An account already uses that email address.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/login:
+    post:
+      tags: [auth]
+      operationId: logIn
+      summary: Sign in with an email address and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LogInRequest' }
+      responses:
+        '200':
+          description: Signed in.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refreshSession
+      summary: Trade a refresh token for new tokens
+      description: |
+        The refresh token is used up: keep the new one from the response. A refresh token
+        that was already used, has expired or was signed out gets 401, and the app should
+        then sign in again.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshRequest' }
+      responses:
+        '200':
+          description: New tokens for the same session.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logOut
+      summary: Sign out this session
+      description: Ends the session the access token belongs to; its refresh token stops working too.
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Signed out.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: The access token from signup, login or refresh.
+
   parameters:
     LineId:
       name: line
@@ -201,6 +289,25 @@ components:
   responses:
     NotFound:
       description: Nothing has that id.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+    BadRequest:
+      description: The request is missing something or has a value that isn't allowed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Not signed in, or the email address, password or token is wrong.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TooManyRequests:
+      description: Too many attempts; try again after the number of seconds in Retry-After.
+      headers:
+        Retry-After:
+          schema: { type: integer }
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -344,3 +451,54 @@ components:
         name: { type: string }
         meta: { type: string, example: PB29 · value 2.4 }
         showLine: { type: boolean, description: Show the line beside the name, because the results span lines. }
+
+    SignUpRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, example: painter@example.com }
+        password:
+          type: string
+          description: 8 to 128 characters.
+          example: correct horse battery staple
+        displayName:
+          type: string
+          description: Up to 60 characters.
+          example: Rob
+
+    LogInRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, example: painter@example.com }
+        password: { type: string, example: correct horse battery staple }
+
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken: { type: string }
+
+    User:
+      type: object
+      required: [id, email, displayName, createdAt]
+      properties:
+        id: { type: string, example: 7XQ2M4K9TBN3VDRWZ5HCYPGL6A }
+        email: { type: string, example: painter@example.com }
+        displayName: { type: string, example: Rob }
+        createdAt: { type: string, format: date-time }
+
+    Session:
+      type: object
+      required: [tokenType, accessToken, accessExpiresAt, refreshToken, refreshExpiresAt, user]
+      properties:
+        tokenType: { type: string, enum: [Bearer] }
+        accessToken:
+          type: string
+          description: "Sent as `Authorization: Bearer <token>`. Lasts 15 minutes."
+        accessExpiresAt: { type: string, format: date-time }
+        refreshToken:
+          type: string
+          description: Trades for new tokens at /v1/auth/refresh. Lasts 30 days from its last use.
+        refreshExpiresAt: { type: string, format: date-time }
+        user: { $ref: '#/components/schemas/User' }

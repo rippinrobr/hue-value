@@ -3,12 +3,14 @@ package store
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"path/filepath"
 	"reflect"
 	"testing"
 	"testing/fstest"
 
 	"github.com/rippinrobr/hue-value/api/internal/catalog"
+	"github.com/rippinrobr/hue-value/api/migrations"
 )
 
 var dataDir = filepath.Join("..", "..", "..", "data")
@@ -23,6 +25,16 @@ func open(t *testing.T) *Store {
 	return s
 }
 
+// latest is the number of the newest migration, which is also how many there are.
+func latest(t *testing.T) int {
+	t.Helper()
+	names, err := fs.Glob(migrations.FS, "*.sql")
+	if err != nil || len(names) == 0 {
+		t.Fatalf("no migrations: %v", err)
+	}
+	return len(names)
+}
+
 func TestMigrationsRunOnce(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "test.db")
@@ -32,7 +44,7 @@ func TestMigrationsRunOnce(t *testing.T) {
 			t.Fatalf("open %d: %v", i, err)
 		}
 		v, err := s.Version(ctx)
-		if err != nil || v != 1 {
+		if err != nil || v != latest(t) {
 			t.Fatalf("open %d: version %d, err %v", i, v, err)
 		}
 		s.Close()
@@ -55,12 +67,12 @@ func TestAFailedMigrationLeavesNothing(t *testing.T) {
 	s := open(t)
 	ctx := context.Background()
 	err := s.Migrate(ctx, fstest.MapFS{
-		"0002_half.sql": {Data: []byte("CREATE TABLE half (x INTEGER); SELECT nope FROM nowhere;")},
+		"9999_half.sql": {Data: []byte("CREATE TABLE half (x INTEGER); SELECT nope FROM nowhere;")},
 	})
 	if err == nil {
 		t.Fatal("no error")
 	}
-	if v, _ := s.Version(ctx); v != 1 {
+	if v, _ := s.Version(ctx); v != latest(t) {
 		t.Errorf("version %d after a failed migration", v)
 	}
 	var n int

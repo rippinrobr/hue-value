@@ -27,6 +27,9 @@ type Config struct {
 	DatabasePath string
 	// DataDir holds the catalog seed files that `server seed` loads.
 	DataDir string
+	// BehindFly is true on Fly.io, whose proxy names the caller's address in Fly-Client-IP.
+	// Fly.io sets FLY_APP_NAME on its machines.
+	BehindFly bool
 }
 
 // Load reads the configuration. getenv is os.Getenv outside of tests.
@@ -39,6 +42,7 @@ func Load(getenv func(string) string) (Config, error) {
 		ShutdownTimeout: 10 * time.Second,
 		DatabasePath:    or(getenv("DATABASE_PATH"), "huevalue.db"),
 		DataDir:         or(getenv("DATA_DIR"), "../data"),
+		BehindFly:       getenv("FLY_APP_NAME") != "",
 	}
 	switch c.Env {
 	case "local", "staging", "production":

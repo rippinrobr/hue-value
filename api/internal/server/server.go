@@ -12,16 +12,21 @@ import (
 	"github.com/rippinrobr/hue-value/api/internal/apigen"
 	"github.com/rippinrobr/hue-value/api/internal/catalog"
 	"github.com/rippinrobr/hue-value/api/internal/config"
+	"github.com/rippinrobr/hue-value/api/internal/store"
 )
 
 // New returns the API's handler, with request logging and panic recovery around it. The routes
 // come from openapi.yaml, through the generated apigen package.
-func New(cfg config.Config, log *slog.Logger, cat *catalog.Catalog) http.Handler {
+func New(cfg config.Config, log *slog.Logger, cat *catalog.Catalog, db *store.Store) http.Handler {
+	return build(cfg, log, &handlers{cfg: cfg, cat: cat, acct: newAccounts(db, log)})
+}
+
+func build(cfg config.Config, log *slog.Logger, h *handlers) http.Handler {
 	mux := http.NewServeMux()
 	badRequest := func(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, http.StatusBadRequest, "bad_request", err.Error())
 	}
-	strict := apigen.NewStrictHandlerWithOptions(&handlers{cfg: cfg, cat: cat}, nil,
+	strict := apigen.NewStrictHandlerWithOptions(h, nil,
 		apigen.StrictHTTPServerOptions{
 			RequestErrorHandlerFunc: badRequest,
 			ResponseErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, err error) {
@@ -30,7 +35,7 @@ func New(cfg config.Config, log *slog.Logger, cat *catalog.Catalog) http.Handler
 			},
 		})
 	apigen.HandlerWithOptions(strict, apigen.StdHTTPServerOptions{BaseRouter: mux, ErrorHandlerFunc: badRequest})
-	return recoverPanics(log, logRequests(log, jsonMisses(mux)))
+	return recoverPanics(log, logRequests(log, requestInfo(cfg.BehindFly, jsonMisses(mux))))
 }
 
 // jsonMisses answers addresses and methods the router doesn't know with a JSON error,
