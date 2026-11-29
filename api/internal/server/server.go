@@ -42,7 +42,7 @@ func build(cfg config.Config, log *slog.Logger, h *handlers) http.Handler {
 			},
 		})
 	apigen.HandlerWithOptions(strict, apigen.StdHTTPServerOptions{BaseRouter: mux, ErrorHandlerFunc: badRequest})
-	return recoverPanics(log, logRequests(log, requestInfo(cfg.BehindFly, jsonMisses(mux))))
+	return recoverPanics(log, logRequests(log, cors(cfg.AllowedOrigins, requestInfo(cfg.BehindFly, jsonMisses(mux)))))
 }
 
 // jsonMisses answers addresses and methods the router doesn't know with a JSON error,

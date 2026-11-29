@@ -37,6 +37,9 @@ type Config struct {
 	MailFrom string
 	// AppURL is the web app's address, which emailed links point to.
 	AppURL string
+	// AllowedOrigins are the web addresses whose pages may call the API (CORS). One "*" in
+	// an entry matches part of a host name, for preview addresses.
+	AllowedOrigins []string
 }
 
 // Load reads the configuration. getenv is os.Getenv outside of tests.
@@ -70,6 +73,16 @@ func Load(getenv func(string) string) (Config, error) {
 			return c, fmt.Errorf("SHUTDOWN_TIMEOUT must be a duration such as 10s, not %q", v)
 		}
 		c.ShutdownTimeout = d
+	}
+	origins := or(getenv("ALLOWED_ORIGINS"), "http://localhost:5173,http://localhost:4173")
+	for _, o := range strings.Split(origins, ",") {
+		if o = strings.TrimSuffix(strings.TrimSpace(o), "/"); o == "" {
+			continue
+		}
+		if strings.Count(o, "*") > 1 || !(strings.HasPrefix(o, "https://") || strings.HasPrefix(o, "http://")) {
+			return c, fmt.Errorf("ALLOWED_ORIGINS: %q must start with http:// or https:// and have at most one *", o)
+		}
+		c.AllowedOrigins = append(c.AllowedOrigins, o)
 	}
 	if u, err := url.Parse(c.AppURL); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return c, fmt.Errorf("APP_URL must be an http or https address, not %q", c.AppURL)
