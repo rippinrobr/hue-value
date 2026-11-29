@@ -5,6 +5,7 @@ package config
 import (
 	"fmt"
 	"log/slog"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -30,6 +31,12 @@ type Config struct {
 	// BehindFly is true on Fly.io, whose proxy names the caller's address in Fly-Client-IP.
 	// Fly.io sets FLY_APP_NAME on its machines.
 	BehindFly bool
+	// ResendAPIKey sends email through Resend. Without it, emails go to the log.
+	ResendAPIKey string
+	// MailFrom is the sender of the API's emails.
+	MailFrom string
+	// AppURL is the web app's address, which emailed links point to.
+	AppURL string
 }
 
 // Load reads the configuration. getenv is os.Getenv outside of tests.
@@ -43,6 +50,9 @@ func Load(getenv func(string) string) (Config, error) {
 		DatabasePath:    or(getenv("DATABASE_PATH"), "huevalue.db"),
 		DataDir:         or(getenv("DATA_DIR"), "../data"),
 		BehindFly:       getenv("FLY_APP_NAME") != "",
+		ResendAPIKey:    getenv("RESEND_API_KEY"),
+		MailFrom:        or(getenv("MAIL_FROM"), "Hue & Value <hello@mail.huevalue.com>"),
+		AppURL:          strings.TrimSuffix(or(getenv("APP_URL"), "http://localhost:5173"), "/"),
 	}
 	switch c.Env {
 	case "local", "staging", "production":
@@ -60,6 +70,9 @@ func Load(getenv func(string) string) (Config, error) {
 			return c, fmt.Errorf("SHUTDOWN_TIMEOUT must be a duration such as 10s, not %q", v)
 		}
 		c.ShutdownTimeout = d
+	}
+	if u, err := url.Parse(c.AppURL); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return c, fmt.Errorf("APP_URL must be an http or https address, not %q", c.AppURL)
 	}
 	if p := strings.TrimPrefix(c.Addr, ":"); p != "" {
 		if n, err := strconv.Atoi(p); err != nil || n < 1 || n > 65535 {

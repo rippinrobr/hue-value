@@ -68,6 +68,7 @@ jobs:
           curl -sf "localhost:8080/v1/items/search?q=PB29" | head -c 300; echo
           curl -sf -XPOST localhost:8080/v1/auth/signup -d '{"email":"ci@example.com","password":"correct horse"}' | grep -q '"tokenType":"Bearer"'
           curl -sf -XPOST localhost:8080/v1/auth/login -d '{"email":"ci@example.com","password":"correct horse"}' | grep -q '"accessToken"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -XPOST localhost:8080/v1/auth/password-reset -d '{"email":"ci@example.com"}')" = 202
 
   image:
     # The image Fly.io runs: it builds, seeds the catalog and answers.
