@@ -201,7 +201,11 @@ async function nestedAddresses(page, when) {
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page.waitForSelector('text=Remember my palette');
 	const pressed = await page.locator('[aria-pressed="true"]').allTextContents();
-	check(pressed.join() === 'Acrylic,Cobra', `saved settings carry over: ${pressed.join(', ')}`);
+	// The old install saved no appearance, so it gets the default, Match device.
+	check(
+		pressed.join() === 'Acrylic,Cobra,Match device',
+		`saved settings carry over: ${pressed.join(', ')}`
+	);
 	await page.goto(origin);
 	await page.waitForFunction(() => navigator.serviceWorker.controller);
 	await context.setOffline(true);
