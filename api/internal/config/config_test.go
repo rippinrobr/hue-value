@@ -19,7 +19,8 @@ func TestDefaults(t *testing.T) {
 		c.LogLevel != slog.LevelInfo || c.ShutdownTimeout != 10*time.Second ||
 		c.DatabasePath != "huevalue.db" || c.DataDir != "../data" ||
 		c.ResendAPIKey != "" || c.MailFrom != "Hue & Value <hello@mail.huevalue.com>" ||
-		c.AppURL != "http://localhost:5173" || c.BehindFly {
+		c.AppURL != "http://localhost:5173" || c.BehindFly ||
+		len(c.AllowedOrigins) != 2 || c.AllowedOrigins[0] != "http://localhost:5173" {
 		t.Errorf("defaults %+v", c)
 	}
 }
@@ -31,6 +32,7 @@ func TestFromEnvironment(t *testing.T) {
 		"DATABASE_PATH": "/data/huevalue.db", "DATA_DIR": "/app/data",
 		"FLY_APP_NAME": "hue-value-api-staging", "RESEND_API_KEY": "re_x",
 		"MAIL_FROM": "Test <t@example.com>", "APP_URL": "https://huevalue.com/",
+		"ALLOWED_ORIGINS": " https://huevalue.com/, https://*-hue-value.rippinrobr.workers.dev ,",
 	}))
 	if err != nil {
 		t.Fatal(err)
@@ -39,7 +41,8 @@ func TestFromEnvironment(t *testing.T) {
 		c.LogLevel != slog.LevelDebug || c.ShutdownTimeout != 3*time.Second ||
 		c.DatabasePath != "/data/huevalue.db" || c.DataDir != "/app/data" ||
 		!c.BehindFly || c.ResendAPIKey != "re_x" || c.MailFrom != "Test <t@example.com>" ||
-		c.AppURL != "https://huevalue.com" {
+		c.AppURL != "https://huevalue.com" || len(c.AllowedOrigins) != 2 ||
+		c.AllowedOrigins[0] != "https://huevalue.com" || c.AllowedOrigins[1] != "https://*-hue-value.rippinrobr.workers.dev" {
 		t.Errorf("config %+v", c)
 	}
 }
@@ -54,6 +57,8 @@ func TestRejectsBadValues(t *testing.T) {
 		{"SHUTDOWN_TIMEOUT": "-1s"},
 		{"APP_URL": "huevalue.com"},
 		{"APP_URL": "ftp://huevalue.com"},
+		{"ALLOWED_ORIGINS": "huevalue.com"},
+		{"ALLOWED_ORIGINS": "https://*.*.example.com"},
 	} {
 		if _, err := Load(env(bad)); err == nil {
 			t.Errorf("%v: no error", bad)

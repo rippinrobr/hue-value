@@ -1,0 +1,45 @@
+# Deploys the API to production on Fly.io when a version tag such as v1.2.0 is pushed.
+# The tag must point at a commit on main, which staging has already run.
+# Needs the FLY_PRODUCTION_API_TOKEN repository secret, a deploy token for the hue-value-api app.
+name: API release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+concurrency:
+  group: api-deploy-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_PRODUCTION_API_TOKEN }}
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tag is on main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
+            (echo "$VERSION isn't on main, so it hasn't been through staging." && exit 1)
+      - name: The Fly.io token is set
+        run: test -n "$FLY_API_TOKEN" || (echo "Add the FLY_PRODUCTION_API_TOKEN secret." && exit 1)
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy
+        run: >
+          flyctl deploy . --remote-only
+          --config api/fly.production.toml --dockerfile api/Dockerfile
+          --build-arg VERSION=$VERSION
+      - name: Check it answers
+        run: |
+          for i in $(seq 20); do
+            curl -sf https://hue-value-api.fly.dev/v1/health | grep -q "\"$VERSION\"" && exit 0
+            sleep 6
+          done
+          echo "Production did not report $VERSION." && exit 1

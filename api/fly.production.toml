@@ -1,0 +1,39 @@
+# Production API on Fly.io, at api.huevalue.com. Deploy from the repo root, so the image can
+# include data/:
+#   fly deploy . --config api/fly.production.toml --dockerfile api/Dockerfile
+# Pushing a version tag (v1.2.0) does this through .github/workflows/api-release.yml.
+app = "hue-value-api"
+primary_region = "iad"
+
+[env]
+  APP_ENV = "production"
+  LOG_LEVEL = "info"
+  # Emailed links (password reset) open the web app here. RESEND_API_KEY is a Fly secret.
+  APP_URL = "https://huevalue.com"
+  # Only the live app may call the API from a browser; previews and local use staging.
+  ALLOWED_ORIGINS = "https://huevalue.com"
+
+[[mounts]]
+  source = "data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # One machine stays up, so people never wait for a cold start. SQLite on one volume means
+  # one machine only: don't scale this past 1.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/v1/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

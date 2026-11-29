@@ -43,7 +43,8 @@ func newTestServerWithAccounts(t *testing.T) (http.Handler, *accounts, *bytes.Bu
 	t.Helper()
 	var logs bytes.Buffer
 	log := slog.New(slog.NewJSONHandler(&logs, nil))
-	cfg := config.Config{Env: "local", Version: "test", AppURL: "https://app.test"}
+	cfg := config.Config{Env: "local", Version: "test", AppURL: "https://app.test",
+		AllowedOrigins: []string{"https://app.test"}}
 	db, err := store.Open(t.Context(), ":memory:")
 	if err != nil {
 		t.Fatal(err)
