@@ -12,12 +12,55 @@
 	--accent-hover: #ffd166;
 	--on-accent: #241b03;
 	--danger: #ff9b8a;
-	font-family:
-		'Manrope Variable',
-		system-ui,
-		-apple-system,
-		sans-serif;
+
+	/* Field notebook (M3.1, boards E1 to E8): warm graph paper, cards taped onto it, guidance
+	   handwritten in pencil red. These tokens are the design's own; task 2 points the
+	   variables above at them. Light values here, dark ones below. */
+	--fn-paper: #efe9dc;
+	--fn-grid: rgba(70, 90, 120, 0.13);
+	--fn-card: #fbfaf6;
+	--fn-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(60, 40, 20, 0.12);
+	--fn-ink: #2b2a28; /* text, primary button fill, outlines */
+	--fn-muted: #5f5a52; /* 5.6:1 on paper */
+	--fn-pencil: #a63d1a; /* links, notes, current step, chosen option, ticks: 5.3:1 on paper */
+	--fn-pencil-hover: #7d2c11;
+	--fn-on-ink: #efe9dc; /* text on the primary button */
+	--fn-rule: #d9d0bd; /* between rows on a card */
+	--fn-tab: #ddd3bf; /* the unselected Photo or Value map tab */
+	--fn-tape: rgba(232, 214, 160, 0.75);
+	--fn-dab-ring: transparent;
+	--fn-danger: #9e1b32; /* 6.5:1 on paper, and bluer than pencil so they don't read alike */
+
+	--font-body: 'Work Sans Variable', system-ui, -apple-system, sans-serif;
+	--font-hand: 'Kalam', 'Comic Sans MS', cursive;
+
+	--fn-button-height: 56px;
+	--fn-button-radius: 6px;
+	--fn-button-outline: 1.5px;
+	--fn-tick-radius: 4px;
+	--fn-grid-size: 20px;
+
+	font-family: var(--font-body);
 	color-scheme: dark;
+}
+
+/* Field notebook's dark values. Task 2 applies them for the Dark setting, and for Match device
+   when the device is dark. */
+:root[data-theme='dark'] {
+	--fn-paper: #1c1a17;
+	--fn-grid: rgba(236, 229, 214, 0.06);
+	--fn-card: #292622;
+	--fn-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.45);
+	--fn-ink: #ece5d6;
+	--fn-muted: #b3aa9a; /* 6.5:1 on cards */
+	--fn-pencil: #f0956a; /* 6.6:1 on cards */
+	--fn-pencil-hover: #f7b08d;
+	--fn-on-ink: #1c1a17;
+	--fn-rule: #3b3732;
+	--fn-tab: #34302b;
+	--fn-tape: rgba(232, 214, 160, 0.4);
+	--fn-dab-ring: rgba(236, 229, 214, 0.22); /* so dark paints such as Ivory Black show */
+	--fn-danger: #ff8f9c; /* 6.9:1 on cards */
 }
 
 * {
