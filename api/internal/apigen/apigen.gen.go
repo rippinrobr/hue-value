@@ -16,10 +16,15 @@ import (
 	"net/url"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 	strictnethttp "github.com/oapi-codegen/runtime/strictmiddleware/nethttp"
+)
+
+const (
+	BearerAuthScopes = "bearerAuth.Scopes"
 )
 
 // Defines values for Family.
@@ -49,6 +54,11 @@ const (
 	Oil             Medium = "oil"
 	WaterMixableOil Medium = "water-mixable oil"
 	Watercolor      Medium = "watercolor"
+)
+
+// Defines values for SessionTokenType.
+const (
+	Bearer SessionTokenType = "Bearer"
 )
 
 // Brand defines model for Brand.
@@ -138,6 +148,12 @@ type Line struct {
 	White string `json:"white"`
 }
 
+// LogInRequest defines model for LogInRequest.
+type LogInRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
 // Medium defines model for Medium.
 type Medium string
 
@@ -171,6 +187,11 @@ type PigmentPart struct {
 // RGB Linear RGB, each from 0 to 1, as the mixing model uses it.
 type RGB = []float64
 
+// RefreshRequest defines model for RefreshRequest.
+type RefreshRequest struct {
+	RefreshToken string `json:"refreshToken"`
+}
+
 // SearchGroup defines model for SearchGroup.
 type SearchGroup struct {
 	Items []SearchItem `json:"items"`
@@ -194,11 +215,55 @@ type SearchResult struct {
 	Intro  string        `json:"intro"`
 }
 
+// Session defines model for Session.
+type Session struct {
+	AccessExpiresAt time.Time `json:"accessExpiresAt"`
+
+	// AccessToken Sent as `Authorization: Bearer <token>`. Lasts 15 minutes.
+	AccessToken      string    `json:"accessToken"`
+	RefreshExpiresAt time.Time `json:"refreshExpiresAt"`
+
+	// RefreshToken Trades for new tokens at /v1/auth/refresh. Lasts 30 days from its last use.
+	RefreshToken string           `json:"refreshToken"`
+	TokenType    SessionTokenType `json:"tokenType"`
+	User         User             `json:"user"`
+}
+
+// SessionTokenType defines model for Session.TokenType.
+type SessionTokenType string
+
+// SignUpRequest defines model for SignUpRequest.
+type SignUpRequest struct {
+	// DisplayName Up to 60 characters.
+	DisplayName *string `json:"displayName,omitempty"`
+	Email       string  `json:"email"`
+
+	// Password 8 to 128 characters.
+	Password string `json:"password"`
+}
+
+// User defines model for User.
+type User struct {
+	CreatedAt   time.Time `json:"createdAt"`
+	DisplayName string    `json:"displayName"`
+	Email       string    `json:"email"`
+	Id          string    `json:"id"`
+}
+
 // LineId defines model for LineId.
 type LineId = string
 
+// BadRequest defines model for BadRequest.
+type BadRequest = Error
+
 // NotFound defines model for NotFound.
 type NotFound = Error
+
+// TooManyRequests defines model for TooManyRequests.
+type TooManyRequests = Error
+
+// Unauthorized defines model for Unauthorized.
+type Unauthorized = Error
 
 // SearchItemsParams defines parameters for SearchItems.
 type SearchItemsParams struct {
@@ -220,8 +285,29 @@ type ListItemsParams struct {
 	Family *Family `form:"family,omitempty" json:"family,omitempty"`
 }
 
+// LogInJSONRequestBody defines body for LogIn for application/json ContentType.
+type LogInJSONRequestBody = LogInRequest
+
+// RefreshSessionJSONRequestBody defines body for RefreshSession for application/json ContentType.
+type RefreshSessionJSONRequestBody = RefreshRequest
+
+// SignUpJSONRequestBody defines body for SignUp for application/json ContentType.
+type SignUpJSONRequestBody = SignUpRequest
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// Sign in with an email address and password
+	// (POST /v1/auth/login)
+	LogIn(w http.ResponseWriter, r *http.Request)
+	// Sign out this session
+	// (POST /v1/auth/logout)
+	LogOut(w http.ResponseWriter, r *http.Request)
+	// Trade a refresh token for new tokens
+	// (POST /v1/auth/refresh)
+	RefreshSession(w http.ResponseWriter, r *http.Request)
+	// Create an account and sign in to it
+	// (POST /v1/auth/signup)
+	SignUp(w http.ResponseWriter, r *http.Request)
 	// Every brand, with its product lines
 	// (GET /v1/brands)
 	ListBrands(w http.ResponseWriter, r *http.Request)
@@ -259,6 +345,68 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// LogIn operation middleware
+func (siw *ServerInterfaceWrapper) LogIn(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LogIn(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// LogOut operation middleware
+func (siw *ServerInterfaceWrapper) LogOut(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LogOut(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RefreshSession operation middleware
+func (siw *ServerInterfaceWrapper) RefreshSession(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RefreshSession(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SignUp operation middleware
+func (siw *ServerInterfaceWrapper) SignUp(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SignUp(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // ListBrands operation middleware
 func (siw *ServerInterfaceWrapper) ListBrands(w http.ResponseWriter, r *http.Request) {
@@ -604,6 +752,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
+	m.HandleFunc("POST "+options.BaseURL+"/v1/auth/login", wrapper.LogIn)
+	m.HandleFunc("POST "+options.BaseURL+"/v1/auth/logout", wrapper.LogOut)
+	m.HandleFunc("POST "+options.BaseURL+"/v1/auth/refresh", wrapper.RefreshSession)
+	m.HandleFunc("POST "+options.BaseURL+"/v1/auth/signup", wrapper.SignUp)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/brands", wrapper.ListBrands)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/health", wrapper.GetHealth)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/items/search", wrapper.SearchItems)
@@ -617,7 +769,179 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	return m
 }
 
+type BadRequestJSONResponse Error
+
 type NotFoundJSONResponse Error
+
+type TooManyRequestsResponseHeaders struct {
+	RetryAfter int
+}
+type TooManyRequestsJSONResponse struct {
+	Body Error
+
+	Headers TooManyRequestsResponseHeaders
+}
+
+type UnauthorizedJSONResponse Error
+
+type LogInRequestObject struct {
+	Body *LogInJSONRequestBody
+}
+
+type LogInResponseObject interface {
+	VisitLogInResponse(w http.ResponseWriter) error
+}
+
+type LogIn200JSONResponse Session
+
+func (response LogIn200JSONResponse) VisitLogInResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type LogIn400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response LogIn400JSONResponse) VisitLogInResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type LogIn401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response LogIn401JSONResponse) VisitLogInResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type LogIn429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response LogIn429JSONResponse) VisitLogInResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Retry-After", fmt.Sprint(response.Headers.RetryAfter))
+	w.WriteHeader(429)
+
+	return json.NewEncoder(w).Encode(response.Body)
+}
+
+type LogOutRequestObject struct {
+}
+
+type LogOutResponseObject interface {
+	VisitLogOutResponse(w http.ResponseWriter) error
+}
+
+type LogOut204Response struct {
+}
+
+func (response LogOut204Response) VisitLogOutResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type LogOut401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response LogOut401JSONResponse) VisitLogOutResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type RefreshSessionRequestObject struct {
+	Body *RefreshSessionJSONRequestBody
+}
+
+type RefreshSessionResponseObject interface {
+	VisitRefreshSessionResponse(w http.ResponseWriter) error
+}
+
+type RefreshSession200JSONResponse Session
+
+func (response RefreshSession200JSONResponse) VisitRefreshSessionResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type RefreshSession400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response RefreshSession400JSONResponse) VisitRefreshSessionResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type RefreshSession401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response RefreshSession401JSONResponse) VisitRefreshSessionResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type RefreshSession429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response RefreshSession429JSONResponse) VisitRefreshSessionResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Retry-After", fmt.Sprint(response.Headers.RetryAfter))
+	w.WriteHeader(429)
+
+	return json.NewEncoder(w).Encode(response.Body)
+}
+
+type SignUpRequestObject struct {
+	Body *SignUpJSONRequestBody
+}
+
+type SignUpResponseObject interface {
+	VisitSignUpResponse(w http.ResponseWriter) error
+}
+
+type SignUp201JSONResponse Session
+
+func (response SignUp201JSONResponse) VisitSignUpResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type SignUp400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response SignUp400JSONResponse) VisitSignUpResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type SignUp409JSONResponse Error
+
+func (response SignUp409JSONResponse) VisitSignUpResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type SignUp429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response SignUp429JSONResponse) VisitSignUpResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Retry-After", fmt.Sprint(response.Headers.RetryAfter))
+	w.WriteHeader(429)
+
+	return json.NewEncoder(w).Encode(response.Body)
+}
 
 type ListBrandsRequestObject struct {
 }
@@ -826,6 +1150,18 @@ func (response GetPigment404JSONResponse) VisitGetPigmentResponse(w http.Respons
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// Sign in with an email address and password
+	// (POST /v1/auth/login)
+	LogIn(ctx context.Context, request LogInRequestObject) (LogInResponseObject, error)
+	// Sign out this session
+	// (POST /v1/auth/logout)
+	LogOut(ctx context.Context, request LogOutRequestObject) (LogOutResponseObject, error)
+	// Trade a refresh token for new tokens
+	// (POST /v1/auth/refresh)
+	RefreshSession(ctx context.Context, request RefreshSessionRequestObject) (RefreshSessionResponseObject, error)
+	// Create an account and sign in to it
+	// (POST /v1/auth/signup)
+	SignUp(ctx context.Context, request SignUpRequestObject) (SignUpResponseObject, error)
 	// Every brand, with its product lines
 	// (GET /v1/brands)
 	ListBrands(ctx context.Context, request ListBrandsRequestObject) (ListBrandsResponseObject, error)
@@ -882,6 +1218,123 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// LogIn operation middleware
+func (sh *strictHandler) LogIn(w http.ResponseWriter, r *http.Request) {
+	var request LogInRequestObject
+
+	var body LogInJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LogIn(ctx, request.(LogInRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LogIn")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LogInResponseObject); ok {
+		if err := validResponse.VisitLogInResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// LogOut operation middleware
+func (sh *strictHandler) LogOut(w http.ResponseWriter, r *http.Request) {
+	var request LogOutRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LogOut(ctx, request.(LogOutRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LogOut")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LogOutResponseObject); ok {
+		if err := validResponse.VisitLogOutResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RefreshSession operation middleware
+func (sh *strictHandler) RefreshSession(w http.ResponseWriter, r *http.Request) {
+	var request RefreshSessionRequestObject
+
+	var body RefreshSessionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RefreshSession(ctx, request.(RefreshSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RefreshSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RefreshSessionResponseObject); ok {
+		if err := validResponse.VisitRefreshSessionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SignUp operation middleware
+func (sh *strictHandler) SignUp(w http.ResponseWriter, r *http.Request) {
+	var request SignUpRequestObject
+
+	var body SignUpJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SignUp(ctx, request.(SignUpRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SignUp")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SignUpResponseObject); ok {
+		if err := validResponse.VisitSignUpResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // ListBrands operation middleware
@@ -1117,45 +1570,62 @@ func (sh *strictHandler) GetPigment(w http.ResponseWriter, r *http.Request, code
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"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",
+	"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",
+	"AP//jieUCsw2AAA=",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file

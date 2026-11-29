@@ -75,7 +75,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, db *store.S
 	}
 	srv := &http.Server{
 		Addr:              cfg.Addr,
-		Handler:           server.New(cfg, log, cat),
+		Handler:           server.New(cfg, log, cat, db),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,

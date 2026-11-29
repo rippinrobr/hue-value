@@ -13,6 +13,7 @@ import (
 
 	"github.com/rippinrobr/hue-value/api/internal/catalog"
 	"github.com/rippinrobr/hue-value/api/internal/config"
+	"github.com/rippinrobr/hue-value/api/internal/store"
 )
 
 var (
@@ -32,10 +33,24 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 
 func newTestServer(t *testing.T) (http.Handler, *bytes.Buffer) {
 	t.Helper()
+	h, _, logs := newTestServerWithAccounts(t)
+	return h, logs
+}
+
+// newTestServerWithAccounts also returns the sign-in state, so a test can move its clock or
+// change its rate limits. Each server gets its own empty in-memory database.
+func newTestServerWithAccounts(t *testing.T) (http.Handler, *accounts, *bytes.Buffer) {
+	t.Helper()
 	var logs bytes.Buffer
 	log := slog.New(slog.NewJSONHandler(&logs, nil))
 	cfg := config.Config{Env: "local", Version: "test"}
-	return New(cfg, log, testCatalog(t)), &logs
+	db, err := store.Open(t.Context(), ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { db.Close() })
+	acct := newAccounts(db, log)
+	return build(cfg, log, &handlers{cfg: cfg, cat: testCatalog(t), acct: acct}), acct, &logs
 }
 
 // get calls the server and decodes a JSON body into out.

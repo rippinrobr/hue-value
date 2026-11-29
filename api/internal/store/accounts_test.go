@@ -1,0 +1,92 @@
+package store
+
+import (
+	"context"
+	"errors"
+	"testing"
+	"time"
+)
+
+func TestUsers(t *testing.T) {
+	s, ctx := open(t), context.Background()
+	at := time.Date(2026, 11, 29, 12, 0, 0, 123, time.UTC)
+	u := User{ID: "u1", Email: "painter@example.com", PasswordHash: "$argon2id$x", DisplayName: "Rob", CreatedAt: at}
+	if err := s.CreateUser(ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	dup := u
+	dup.ID, dup.Email = "u2", "PAINTER@example.com"
+	if err := s.CreateUser(ctx, dup); !errors.Is(err, ErrEmailTaken) {
+		t.Errorf("same email, other case: %v", err)
+	}
+	got, err := s.UserByEmail(ctx, "Painter@Example.com")
+	if err != nil || got != u {
+		t.Errorf("UserByEmail = %+v, %v", got, err)
+	}
+	if got, err := s.UserByID(ctx, "u1"); err != nil || got != u {
+		t.Errorf("UserByID = %+v, %v", got, err)
+	}
+	if _, err := s.UserByEmail(ctx, "nobody@example.com"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("unknown email: %v", err)
+	}
+}
+
+func TestSessions(t *testing.T) {
+	s, ctx := open(t), context.Background()
+	now := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+	if err := s.CreateUser(ctx, User{ID: "u1", Email: "a@b.co", PasswordHash: "h", CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	ss := Session{ID: "s1", UserID: "u1", AccessHash: "a1", AccessExpiresAt: now.Add(time.Minute),
+		RefreshHash: "r1", RefreshExpiresAt: now.Add(time.Hour), CreatedAt: now}
+	if err := s.CreateSession(ctx, ss); err != nil {
+		t.Fatal(err)
+	}
+	if id, user, err := s.SessionByAccess(ctx, "a1", now); err != nil || id != "s1" || user != "u1" {
+		t.Errorf("SessionByAccess = %q, %q, %v", id, user, err)
+	}
+	if _, _, err := s.SessionByAccess(ctx, "a1", now.Add(time.Minute)); !errors.Is(err, ErrNotFound) {
+		t.Errorf("expired access token: %v", err)
+	}
+
+	next := Session{AccessHash: "a2", AccessExpiresAt: now.Add(2 * time.Minute),
+		RefreshHash: "r2", RefreshExpiresAt: now.Add(2 * time.Hour)}
+	if id, user, err := s.RotateSession(ctx, "r1", now, next); err != nil || id != "s1" || user != "u1" {
+		t.Fatalf("RotateSession = %q, %q, %v", id, user, err)
+	}
+	if _, _, err := s.RotateSession(ctx, "r1", now, next); !errors.Is(err, ErrNotFound) {
+		t.Errorf("a used refresh token rotated again: %v", err)
+	}
+	if _, _, err := s.SessionByAccess(ctx, "a1", now); !errors.Is(err, ErrNotFound) {
+		t.Errorf("the old access token still works: %v", err)
+	}
+	if _, _, err := s.RotateSession(ctx, "r2", now.Add(2*time.Hour), next); !errors.Is(err, ErrNotFound) {
+		t.Errorf("an expired refresh token rotated: %v", err)
+	}
+
+	if n, err := s.DeleteExpiredSessions(ctx, now.Add(time.Hour)); err != nil || n != 0 {
+		t.Errorf("deleted %d live sessions, %v", n, err)
+	}
+	if n, err := s.DeleteExpiredSessions(ctx, now.Add(3*time.Hour)); err != nil || n != 1 {
+		t.Errorf("deleted %d expired sessions, %v", n, err)
+	}
+
+	if err := s.CreateSession(ctx, ss); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.DeleteSession(ctx, "s1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := s.SessionByAccess(ctx, "a1", now); !errors.Is(err, ErrNotFound) {
+		t.Errorf("signed-out session still works: %v", err)
+	}
+}
+
+func TestStoredTimesSort(t *testing.T) {
+	// Text comparison in SQL only works if every stored time has the same width.
+	a := fmtTime(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC))
+	b := fmtTime(time.Date(2026, 1, 1, 0, 0, 0, 100, time.UTC))
+	if len(a) != len(b) || !(a < b) {
+		t.Errorf("%q and %q don't sort", a, b)
+	}
+}

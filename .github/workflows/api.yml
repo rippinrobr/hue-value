@@ -38,7 +38,7 @@ jobs:
       - name: Fetch packages and regenerate code
         run: |
           go get -tool github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.4.1
-          go get modernc.org/sqlite@v1.34.5 github.com/oapi-codegen/runtime@v1.1.1
+          go get modernc.org/sqlite@v1.34.5 github.com/oapi-codegen/runtime@v1.1.1 golang.org/x/crypto@v0.59.0
           go generate ./...
           go mod tidy
       - name: Commit the regenerated files to the branch
@@ -66,6 +66,8 @@ jobs:
           for i in $(seq 30); do curl -sf localhost:8080/v1/health && break; sleep 1; done
           curl -sf localhost:8080/v1/brands | head -c 300; echo
           curl -sf "localhost:8080/v1/items/search?q=PB29" | head -c 300; echo
+          curl -sf -XPOST localhost:8080/v1/auth/signup -d '{"email":"ci@example.com","password":"correct horse"}' | grep -q '"tokenType":"Bearer"'
+          curl -sf -XPOST localhost:8080/v1/auth/login -d '{"email":"ci@example.com","password":"correct horse"}' | grep -q '"accessToken"'
 
   image:
     # The image Fly.io runs: it builds, seeds the catalog and answers.
