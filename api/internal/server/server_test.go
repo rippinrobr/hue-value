@@ -43,13 +43,13 @@ func newTestServerWithAccounts(t *testing.T) (http.Handler, *accounts, *bytes.Bu
 	t.Helper()
 	var logs bytes.Buffer
 	log := slog.New(slog.NewJSONHandler(&logs, nil))
-	cfg := config.Config{Env: "local", Version: "test"}
+	cfg := config.Config{Env: "local", Version: "test", AppURL: "https://app.test"}
 	db, err := store.Open(t.Context(), ":memory:")
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { db.Close() })
-	acct := newAccounts(db, log)
+	acct := newAccounts(cfg, db, log, &fakeMailer{})
 	return build(cfg, log, &handlers{cfg: cfg, cat: testCatalog(t), acct: acct}), acct, &logs
 }
 

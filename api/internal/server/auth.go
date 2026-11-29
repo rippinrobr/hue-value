@@ -8,10 +8,13 @@ import (
 	"net"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/rippinrobr/hue-value/api/internal/apigen"
 	"github.com/rippinrobr/hue-value/api/internal/auth"
+	"github.com/rippinrobr/hue-value/api/internal/config"
+	"github.com/rippinrobr/hue-value/api/internal/mail"
 	"github.com/rippinrobr/hue-value/api/internal/store"
 )
 
@@ -28,22 +31,31 @@ type accounts struct {
 	log    *slog.Logger
 	now    func() time.Time
 
-	// perIP caps sign-up, sign-in and refresh calls from one address; signupIP caps new
-	// accounts from one address; perEmail caps wrong passwords against one account.
-	perIP    *auth.Limiter
-	signupIP *auth.Limiter
-	perEmail *auth.Limiter
+	// perIP caps sign-up, sign-in, refresh and reset calls from one address; signupIP caps
+	// new accounts from one address; perEmail caps wrong passwords against one account;
+	// resetEmail caps reset emails to one address.
+	perIP      *auth.Limiter
+	signupIP   *auth.Limiter
+	perEmail   *auth.Limiter
+	resetEmail *auth.Limiter
+
+	mailer  mail.Sender
+	appURL  string
+	sending sync.WaitGroup // emails still being sent, which tests wait for
 }
 
-func newAccounts(db *store.Store, log *slog.Logger) *accounts {
+func newAccounts(cfg config.Config, db *store.Store, log *slog.Logger, mailer mail.Sender) *accounts {
 	return &accounts{
-		db:       db,
-		hasher:   auth.NewHasher(auth.DefaultParams, 2),
-		log:      log,
-		now:      time.Now,
-		perIP:    auth.NewLimiter(20, 6*time.Second),
-		signupIP: auth.NewLimiter(5, 10*time.Minute),
-		perEmail: auth.NewLimiter(5, time.Minute),
+		db:         db,
+		hasher:     auth.NewHasher(auth.DefaultParams, 2),
+		log:        log,
+		now:        time.Now,
+		perIP:      auth.NewLimiter(20, 6*time.Second),
+		signupIP:   auth.NewLimiter(5, 10*time.Minute),
+		perEmail:   auth.NewLimiter(5, time.Minute),
+		resetEmail: auth.NewLimiter(3, 20*time.Minute),
+		mailer:     mailer,
+		appURL:     cfg.AppURL,
 	}
 }
 

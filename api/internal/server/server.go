@@ -12,13 +12,20 @@ import (
 	"github.com/rippinrobr/hue-value/api/internal/apigen"
 	"github.com/rippinrobr/hue-value/api/internal/catalog"
 	"github.com/rippinrobr/hue-value/api/internal/config"
+	"github.com/rippinrobr/hue-value/api/internal/mail"
 	"github.com/rippinrobr/hue-value/api/internal/store"
 )
 
 // New returns the API's handler, with request logging and panic recovery around it. The routes
 // come from openapi.yaml, through the generated apigen package.
 func New(cfg config.Config, log *slog.Logger, cat *catalog.Catalog, db *store.Store) http.Handler {
-	return build(cfg, log, &handlers{cfg: cfg, cat: cat, acct: newAccounts(db, log)})
+	var mailer mail.Sender = mail.Log{Log: log, ShowBody: cfg.Env == "local"}
+	if cfg.ResendAPIKey != "" {
+		mailer = mail.NewResend(cfg.ResendAPIKey, cfg.MailFrom)
+	} else if cfg.Env != "local" {
+		log.Warn("no RESEND_API_KEY, so emails are logged, not sent")
+	}
+	return build(cfg, log, &handlers{cfg: cfg, cat: cat, acct: newAccounts(cfg, db, log, mailer)})
 }
 
 func build(cfg config.Config, log *slog.Logger, h *handlers) http.Handler {

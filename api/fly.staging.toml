@@ -7,6 +7,8 @@ primary_region = "iad"
 [env]
   APP_ENV = "staging"
   LOG_LEVEL = "info"
+  # Emailed links (password reset) open the web app here. RESEND_API_KEY is a Fly secret.
+  APP_URL = "https://huevalue.com"
 
 [[mounts]]
   source = "data"

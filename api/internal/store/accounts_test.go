@@ -90,3 +90,49 @@ func TestStoredTimesSort(t *testing.T) {
 		t.Errorf("%q and %q don't sort", a, b)
 	}
 }
+
+func TestPasswordResets(t *testing.T) {
+	s, ctx := open(t), context.Background()
+	now := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+	if err := s.CreateUser(ctx, User{ID: "u1", Email: "a@b.co", PasswordHash: "old", CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.CreateSession(ctx, Session{ID: "s1", UserID: "u1", AccessHash: "a", AccessExpiresAt: now.Add(time.Hour),
+		RefreshHash: "r", RefreshExpiresAt: now.Add(time.Hour), CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	reset := func(id, hash string) PasswordReset {
+		return PasswordReset{ID: id, UserID: "u1", TokenHash: hash, ExpiresAt: now.Add(time.Hour), CreatedAt: now}
+	}
+	if err := s.CreatePasswordReset(ctx, reset("p1", "t1")); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.CreatePasswordReset(ctx, reset("p2", "t2")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.ResetPassword(ctx, "t1", "new", now); !errors.Is(err, ErrNotFound) {
+		t.Errorf("a replaced link worked: %v", err)
+	}
+	if _, err := s.ResetPassword(ctx, "t2", "new", now.Add(time.Hour)); !errors.Is(err, ErrNotFound) {
+		t.Errorf("an expired link worked: %v", err)
+	}
+	if user, err := s.ResetPassword(ctx, "t2", "new", now); err != nil || user != "u1" {
+		t.Fatalf("ResetPassword = %q, %v", user, err)
+	}
+	if u, _ := s.UserByID(ctx, "u1"); u.PasswordHash != "new" {
+		t.Errorf("password hash %q", u.PasswordHash)
+	}
+	if _, _, err := s.SessionByAccess(ctx, "a", now); !errors.Is(err, ErrNotFound) {
+		t.Errorf("a session survived the reset: %v", err)
+	}
+	if _, err := s.ResetPassword(ctx, "t2", "newer", now); !errors.Is(err, ErrNotFound) {
+		t.Errorf("a link worked twice: %v", err)
+	}
+
+	if err := s.CreatePasswordReset(ctx, reset("p3", "t3")); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := s.DeleteExpiredPasswordResets(ctx, now.Add(time.Hour)); err != nil || n != 1 {
+		t.Errorf("deleted %d expired resets, %v", n, err)
+	}
+}

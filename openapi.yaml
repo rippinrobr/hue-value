@@ -272,6 +272,51 @@ paths:
           description: Signed out.
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /v1/auth/password-reset:
+    post:
+      tags: [auth]
+      operationId: requestPasswordReset
+      summary: Email a password reset link
+      description: |
+        Always answers 202, whether or not an account uses the address, so the answer doesn't
+        say which addresses have accounts. When one does, a link that works once, for one
+        hour, is emailed to it. Asking again replaces the earlier link.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasswordResetRequest' }
+      responses:
+        '202':
+          description: If an account uses that address, a reset link is on its way.
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/password-reset/confirm:
+    post:
+      tags: [auth]
+      operationId: confirmPasswordReset
+      summary: Set a new password with the token from a reset link
+      description: |
+        The token comes from the link's `#token=` part. On success every device is signed out,
+        and the person signs in with the new password.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasswordResetConfirm' }
+      responses:
+        '204':
+          description: The password was changed and every session ended.
+        '400':
+          description: |
+            The password breaks a rule, or the token is wrong, used or expired
+            (code `invalid_reset_token`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -502,3 +547,18 @@ components:
           description: Trades for new tokens at /v1/auth/refresh. Lasts 30 days from its last use.
         refreshExpiresAt: { type: string, format: date-time }
         user: { $ref: '#/components/schemas/User' }
+
+    PasswordResetRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, example: painter@example.com }
+
+    PasswordResetConfirm:
+      type: object
+      required: [token, password]
+      properties:
+        token: { type: string }
+        password:
+          type: string
+          description: The new password, 8 to 128 characters.
