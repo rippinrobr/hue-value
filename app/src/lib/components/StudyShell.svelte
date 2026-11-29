@@ -115,7 +115,7 @@
 		height: min(var(--stage), calc(100vw * var(--ratio)));
 		min-height: 180px;
 		padding-top: env(safe-area-inset-top);
-		background: #0f0e13;
+		background: var(--surface);
 	}
 
 	.on-picture {
@@ -184,7 +184,7 @@
 		gap: 6px;
 		padding: 6px 12px max(14px, env(safe-area-inset-bottom));
 		background: var(--bar);
-		border-top: 1px solid #2d2a36;
+		border-top: 1px solid var(--line);
 	}
 
 	.tabs button {
@@ -278,14 +278,14 @@
 			flex: none;
 			width: clamp(340px, 32vw, 480px);
 			background: var(--panel);
-			border-left: 1px solid #2d2a36;
+			border-left: 1px solid var(--line);
 		}
 
 		.tabs {
 			order: 0;
 			padding: max(12px, env(safe-area-inset-top)) 12px 12px;
 			border-top: 0;
-			border-bottom: 1px solid #2d2a36;
+			border-bottom: 1px solid var(--line);
 		}
 
 		.content {

@@ -1,21 +1,28 @@
 :root {
-	/* Night Easel: a dark studio, so the picture is the brightest thing on screen. */
-	--bg: #17161c;
-	--surface: #24222c;
-	--control: #24222c;
-	--bar: #201e27;
-	--border: #5a5668;
-	--line: #34313d;
-	--text: #f3f0ea;
-	--text-secondary: #b7b2c2;
-	--accent: #f2b632;
-	--accent-hover: #ffd166;
-	--on-accent: #241b03;
-	--danger: #ff9b8a;
+	/* The roles the screens use, set from the Field notebook tokens below, so light and dark
+	   only redefine the tokens. */
+	--bg: var(--fn-paper);
+	--surface: var(--fn-card);
+	--control: var(--fn-card);
+	--bar: var(--fn-paper);
+	--border: var(--fn-ink);
+	--line: var(--fn-rule);
+	--text: var(--fn-ink);
+	--text-secondary: var(--fn-muted);
+	/* Pencil: links, notes, the current step, the chosen option, ticks and focus. */
+	--accent: var(--fn-pencil);
+	--accent-hover: var(--fn-pencil-hover);
+	--on-accent: var(--fn-card);
+	/* Ink: the primary button. */
+	--primary: var(--fn-ink);
+	--primary-hover: color-mix(in srgb, var(--fn-ink) 86%, var(--fn-paper));
+	--on-primary: var(--fn-on-ink);
+	--danger: var(--fn-danger);
+	--shadow: var(--fn-card-shadow);
 
 	/* Field notebook (M3.1, boards E1 to E8): warm graph paper, cards taped onto it, guidance
-	   handwritten in pencil red. These tokens are the design's own; task 2 points the
-	   variables above at them. Light values here, dark ones below. */
+	   handwritten in pencil red. Light values here; dark ones below, applied by the
+	   Appearance setting through data-theme on <html>. */
 	--fn-paper: #efe9dc;
 	--fn-grid: rgba(70, 90, 120, 0.13);
 	--fn-card: #fbfaf6;
@@ -41,12 +48,13 @@
 	--fn-grid-size: 20px;
 
 	font-family: var(--font-body);
-	color-scheme: dark;
+	color-scheme: light;
 }
 
-/* Field notebook's dark values. Task 2 applies them for the Dark setting, and for Match device
-   when the device is dark. */
+/* Field notebook's dark values, for the Dark setting, and for Match device when the device is
+   dark. A script in app.html sets data-theme before the first paint. */
 :root[data-theme='dark'] {
+	color-scheme: dark;
 	--fn-paper: #1c1a17;
 	--fn-grid: rgba(236, 229, 214, 0.06);
 	--fn-card: #292622;
@@ -69,7 +77,12 @@
 
 body {
 	margin: 0;
-	background: var(--bg);
+	/* Graph paper: a grid of faint lines every 20 px. */
+	background-color: var(--bg);
+	background-image:
+		linear-gradient(var(--fn-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
+	background-size: var(--fn-grid-size) var(--fn-grid-size);
 	color: var(--text);
 	font-size: 16px;
 	line-height: 1.4;
@@ -102,16 +115,17 @@ p {
 	margin: 0;
 }
 
+/* Titles are handwritten; everything read or tapped is in Work Sans. */
 h1 {
-	font-size: 28px;
+	font-family: var(--font-hand);
+	font-size: 34px;
 	line-height: 1.1;
-	font-weight: 800;
-	letter-spacing: -0.02em;
+	font-weight: 700;
 }
 
 h2 {
 	font-size: 18px;
-	font-weight: 800;
+	font-weight: 600;
 }
 
 a {
@@ -129,7 +143,7 @@ a:hover {
 
 .label {
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .screen {
@@ -149,30 +163,35 @@ a:hover {
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	min-height: 56px;
+	min-height: var(--fn-button-height);
 	padding: 0 20px;
-	border: 0;
-	border-radius: 16px;
-	background: var(--accent);
-	color: var(--on-accent);
+	border: var(--fn-button-outline) solid var(--primary);
+	border-radius: var(--fn-button-radius);
+	background: var(--primary);
+	color: var(--on-primary);
 	font-size: 17px;
-	font-weight: 800;
+	font-weight: 600;
 	text-decoration: none;
 }
 
 .button:not(.soft):not(:disabled):hover {
-	background: var(--accent-hover);
+	border-color: var(--primary-hover);
+	background: var(--primary-hover);
 }
 
+/* Secondary: an ink outline on the paper. */
 .button.soft {
-	background: var(--surface);
+	background: transparent;
 	color: var(--text);
+}
+
+.button.soft:not(:disabled):hover {
+	background: color-mix(in srgb, var(--fn-ink) 7%, transparent);
 }
 
 .button.small {
 	min-height: 44px;
 	padding: 0 16px;
-	border-radius: 14px;
 	font-size: 15px;
 }
 
@@ -185,16 +204,18 @@ a:hover {
 	background: none;
 	color: var(--accent);
 	font-size: 16px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .link:hover {
 	color: var(--accent-hover);
 }
 
+/* A card sits on the paper like a page taped in: square corners and a soft shadow. */
 .card {
-	border-radius: 16px;
+	border-radius: 0;
 	background: var(--surface);
+	box-shadow: var(--shadow);
 }
 
 .row-button {
@@ -205,10 +226,11 @@ a:hover {
 	min-height: 52px;
 	padding: 8px 16px;
 	border: 0;
-	border-radius: 14px;
+	border-radius: 0;
 	background: var(--surface);
+	box-shadow: var(--shadow);
 	font-size: 16px;
-	font-weight: 700;
+	font-weight: 600;
 	text-align: left;
 }
 
@@ -229,8 +251,9 @@ a:hover {
 
 .message {
 	padding: 10px 14px;
-	border-radius: 14px;
+	border-radius: 0;
 	background: var(--surface);
+	box-shadow: var(--shadow);
 	color: var(--danger);
 	font-size: 15px;
 }
