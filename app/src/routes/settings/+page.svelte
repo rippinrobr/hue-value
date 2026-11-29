@@ -65,6 +65,16 @@
 		</span>
 		<span class="track" class:on={studio.remember}><span class="thumb"></span></span>
 	</button>
+	<Choice
+		label="Appearance"
+		options={[
+			{ id: 'system', label: 'Match device' },
+			{ id: 'light', label: 'Light' },
+			{ id: 'dark', label: 'Dark' }
+		]}
+		value={studio.appearance}
+		onchange={(appearance) => studio.setAppearance(appearance)}
+	/>
 	<p class="muted saved">Saved on this device.</p>
 </Overlay>
 

@@ -17,6 +17,7 @@ import {
 	type Study,
 	type StudySettings
 } from '#lib/engine/index.ts';
+import { applyAppearance, isAppearance, type Appearance } from '#lib/theme.ts';
 
 const PREFS_KEY = 'valuemix.prefs';
 
@@ -26,6 +27,8 @@ interface Prefs {
 	remember?: boolean;
 	palette?: PaletteId;
 	pig?: string;
+	/** Read before the first paint by the script in app.html, so keep the key and values. */
+	appearance?: Appearance;
 }
 
 function readPrefs(): Prefs {
@@ -55,6 +58,7 @@ class Studio {
 	brushSize = $state(28);
 	/** Skip the Palette step and use the last palette. */
 	remember = $state(false);
+	appearance = $state<Appearance>('system');
 	message = $state('');
 
 	#client: AnalysisClient | null = null;
@@ -69,6 +73,8 @@ class Studio {
 		}
 		if (prefs.med === 'oil' || prefs.med === 'acrylic') this.settings.med = prefs.med;
 		this.remember = prefs.remember === true;
+		if (isAppearance(prefs.appearance)) this.appearance = prefs.appearance;
+		applyAppearance(this.appearance);
 		// The last palette comes back either way: "remember" only skips the step.
 		if (prefs.palette && PALETTES.includes(prefs.palette)) this.settings.palette = prefs.palette;
 		if (prefs.pig && paintById(this.settings.brand, prefs.pig)) this.settings.pig = prefs.pig;
@@ -99,6 +105,7 @@ class Studio {
 			brand: this.defaultBrand,
 			med: this.settings.med,
 			remember: this.remember,
+			appearance: this.appearance,
 			palette: this.settings.palette,
 			pig: this.settings.pig
 		};
@@ -216,6 +223,12 @@ class Studio {
 
 	setRemember(on: boolean) {
 		this.remember = on;
+		this.savePrefs();
+	}
+
+	setAppearance(appearance: Appearance) {
+		this.appearance = appearance;
+		applyAppearance(appearance);
 		this.savePrefs();
 	}
 

@@ -164,7 +164,7 @@
 	}
 
 	.mix[aria-pressed='true'] {
-		background: #312e3b;
+		background: color-mix(in srgb, var(--accent) 12%, var(--surface));
 	}
 
 	.swatch {
