@@ -136,3 +136,34 @@ func TestPasswordResets(t *testing.T) {
 		t.Errorf("deleted %d expired resets, %v", n, err)
 	}
 }
+
+func TestSettingsStore(t *testing.T) {
+	s, ctx := open(t), context.Background()
+	now := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+	if err := s.CreateUser(ctx, User{ID: "u1", Email: "a@b.co", PasswordHash: "h", CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.SettingsFor(ctx, "u1"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("settings before any were saved: %v", err)
+	}
+	st := Settings{UserID: "u1", Line: "cobra", Medium: "acrylic", Remember: true, Palette: "zorn", Paint: "p", UpdatedAt: now}
+	if err := s.SaveSettings(ctx, st); err != nil {
+		t.Fatal(err)
+	}
+	st.Remember, st.Paint, st.UpdatedAt = false, "", now.Add(time.Minute)
+	if err := s.SaveSettings(ctx, st); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := s.SettingsFor(ctx, "u1"); err != nil || got != st {
+		t.Errorf("SettingsFor = %+v, %v; want %+v", got, err, st)
+	}
+	if err := s.SetDisplayName(ctx, "u1", "Rob"); err != nil {
+		t.Fatal(err)
+	}
+	if u, _ := s.UserByID(ctx, "u1"); u.DisplayName != "Rob" {
+		t.Errorf("display name %q", u.DisplayName)
+	}
+	if err := s.SetDisplayName(ctx, "nobody", "x"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("renaming a missing account: %v", err)
+	}
+}

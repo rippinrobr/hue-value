@@ -15,6 +15,7 @@ tags:
   - name: system
   - name: catalog
   - name: auth
+  - name: account
 
 paths:
   /v1/health:
@@ -317,6 +318,79 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /v1/me:
+    get:
+      tags: [account]
+      operationId: getMe
+      summary: The signed-in account
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The account.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    patch:
+      tags: [account]
+      operationId: updateMe
+      summary: Change the account's display name
+      description: Only the fields sent change. Changing the email address isn't offered yet.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UserUpdate' }
+      responses:
+        '200':
+          description: The account as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me/settings:
+    get:
+      tags: [account]
+      operationId: getSettings
+      summary: The account's study defaults
+      description: An account that has never saved settings gets the app's defaults.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The settings.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Settings' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    patch:
+      tags: [account]
+      operationId: updateSettings
+      summary: Change some of the account's study defaults
+      description: |
+        Only the fields sent change. Choosing another line without a paint clears the paint
+        when it isn't in that line.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SettingsUpdate' }
+      responses:
+        '200':
+          description: The settings as they are now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Settings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -562,3 +636,48 @@ components:
         password:
           type: string
           description: The new password, 8 to 128 characters.
+
+
+    UserUpdate:
+      type: object
+      properties:
+        displayName:
+          type: string
+          description: Up to 60 characters; empty clears it.
+
+    PaintingMedium:
+      type: string
+      description: What the study's tips are written for.
+      enum: [oil, acrylic]
+
+    PaletteId:
+      type: string
+      enum: [mono, zorn, primary, warmcool]
+
+    Settings:
+      type: object
+      required: [line, medium, remember, palette, paint, updatedAt]
+      properties:
+        line: { type: string, description: The default product line., example: artisan }
+        medium: { $ref: '#/components/schemas/PaintingMedium' }
+        remember:
+          type: boolean
+          description: Skip choosing a palette and use the last one.
+        palette: { $ref: '#/components/schemas/PaletteId' }
+        paint:
+          type: string
+          description: The default main paint, an item id in the line; empty for none.
+          example: blue
+        updatedAt:
+          type: string
+          format: date-time
+          description: When they last changed; for an account that never saved them, when it was created.
+
+    SettingsUpdate:
+      type: object
+      properties:
+        line: { type: string, example: cobra }
+        medium: { $ref: '#/components/schemas/PaintingMedium' }
+        remember: { type: boolean }
+        palette: { $ref: '#/components/schemas/PaletteId' }
+        paint: { type: string, description: An item id in the line; empty clears it. }

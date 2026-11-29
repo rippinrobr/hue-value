@@ -49,11 +49,25 @@ const (
 
 // Defines values for Medium.
 const (
-	Acrylic         Medium = "acrylic"
-	ColoredPencil   Medium = "colored pencil"
-	Oil             Medium = "oil"
-	WaterMixableOil Medium = "water-mixable oil"
-	Watercolor      Medium = "watercolor"
+	MediumAcrylic         Medium = "acrylic"
+	MediumColoredPencil   Medium = "colored pencil"
+	MediumOil             Medium = "oil"
+	MediumWaterMixableOil Medium = "water-mixable oil"
+	MediumWatercolor      Medium = "watercolor"
+)
+
+// Defines values for PaintingMedium.
+const (
+	PaintingMediumAcrylic PaintingMedium = "acrylic"
+	PaintingMediumOil     PaintingMedium = "oil"
+)
+
+// Defines values for PaletteId.
+const (
+	Mono     PaletteId = "mono"
+	Primary  PaletteId = "primary"
+	Warmcool PaletteId = "warmcool"
+	Zorn     PaletteId = "zorn"
 )
 
 // Defines values for SessionTokenType.
@@ -157,6 +171,12 @@ type LogInRequest struct {
 // Medium defines model for Medium.
 type Medium string
 
+// PaintingMedium What the study's tips are written for.
+type PaintingMedium string
+
+// PaletteId defines model for PaletteId.
+type PaletteId string
+
 // PasswordResetConfirm defines model for PasswordResetConfirm.
 type PasswordResetConfirm struct {
 	// Password The new password, 8 to 128 characters.
@@ -244,6 +264,38 @@ type Session struct {
 // SessionTokenType defines model for Session.TokenType.
 type SessionTokenType string
 
+// Settings defines model for Settings.
+type Settings struct {
+	// Line The default product line.
+	Line string `json:"line"`
+
+	// Medium What the study's tips are written for.
+	Medium PaintingMedium `json:"medium"`
+
+	// Paint The default main paint, an item id in the line; empty for none.
+	Paint   string    `json:"paint"`
+	Palette PaletteId `json:"palette"`
+
+	// Remember Skip choosing a palette and use the last one.
+	Remember bool `json:"remember"`
+
+	// UpdatedAt When they last changed; for an account that never saved them, when it was created.
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+// SettingsUpdate defines model for SettingsUpdate.
+type SettingsUpdate struct {
+	Line *string `json:"line,omitempty"`
+
+	// Medium What the study's tips are written for.
+	Medium *PaintingMedium `json:"medium,omitempty"`
+
+	// Paint An item id in the line; empty clears it.
+	Paint    *string    `json:"paint,omitempty"`
+	Palette  *PaletteId `json:"palette,omitempty"`
+	Remember *bool      `json:"remember,omitempty"`
+}
+
 // SignUpRequest defines model for SignUpRequest.
 type SignUpRequest struct {
 	// DisplayName Up to 60 characters.
@@ -260,6 +312,12 @@ type User struct {
 	DisplayName string    `json:"displayName"`
 	Email       string    `json:"email"`
 	Id          string    `json:"id"`
+}
+
+// UserUpdate defines model for UserUpdate.
+type UserUpdate struct {
+	// DisplayName Up to 60 characters; empty clears it.
+	DisplayName *string `json:"displayName,omitempty"`
 }
 
 // LineId defines model for LineId.
@@ -312,6 +370,12 @@ type RefreshSessionJSONRequestBody = RefreshRequest
 // SignUpJSONRequestBody defines body for SignUp for application/json ContentType.
 type SignUpJSONRequestBody = SignUpRequest
 
+// UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
+type UpdateMeJSONRequestBody = UserUpdate
+
+// UpdateSettingsJSONRequestBody defines body for UpdateSettings for application/json ContentType.
+type UpdateSettingsJSONRequestBody = SettingsUpdate
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// Sign in with an email address and password
@@ -353,6 +417,18 @@ type ServerInterface interface {
 	// One paint
 	// (GET /v1/lines/{line}/items/{item})
 	GetItem(w http.ResponseWriter, r *http.Request, line LineId, item string)
+	// The signed-in account
+	// (GET /v1/me)
+	GetMe(w http.ResponseWriter, r *http.Request)
+	// Change the account's display name
+	// (PATCH /v1/me)
+	UpdateMe(w http.ResponseWriter, r *http.Request)
+	// The account's study defaults
+	// (GET /v1/me/settings)
+	GetSettings(w http.ResponseWriter, r *http.Request)
+	// Change some of the account's study defaults
+	// (PATCH /v1/me/settings)
+	UpdateSettings(w http.ResponseWriter, r *http.Request)
 	// Every pigment the mixing model knows
 	// (GET /v1/pigments)
 	ListPigments(w http.ResponseWriter, r *http.Request)
@@ -645,6 +721,86 @@ func (siw *ServerInterfaceWrapper) GetItem(w http.ResponseWriter, r *http.Reques
 	handler.ServeHTTP(w, r)
 }
 
+// GetMe operation middleware
+func (siw *ServerInterfaceWrapper) GetMe(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMe(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateMe operation middleware
+func (siw *ServerInterfaceWrapper) UpdateMe(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateMe(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSettings operation middleware
+func (siw *ServerInterfaceWrapper) GetSettings(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSettings(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateSettings operation middleware
+func (siw *ServerInterfaceWrapper) UpdateSettings(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateSettings(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListPigments operation middleware
 func (siw *ServerInterfaceWrapper) ListPigments(w http.ResponseWriter, r *http.Request) {
 
@@ -817,6 +973,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc("GET "+options.BaseURL+"/v1/lines/{line}", wrapper.GetLine)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/lines/{line}/items", wrapper.ListItems)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/lines/{line}/items/{item}", wrapper.GetItem)
+	m.HandleFunc("GET "+options.BaseURL+"/v1/me", wrapper.GetMe)
+	m.HandleFunc("PATCH "+options.BaseURL+"/v1/me", wrapper.UpdateMe)
+	m.HandleFunc("GET "+options.BaseURL+"/v1/me/settings", wrapper.GetSettings)
+	m.HandleFunc("PATCH "+options.BaseURL+"/v1/me/settings", wrapper.UpdateSettings)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/pigments", wrapper.ListPigments)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/pigments/{code}", wrapper.GetPigment)
 
@@ -1228,6 +1388,126 @@ func (response GetItem404JSONResponse) VisitGetItemResponse(w http.ResponseWrite
 	return json.NewEncoder(w).Encode(response)
 }
 
+type GetMeRequestObject struct {
+}
+
+type GetMeResponseObject interface {
+	VisitGetMeResponse(w http.ResponseWriter) error
+}
+
+type GetMe200JSONResponse User
+
+func (response GetMe200JSONResponse) VisitGetMeResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetMe401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetMe401JSONResponse) VisitGetMeResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateMeRequestObject struct {
+	Body *UpdateMeJSONRequestBody
+}
+
+type UpdateMeResponseObject interface {
+	VisitUpdateMeResponse(w http.ResponseWriter) error
+}
+
+type UpdateMe200JSONResponse User
+
+func (response UpdateMe200JSONResponse) VisitUpdateMeResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateMe400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateMe400JSONResponse) VisitUpdateMeResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateMe401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateMe401JSONResponse) VisitUpdateMeResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetSettingsRequestObject struct {
+}
+
+type GetSettingsResponseObject interface {
+	VisitGetSettingsResponse(w http.ResponseWriter) error
+}
+
+type GetSettings200JSONResponse Settings
+
+func (response GetSettings200JSONResponse) VisitGetSettingsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetSettings401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetSettings401JSONResponse) VisitGetSettingsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateSettingsRequestObject struct {
+	Body *UpdateSettingsJSONRequestBody
+}
+
+type UpdateSettingsResponseObject interface {
+	VisitUpdateSettingsResponse(w http.ResponseWriter) error
+}
+
+type UpdateSettings200JSONResponse Settings
+
+func (response UpdateSettings200JSONResponse) VisitUpdateSettingsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateSettings400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdateSettings400JSONResponse) VisitUpdateSettingsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdateSettings401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdateSettings401JSONResponse) VisitUpdateSettingsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
 type ListPigmentsRequestObject struct {
 }
 
@@ -1313,6 +1593,18 @@ type StrictServerInterface interface {
 	// One paint
 	// (GET /v1/lines/{line}/items/{item})
 	GetItem(ctx context.Context, request GetItemRequestObject) (GetItemResponseObject, error)
+	// The signed-in account
+	// (GET /v1/me)
+	GetMe(ctx context.Context, request GetMeRequestObject) (GetMeResponseObject, error)
+	// Change the account's display name
+	// (PATCH /v1/me)
+	UpdateMe(ctx context.Context, request UpdateMeRequestObject) (UpdateMeResponseObject, error)
+	// The account's study defaults
+	// (GET /v1/me/settings)
+	GetSettings(ctx context.Context, request GetSettingsRequestObject) (GetSettingsResponseObject, error)
+	// Change some of the account's study defaults
+	// (PATCH /v1/me/settings)
+	UpdateSettings(ctx context.Context, request UpdateSettingsRequestObject) (UpdateSettingsResponseObject, error)
 	// Every pigment the mixing model knows
 	// (GET /v1/pigments)
 	ListPigments(ctx context.Context, request ListPigmentsRequestObject) (ListPigmentsResponseObject, error)
@@ -1709,6 +2001,116 @@ func (sh *strictHandler) GetItem(w http.ResponseWriter, r *http.Request, line Li
 	}
 }
 
+// GetMe operation middleware
+func (sh *strictHandler) GetMe(w http.ResponseWriter, r *http.Request) {
+	var request GetMeRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetMe(ctx, request.(GetMeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetMe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetMeResponseObject); ok {
+		if err := validResponse.VisitGetMeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateMe operation middleware
+func (sh *strictHandler) UpdateMe(w http.ResponseWriter, r *http.Request) {
+	var request UpdateMeRequestObject
+
+	var body UpdateMeJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateMe(ctx, request.(UpdateMeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateMe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateMeResponseObject); ok {
+		if err := validResponse.VisitUpdateMeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSettings operation middleware
+func (sh *strictHandler) GetSettings(w http.ResponseWriter, r *http.Request) {
+	var request GetSettingsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSettings(ctx, request.(GetSettingsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSettings")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSettingsResponseObject); ok {
+		if err := validResponse.VisitGetSettingsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateSettings operation middleware
+func (sh *strictHandler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
+	var request UpdateSettingsRequestObject
+
+	var body UpdateSettingsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateSettings(ctx, request.(UpdateSettingsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateSettings")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateSettingsResponseObject); ok {
+		if err := validResponse.VisitUpdateSettingsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListPigments operation middleware
 func (sh *strictHandler) ListPigments(w http.ResponseWriter, r *http.Request) {
 	var request ListPigmentsRequestObject
@@ -1762,68 +2164,77 @@ func (sh *strictHandler) GetPigment(w http.ResponseWriter, r *http.Request, code
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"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",
+	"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",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file
