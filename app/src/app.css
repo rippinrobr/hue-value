@@ -370,3 +370,30 @@ a:hover {
 	width: 96px;
 	padding: 0;
 }
+
+/* A form field written on a ruled line, with its label in pencil above. */
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.field > span {
+	font-family: var(--font-hand);
+	font-size: 16px;
+	color: var(--text-secondary);
+}
+
+.field input {
+	height: 44px;
+	padding: 0 2px;
+	border: 0;
+	border-bottom: var(--fn-button-outline) solid var(--text);
+	border-radius: 0;
+	background: transparent;
+	font-size: 16px;
+}
+
+.field input:focus-visible {
+	outline-offset: 4px;
+}

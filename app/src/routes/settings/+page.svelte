@@ -2,6 +2,7 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { studio } from '#lib/studio.svelte.ts';
+	import { account } from '#lib/account.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
 
@@ -25,6 +26,23 @@
 <svelte:window onkeydown={(event) => event.key === 'Escape' && close()} />
 
 <Overlay title="Settings" close="done" onclose={close}>
+	<a class="card account" href={resolve('/account')}>
+		{#if account.user}
+			<span class="words">
+				<span class="name">{account.user.displayName || account.user.email}</span>
+				<span class="muted small"
+					>Signed in{account.user.displayName ? ` as ${account.user.email}` : ''}</span
+				>
+			</span>
+			<span class="hand-link">account</span>
+		{:else}
+			<span class="words">
+				<span class="name">Sign in</span>
+				<span class="muted small">Optional. Keeps your settings on every device you use.</span>
+			</span>
+			<span class="hand-link">sign in</span>
+		{/if}
+	</a>
 	<div class="card group">
 		<Choice
 			label="Your paint"
@@ -117,6 +135,17 @@
 	.small {
 		font-size: 13px;
 		line-height: 1.4;
+	}
+
+	.account {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 64px;
+		padding: 12px 14px;
+		color: var(--text);
+		text-decoration: none;
 	}
 
 	.remember {

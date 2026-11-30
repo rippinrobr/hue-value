@@ -27,6 +27,8 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+      - name: The API types match openapi.yaml
+        run: npm run api:types && git diff --exit-code -- src/lib/api/schema.ts
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
       - run: npm run test:all
