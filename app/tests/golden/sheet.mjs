@@ -1,13 +1,34 @@
-// Draws the painting sheet with today's app and with the port, then compares every pixel.
+// Draws every painting sheet and compares it with its approved reference in sheets/. The
+// references are kept at a quarter of the size, which keeps the repo small and still shows any
+// moved line, changed color or different recipe; full-size drawings are written for review.
 // Run from app/ with: npm run golden:sheet
-import { readFile } from 'node:fs/promises';
+//
+// After a deliberate change to the sheet's look, look over the new drawings, then approve them:
+//   npm run golden:sheet -- --update
+// A sheet that doesn't match is written to sheets-actual/ beside its reference, to compare.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chromium } from '@playwright/test';
+import { PNG } from 'pngjs';
 import { build } from 'vite';
-import { openTodaysApp } from './harness.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, '../..');
+const references = path.join(here, 'sheets');
+const actuals = path.join(here, 'sheets-actual');
+const update = process.argv.includes('--update');
+
+// The date printed on every sheet, so the drawings don't change from day to day.
+const DATE = '2026-11-05T12:00:00';
+
+// Text is drawn with antialiasing, which can shift a little between machines. A pixel counts as
+// different when a channel moves by more than SHADE; a sheet matches when at most SHARE of its
+// pixels do. Any real change to the layout, a color or a recipe moves far more than that.
+const SHADE = 32;
+const SHARE = 0.002;
+const SCALE = 4;
 
 const bundled = await build({
 	configFile: false,
@@ -26,6 +47,15 @@ const bundled = await build({
 });
 const engine = bundled.output?.[0].code ?? bundled[0].output[0].code;
 
+// The sheet's fonts, the same files the app bundles.
+const font = async (file) =>
+	(await readFile(path.join(appRoot, 'node_modules', file))).toString('base64');
+const fonts = `
+@font-face{font-family:Kalam;font-weight:400;src:url(data:font/woff2;base64,${await font('@fontsource/kalam/files/kalam-latin-400-normal.woff2')}) format('woff2')}
+@font-face{font-family:Kalam;font-weight:700;src:url(data:font/woff2;base64,${await font('@fontsource/kalam/files/kalam-latin-700-normal.woff2')}) format('woff2')}
+@font-face{font-family:'Work Sans Variable';font-weight:100 900;src:url(data:font/woff2;base64,${await font('@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2')}) format('woff2-variations')}
+`;
+
 const brighten = { x: 0.4, y: 0.5, r: 0.2 };
 const CASES = [
 	{ name: 'mono-default', settings: { palette: 'mono' } },
@@ -39,15 +69,30 @@ const CASES = [
 	{ name: 'warmcool-brighten', settings: { palette: 'warmcool' }, brighten }
 ];
 
-const { browser, page, problems } = await openTodaysApp({ fixedTime: '2026-11-05T12:00:00' });
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const problems = [];
+page.on('pageerror', (e) => problems.push(e.message));
+await page.setContent('<!doctype html><html><head></head><body></body></html>');
+await page.addStyleTag({ content: fonts });
 await page.addScriptTag({ content: engine });
 
+await rm(actuals, { recursive: true, force: true });
+if (update) await mkdir(references, { recursive: true });
+
 let failed = 0;
-for (const name of ['app-sample', 'still-life', 'color-field']) {
-	const file = path.join(here, 'images', `${name}.png`);
-	const png = (await readFile(file)).toString('base64');
-	const results = await page.evaluate(
-		async ({ png, CASES }) => {
+// Every case on the example; a few on the other photos. The recipes on each sheet are checked
+// word for word by the golden recipe tests, so these are about how the sheet looks.
+const PHOTOS = {
+	'app-sample': CASES,
+	'still-life': CASES.filter((c) => ['mono-default', 'zorn', 'primary-cobra-map'].includes(c.name)),
+	'color-field': CASES.filter((c) => ['mono-default', 'zorn', 'primary-cobra-map'].includes(c.name))
+};
+
+for (const [name, cases] of Object.entries(PHOTOS)) {
+	const png = (await readFile(path.join(here, 'images', `${name}.png`))).toString('base64');
+	const sheets = await page.evaluate(
+		async ({ png, CASES, DATE, SCALE }) => {
 			const image = new Image();
 			image.src = `data:image/png;base64,${png}`;
 			await image.decode();
@@ -58,16 +103,9 @@ for (const name of ['app-sample', 'still-life', 'color-field']) {
 			const fg = flat.getContext('2d');
 			fg.drawImage(image, 0, 0);
 			const pixels = fg.getImageData(0, 0, width, height).data;
-			const read = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height);
 			const out = [];
 			for (const c of CASES) {
-				window.__golden.run(image, c);
-				const before = await window.__golden.buildSheet();
-				const settings = {
-					...window.Engine.DEFAULT_SETTINGS,
-					label: 'case',
-					...c.settings
-				};
+				const settings = { ...window.Engine.DEFAULT_SETTINGS, label: 'case', ...c.settings };
 				const channels = window.Engine.imageChannels(pixels, width, height);
 				if (c.brighten) {
 					const b = c.brighten;
@@ -77,41 +115,79 @@ for (const name of ['app-sample', 'still-life', 'color-field']) {
 								channels.mask[y * width + x] = 1;
 				}
 				const study = window.Engine.analyze(channels, settings);
-				const after = await window.Engine.drawSheet({
+				const sheet = await window.Engine.drawSheet({
 					source: image,
 					sourceWidth: width,
 					sourceHeight: height,
 					channels,
 					study,
 					settings,
-					date: new Date()
+					date: new Date(DATE)
 				});
-				const a = read(before).data;
-				const b = read(after).data;
-				let different = 0;
-				if (a.length === b.length)
-					for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) different++;
-				out.push({
-					name: c.name,
-					before: [before.width, before.height],
-					after: [after.width, after.height],
-					different,
-					bytes: a.length
-				});
+				const small = document.createElement('canvas');
+				small.width = Math.ceil(sheet.width / SCALE);
+				small.height = Math.ceil(sheet.height / SCALE);
+				const sg = small.getContext('2d');
+				sg.imageSmoothingQuality = 'high';
+				sg.drawImage(sheet, 0, 0, small.width, small.height);
+				const png = (c) => c.toDataURL('image/png').split(',')[1];
+				out.push({ name: c.name, full: png(sheet), small: png(small) });
 			}
 			return out;
 		},
-		{ png, CASES }
+		{ png, CASES: cases, DATE, SCALE }
 	);
-	for (const r of results) {
-		const same = r.before.join() === r.after.join() && r.different === 0;
-		if (!same) failed++;
+
+	for (const sheet of sheets) {
+		const file = `${name}-${sheet.name}.png`;
+		const drawn = Buffer.from(sheet.small, 'base64');
+		const full = Buffer.from(sheet.full, 'base64');
+		if (update) {
+			await writeFile(path.join(references, file), drawn);
+			console.log(`wrote ${file}`);
+			continue;
+		}
+		const reference = path.join(references, file);
+		if (!existsSync(reference)) {
+			failed++;
+			console.log(`NONE  ${file}: no approved reference yet (npm run golden:sheet -- --update)`);
+			await mkdir(actuals, { recursive: true });
+			await writeFile(path.join(actuals, file), full);
+			continue;
+		}
+		const a = PNG.sync.read(await readFile(reference));
+		const b = PNG.sync.read(drawn);
+		let different = 0;
+		if (a.width === b.width && a.height === b.height) {
+			for (let i = 0; i < a.data.length; i += 4) {
+				if (
+					Math.abs(a.data[i] - b.data[i]) > SHADE ||
+					Math.abs(a.data[i + 1] - b.data[i + 1]) > SHADE ||
+					Math.abs(a.data[i + 2] - b.data[i + 2]) > SHADE
+				)
+					different++;
+			}
+		}
+		const sameSize = a.width === b.width && a.height === b.height;
+		const share = different / (b.width * b.height);
+		const same = sameSize && share <= SHARE;
 		console.log(
-			`${same ? 'same' : 'DIFF'}  ${name} ${r.name} ${r.after.join('×')} (${r.different} differ)`
+			`${same ? 'same' : 'DIFF'}  ${file} ${b.width}×${b.height}` +
+				(sameSize
+					? ` (${different} pixels differ, ${(share * 100).toFixed(3)}%)`
+					: ` (the reference is ${a.width}×${a.height})`)
 		);
+		if (!same) {
+			failed++;
+			await mkdir(actuals, { recursive: true });
+			await writeFile(path.join(actuals, file), full);
+		}
 	}
 }
 await browser.close();
 if (problems.length) console.error(problems);
-if (failed || problems.length) process.exit(1);
-console.log('Every sheet matches, pixel for pixel.');
+if (failed || problems.length) {
+	if (!update) console.log(`\nSheets that don't match are in ${path.relative(appRoot, actuals)}/.`);
+	process.exit(1);
+}
+console.log(update ? 'References updated.' : 'Every sheet matches its approved reference.');

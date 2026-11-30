@@ -85,24 +85,40 @@ export function renderFullMap(input: Omit<SheetInput, 'date'>) {
 	return canvas;
 }
 
+// Field notebook, always the light page: the sheet is saved, printed and shared, so it stays
+// on paper whatever the app's appearance.
 const COLORS = {
-	bg: '#f7f8f6',
-	fg: '#1b1d20',
-	muted: '#596067',
-	line: '#c9cecb',
-	accent: '#2c3c96',
-	warn: '#9a4a12'
+	bg: '#efe9dc', // paper
+	grid: 'rgba(70, 90, 120, 0.10)',
+	fg: '#2b2a28', // ink
+	muted: '#5f5a52',
+	line: '#d9d0bd', // rule
+	accent: '#a63d1a', // pencil
+	warn: '#9e1b32' // danger
 };
+// d: handwritten titles and numbers · b: Work Sans for everything read · m: handwritten notes
 const FONTS = {
-	d: "'Bricolage Grotesque','Avenir Next',system-ui,sans-serif",
-	b: "'IBM Plex Sans',system-ui,-apple-system,sans-serif",
-	m: "'IBM Plex Mono',ui-monospace,Menlo,monospace"
+	d: "Kalam,'Comic Sans MS',cursive",
+	b: "'Work Sans Variable','Work Sans',system-ui,-apple-system,sans-serif",
+	m: "Kalam,'Comic Sans MS',cursive"
 };
+/** Every face the sheet draws with, so drawing waits until each one has loaded. */
+export const SHEET_FONTS = [
+	'400 20px Kalam',
+	'700 26px Kalam',
+	'400 20px "Work Sans Variable"',
+	'500 23px "Work Sans Variable"',
+	'600 28px "Work Sans Variable"'
+];
+const GRID = 24;
 
 export async function drawSheet(input: SheetInput) {
 	const { source, sourceWidth, sourceHeight, channels, study, settings, date } = input;
 	try {
-		if (document.fonts?.ready) await document.fonts.ready;
+		// Loading each face asks for it even if no screen has used it yet; ready then waits for
+		// anything still on its way.
+		await Promise.all(SHEET_FONTS.map((f) => document.fonts.load(f)));
+		await document.fonts.ready;
 	} catch {
 		// Falls back to system fonts.
 	}
@@ -124,6 +140,10 @@ export async function drawSheet(input: SheetInput) {
 	const g = canvas.getContext('2d') as CanvasRenderingContext2D;
 	g.fillStyle = C.bg;
 	g.fillRect(0, 0, SW, canvas.height);
+	// Graph paper.
+	g.fillStyle = C.grid;
+	for (let x = GRID; x < SW; x += GRID) g.fillRect(x, 0, 1, canvas.height);
+	for (let y = GRID; y < canvas.height; y += GRID) g.fillRect(0, y, SW, 1);
 	g.textBaseline = 'top';
 	const font = (weight: number, size: number, family: string) => {
 		g.font = `${weight} ${size}px ${family}`;
@@ -146,27 +166,24 @@ export async function drawSheet(input: SheetInput) {
 		}
 		return y;
 	};
+	// A section heading, written in pencil under a rule.
 	const section = (title: string, top: number) => {
 		let y = top;
 		g.fillStyle = C.line;
 		g.fillRect(PAD, y, CW, 2);
-		y += 26;
-		font(600, 19, F.b);
-		g.fillStyle = C.muted;
-		let x = PAD;
-		for (const ch of title.toUpperCase()) {
-			g.fillText(ch, x, y);
-			x += g.measureText(ch).width + 2;
-		}
-		return y + 36;
+		y += 20;
+		font(700, 28, F.d);
+		g.fillStyle = C.accent;
+		g.fillText(title, PAD, y);
+		return y + 52;
 	};
 
 	let y = PAD;
 	// header
 	font(700, 56, F.d);
-	y = wrap(studyTitle(settings), PAD, y, CW, 64);
+	y = wrap(studyTitle(settings), PAD, y, CW, 70);
 	const when = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-	font(400, 21, F.m);
+	font(400, 22, F.m);
 	y = wrap(
 		`${when} · ${settings.label} · ${pal.brand} ${settings.med === 'oil' ? 'water-mixable oil' : 'acrylic'}`,
 		PAD,
@@ -192,7 +209,7 @@ export async function drawSheet(input: SheetInput) {
 	g.strokeRect(PAD + ox, y, dw, dh);
 	g.strokeRect(PAD + bw + gap + ox, y, dw, dh);
 	y += dh + 12;
-	font(500, 19, F.m);
+	font(400, 21, F.m);
 	g.fillStyle = C.muted;
 	g.fillText('Reference photo', PAD + ox, y);
 	g.fillText(
@@ -218,7 +235,7 @@ export async function drawSheet(input: SheetInput) {
 		g.fillStyle = z.L > 55 ? '#111111' : '#f2f2f2';
 		font(700, 34, F.d);
 		g.fillText(String(i + 1), x + 12, y + 10);
-		font(500, 17, F.m);
+		font(400, 19, F.m);
 		g.fillText(
 			`${n > 7 ? '' : 'value '}${(z.L / 10).toFixed(1)}`,
 			x + (n > 7 ? 8 : 12),
@@ -264,7 +281,7 @@ export async function drawSheet(input: SheetInput) {
 		const w = CW - sw - 24;
 		const top = y;
 		const label = i === 0 ? ' · darkest' : i === n - 1 ? ' · lightest' : '';
-		font(500, 19, F.m);
+		font(400, 21, F.m);
 		let yy = wrap(
 			`${unit} ${i + 1} · value ${(z.L / 10).toFixed(1)}${label} · ${Math.round(z.area * 100)}% of picture`,
 			x,
@@ -299,7 +316,7 @@ export async function drawSheet(input: SheetInput) {
 		g.fillRect(PAD, y, CW, 1);
 		y += 18;
 	});
-	font(400, 18, F.m);
+	font(400, 20, F.m);
 	g.fillStyle = C.muted;
 	g.fillText(
 		mono
@@ -351,9 +368,9 @@ export async function drawSheet(input: SheetInput) {
 		for (let k = 0; k < 2 && i + k < rows.length; k++) {
 			const [key, val] = rows[i + k];
 			const x = PAD + k * (colW + 40);
-			font(500, 18, F.m);
+			font(400, 20, F.m);
 			g.fillStyle = C.muted;
-			g.fillText(key.toUpperCase(), x, y);
+			g.fillText(key, x, y);
 			font(500, 23, F.b);
 			const yy = wrap(val, x, y + 26, colW, 30);
 			h = Math.max(h, yy - y);
@@ -368,9 +385,9 @@ export async function drawSheet(input: SheetInput) {
 		settings,
 		channels.mask.some((v) => v > 0)
 	).forEach((tip, i) => {
-		font(700, 22, F.d);
+		font(700, 26, F.d);
 		g.fillStyle = C.accent;
-		g.fillText(`${i + 1}.`, PAD, y);
+		g.fillText(`${i + 1}.`, PAD, y - 3);
 		font(400, 21, F.b);
 		y = wrap(tip, PAD + 40, y, CW - 40, 30) + 12;
 	});

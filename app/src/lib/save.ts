@@ -1,3 +1,5 @@
+import { SHEET_FONTS } from '#lib/engine/index.ts';
+
 export const now = () => new Date();
 
 // Saves an image, offering the share sheet on phones so it can go to Photos.
@@ -25,24 +27,14 @@ export async function saveCanvas(canvas: HTMLCanvasElement, name: string) {
 	return `Saved ${name}.`;
 }
 
-/** The fonts the painting sheet draws with, fetched only when a sheet is made. */
+/** The fonts the painting sheet draws with: the app's own Kalam and Work Sans, which are already
+ * bundled and cached for offline use. Loading them here makes sure they're ready, even when no
+ * screen has used a face the sheet needs. */
 export async function loadSheetFonts() {
 	await Promise.all([
-		import('@fontsource/bricolage-grotesque/700.css'),
-		import('@fontsource/ibm-plex-sans/400.css'),
-		import('@fontsource/ibm-plex-sans/500.css'),
-		import('@fontsource/ibm-plex-sans/600.css'),
-		import('@fontsource/ibm-plex-mono/400.css'),
-		import('@fontsource/ibm-plex-mono/500.css')
+		import('@fontsource/kalam/latin-400.css'),
+		import('@fontsource/kalam/latin-700.css'),
+		import('@fontsource-variable/work-sans')
 	]);
-	await Promise.all(
-		[
-			'700 56px "Bricolage Grotesque"',
-			'400 20px "IBM Plex Sans"',
-			'500 23px "IBM Plex Sans"',
-			'600 28px "IBM Plex Sans"',
-			'400 21px "IBM Plex Mono"',
-			'500 19px "IBM Plex Mono"'
-		].map((font) => document.fonts.load(font))
-	);
+	await Promise.all(SHEET_FONTS.map((font) => document.fonts.load(font)));
 }

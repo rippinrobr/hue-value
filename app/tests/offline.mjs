@@ -84,7 +84,12 @@ async function nestedAddresses(page, when) {
 		cached.some((u) => /worker/.test(u)),
 		'the analysis worker is cached'
 	);
-	check(cached.filter((u) => /woff2/.test(u)).length >= 7, 'the fonts are cached');
+	check(
+		['kalam-latin-400', 'kalam-latin-700', 'work-sans-latin-wght'].every((font) =>
+			cached.some((u) => u.includes(font) && u.endsWith('.woff2'))
+		),
+		'the fonts are cached'
+	);
 	check(!cached.some((u) => /cyrillic|greek|vietnamese/.test(u)), 'unused alphabets are left out');
 	console.log(`      ${cached.length} files cached`);
 
@@ -115,10 +120,12 @@ async function nestedAddresses(page, when) {
 	await page.getByRole('button', { name: 'Save sheet' }).click();
 	await page.waitForSelector('text=Painting sheet ·', { timeout: 20000 });
 	const fonts = await page.evaluate(() =>
-		[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
+		[...document.fonts]
+			.filter((f) => f.status === 'loaded')
+			.map((f) => `${f.family.replace(/["']/g, '')} ${f.weight}`)
 	);
 	check(
-		fonts.some((f) => f.includes('Bricolage')) && fonts.some((f) => f.includes('Plex Mono')),
+		fonts.includes('Kalam 700') && fonts.some((f) => f.startsWith('Work Sans')),
 		'the sheet draws offline with its fonts'
 	);
 	await context.setOffline(false);
