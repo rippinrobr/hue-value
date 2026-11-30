@@ -70,6 +70,19 @@ const (
 	Zorn     PaletteId = "zorn"
 )
 
+// Defines values for PaletteKind.
+const (
+	Limited    PaletteKind = "limited"
+	Monochrome PaletteKind = "monochrome"
+)
+
+// Defines values for PaletteRole.
+const (
+	Darkener PaletteRole = "darkener"
+	Main     PaletteRole = "main"
+	Partner  PaletteRole = "partner"
+)
+
 // Defines values for SessionTokenType.
 const (
 	Bearer SessionTokenType = "Bearer"
@@ -174,8 +187,90 @@ type Medium string
 // PaintingMedium What the study's tips are written for.
 type PaintingMedium string
 
+// Palette defines model for Palette.
+type Palette struct {
+	CreatedAt time.Time `json:"createdAt"`
+	Id        string    `json:"id"`
+
+	// IsPublic Always false until public palettes arrive.
+	IsPublic bool `json:"isPublic"`
+
+	// Kind monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+	// same color family) and an optional partner (its complement, for the other way of mixing
+	// darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+	Kind PaletteKind `json:"kind"`
+	Line string      `json:"line"`
+	Name string      `json:"name"`
+
+	// Tubes In the order they were given.
+	Tubes     []PaletteTube `json:"tubes"`
+	UpdatedAt time.Time     `json:"updatedAt"`
+}
+
 // PaletteId defines model for PaletteId.
 type PaletteId string
+
+// PaletteInput defines model for PaletteInput.
+type PaletteInput struct {
+	// Kind monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+	// same color family) and an optional partner (its complement, for the other way of mixing
+	// darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+	Kind PaletteKind `json:"kind"`
+	Line string      `json:"line"`
+
+	// Name 1 to 60 characters.
+	Name  string             `json:"name"`
+	Tubes []PaletteTubeInput `json:"tubes"`
+}
+
+// PaletteKind monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+// same color family) and an optional partner (its complement, for the other way of mixing
+// darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+type PaletteKind string
+
+// PaletteRole main: a tube the palette is built on. darkener and partner: a one-color palette's two ways
+// to deepen its darks, in place of the paints the app would pick. White is always the line's
+// own and isn't listed.
+type PaletteRole string
+
+// PaletteTube defines model for PaletteTube.
+type PaletteTube struct {
+	// Code The pigment codes
+	Code string `json:"code"`
+	Item string `json:"item"`
+
+	// Name From the catalog.
+	Name string `json:"name"`
+
+	// Role main: a tube the palette is built on. darkener and partner: a one-color palette's two ways
+	// to deepen its darks, in place of the paints the app would pick. White is always the line's
+	// own and isn't listed.
+	Role PaletteRole `json:"role"`
+}
+
+// PaletteTubeInput defines model for PaletteTubeInput.
+type PaletteTubeInput struct {
+	// Item An item id in the palette's line.
+	Item string `json:"item"`
+
+	// Role main: a tube the palette is built on. darkener and partner: a one-color palette's two ways
+	// to deepen its darks, in place of the paints the app would pick. White is always the line's
+	// own and isn't listed.
+	Role PaletteRole `json:"role"`
+}
+
+// PaletteUpdate defines model for PaletteUpdate.
+type PaletteUpdate struct {
+	// Kind monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+	// same color family) and an optional partner (its complement, for the other way of mixing
+	// darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+	Kind *PaletteKind `json:"kind,omitempty"`
+	Line *string      `json:"line,omitempty"`
+	Name *string      `json:"name,omitempty"`
+
+	// Tubes Replaces the tubes.
+	Tubes *[]PaletteTubeInput `json:"tubes,omitempty"`
+}
 
 // PasswordResetConfirm defines model for PasswordResetConfirm.
 type PasswordResetConfirm struct {
@@ -376,6 +471,12 @@ type UpdateMeJSONRequestBody = UserUpdate
 // UpdateSettingsJSONRequestBody defines body for UpdateSettings for application/json ContentType.
 type UpdateSettingsJSONRequestBody = SettingsUpdate
 
+// CreatePaletteJSONRequestBody defines body for CreatePalette for application/json ContentType.
+type CreatePaletteJSONRequestBody = PaletteInput
+
+// UpdatePaletteJSONRequestBody defines body for UpdatePalette for application/json ContentType.
+type UpdatePaletteJSONRequestBody = PaletteUpdate
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// Sign in with an email address and password
@@ -429,6 +530,21 @@ type ServerInterface interface {
 	// Change some of the account's study defaults
 	// (PATCH /v1/me/settings)
 	UpdateSettings(w http.ResponseWriter, r *http.Request)
+	// The signed-in account's palettes, newest change first
+	// (GET /v1/palettes)
+	ListPalettes(w http.ResponseWriter, r *http.Request)
+	// Save a new palette
+	// (POST /v1/palettes)
+	CreatePalette(w http.ResponseWriter, r *http.Request)
+	// Delete a palette
+	// (DELETE /v1/palettes/{id})
+	DeletePalette(w http.ResponseWriter, r *http.Request, id string)
+	// One of the account's palettes
+	// (GET /v1/palettes/{id})
+	GetPalette(w http.ResponseWriter, r *http.Request, id string)
+	// Change a palette
+	// (PATCH /v1/palettes/{id})
+	UpdatePalette(w http.ResponseWriter, r *http.Request, id string)
 	// Every pigment the mixing model knows
 	// (GET /v1/pigments)
 	ListPigments(w http.ResponseWriter, r *http.Request)
@@ -801,6 +917,139 @@ func (siw *ServerInterfaceWrapper) UpdateSettings(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// ListPalettes operation middleware
+func (siw *ServerInterfaceWrapper) ListPalettes(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPalettes(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreatePalette operation middleware
+func (siw *ServerInterfaceWrapper) CreatePalette(w http.ResponseWriter, r *http.Request) {
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreatePalette(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeletePalette operation middleware
+func (siw *ServerInterfaceWrapper) DeletePalette(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeletePalette(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetPalette operation middleware
+func (siw *ServerInterfaceWrapper) GetPalette(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPalette(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdatePalette operation middleware
+func (siw *ServerInterfaceWrapper) UpdatePalette(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	ctx := r.Context()
+
+	ctx = context.WithValue(ctx, BearerAuthScopes, []string{})
+
+	r = r.WithContext(ctx)
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdatePalette(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListPigments operation middleware
 func (siw *ServerInterfaceWrapper) ListPigments(w http.ResponseWriter, r *http.Request) {
 
@@ -977,6 +1226,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc("PATCH "+options.BaseURL+"/v1/me", wrapper.UpdateMe)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/me/settings", wrapper.GetSettings)
 	m.HandleFunc("PATCH "+options.BaseURL+"/v1/me/settings", wrapper.UpdateSettings)
+	m.HandleFunc("GET "+options.BaseURL+"/v1/palettes", wrapper.ListPalettes)
+	m.HandleFunc("POST "+options.BaseURL+"/v1/palettes", wrapper.CreatePalette)
+	m.HandleFunc("DELETE "+options.BaseURL+"/v1/palettes/{id}", wrapper.DeletePalette)
+	m.HandleFunc("GET "+options.BaseURL+"/v1/palettes/{id}", wrapper.GetPalette)
+	m.HandleFunc("PATCH "+options.BaseURL+"/v1/palettes/{id}", wrapper.UpdatePalette)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/pigments", wrapper.ListPigments)
 	m.HandleFunc("GET "+options.BaseURL+"/v1/pigments/{code}", wrapper.GetPigment)
 
@@ -1508,6 +1762,182 @@ func (response UpdateSettings401JSONResponse) VisitUpdateSettingsResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
+type ListPalettesRequestObject struct {
+}
+
+type ListPalettesResponseObject interface {
+	VisitListPalettesResponse(w http.ResponseWriter) error
+}
+
+type ListPalettes200JSONResponse struct {
+	Palettes []Palette `json:"palettes"`
+}
+
+func (response ListPalettes200JSONResponse) VisitListPalettesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type ListPalettes401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListPalettes401JSONResponse) VisitListPalettesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type CreatePaletteRequestObject struct {
+	Body *CreatePaletteJSONRequestBody
+}
+
+type CreatePaletteResponseObject interface {
+	VisitCreatePaletteResponse(w http.ResponseWriter) error
+}
+
+type CreatePalette201JSONResponse Palette
+
+func (response CreatePalette201JSONResponse) VisitCreatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type CreatePalette400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response CreatePalette400JSONResponse) VisitCreatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type CreatePalette401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response CreatePalette401JSONResponse) VisitCreatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type DeletePaletteRequestObject struct {
+	Id string `json:"id"`
+}
+
+type DeletePaletteResponseObject interface {
+	VisitDeletePaletteResponse(w http.ResponseWriter) error
+}
+
+type DeletePalette204Response struct {
+}
+
+func (response DeletePalette204Response) VisitDeletePaletteResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeletePalette401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response DeletePalette401JSONResponse) VisitDeletePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type DeletePalette404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response DeletePalette404JSONResponse) VisitDeletePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetPaletteRequestObject struct {
+	Id string `json:"id"`
+}
+
+type GetPaletteResponseObject interface {
+	VisitGetPaletteResponse(w http.ResponseWriter) error
+}
+
+type GetPalette200JSONResponse Palette
+
+func (response GetPalette200JSONResponse) VisitGetPaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetPalette401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetPalette401JSONResponse) VisitGetPaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetPalette404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response GetPalette404JSONResponse) VisitGetPaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdatePaletteRequestObject struct {
+	Id   string `json:"id"`
+	Body *UpdatePaletteJSONRequestBody
+}
+
+type UpdatePaletteResponseObject interface {
+	VisitUpdatePaletteResponse(w http.ResponseWriter) error
+}
+
+type UpdatePalette200JSONResponse Palette
+
+func (response UpdatePalette200JSONResponse) VisitUpdatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdatePalette400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response UpdatePalette400JSONResponse) VisitUpdatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdatePalette401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response UpdatePalette401JSONResponse) VisitUpdatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type UpdatePalette404JSONResponse struct{ NotFoundJSONResponse }
+
+func (response UpdatePalette404JSONResponse) VisitUpdatePaletteResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
 type ListPigmentsRequestObject struct {
 }
 
@@ -1605,6 +2035,21 @@ type StrictServerInterface interface {
 	// Change some of the account's study defaults
 	// (PATCH /v1/me/settings)
 	UpdateSettings(ctx context.Context, request UpdateSettingsRequestObject) (UpdateSettingsResponseObject, error)
+	// The signed-in account's palettes, newest change first
+	// (GET /v1/palettes)
+	ListPalettes(ctx context.Context, request ListPalettesRequestObject) (ListPalettesResponseObject, error)
+	// Save a new palette
+	// (POST /v1/palettes)
+	CreatePalette(ctx context.Context, request CreatePaletteRequestObject) (CreatePaletteResponseObject, error)
+	// Delete a palette
+	// (DELETE /v1/palettes/{id})
+	DeletePalette(ctx context.Context, request DeletePaletteRequestObject) (DeletePaletteResponseObject, error)
+	// One of the account's palettes
+	// (GET /v1/palettes/{id})
+	GetPalette(ctx context.Context, request GetPaletteRequestObject) (GetPaletteResponseObject, error)
+	// Change a palette
+	// (PATCH /v1/palettes/{id})
+	UpdatePalette(ctx context.Context, request UpdatePaletteRequestObject) (UpdatePaletteResponseObject, error)
 	// Every pigment the mixing model knows
 	// (GET /v1/pigments)
 	ListPigments(ctx context.Context, request ListPigmentsRequestObject) (ListPigmentsResponseObject, error)
@@ -2111,6 +2556,146 @@ func (sh *strictHandler) UpdateSettings(w http.ResponseWriter, r *http.Request) 
 	}
 }
 
+// ListPalettes operation middleware
+func (sh *strictHandler) ListPalettes(w http.ResponseWriter, r *http.Request) {
+	var request ListPalettesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListPalettes(ctx, request.(ListPalettesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListPalettes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPalettesResponseObject); ok {
+		if err := validResponse.VisitListPalettesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreatePalette operation middleware
+func (sh *strictHandler) CreatePalette(w http.ResponseWriter, r *http.Request) {
+	var request CreatePaletteRequestObject
+
+	var body CreatePaletteJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreatePalette(ctx, request.(CreatePaletteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreatePalette")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreatePaletteResponseObject); ok {
+		if err := validResponse.VisitCreatePaletteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeletePalette operation middleware
+func (sh *strictHandler) DeletePalette(w http.ResponseWriter, r *http.Request, id string) {
+	var request DeletePaletteRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeletePalette(ctx, request.(DeletePaletteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeletePalette")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeletePaletteResponseObject); ok {
+		if err := validResponse.VisitDeletePaletteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetPalette operation middleware
+func (sh *strictHandler) GetPalette(w http.ResponseWriter, r *http.Request, id string) {
+	var request GetPaletteRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetPalette(ctx, request.(GetPaletteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPalette")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPaletteResponseObject); ok {
+		if err := validResponse.VisitGetPaletteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdatePalette operation middleware
+func (sh *strictHandler) UpdatePalette(w http.ResponseWriter, r *http.Request, id string) {
+	var request UpdatePaletteRequestObject
+
+	request.Id = id
+
+	var body UpdatePaletteJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdatePalette(ctx, request.(UpdatePaletteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdatePalette")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdatePaletteResponseObject); ok {
+		if err := validResponse.VisitUpdatePaletteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListPigments operation middleware
 func (sh *strictHandler) ListPigments(w http.ResponseWriter, r *http.Request) {
 	var request ListPigmentsRequestObject
@@ -2164,77 +2749,90 @@ func (sh *strictHandler) GetPigment(w http.ResponseWriter, r *http.Request, code
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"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",
+	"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",
+	"5CDn410AAA==",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file

@@ -16,6 +16,7 @@ tags:
   - name: catalog
   - name: auth
   - name: account
+  - name: palettes
 
 paths:
   /v1/health:
@@ -391,6 +392,101 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /v1/palettes:
+    get:
+      tags: [palettes]
+      operationId: listPalettes
+      summary: The signed-in account's palettes, newest change first
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The palettes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [palettes]
+                properties:
+                  palettes:
+                    type: array
+                    items: { $ref: '#/components/schemas/Palette' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [palettes]
+      operationId: createPalette
+      summary: Save a new palette
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaletteInput' }
+      responses:
+        '201':
+          description: The saved palette.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Palette' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/palettes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [palettes]
+      operationId: getPalette
+      summary: One of the account's palettes
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The palette.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Palette' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [palettes]
+      operationId: updatePalette
+      summary: Change a palette
+      description: |
+        Only the fields sent change. The palette as it ends up must follow the same rules as a
+        new one, so changing its line or kind usually means sending its tubes too.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaletteUpdate' }
+      responses:
+        '200':
+          description: The palette as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Palette' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [palettes]
+      operationId: deletePalette
+      summary: Delete a palette
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Deleted.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -681,3 +777,75 @@ components:
         remember: { type: boolean }
         palette: { $ref: '#/components/schemas/PaletteId' }
         paint: { type: string, description: An item id in the line; empty clears it. }
+
+    PaletteKind:
+      type: string
+      description: |
+        monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+        same color family) and an optional partner (its complement, for the other way of mixing
+        darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+      enum: [monochrome, limited]
+
+    PaletteRole:
+      type: string
+      description: |
+        main: a tube the palette is built on. darkener and partner: a one-color palette's two ways
+        to deepen its darks, in place of the paints the app would pick. White is always the line's
+        own and isn't listed.
+      enum: [main, darkener, partner]
+
+    PaletteTubeInput:
+      type: object
+      required: [item, role]
+      properties:
+        item: { type: string, description: An item id in the palette's line., example: blue }
+        role: { $ref: '#/components/schemas/PaletteRole' }
+
+    PaletteTube:
+      type: object
+      required: [item, role, name, code]
+      properties:
+        item: { type: string, example: blue }
+        role: { $ref: '#/components/schemas/PaletteRole' }
+        name: { type: string, description: From the catalog., example: French Ultramarine }
+        code: { type: string, description: The pigment codes, from the catalog., example: PB29 }
+
+    Palette:
+      type: object
+      required: [id, name, line, kind, tubes, isPublic, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string, example: Ultramarine study }
+        line: { type: string, example: artisan }
+        kind: { $ref: '#/components/schemas/PaletteKind' }
+        tubes:
+          type: array
+          description: In the order they were given.
+          items: { $ref: '#/components/schemas/PaletteTube' }
+        isPublic:
+          type: boolean
+          description: Always false until public palettes arrive.
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    PaletteInput:
+      type: object
+      required: [name, line, kind, tubes]
+      properties:
+        name: { type: string, description: 1 to 60 characters., example: Ultramarine study }
+        line: { type: string, example: artisan }
+        kind: { $ref: '#/components/schemas/PaletteKind' }
+        tubes:
+          type: array
+          items: { $ref: '#/components/schemas/PaletteTubeInput' }
+
+    PaletteUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        line: { type: string }
+        kind: { $ref: '#/components/schemas/PaletteKind' }
+        tubes:
+          type: array
+          description: Replaces the tubes.
+          items: { $ref: '#/components/schemas/PaletteTubeInput' }
