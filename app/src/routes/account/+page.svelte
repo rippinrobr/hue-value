@@ -80,6 +80,7 @@
 			<span class="muted">{account.user.email}</span>
 		</div>
 		<p class="hand-note">your settings follow you to every device you sign in on</p>
+		<a class="hand-link left" href={resolve('/palettes')}>my palettes →</a>
 		<button type="button" class="button soft" onclick={() => account.signOut()}>Sign out</button>
 	</Overlay>
 {:else}

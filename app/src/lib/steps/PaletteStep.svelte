@@ -12,6 +12,8 @@
 		type PaletteId
 	} from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
+	import { account } from '#lib/account.svelte.ts';
+	import { resolve } from '$app/paths';
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import Choice from '#lib/components/Choice.svelte';
 
@@ -116,6 +118,10 @@
 				.join(', ')} and {BRANDS[brand].white}.
 		</p>
 	</div>
+{/if}
+
+{#if account.signedIn}
+	<a class="hand-link mine" href={resolve('/palettes')}>my palettes →</a>
 {/if}
 
 <div class="step-actions">
@@ -240,6 +246,10 @@
 
 	.small {
 		font-size: 14px;
+	}
+
+	.mine {
+		align-self: flex-start;
 	}
 
 	.about {

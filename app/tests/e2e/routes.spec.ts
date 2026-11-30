@@ -5,7 +5,7 @@ for (const [address, heading, title] of [
 	['/', 'What are we painting today?', 'Hue & Value'],
 	['/settings', 'Settings', 'Settings · Hue & Value'],
 	['/palettes', 'My palettes', 'My palettes · Hue & Value'],
-	['/palettes/123', 'Palette', 'Palette · Hue & Value'],
+	['/palettes/123', 'Edit palette', 'Palette · Hue & Value'],
 	['/inventory', 'Art supplies', 'Art supplies · Hue & Value'],
 	['/nope/here', 'Page not found', 'Page not found · Hue & Value']
 ]) {
@@ -37,8 +37,15 @@ test('Escape closes Settings', async ({ page }) => {
 });
 
 test('the holding pages lead home', async ({ page }) => {
-	await page.goto('/palettes');
+	await page.goto('/inventory');
 	await page.getByRole('link', { name: 'Back to my study' }).click();
+	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+});
+
+test('My palettes asks to sign in, and closes to the start', async ({ page }) => {
+	await page.goto('/palettes');
+	await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+	await page.getByRole('button', { name: 'close' }).click();
 	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
 });
 
