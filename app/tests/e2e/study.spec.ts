@@ -93,6 +93,9 @@ test('a file that is not an image is refused', async ({ page }) => {
 test('brushing brightens an area, and it can be cleared', async ({ page }) => {
 	await openExample(page);
 	await page.getByRole('button', { name: 'adjust contrast & brightness' }).click();
+	// How much only lifts a painted area, so it waits until there is one.
+	const lift = page.getByRole('slider', { name: /How much/ });
+	await expect(lift).toBeDisabled();
 	await page.getByRole('button', { name: 'Paint on picture' }).click();
 	const box = await page.getByLabel('Your photo or its value map').last().boundingBox();
 	if (!box) throw new Error('No picture');
@@ -100,9 +103,11 @@ test('brushing brightens an area, and it can be cleared', async ({ page }) => {
 	await page.mouse.down();
 	await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.6, { steps: 6 });
 	await page.mouse.up();
+	await expect(lift).toBeEnabled();
 	const clear = page.getByRole('button', { name: 'Clear brightened area' });
 	await clear.click();
 	await expect(clear).toBeHidden();
+	await expect(lift).toBeDisabled();
 });
 
 test('search finds a paint in the other brand and switches to it', async ({ page }) => {

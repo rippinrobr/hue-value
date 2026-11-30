@@ -62,13 +62,17 @@
 	</div>
 	{#if studio.brushing}
 		<p class="hand-note">rub over the bit you want brighter</p>
+	{:else if !studio.painted}
+		<p class="hand-note">paint an area first, then set how much brighter it gets</p>
 	{/if}
-	<label class="slider">
+	<!-- How much only lifts the painted area, so it waits until there is one. -->
+	<label class="slider" class:waiting={!studio.painted}>
 		How much
 		<input
 			type="range"
 			min="0"
 			max="20"
+			disabled={!studio.painted}
 			value={settings.lift}
 			oninput={(event) => (settings.lift = +event.currentTarget.value)}
 			onchange={() => studio.refresh()}
@@ -109,6 +113,10 @@
 		gap: 8px;
 		min-height: 44px;
 		font-size: 15px;
+	}
+
+	.slider.waiting {
+		color: var(--text-secondary);
 	}
 
 	input[type='range'] {
