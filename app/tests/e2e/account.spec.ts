@@ -5,7 +5,13 @@ import { expect, test, type Page } from '@playwright/test';
 const API = 'https://hue-value-api-staging.fly.dev';
 
 interface Fake {
-	users: Map<string, { id: string; email: string; password: string; displayName: string }>;
+	users: Map<
+		string,
+		{ id: string; email: string; password: string; displayName: string; createdAt?: string }
+	>;
+	/** user id → saved settings */
+	settings: Map<string, Record<string, unknown>>;
+	patches: Record<string, unknown>[];
 	/** refresh token → user id */
 	refresh: Map<string, string>;
 	/** access token → user id */
@@ -22,8 +28,11 @@ async function fakeApi(page: Page): Promise<Fake> {
 		access: new Map(),
 		calls: [],
 		resetTokens: new Map(),
+		settings: new Map(),
+		patches: [],
 		n: 0
 	};
+	const userById = (id: string) => [...fake.users.values()].find((x) => x.id === id)!;
 	const cors = {
 		'Access-Control-Allow-Origin': '*',
 		'Access-Control-Allow-Headers': 'Authorization, Content-Type',
@@ -35,7 +44,8 @@ async function fakeApi(page: Page): Promise<Fake> {
 		body: body === undefined ? '' : JSON.stringify(body)
 	});
 	const session = (userId: string) => {
-		const u = [...fake.users.values()].find((x) => x.id === userId)!;
+		const u = userById(userId);
+		u.createdAt ??= '2026-11-01T00:00:00Z';
 		const access = `access-${++fake.n}`;
 		const refresh = `refresh-${fake.n}`;
 		fake.access.set(access, userId);
@@ -47,7 +57,7 @@ async function fakeApi(page: Page): Promise<Fake> {
 			accessExpiresAt: soon,
 			refreshToken: refresh,
 			refreshExpiresAt: soon,
-			user: { id: u.id, email: u.email, displayName: u.displayName, createdAt: soon }
+			user: { id: u.id, email: u.email, displayName: u.displayName, createdAt: u.createdAt }
 		};
 	};
 	await page.route(`${API}/**`, async (route) => {
@@ -66,7 +76,8 @@ async function fakeApi(page: Page): Promise<Fake> {
 					id,
 					email: body.email,
 					password: body.password,
-					displayName: body.displayName ?? ''
+					displayName: body.displayName ?? '',
+					createdAt: new Date().toISOString()
 				});
 				return route.fulfill(json(201, session(id)));
 			}
@@ -97,6 +108,25 @@ async function fakeApi(page: Page): Promise<Fake> {
 				return route.fulfill(
 					json(200, { id, email: u.email, displayName: u.displayName, createdAt: '' })
 				);
+			}
+			case 'GET /v1/me/settings':
+			case 'PATCH /v1/me/settings': {
+				const id = fake.access.get(bearer);
+				if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
+				const saved = fake.settings.get(id) ?? {
+					line: 'artisan',
+					medium: 'oil',
+					remember: false,
+					palette: 'mono',
+					paint: '',
+					updatedAt: userById(id).createdAt
+				};
+				if (req.method() === 'PATCH') {
+					fake.patches.push(body);
+					Object.assign(saved, body, { updatedAt: new Date().toISOString() });
+					fake.settings.set(id, saved);
+				}
+				return route.fulfill(json(200, saved));
 			}
 			case 'POST /v1/auth/password-reset':
 				return route.fulfill(json(202));
@@ -143,10 +173,12 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	expect(saved).not.toContain('access-1');
 
 	// After a reload the access token is gone, so opening the account refreshes quietly.
+	const before = fake.calls.length;
 	await page.reload();
 	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
-	await expect.poll(() => fake.calls).toContain('GET /v1/me');
-	expect(fake.calls).toContain('POST /v1/auth/refresh');
+	await expect
+		.poll(() => fake.calls.slice(before))
+		.toEqual(expect.arrayContaining(['POST /v1/auth/refresh', 'GET /v1/me']));
 
 	await page.getByRole('button', { name: 'Sign out' }).click();
 	await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
@@ -242,4 +274,95 @@ test('a study has its own way to sign in, and Close goes back to it', async ({ p
 	// Settings no longer carries the account.
 	await page.goto('/settings');
 	await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
+});
+
+const pressed = (page: Page) => page.locator('[aria-pressed="true"]').allTextContents();
+
+test('signing up keeps the settings on the device and sends them to the account', async ({
+	page
+}) => {
+	const fake = await fakeApi(page);
+	await page.goto('/settings');
+	await page.getByRole('button', { name: 'Acrylic' }).click();
+	await page.getByRole('button', { name: 'Cobra' }).click();
+	await page.goto('/account');
+	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByLabel('email').fill('d@example.com');
+	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByRole('button', { name: 'Create my account' }).click();
+	await expect.poll(() => fake.patches.length).toBe(1);
+	expect(fake.patches[0]).toMatchObject({ line: 'cobra', medium: 'acrylic' });
+	await page.goto('/settings');
+	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
+
+	// A change while signed in reaches the account a moment later.
+	await page.getByRole('button', { name: 'Water-mixable oil' }).click();
+	await expect.poll(() => fake.patches.at(-1)).toMatchObject({ medium: 'oil' });
+});
+
+test('signing in on another device brings the account settings with it', async ({ page }) => {
+	const fake = await fakeApi(page);
+	fake.users.set('e@example.com', {
+		id: 'u1',
+		email: 'e@example.com',
+		password: 'correct horse',
+		displayName: '',
+		createdAt: '2026-11-01T00:00:00Z'
+	});
+	fake.settings.set('u1', {
+		line: 'cobra',
+		medium: 'acrylic',
+		remember: true,
+		palette: 'zorn',
+		paint: '',
+		updatedAt: new Date().toISOString()
+	});
+	await page.goto('/account');
+	await page.getByLabel('email').fill('e@example.com');
+	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByRole('button', { name: 'Sign in' }).click();
+	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+	await page.goto('/settings');
+	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
+	await expect(page.getByRole('switch', { name: /Remember my palette/ })).toHaveAttribute(
+		'aria-checked',
+		'true'
+	);
+	// Nothing was sent back: the account's settings were the newer.
+	expect(fake.patches).toHaveLength(0);
+});
+
+test("signing in mid-study leaves the study's paint alone; the next study uses the account's", async ({
+	page
+}) => {
+	const fake = await fakeApi(page);
+	fake.users.set('f@example.com', {
+		id: 'u1',
+		email: 'f@example.com',
+		password: 'correct horse',
+		displayName: '',
+		createdAt: '2026-11-01T00:00:00Z'
+	});
+	fake.settings.set('u1', {
+		line: 'cobra',
+		medium: 'acrylic',
+		remember: false,
+		palette: 'zorn',
+		paint: '',
+		updatedAt: new Date().toISOString()
+	});
+	await page.goto('/');
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
+	await page.getByRole('link', { name: 'Sign in' }).click();
+	await page.getByLabel('email').fill('f@example.com');
+	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByRole('button', { name: 'Sign in' }).click();
+	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+	await page.getByRole('button', { name: 'done' }).click();
+	// The study carries on with its own paint.
+	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
+	// The account's settings are the defaults now.
+	await page.goto('/settings');
+	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
 });

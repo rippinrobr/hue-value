@@ -29,6 +29,18 @@ interface Prefs {
 	pig?: string;
 	/** Read before the first paint by the script in app.html, so keep the key and values. */
 	appearance?: Appearance;
+	/** When the settings an account keeps (all but appearance) last changed, for sync. */
+	changedAt?: string;
+}
+
+/** The settings an account keeps, as the API names them. Appearance stays per device. */
+export interface SyncedPrefs {
+	line: BrandId;
+	medium: Medium;
+	remember: boolean;
+	palette: PaletteId;
+	/** The default paint, or '' when the last one picked isn't in the default line. */
+	paint: string;
 }
 
 function readPrefs(): Prefs {
@@ -64,6 +76,10 @@ class Studio {
 	#client: AnalysisClient | null = null;
 	/** The brand set in Settings, as opposed to one picked for a single study. */
 	defaultBrand = $state<BrandId>('artisan');
+	/** When the synced settings last changed on this device; empty if never. */
+	changedAt = '';
+	/** Told when a synced setting changes, so a signed-in account can be updated. */
+	onSyncedChange: (() => void) | null = null;
 
 	constructor() {
 		const prefs = readPrefs();
@@ -78,6 +94,7 @@ class Studio {
 		// The last palette comes back either way: "remember" only skips the step.
 		if (prefs.palette && PALETTES.includes(prefs.palette)) this.settings.palette = prefs.palette;
 		if (prefs.pig && paintById(this.settings.brand, prefs.pig)) this.settings.pig = prefs.pig;
+		this.changedAt = prefs.changedAt ?? '';
 	}
 
 	get mono() {
@@ -100,19 +117,77 @@ class Studio {
 		return { width: this.size.width, height: this.size.height, mask: this.mask };
 	}
 
-	savePrefs() {
+	/** The synced settings as they stand. */
+	syncedPrefs(): SyncedPrefs {
+		return {
+			line: this.defaultBrand,
+			medium: this.settings.med,
+			remember: this.remember,
+			palette: this.settings.palette,
+			paint: paintById(this.defaultBrand, this.settings.pig) ? this.settings.pig : ''
+		};
+	}
+
+	/** Saves the preferences on the device. A change to a synced setting stamps changedAt
+	 * (or `at`, the account's own time, when the change came from the account) and, unless it
+	 * came from the account, tells the sync. */
+	savePrefs(at?: string) {
+		const before = readPrefs();
+		const synced = this.syncedPrefs();
+		const was = {
+			line: before.brand,
+			medium: before.med,
+			remember: before.remember === true,
+			palette: before.palette,
+			paint: before.brand && before.pig && paintById(before.brand, before.pig) ? before.pig : ''
+		};
+		const changed = (Object.keys(synced) as (keyof SyncedPrefs)[]).some(
+			(k) => synced[k] !== was[k]
+		);
+		if (at) this.changedAt = at;
+		else if (changed) this.changedAt = new Date().toISOString();
 		const prefs: Prefs = {
 			brand: this.defaultBrand,
 			med: this.settings.med,
 			remember: this.remember,
 			appearance: this.appearance,
 			palette: this.settings.palette,
-			pig: this.settings.pig
+			pig: this.settings.pig,
+			changedAt: this.changedAt || undefined
 		};
 		try {
 			localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
 		} catch {
 			// Private windows can refuse storage. The study still works.
+		}
+		if (changed && !at) this.onSyncedChange?.();
+	}
+
+	/** Takes settings from the account, as of `at`. They become the defaults; a study under
+	 * way keeps its own paint and palette, and the next one starts from these. */
+	applySynced(remote: SyncedPrefs, at: string) {
+		this.defaultBrand = remote.line;
+		this.remember = remote.remember;
+		if (!this.photo) {
+			this.settings.brand = remote.line;
+			this.settings.med = remote.medium;
+			this.settings.palette = remote.palette;
+			if (remote.paint && paintById(remote.line, remote.paint)) this.settings.pig = remote.paint;
+			else if (!paintById(remote.line, this.settings.pig)) this.settings.pig = 'blue';
+		}
+		this.savePrefs(at);
+		if (this.photo) {
+			// Kept for the next study, without changing this one.
+			const prefs = readPrefs();
+			prefs.brand = remote.line;
+			prefs.med = remote.medium;
+			prefs.palette = remote.palette;
+			if (remote.paint) prefs.pig = remote.paint;
+			try {
+				localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+			} catch {
+				// Kept for this visit.
+			}
 		}
 	}
 
