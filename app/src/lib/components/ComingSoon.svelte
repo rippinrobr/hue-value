@@ -10,7 +10,7 @@
 
 <main class="screen soon">
 	<h1>{title}</h1>
-	<p class="muted">{message}</p>
+	<p class="hand-note">{message}</p>
 	<a class="button" href={resolve('/')}>Back to my study</a>
 </main>
 

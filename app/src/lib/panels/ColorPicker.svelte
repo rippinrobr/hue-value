@@ -14,15 +14,15 @@
 	}
 </script>
 
-<Overlay title="Choose a color">
+<Overlay title="Which tube?">
 	<label class="search">
-		<span class="label">Search by name or pigment</span>
+		<span class="hint">look up a name or pigment</span>
 		<input type="search" bind:value={query} placeholder="Phthalo, or PB29 PG7" autocomplete="off" />
 	</label>
 	{#if result.intro}<p class="muted">{result.intro}</p>{/if}
 	{#each result.groups as group (group.title)}
 		<section>
-			<h2>{group.title}</h2>
+			<h2 class="hand-note">{group.title}</h2>
 			<div class="card items">
 				{#each group.items as item (`${item.brand}/${item.paint.id}`)}
 					{@const current = item.paint.id === settings.pig && item.brand === settings.brand}
@@ -31,9 +31,9 @@
 						aria-current={current ? 'true' : undefined}
 						onclick={() => pick(item)}
 					>
-						<span class="swatch">
-							<span style:background={hex(mix(1, item.paint))}></span>
-							<span style:background={hex(mix(0.3, item.paint))}></span>
+						<span class="dabs">
+							<span class="dab" style:background={hex(mix(1, item.paint))}></span>
+							<span class="dab" style:background={hex(mix(0.3, item.paint))}></span>
 						</span>
 						<span class="words">
 							<span class="name">{item.paint.name}</span>
@@ -42,41 +42,52 @@
 							{/if}
 							<span class="meta">{item.meta}</span>
 						</span>
-						{#if current}
-							<svg
-								width="22"
-								height="22"
-								viewBox="0 0 24 24"
+						<span class="tick" class:on={current}
+							><svg
+								width="18"
+								height="18"
+								viewBox="0 0 16 16"
 								fill="none"
 								stroke="currentColor"
-								stroke-width="2.5"
+								stroke-width="2.4"
 								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg
-							>
-						{/if}
+								aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
+							></span
+						>
 					</button>
 				{/each}
 			</div>
 		</section>
 	{/each}
+	<p class="key">left dab: straight from the tube · right: with white</p>
 </Overlay>
 
 <style>
 	.search {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 2px;
 	}
 
-	input {
-		height: 52px;
-		padding: 0 16px;
-		border: 2px solid var(--border);
-		border-radius: 18px;
-		background: var(--surface);
+	.hint {
+		font-family: var(--font-hand);
 		font-size: 16px;
-		font-weight: 500;
+		color: var(--text-secondary);
+	}
+
+	/* Written on a ruled line, not in a box. */
+	input {
+		height: 44px;
+		padding: 0 2px;
+		border: 0;
+		border-bottom: var(--fn-button-outline) solid var(--text);
+		border-radius: 0;
+		background: transparent;
+		font-size: 16px;
+	}
+
+	input::placeholder {
+		color: var(--text-secondary);
 	}
 
 	section {
@@ -85,21 +96,27 @@
 		gap: 6px;
 	}
 
+	h2 {
+		font-size: 16px;
+		font-weight: 400;
+	}
+
 	.items {
 		display: flex;
 		flex-direction: column;
-		overflow: hidden;
+		padding: 2px 12px;
 	}
 
 	.items button {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		min-height: 62px;
-		padding: 8px 14px;
+		min-height: 58px;
+		padding: 6px 0;
 		border: 0;
 		border-bottom: 1px solid var(--line);
 		background: none;
+		color: var(--text);
 		text-align: left;
 	}
 
@@ -107,18 +124,15 @@
 		border-bottom: 0;
 	}
 
-	.swatch {
+	.dabs {
 		flex: none;
 		display: flex;
-		flex-direction: column;
-		width: 36px;
-		height: 36px;
-		overflow: hidden;
-		border-radius: 18px;
+		gap: 3px;
 	}
 
-	.swatch span {
-		flex: 1;
+	.dabs .dab {
+		width: 22px;
+		height: 28px;
 	}
 
 	.words {
@@ -129,11 +143,19 @@
 	}
 
 	.name {
-		font-weight: 700;
+		font-size: 15px;
+		font-weight: 600;
 	}
 
 	.meta {
+		font-family: var(--font-hand);
+		font-size: 15px;
 		color: var(--text-secondary);
-		font-size: 14px;
+	}
+
+	.key {
+		font-family: var(--font-hand);
+		font-size: 15px;
+		color: var(--text-secondary);
 	}
 </style>

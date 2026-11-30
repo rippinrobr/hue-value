@@ -23,9 +23,9 @@
 	let down = false;
 
 	const views = [
-		{ id: 'photo', label: 'Photo' },
-		{ id: 'values', label: 'Values' },
-		{ id: 'map', label: 'Paint' }
+		{ id: 'photo', label: 'photo' },
+		{ id: 'values', label: 'values' },
+		{ id: 'map', label: 'paint' }
 	] as const;
 	const brushActive = $derived(brush && studio.brushing);
 
@@ -222,30 +222,31 @@
 		touch-action: none;
 	}
 
+	/* Notebook tabs: the one showing is a card, the others are the darker tab paper. */
 	.views {
 		position: absolute;
 		left: 12px;
 		bottom: 12px;
 		display: flex;
-		padding: 4px;
-		border-radius: 16px;
-		background: var(--bg);
-		box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+		gap: 4px;
 	}
 
 	.views button {
-		min-height: 40px;
+		min-height: 44px;
 		padding: 0 14px;
 		border: 0;
-		border-radius: 12px;
-		background: transparent;
-		font-size: 15px;
+		border-radius: 8px;
+		background: var(--fn-tab);
+		color: var(--text-secondary);
+		font-family: var(--font-hand);
+		font-size: 17px;
 		font-weight: 700;
 	}
 
 	.views button[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-accent);
+		background: var(--surface);
+		color: var(--text);
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
 	}
 
 	.enlarge {
@@ -254,11 +255,11 @@
 		bottom: 12px;
 		display: grid;
 		place-items: center;
-		width: 48px;
-		height: 48px;
-		border: 0;
-		border-radius: 14px;
-		background: var(--bg);
-		box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+		width: 44px;
+		height: 44px;
+		border: var(--fn-button-outline) solid var(--text);
+		border-radius: var(--fn-button-radius);
+		background: var(--surface);
+		color: var(--text);
 	}
 </style>

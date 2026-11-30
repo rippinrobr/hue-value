@@ -16,10 +16,22 @@
 	import Choice from '#lib/components/Choice.svelte';
 
 	const OPTIONS: { id: PaletteId; name: string; blurb: string }[] = [
-		{ id: 'mono', name: 'One color', blurb: 'One paint plus white' },
-		{ id: 'zorn', name: LIMITED_PALETTES.zorn.name, blurb: 'Ochre, red, black' },
-		{ id: 'primary', name: LIMITED_PALETTES.primary.name, blurb: 'Yellow, red, blue' },
-		{ id: 'warmcool', name: LIMITED_PALETTES.warmcool.name, blurb: 'Two strings for skin' }
+		{ id: 'mono', name: 'One color', blurb: 'One paint plus white. A pure value study.' },
+		{
+			id: 'zorn',
+			name: LIMITED_PALETTES.zorn.name,
+			blurb: 'Earth yellow, warm red and black. Black stands in for blue.'
+		},
+		{
+			id: 'primary',
+			name: LIMITED_PALETTES.primary.name,
+			blurb: 'Yellow, magenta-leaning red and cyan-leaning blue. The widest range.'
+		},
+		{
+			id: 'warmcool',
+			name: LIMITED_PALETTES.warmcool.name,
+			blurb: 'Two strings, warm and cool, that combine into skin tones.'
+		}
 	];
 
 	const brand = $derived(studio.settings.brand);
@@ -27,29 +39,40 @@
 	const partner = $derived(paintById(brand, paint[studio.settings.darks]));
 	const selected = $derived(studio.settings.palette);
 	const limited = $derived(selected === 'mono' ? undefined : LIMITED_PALETTES[selected]);
-	const swatches = (id: PaletteId) =>
-		id === 'mono' ? [hex(mix(0.35, paint))] : paletteTubes(id, brand).map((t) => hex(mix(0.35, t)));
+	/** The tubes a palette uses. One dab is one tube, however many pigments are in it. */
+	const tubes = (id: PaletteId) => (id === 'mono' ? [paint] : paletteTubes(id, brand));
+	/** "PY184 + PY154": a tube's pigments. */
+	const pigments = (code: string) => code.split(/,\s*/).join(' + ');
+	/** The tube's color straight from the tube. */
+	const tube = (p: Parameters<typeof mix>[1]) => hex(mix(1, p));
 	const note = (id: LimitedPaletteId) => LIMITED_PALETTES[id].note?.[brand];
 </script>
 
 <div class="step-head">
-	<h1>Which paints will you use?</h1>
-	<p class="muted">Pick a palette. You can come back and change it.</p>
+	<h1>Pick a palette</h1>
+	<p class="muted">{BRANDS[brand].brand} tubes, plus white</p>
 </div>
 
-<div class="grid">
+<div class="palettes">
 	{#each OPTIONS as option (option.id)}
+		{@const list = tubes(option.id)}
 		<button
 			type="button"
-			class="option"
+			class="palette"
 			aria-pressed={selected === option.id}
 			onclick={() => studio.choosePalette(option.id)}
 		>
-			<span class="name">{option.name}</span>
+			<span class="title">
+				<span class="name">{option.name}</span>
+				<span class="count">{list.length} {list.length === 1 ? 'tube' : 'tubes'}</span>
+			</span>
 			<span class="blurb">{option.blurb}</span>
-			<span class="dots" aria-hidden="true">
-				{#each swatches(option.id) as color, i (i)}
-					<span style:background={color}></span>
+			<span class="tubes">
+				{#each list as t (t.id)}
+					<span class="tube" title={t.name}>
+						<span class="dab" style:background={tube(t)}></span>
+						<span class="codes">{pigments(t.code)}</span>
+					</span>
 				{/each}
 			</span>
 		</button>
@@ -58,12 +81,12 @@
 
 {#if selected === 'mono'}
 	<button type="button" class="paint" onclick={() => openPanel('picker')}>
-		<span class="dot" style:background={hex(mix(0.35, paint))}></span>
+		<span class="dab big" style:background={tube(paint)}></span>
 		<span class="words">
 			<span class="paint-name">{paint.name}</span>
-			<span class="muted small">{BRANDS[brand].brand} · {paint.code}</span>
+			<span class="codes">{pigments(paint.code)}</span>
 		</span>
-		<span class="change">Change</span>
+		<span class="hand-link">change</span>
 	</button>
 	<p class="muted small">{paintNote(paint)}</p>
 	<Choice
@@ -75,8 +98,8 @@
 		value={studio.settings.darks}
 		onchange={(darks) => studio.change({ darks })}
 	/>
-	<p class="muted small">
-		{partner ? `Darks deepened with ${partner.name}` : 'No darker partner in this range'}
+	<p class="hand-note">
+		{partner ? `darks deepened with ${partner.name}` : 'no darker partner in this range'}
 	</p>
 {:else if limited}
 	<div class="about">
@@ -104,78 +127,103 @@
 			goToStep('values');
 		}}
 	>
-		See my values
+		Squint at the values
 	</button>
 </div>
 
 <style>
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
-	}
-
-	.option {
+	.palettes {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 2px;
-		min-height: 96px;
-		padding: 12px;
-		border: 2px solid transparent;
-		border-radius: 16px;
-		background: var(--surface);
+		gap: 8px;
+	}
+
+	/* One card per palette. The chosen one sits on the paper; the others are a little faded. */
+	.palette {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		width: 100%;
+		padding: 10px 14px 12px;
+		border: 0;
+		background: color-mix(in srgb, var(--surface) 55%, transparent);
+		color: var(--text);
 		text-align: left;
 	}
 
-	.option:hover {
-		border-color: var(--border);
+	.palette:hover {
+		background: color-mix(in srgb, var(--surface) 80%, transparent);
 	}
 
-	.option[aria-pressed='true'] {
-		border-color: var(--accent);
+	.palette[aria-pressed='true'] {
+		background: var(--surface);
+		box-shadow: var(--shadow);
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+	}
+
+	.title {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
 	}
 
 	.name {
-		font-size: 17px;
-		font-weight: 800;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.count {
+		font-family: var(--font-hand);
+		font-size: 15px;
+		color: var(--text-secondary);
 	}
 
 	.blurb {
+		font-size: 13px;
+		line-height: 1.4;
 		color: var(--text-secondary);
-		font-size: 14px;
 	}
 
-	.dots {
+	.tubes {
 		display: flex;
-		gap: 4px;
-		margin-top: auto;
-		padding-top: 8px;
+		flex-wrap: wrap;
+		gap: 6px 14px;
 	}
 
-	.dots span {
-		width: 16px;
-		height: 16px;
-		border-radius: 8px;
+	.tube {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.codes {
+		font-family: var(--font-hand);
+		font-size: 15px;
+		color: var(--text-secondary);
+	}
+
+	.tube .codes {
+		color: var(--text);
 	}
 
 	.paint {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		min-height: 60px;
-		padding: 10px 14px;
+		min-height: 56px;
+		padding: 8px 14px;
 		border: 0;
-		border-radius: 16px;
 		background: var(--surface);
+		box-shadow: var(--shadow);
+		color: var(--text);
 		text-align: left;
 	}
 
-	.dot {
-		flex: none;
-		width: 36px;
-		height: 36px;
-		border-radius: 18px;
+	.dab.big {
+		width: 34px;
+		height: 28px;
 	}
 
 	.words {
@@ -186,13 +234,8 @@
 	}
 
 	.paint-name {
-		font-weight: 800;
-	}
-
-	.change {
-		color: var(--accent);
 		font-size: 15px;
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.small {

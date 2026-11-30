@@ -4,7 +4,7 @@
 	import TuneControls from '#lib/components/TuneControls.svelte';
 </script>
 
-<Overlay title="Fine-tune your values" close="Done">
+<Overlay title="Fine-tune" close="done">
 	<Picture height="30dvh" toggle={false} enlarge={false} brush />
 	<TuneControls />
 </Overlay>

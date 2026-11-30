@@ -27,31 +27,40 @@
 	.field {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 2px;
+	}
+
+	.label {
+		font-size: 14px;
 	}
 
 	.options {
-		display: grid;
-		grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-		gap: 6px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 4px;
 	}
 
+	/* Options are written in pencil; the chosen one is circled, as you'd mark it in a notebook. */
 	button {
 		min-height: 44px;
-		padding: 0 4px;
-		border: 0;
-		border-radius: 12px;
-		background: var(--surface);
-		font-size: 14px;
-		font-weight: 700;
+		padding: 0 12px;
+		border: 2px solid transparent;
+		border-radius: 50% 46% 52% 48% / 60% 55% 45% 40%;
+		background: transparent;
+		color: var(--text);
+		font-family: var(--font-hand);
+		font-size: 18px;
+		font-weight: 400;
+		text-transform: lowercase;
 	}
 
 	button:not([aria-pressed='true']):hover {
-		box-shadow: inset 0 0 0 1px var(--border);
+		border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 	}
 
 	button[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-accent);
+		border-color: var(--accent);
+		color: var(--accent);
+		font-weight: 700;
 	}
 </style>

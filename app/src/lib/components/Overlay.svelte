@@ -4,7 +4,7 @@
 
 	let {
 		title,
-		close = 'Close',
+		close = 'close',
 		wide = false,
 		onclose = closePanel,
 		children
@@ -27,7 +27,7 @@
 	<div class="body" class:wide>
 		<header>
 			<h1>{title}</h1>
-			<button bind:this={closeButton} type="button" class="button soft small" onclick={onclose}>
+			<button bind:this={closeButton} type="button" class="hand-link" onclick={onclose}>
 				{close}
 			</button>
 		</header>
@@ -42,7 +42,11 @@
 		inset: 0;
 		z-index: 10;
 		overflow-y: auto;
-		background: var(--bg);
+		background-color: var(--bg);
+		background-image:
+			linear-gradient(var(--fn-grid) 1px, transparent 1px),
+			linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
+		background-size: var(--fn-grid-size) var(--fn-grid-size);
 	}
 
 	.body {
@@ -64,13 +68,14 @@
 		gap: 12px;
 	}
 
-	header :global(.button) {
+	header .hand-link {
 		flex: none;
 		white-space: nowrap;
 	}
 
 	header h1 {
-		font-size: 24px;
+		font-size: 32px;
+		line-height: 1.05;
 	}
 
 	@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
@@ -78,7 +83,7 @@
 			display: grid;
 			place-items: center;
 			padding: 32px;
-			background: rgb(8 7 11 / 0.72);
+			background: rgb(28 26 23 / 0.6);
 		}
 
 		.body {
@@ -87,10 +92,13 @@
 			max-height: calc(100dvh - 64px);
 			overflow-y: auto;
 			padding: 24px 28px 28px;
-			border: 1px solid var(--line);
-			border-radius: 20px;
-			background: var(--bar);
-			box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
+			/* A page of the notebook, on its graph paper. */
+			background-color: var(--bg);
+			background-image:
+				linear-gradient(var(--fn-grid) 1px, transparent 1px),
+				linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
+			background-size: var(--fn-grid-size) var(--fn-grid-size);
+			box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
 		}
 
 		.body.wide {

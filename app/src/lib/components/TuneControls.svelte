@@ -53,6 +53,7 @@
 		<button
 			type="button"
 			class="button small toggle"
+			class:soft={!studio.brushing}
 			aria-pressed={studio.brushing}
 			onclick={() => (studio.brushing = !studio.brushing)}
 		>
@@ -60,7 +61,7 @@
 		</button>
 	</div>
 	{#if studio.brushing}
-		<p class="muted">Rub over the area you want brighter.</p>
+		<p class="hand-note">rub over the bit you want brighter</p>
 	{/if}
 	<label class="slider">
 		How much
@@ -92,7 +93,6 @@
 		flex-direction: column;
 		gap: 6px;
 		padding: 12px 14px;
-		border-radius: 16px;
 	}
 
 	.heading {
@@ -100,12 +100,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 10px;
-	}
-
-	.toggle:not([aria-pressed='true']) {
-		background: var(--bg);
-		color: var(--text);
-		box-shadow: inset 0 0 0 1px var(--border);
 	}
 
 	.slider {
@@ -124,6 +118,8 @@
 
 	output {
 		text-align: right;
+		font-family: var(--font-hand);
+		font-size: 20px;
 		font-weight: 700;
 	}
 </style>

@@ -23,7 +23,7 @@ test("the example gives the same recipes as today's app", async ({ page }) => {
 
 test("a photo gives the same recipes as today's app", async ({ page }) => {
 	await choosePhoto(page);
-	await page.getByRole('button', { name: 'See my values' }).click();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'mono-default'));
 });
@@ -31,7 +31,7 @@ test("a photo gives the same recipes as today's app", async ({ page }) => {
 test("a limited palette gives the same recipes as today's app", async ({ page }) => {
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'See my values' }).click();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'zorn-artisan'));
 });
@@ -48,10 +48,10 @@ test('moving on before a slow analysis finishes shows matching results', async (
 	});
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'See my values' }).click();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
 	await toMixes(page);
 	await page.getByRole('button', { name: 'Paints to set out' }).click();
-	await page.getByRole('button', { name: 'Back to my mixes' }).click();
+	await page.getByRole('button', { name: 'back to my mixing notes' }).click();
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'zorn-artisan'));
 
 	// And the other way, from a limited palette back to one color.
@@ -60,7 +60,7 @@ test('moving on before a slow analysis finishes shows matching results', async (
 		.getByRole('button', { name: 'paints' })
 		.click();
 	await page.getByRole('button', { name: /^One color/ }).click();
-	await page.getByRole('button', { name: 'See my values' }).click();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'mono-default'));
 });
@@ -92,7 +92,7 @@ test('a file that is not an image is refused', async ({ page }) => {
 
 test('brushing brightens an area, and it can be cleared', async ({ page }) => {
 	await openExample(page);
-	await page.getByRole('button', { name: 'Brightness, brushing and more' }).click();
+	await page.getByRole('button', { name: 'adjust contrast & brightness' }).click();
 	await page.getByRole('button', { name: 'Paint on picture' }).click();
 	const box = await page.getByLabel('Your photo or its value map').last().boundingBox();
 	if (!box) throw new Error('No picture');
@@ -111,7 +111,7 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 	await page.getByRole('searchbox').fill('PB15 phthalo');
 	await page.getByRole('button', { name: /Phthalo Blue 570/ }).click();
 	await expect(page.getByRole('button', { name: /Phthalo Blue 570/ })).toBeVisible();
-	await page.getByRole('button', { name: 'See my values' }).click();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
 	await toMixes(page);
 	await expect(page.getByText('Phthalo Blue 570 and Titanium White 105')).toBeVisible();
 });
@@ -119,8 +119,8 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 test('Settings stick, and Remember my palette skips the step', async ({ page }) => {
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'See my values' }).click();
-	await page.getByRole('heading', { name: 'Does this look right?' }).waitFor();
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.goto('/settings');
 	await page.getByRole('switch').click();
 	await page.getByRole('button', { name: 'Acrylic' }).click();
@@ -131,7 +131,7 @@ test('Settings stick, and Remember my palette skips the step', async ({ page }) 
 	);
 	await page.goto('/');
 	await page.locator('input[type=file]').first().setInputFiles(stillLife);
-	await page.getByRole('heading', { name: 'Does this look right?' }).waitFor();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await toMixes(page);
 	await expect(shownRecipes(page).first()).toContainText(/Ivory Black|Yellow Ochre|Cadmium/);
 });
@@ -174,17 +174,17 @@ test('back and forward move between steps and panels', async ({ page }) => {
 	await page.getByRole('dialog').waitFor();
 	await page.goBack();
 	await expect(page.getByRole('dialog')).toBeHidden();
-	await expect(heading).toHaveText('Your mixes');
+	await expect(heading).toHaveText('Mixing notes');
 	await page.goBack();
-	await expect(heading).toHaveText('Does this look right?');
+	await expect(heading).toHaveText('Value study');
 	await page.goForward();
-	await expect(heading).toHaveText('Your mixes');
+	await expect(heading).toHaveText('Mixing notes');
 });
 
 test('a reload starts again, because photos are never stored', async ({ page }) => {
 	await openExample(page);
 	await page.reload();
-	await page.getByRole('heading', { name: 'See it in values. Mix it with confidence.' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
 });
 
 for (const [name, size, colorScheme] of [
@@ -213,7 +213,7 @@ test('on a wide window the fine-tune controls sit beside the picture', async ({
 	const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, baseURL });
 	const page = await context.newPage();
 	await openExample(page);
-	await expect(page.getByRole('button', { name: 'Brightness, brushing and more' })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'adjust contrast & brightness' })).toBeHidden();
 	await page.getByRole('button', { name: 'Darker' }).click();
 	await page.getByRole('button', { name: 'Paint on picture' }).click();
 	const box = await page.getByLabel('Your photo or its value map').boundingBox();
@@ -234,7 +234,7 @@ test('Settings opens from a study and comes back to the same step', async ({ pag
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page.getByRole('heading', { name: 'Settings' }).waitFor();
 	await page.getByRole('button', { name: 'Done' }).click();
-	await page.getByRole('heading', { name: 'Your mixes' }).waitFor();
+	await page.getByRole('heading', { name: 'Mixing notes' }).waitFor();
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
 });
 
@@ -260,4 +260,20 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 		.click();
 	await page.getByRole('button', { name: 'More colors' }).click();
 	await expect(page.locator('[aria-label^="Color scale"] [aria-pressed="true"]')).toHaveCount(1);
+});
+
+test('mixes ticked off stay ticked until the recipes change', async ({ page }) => {
+	const steps = page.getByRole('navigation', { name: 'Study steps' });
+	const ticked = page.locator('button.mixed[aria-pressed="true"]');
+	await openExample(page);
+	await toMixes(page);
+	await page.getByRole('button', { name: 'Mixed tone 2' }).click();
+	await expect(ticked).toHaveCount(1);
+	await steps.getByRole('button', { name: 'values' }).click();
+	await steps.getByRole('button', { name: 'mix' }).click();
+	await expect(ticked).toHaveCount(1);
+	await steps.getByRole('button', { name: 'values' }).click();
+	await page.getByRole('button', { name: 'More tones' }).click();
+	await steps.getByRole('button', { name: 'mix' }).click();
+	await expect(ticked).toHaveCount(0);
 });
