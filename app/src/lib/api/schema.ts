@@ -328,6 +328,49 @@ export interface paths {
 		patch: operations['updateSettings'];
 		trace?: never;
 	};
+	'/v1/palettes': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/** The signed-in account's palettes, newest change first */
+		get: operations['listPalettes'];
+		put?: never;
+		/** Save a new palette */
+		post: operations['createPalette'];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/v1/palettes/{id}': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		/** One of the account's palettes */
+		get: operations['getPalette'];
+		put?: never;
+		post?: never;
+		/** Delete a palette */
+		delete: operations['deletePalette'];
+		options?: never;
+		head?: never;
+		/**
+		 * Change a palette
+		 * @description Only the fields sent change. The palette as it ends up must follow the same rules as a
+		 *     new one, so changing its line or kind usually means sending its tubes too.
+		 */
+		patch: operations['updatePalette'];
+		trace?: never;
+	};
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -564,6 +607,77 @@ export interface components {
 			palette?: components['schemas']['PaletteId'];
 			/** @description An item id in the line; empty clears it. */
 			paint?: string;
+		};
+		/**
+		 * @description monochrome: one main tube and white, with an optional darkener (deepens the darks in the
+		 *     same color family) and an optional partner (its complement, for the other way of mixing
+		 *     darks). limited: 2 to 6 main tubes and white, mixed like the Zorn palette.
+		 * @enum {string}
+		 */
+		PaletteKind: 'monochrome' | 'limited';
+		/**
+		 * @description main: a tube the palette is built on. darkener and partner: a one-color palette's two ways
+		 *     to deepen its darks, in place of the paints the app would pick. White is always the line's
+		 *     own and isn't listed.
+		 * @enum {string}
+		 */
+		PaletteRole: 'main' | 'darkener' | 'partner';
+		PaletteTubeInput: {
+			/**
+			 * @description An item id in the palette's line.
+			 * @example blue
+			 */
+			item: string;
+			role: components['schemas']['PaletteRole'];
+		};
+		PaletteTube: {
+			/** @example blue */
+			item: string;
+			role: components['schemas']['PaletteRole'];
+			/**
+			 * @description From the catalog.
+			 * @example French Ultramarine
+			 */
+			name: string;
+			/**
+			 * @description The pigment codes
+			 * @example PB29
+			 */
+			code: string;
+		};
+		Palette: {
+			id: string;
+			/** @example Ultramarine study */
+			name: string;
+			/** @example artisan */
+			line: string;
+			kind: components['schemas']['PaletteKind'];
+			/** @description In the order they were given. */
+			tubes: components['schemas']['PaletteTube'][];
+			/** @description Always false until public palettes arrive. */
+			isPublic: boolean;
+			/** Format: date-time */
+			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
+		};
+		PaletteInput: {
+			/**
+			 * @description 1 to 60 characters.
+			 * @example Ultramarine study
+			 */
+			name: string;
+			/** @example artisan */
+			line: string;
+			kind: components['schemas']['PaletteKind'];
+			tubes: components['schemas']['PaletteTubeInput'][];
+		};
+		PaletteUpdate: {
+			name?: string;
+			line?: string;
+			kind?: components['schemas']['PaletteKind'];
+			/** @description Replaces the tubes. */
+			tubes?: components['schemas']['PaletteTubeInput'][];
 		};
 	};
 	responses: {
@@ -1085,6 +1199,130 @@ export interface operations {
 			};
 			400: components['responses']['BadRequest'];
 			401: components['responses']['Unauthorized'];
+		};
+	};
+	listPalettes: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description The palettes. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': {
+						palettes: components['schemas']['Palette'][];
+					};
+				};
+			};
+			401: components['responses']['Unauthorized'];
+		};
+	};
+	createPalette: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['PaletteInput'];
+			};
+		};
+		responses: {
+			/** @description The saved palette. */
+			201: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Palette'];
+				};
+			};
+			400: components['responses']['BadRequest'];
+			401: components['responses']['Unauthorized'];
+		};
+	};
+	getPalette: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description The palette. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Palette'];
+				};
+			};
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
+		};
+	};
+	deletePalette: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Deleted. */
+			204: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content?: never;
+			};
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
+		};
+	};
+	updatePalette: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['PaletteUpdate'];
+			};
+		};
+		responses: {
+			/** @description The palette as it is now. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Palette'];
+				};
+			};
+			400: components['responses']['BadRequest'];
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
 		};
 	};
 }
