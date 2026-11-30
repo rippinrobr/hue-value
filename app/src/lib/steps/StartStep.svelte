@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { studio } from '#lib/studio.svelte.ts';
+	import { account } from '#lib/account.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { goToStep } from '#lib/nav.ts';
 	import { exampleCanvas } from '#lib/engine/index.ts';
@@ -27,20 +28,26 @@
 <main class="start">
 	<div class="top">
 		<span class="brand">Hue &amp; Value</span>
-		<a class="settings" aria-label="Settings" href={resolve('/settings')}>
-			<svg
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				aria-hidden="true"
-				><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"
-				></circle><circle cx="8" cy="17" r="2"></circle></svg
-			>
-		</a>
+		<span class="links">
+			<!-- Signing in is optional; once in, this names the account and leads to it. -->
+			<a class="hand-link account" href={resolve('/account')}>
+				{account.user ? account.user.displayName || 'your account' : 'sign in'}
+			</a>
+			<a class="settings" aria-label="Settings" href={resolve('/settings')}>
+				<svg
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					aria-hidden="true"
+					><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"
+					></circle><circle cx="8" cy="17" r="2"></circle></svg
+				>
+			</a>
+		</span>
 	</div>
 
 	<h1>What are we painting today?</h1>
@@ -127,6 +134,21 @@
 	.brand {
 		font-size: 17px;
 		font-weight: 700;
+	}
+
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	.account {
+		overflow: hidden;
+		max-width: 50vw;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: 17px;
 	}
 
 	.settings {
