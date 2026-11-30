@@ -47,6 +47,8 @@ function readSaved(): Saved | null {
 
 class Account {
 	user = $state<User | null>(null);
+	/** Set by a sign-in or a new account, so the start screen can say it worked. */
+	welcome = $state<'signin' | 'signup' | null>(null);
 	#access: { token: string; expires: number } | null = null;
 	#refreshToken: string | null = null;
 	#refreshing: Promise<boolean> | null = null;

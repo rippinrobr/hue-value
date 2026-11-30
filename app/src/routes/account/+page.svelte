@@ -50,8 +50,14 @@
 			message = result.message ?? 'That didn’t work. Try again.';
 			return;
 		}
-		if (mode === 'reset') sent = true;
-		else password = '';
+		if (mode === 'reset') {
+			sent = true;
+			return;
+		}
+		// Signed in: on to the start, which says so.
+		password = '';
+		account.welcome = mode;
+		goto(resolve('/'));
 	}
 
 	const titles: Record<Mode, string> = {

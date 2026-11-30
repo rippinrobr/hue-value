@@ -158,13 +158,13 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	await page.getByLabel('email').fill('rob@example.com');
 	await page.getByLabel('password').fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
-	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
-	await expect(page.getByText('rob@example.com')).toBeVisible();
 
-	// Close goes back to the start, which now names the account.
-	await page.getByRole('button', { name: 'done' }).click();
+	// On to the start, which says it worked and names the account.
+	await expect(page.getByRole('heading', { name: 'What are we painting today?' })).toBeVisible();
+	await expect(page.getByRole('status')).toHaveText('Account created. Welcome, Rob.');
 	await expect(page.getByRole('link', { name: 'Rob' })).toBeVisible();
 	await page.getByRole('link', { name: 'Rob' }).click();
+	await expect(page.getByText('rob@example.com')).toBeVisible();
 
 	// The refresh token is kept on the device; the password and access token are not.
 	const saved = await page.evaluate(() => localStorage.getItem('huevalue.session') ?? '');
@@ -215,12 +215,12 @@ test('a sign-in that ended elsewhere signs this device out', async ({ page }) =>
 	await page.getByLabel('email').fill('b@example.com');
 	await page.getByLabel('password').fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
-	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+	await expect(page.getByRole('status')).toContainText('Account created');
 
 	// A password reset on another device ends every session.
 	fake.refresh.clear();
 	fake.access.clear();
-	await page.reload();
+	await page.goto('/account');
 	await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 	expect(await page.evaluate(() => localStorage.getItem('huevalue.session'))).toBeNull();
 });
@@ -321,7 +321,7 @@ test('signing in on another device brings the account settings with it', async (
 	await page.getByLabel('email').fill('e@example.com');
 	await page.getByLabel('password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
-	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
 	await page.goto('/settings');
 	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
 	await expect(page.getByRole('switch', { name: /Remember my palette/ })).toHaveAttribute(
@@ -358,9 +358,10 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 	await page.getByLabel('email').fill('f@example.com');
 	await page.getByLabel('password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
-	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
-	await page.getByRole('button', { name: 'done' }).click();
-	// The study carries on with its own paint.
+	await expect(page.getByRole('status')).toContainText('Signed in');
+	// Back to the study: it carries on with its own paint.
+	await page.goBack();
+	await page.goBack();
 	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
 	// The account's settings are the defaults now.
 	await page.goto('/settings');
