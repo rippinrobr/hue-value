@@ -1,3 +1,10 @@
+<script module lang="ts">
+	// Which mixes are ticked off. Kept outside the component so the ticks survive a trip to
+	// another step, and cleared when the recipes change: another tone count, palette or paint.
+	let ticked = $state<boolean[]>([]);
+	let tickedFor = '';
+</script>
+
 <script lang="ts">
 	import {
 		BRANDS,
@@ -39,11 +46,28 @@
 
 	const position = (i: number) =>
 		i === 0 ? ' · darkest' : i === zones.length - 1 ? ' · lightest' : '';
+	const arrow = 'M4 4C10 18 18 24 32 26M32 26l-7 1M32 26l-5-5';
+
+	const recipesFor = $derived(
+		`${settings.brand}|${settings.palette}|${settings.pig}|${settings.darks}|${zones.length}`
+	);
+	$effect.pre(() => {
+		if (recipesFor !== tickedFor) {
+			tickedFor = recipesFor;
+			ticked = [];
+		}
+	});
+
+	function tick(i: number) {
+		const next = [...ticked];
+		next[i] = !next[i];
+		ticked = next;
+	}
 </script>
 
 <div class="step-head">
-	<h1>Your mixes</h1>
-	<p class="muted">{usedPaints}</p>
+	<h1>Mixing notes</h1>
+	<p class="muted">{usedPaints}. Tick each pile off as you mix it.</p>
 </div>
 
 <div class="tones" role="group" aria-label="{unit}s, darkest to lightest">
@@ -62,33 +86,24 @@
 </div>
 
 {#if shown && shownRecipe}
-	<section class="current" aria-live="polite">
+	<section class="current card" aria-live="polite">
 		<span class="swatch big">
 			<span style:background={top(shown)}></span>
 			<span style:background={hex(shown.mix)}></span>
 		</span>
 		<div class="words">
-			<span class="muted">
+			<span class="muted small">
 				{unit}
 				{current + 1}{position(current)} · value {(shown.L / 10).toFixed(1)}
 			</span>
 			<p class="big-recipe">{shownRecipe.main}</p>
-			{#if shownRecipe.sub}<p class="muted">{shownRecipe.sub}</p>{/if}
-			{#if studio.selected === null}<p class="muted">
-					Tap a {unit.toLowerCase()} to see where it goes.
+			{#if shownRecipe.sub}<p class="muted small">{shownRecipe.sub}</p>{/if}
+			{#if studio.selected === null}<p class="hand-note">
+					tap a {unit.toLowerCase()} to see where it goes
 				</p>{/if}
 		</div>
 	</section>
 {/if}
-
-<div class="pair">
-	<button type="button" class="row-button center" onclick={() => openPanel('paints')}>
-		Paints to set out
-	</button>
-	<button type="button" class="row-button center" onclick={() => openPanel('paints')}>
-		Working tips
-	</button>
-</div>
 
 {#if needsDarks}
 	<Choice
@@ -100,82 +115,144 @@
 		value={studio.settings.darks}
 		onchange={(darks) => studio.change({ darks })}
 	/>
-	<p class="muted">
-		{partner ? `Darks deepened with ${partner.name}` : 'No darker partner in this range'}
+	<p class="hand-note">
+		{partner ? `darks deepened with ${partner.name}` : 'no darker partner in this range'}
 	</p>
 {/if}
 
-<h2>All mixes</h2>
+<!-- Every mix on one card: tap a row to find it on the picture, tick it once it's mixed. -->
 <div class="card list">
 	{#each zones as zone, i (i)}
 		{@const recipe = zoneRecipe(zone, settings)}
 		{@const warning = mixWarning(zone, settings)}
-		<button
-			type="button"
-			class="mix"
-			aria-pressed={studio.selected === i}
-			onclick={() => studio.select(i)}
-		>
-			<span class="swatch">
-				<span style:background={top(zone)}></span>
-				<span style:background={hex(zone.mix)}></span>
-			</span>
-			<span class="words">
-				<span class="recipe">{recipe.main}</span>
-				<span class="meta">
-					{unit}
-					{i + 1} · value {(zone.L / 10).toFixed(1)}{position(i)} · {Math.round(zone.area * 100)}%
-					of picture
+		<div class="row" class:selected={studio.selected === i}>
+			<button
+				type="button"
+				class="mix"
+				aria-pressed={studio.selected === i}
+				onclick={() => studio.select(i)}
+			>
+				<span class="swatch">
+					<span style:background={top(zone)}></span>
+					<span style:background={hex(zone.mix)}></span>
 				</span>
-				{#if warning}<span class="warning">{warning}</span>{/if}
-			</span>
-		</button>
+				<span class="words">
+					<span class="meta">
+						{unit}
+						{i + 1}{position(i)} · value {(zone.L / 10).toFixed(1)} · {Math.round(zone.area * 100)}%
+						of picture
+					</span>
+					<span class="recipe">{recipe.main}</span>
+					{#if warning}<span class="warning">{warning}</span>{/if}
+				</span>
+			</button>
+			<button
+				type="button"
+				class="mixed"
+				aria-label="Mixed {unit.toLowerCase()} {i + 1}"
+				aria-pressed={!!ticked[i]}
+				onclick={() => tick(i)}
+			>
+				<span class="tick"
+					><svg
+						width="18"
+						height="18"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.4"
+						stroke-linecap="round"
+						aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
+					></span
+				>
+			</button>
+		</div>
 	{/each}
 </div>
-<p class="muted">
+
+<p class="note hand-note">
+	<svg
+		width="30"
+		height="26"
+		viewBox="0 0 36 30"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		aria-hidden="true"><path d={arrow}></path></svg
+	>
+	Test each mix on a card next to the photo before you commit.
+</p>
+<button type="button" class="hand-link paints" onclick={() => openPanel('paints')}>
+	paints to set out
+</button>
+<p class="muted small">
 	Swatch: {studio.studiedMono ? 'target value' : 'photo color'} on top, your mix below. Ratios are estimates
 	from a paint-mixing model. Brands vary, so test the first mix on a card next to your reference. Parts
 	are by volume.
 </p>
 <div class="end">
-	<button type="button" class="link" onclick={startOver}>Start a new study</button>
+	<button type="button" class="button soft" onclick={startOver}>New study</button>
 </div>
 
 <style>
 	.list {
 		display: flex;
 		flex-direction: column;
-		overflow: hidden;
+		padding: 4px 14px;
 	}
 
-	.mix {
+	.row {
 		display: flex;
-		align-items: flex-start;
-		gap: 12px;
-		padding: 10px 14px;
-		border: 0;
+		align-items: center;
+		gap: 8px;
 		border-bottom: 1px solid var(--line);
-		background: none;
-		text-align: left;
 	}
 
-	.mix:last-child {
+	.row:last-child {
 		border-bottom: 0;
 	}
 
-	.mix[aria-pressed='true'] {
-		background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+	.mix {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		min-height: 76px;
+		padding: 10px 0;
+		border: 0;
+		background: none;
+		color: var(--text);
+		text-align: left;
 	}
 
+	.row.selected .meta {
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	.mixed {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	/* A mix as a paint dab: the target on top, your mix below. */
 	.swatch {
 		flex: none;
 		display: flex;
 		flex-direction: column;
 		width: 48px;
-		height: 48px;
+		height: 40px;
 		overflow: hidden;
-		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+		box-shadow: inset 0 0 0 1px var(--fn-dab-ring);
 	}
 
 	.swatch span {
@@ -190,12 +267,14 @@
 	}
 
 	.recipe {
-		font-weight: 700;
+		font-family: var(--font-hand);
+		font-size: 18px;
+		line-height: 1.25;
 	}
 
 	.meta {
-		color: var(--text-secondary);
 		font-size: 14px;
+		font-weight: 600;
 	}
 
 	.warning {
@@ -203,34 +282,32 @@
 		font-size: 14px;
 	}
 
-	.pair {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
-	}
-
-	.center {
-		justify-content: center;
-		text-align: center;
-		font-size: 15px;
+	.small {
+		font-size: 14px;
 	}
 
 	.tones {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 8px;
+		grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+		gap: 6px;
+		margin: 4px;
+		outline: var(--fn-button-outline) solid var(--text);
+		outline-offset: 4px;
 	}
 
 	.tones button {
-		height: 60px;
-		border: 1px solid var(--border);
-		border-radius: 14px;
-		font-size: 15px;
-		font-weight: 800;
+		height: 52px;
+		border: 0;
+		box-shadow: inset 0 0 0 1px var(--fn-dab-ring);
+		font-family: var(--font-hand);
+		font-size: 17px;
+		font-weight: 700;
 	}
 
 	.tones button[aria-pressed='true'] {
-		border: 3px solid var(--accent);
+		box-shadow:
+			inset 0 0 0 3px var(--accent),
+			inset 0 0 0 5px var(--surface);
 	}
 
 	.current {
@@ -238,23 +315,39 @@
 		align-items: flex-start;
 		gap: 14px;
 		padding: 14px;
-		border-radius: 16px;
-		background: var(--surface);
 	}
 
 	.swatch.big {
 		width: 64px;
-		height: 64px;
+		height: 54px;
 	}
 
 	.big-recipe {
-		font-size: 25px;
+		font-family: var(--font-hand);
+		font-size: 24px;
 		line-height: 1.15;
-		font-weight: 800;
-		letter-spacing: -0.01em;
+		font-weight: 700;
+	}
+
+	.note {
+		display: flex;
+		align-items: flex-start;
+		gap: 6px;
+		padding: 0 4px;
+	}
+
+	.note svg {
+		flex: none;
+	}
+
+	.paints {
+		align-self: flex-start;
+		padding: 0 4px;
 	}
 
 	.end {
+		display: flex;
+		flex-direction: column;
 		padding-bottom: 16px;
 	}
 </style>

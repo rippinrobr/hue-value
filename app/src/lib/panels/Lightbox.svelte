@@ -56,11 +56,14 @@
 		gap: 8px;
 	}
 
+	/* The picture or sheet on a card, like a page of the notebook. */
 	canvas {
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 14px;
+		padding: 8px;
+		background: var(--surface);
+		box-shadow: var(--shadow);
 	}
 
 	/* A picture shows whole; a painting sheet scrolls. */
@@ -73,8 +76,8 @@
 		width: 100%;
 		min-height: 180px;
 		padding: 10px;
-		border: 2px solid var(--border);
-		border-radius: 14px;
+		border: var(--fn-button-outline) solid var(--border);
+		border-radius: 0;
 		background: var(--surface);
 		color: var(--text);
 	}

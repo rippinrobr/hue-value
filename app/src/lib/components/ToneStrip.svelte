@@ -22,11 +22,14 @@
 </div>
 
 <style>
+	/* Separate swatches in an outlined box, like a value scale drawn in a notebook. */
 	.strip {
 		display: flex;
-		min-height: 44px;
-		overflow: hidden;
-		border-radius: 12px;
+		gap: 6px;
+		min-height: 52px;
+		margin: 4px;
+		outline: var(--fn-button-outline) solid var(--text);
+		outline-offset: 4px;
 	}
 
 	button {
@@ -34,13 +37,16 @@
 		min-width: 0;
 		padding: 0;
 		border: 0;
-		font-size: 13px;
+		border-radius: 0;
+		box-shadow: inset 0 0 0 1px var(--fn-dab-ring);
+		font-family: var(--font-hand);
+		font-size: 16px;
 		font-weight: 700;
 	}
 
 	button[aria-pressed='true'] {
 		box-shadow:
 			inset 0 0 0 3px var(--accent),
-			inset 0 0 0 5px var(--bg);
+			inset 0 0 0 5px var(--surface);
 	}
 </style>

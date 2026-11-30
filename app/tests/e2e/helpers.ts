@@ -21,13 +21,13 @@ export function recipes(image: string, name: string) {
 
 export async function start(page: Page) {
 	await page.goto('/');
-	await page.getByRole('heading', { name: 'See it in values. Mix it with confidence.' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
 }
 
 export async function openExample(page: Page) {
 	await start(page);
-	await page.getByRole('button', { name: 'Try it with the example' }).click();
-	await page.getByRole('heading', { name: 'Does this look right?' }).waitFor();
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 }
 
 export async function choosePhoto(page: Page) {
@@ -36,6 +36,6 @@ export async function choosePhoto(page: Page) {
 }
 
 export const toMixes = (page: Page) =>
-	page.getByRole('button', { name: 'Show me the mixes' }).click();
+	page.getByRole('button', { name: 'Write down the mixes' }).click();
 
 export const shownRecipes = (page: Page) => page.locator('.recipe');

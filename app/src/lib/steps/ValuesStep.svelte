@@ -1,58 +1,91 @@
 <script lang="ts">
+	import { BRANDS, LIMITED_PALETTES, requirePaint } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import ToneStrip from '#lib/components/ToneStrip.svelte';
 	import Counter from '#lib/components/Counter.svelte';
-	import Choice from '#lib/components/Choice.svelte';
 	import TuneControls from '#lib/components/TuneControls.svelte';
 	import { wide } from '#lib/layout.svelte.ts';
 
 	const tones = $derived(studio.mono ? studio.settings.n : studio.settings.nColors);
 	const max = $derived(studio.mono ? 9 : 12);
+	const settings = $derived(studio.settings);
+	// What the study is painted with, under the title: "French Ultramarine + white".
+	const paints = $derived(
+		settings.palette === 'mono'
+			? `${requirePaint(settings.brand, settings.pig).name} + white`
+			: `${LIMITED_PALETTES[settings.palette].name} · ${BRANDS[settings.brand].brand}`
+	);
 
 	function setTones(value: number) {
 		studio.change(studio.mono ? { n: value } : { nColors: value });
 	}
 </script>
 
-<div class="step-head">
-	<h1>Does this look right?</h1>
-	<p class="muted">Squint at the value map. Add tones or contrast until it reads like the photo.</p>
+<div class="step-head title-row">
+	<h1>Value study</h1>
+	<p class="muted">{paints}</p>
 </div>
 
-<ToneStrip />
-<Counter label={studio.mono ? 'Tones' : 'Colors'} value={tones} min={3} {max} onchange={setTones} />
-<Choice
-	label="Contrast"
-	options={[
-		{ id: 'soft', label: 'Soft' },
-		{ id: 'natural', label: 'Natural' },
-		{ id: 'punchy', label: 'Punchy' },
-		{ id: 'bold', label: 'Bold' }
-	]}
-	value={studio.settings.contrast}
-	onchange={(contrast) => studio.change({ contrast })}
+<div class="scale">
+	<span class="caption">{studio.mono ? 'value scale, dark to light' : 'colors, dark to light'}</span
+	>
+	<ToneStrip />
+</div>
+<Counter
+	label={studio.mono ? 'Tones' : 'Colors'}
+	heading={studio.mono ? 'How many values?' : 'How many colors?'}
+	note="fewer = bolder study"
+	value={tones}
+	min={3}
+	{max}
+	onchange={setTones}
 />
-<!-- With room to spare the rest of the controls sit here, and brushing happens on the big picture. -->
+<!-- With room to spare the adjustments sit here, and brushing happens on the big picture. -->
 {#if wide.current}
-	<TuneControls contrast={false} />
+	<TuneControls />
 {:else}
-	<button type="button" class="row-button" onclick={() => openPanel('tune')}>
-		Brightness, brushing and more
-		<svg
-			width="18"
-			height="18"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2.5"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg
-		>
+	<button type="button" class="hand-link adjust" onclick={() => openPanel('tune')}>
+		adjust contrast &amp; brightness →
 	</button>
 {/if}
 
 <div class="step-actions">
-	<button type="button" class="button" onclick={() => goToStep('mix')}>Show me the mixes</button>
+	<div class="pair">
+		<button type="button" class="button soft back" onclick={() => goToStep('palette')}>Back</button>
+		<button type="button" class="button grow" onclick={() => goToStep('mix')}>
+			Write down the mixes
+		</button>
+	</div>
 </div>
+
+<style>
+	.title-row {
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+	}
+
+	.title-row .muted {
+		font-size: 14px;
+	}
+
+	.scale {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.caption {
+		font-family: var(--font-hand);
+		font-size: 17px;
+		color: var(--text-secondary);
+	}
+
+	.adjust {
+		justify-content: flex-start;
+		color: var(--accent);
+	}
+</style>

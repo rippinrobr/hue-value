@@ -16,7 +16,8 @@
 {#if $needRefresh}
 	<div class="update" role="status">
 		<p>
-			{updating ? 'Updating…' : 'A new version is ready. Updating restarts your study.'}
+			{updating ? 'Updating…' : 'A new version is ready.'}
+			{#if !updating}<span class="hand-note">updating restarts your study</span>{/if}
 		</p>
 		<div class="buttons">
 			<button
@@ -46,11 +47,21 @@
 		gap: 10px;
 		max-width: 456px;
 		margin: 0 auto;
-		padding: 14px;
-		border: 1px solid var(--border);
-		border-radius: 16px;
+		padding: 14px 16px;
 		background: var(--surface);
-		box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+		box-shadow:
+			var(--shadow),
+			0 12px 32px rgb(60 40 20 / 0.2);
+	}
+
+	p {
+		display: flex;
+		flex-direction: column;
+		font-weight: 600;
+	}
+
+	.hand-note {
+		font-weight: 400;
 	}
 
 	.buttons {
