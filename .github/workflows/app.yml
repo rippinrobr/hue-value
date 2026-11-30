@@ -13,6 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # huevalue.com goes live on merge, but the production API only on a v* tag. This fails when
+  # the app calls an endpoint the newest tag doesn't have: release the API, then re-run it.
+  released-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: The app only calls endpoints the production API has
+        working-directory: app
+        run: node scripts/check-released-api.mjs
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20

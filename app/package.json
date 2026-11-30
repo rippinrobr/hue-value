@@ -23,6 +23,7 @@
 		"golden:sheet": "node tests/golden/sheet.mjs",
 		"test:worker": "node tests/worker/run.mjs",
 		"icons": "node scripts/make-icons.mjs",
+		"api:released": "node scripts/check-released-api.mjs",
 		"api:types": "npx --yes openapi-typescript@7.13.0 ../openapi.yaml -o src/lib/api/schema.ts && prettier --write src/lib/api/schema.ts",
 		"test:offline": "node tests/offline.mjs",
 		"test:e2e": "playwright test",
