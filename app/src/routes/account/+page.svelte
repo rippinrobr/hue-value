@@ -26,7 +26,7 @@
 
 	function close() {
 		if (cameFromApp) history.back();
-		else goto(resolve('/settings'));
+		else goto(resolve('/'));
 	}
 
 	function switchTo(next: Mode) {

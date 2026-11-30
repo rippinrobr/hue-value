@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { studio } from '#lib/studio.svelte.ts';
+	import { account } from '#lib/account.svelte.ts';
 	import { goToStep, openPanel, startOver, type Step } from '#lib/nav.ts';
 	import { makeSheet } from '#lib/sheet-view.svelte.ts';
 	import Picture from '#lib/components/Picture.svelte';
@@ -109,6 +110,30 @@
 				><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"
 				></circle><circle cx="8" cy="17" r="2"></circle></svg
 			>
+		</a>
+		<!-- Signing in is optional: a person outline until then, the account's initial after. -->
+		<a
+			class="on-picture account"
+			aria-label={account.user ? 'Your account' : 'Sign in'}
+			href={resolve('/account')}
+		>
+			{#if account.user}
+				<span class="initial" aria-hidden="true"
+					>{(account.user.displayName || account.user.email).charAt(0).toUpperCase()}</span
+				>
+			{:else}
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					aria-hidden="true"
+					><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg
+				>
+			{/if}
 		</a>
 		<button type="button" class="on-picture save" disabled={making} onclick={save}>
 			{making ? 'Making…' : 'Save sheet'}
@@ -230,6 +255,18 @@
 	.settings {
 		left: 66px;
 		width: 44px;
+	}
+
+	.account {
+		left: 116px;
+		width: 44px;
+	}
+
+	.initial {
+		font-family: var(--font-hand);
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1;
 	}
 
 	.save {
@@ -373,6 +410,10 @@
 
 		.settings {
 			left: calc(max(20px, env(safe-area-inset-left)) + 52px);
+		}
+
+		.account {
+			left: calc(max(20px, env(safe-area-inset-left)) + 104px);
 		}
 
 		.save {

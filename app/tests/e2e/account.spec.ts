@@ -119,12 +119,10 @@ async function fakeApi(page: Page): Promise<Fake> {
 	return fake;
 }
 
-const settingsCard = (page: Page) => page.getByRole('link', { name: /Sign in|account/ }).first();
-
 test('create an account, stay signed in after a reload, then sign out', async ({ page }) => {
 	const fake = await fakeApi(page);
-	await page.goto('/settings');
-	await settingsCard(page).click();
+	await page.goto('/');
+	await page.getByRole('link', { name: 'sign in' }).click();
 	await page.getByRole('button', { name: 'new here? create an account' }).click();
 	await page.getByLabel(/your name/).fill('Rob');
 	await page.getByLabel('email').fill('rob@example.com');
@@ -132,6 +130,11 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
 	await expect(page.getByText('rob@example.com')).toBeVisible();
+
+	// Close goes back to the start, which now names the account.
+	await page.getByRole('button', { name: 'done' }).click();
+	await expect(page.getByRole('link', { name: 'Rob' })).toBeVisible();
+	await page.getByRole('link', { name: 'Rob' }).click();
 
 	// The refresh token is kept on the device; the password and access token are not.
 	const saved = await page.evaluate(() => localStorage.getItem('huevalue.session') ?? '');
@@ -225,4 +228,18 @@ test('forgot password emails a link, and the link sets a new password', async ({
 	// Opened without a token, it says where to get one.
 	await page.goto('/reset-password');
 	await expect(page.getByText(/needs the link from your password reset email/)).toBeVisible();
+});
+
+test('a study has its own way to sign in, and Close goes back to it', async ({ page }) => {
+	await fakeApi(page);
+	await page.goto('/');
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await page.getByRole('link', { name: 'Sign in' }).click();
+	await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+	await page.getByRole('button', { name: 'close' }).click();
+	await expect(page.getByRole('heading', { name: 'Value study' })).toBeVisible();
+	// Settings no longer carries the account.
+	await page.goto('/settings');
+	await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
 });
