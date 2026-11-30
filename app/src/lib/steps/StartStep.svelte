@@ -19,6 +19,14 @@
 	// The pencil note's arrow, from the note up to the photo.
 	const arrow = 'M4 26C10 12 18 6 32 4M32 4l-7-2M32 4l-4 6';
 
+	// Just signed in or signed up: say so for a few seconds.
+	$effect(() => {
+		if (!account.welcome) return;
+		const timer = setTimeout(() => (account.welcome = null), 6000);
+		return () => clearTimeout(timer);
+	});
+	const firstName = $derived(account.user?.displayName.split(' ')[0] ?? '');
+
 	async function example() {
 		await studio.openExample();
 		goToStep('values');
@@ -48,6 +56,29 @@
 				>
 			</a>
 		</span>
+	</div>
+
+	<!-- A live region that's always there, so the confirmation is read out when it appears. -->
+	<div class="welcome-slot" role="status">
+		{#if account.welcome && account.user}
+			<p class="welcome card">
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.4"
+					stroke-linecap="round"
+					aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
+				>
+				{#if account.welcome === 'signup'}
+					Account created. Welcome{firstName ? `, ${firstName}` : ''}.
+				{:else}
+					Signed in. Welcome back{firstName ? `, ${firstName}` : ''}.
+				{/if}
+			</p>
+		{/if}
 	</div>
 
 	<h1>What are we painting today?</h1>
@@ -158,6 +189,41 @@
 		height: 44px;
 		margin-right: -10px;
 		color: var(--text);
+	}
+
+	.welcome-slot:empty {
+		display: none;
+	}
+
+	/* A note pinned under the top bar, ticked in pencil. */
+	.welcome {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 14px;
+		font-weight: 600;
+		animation: fade 6s ease forwards;
+	}
+
+	.welcome svg {
+		flex: none;
+		color: var(--accent);
+	}
+
+	@keyframes fade {
+		0%,
+		85% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.welcome {
+			animation: none;
+		}
 	}
 
 	h1 {
