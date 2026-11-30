@@ -1,20 +1,56 @@
 <script lang="ts">
-	import { BRANDS, hex, mix, searchPaints, type SearchItem } from '#lib/engine/index.ts';
+	import {
+		BRANDS,
+		hex,
+		mix,
+		searchPaints,
+		type BrandId,
+		type SearchItem
+	} from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { closePanel } from '#lib/nav.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 
+	// In a study it picks the study's paint, from either brand. The palette editor gives it a
+	// brand to stay within, what's already chosen, and its own action.
+	let {
+		brand,
+		chosen,
+		onpick,
+		onclose
+	}: {
+		brand?: BrandId;
+		chosen?: string[];
+		onpick?: (item: SearchItem) => void;
+		onclose?: () => void;
+	} = $props();
+
 	let query = $state('');
 	const settings = $derived(studio.settings);
-	const result = $derived(searchPaints(query, settings.brand));
+	const result = $derived.by(() => {
+		const found = searchPaints(query, brand ?? settings.brand);
+		if (!brand) return found;
+		const groups = found.groups
+			.map((g) => ({
+				...g,
+				items: g.items.filter((i) => i.brand === brand).map((i) => ({ ...i, showBrand: false }))
+			}))
+			.filter((g) => g.items.length);
+		return { ...found, groups };
+	});
+	const isCurrent = (item: SearchItem) =>
+		chosen
+			? item.brand === brand && chosen.includes(item.paint.id)
+			: item.paint.id === settings.pig && item.brand === settings.brand;
 
 	function pick(item: SearchItem) {
+		if (onpick) return onpick(item);
 		studio.choosePaint(item.paint.id, item.brand);
 		closePanel();
 	}
 </script>
 
-<Overlay title="Which tube?">
+<Overlay title="Which tube?" onclose={onclose ?? closePanel}>
 	<label class="search">
 		<span class="hint">look up a name or pigment</span>
 		<input type="search" bind:value={query} placeholder="Phthalo, or PB29 PG7" autocomplete="off" />
@@ -25,7 +61,7 @@
 			<h2 class="hand-note">{group.title}</h2>
 			<div class="card items">
 				{#each group.items as item (`${item.brand}/${item.paint.id}`)}
-					{@const current = item.paint.id === settings.pig && item.brand === settings.brand}
+					{@const current = isCurrent(item)}
 					<button
 						type="button"
 						aria-current={current ? 'true' : undefined}
@@ -37,7 +73,7 @@
 						</span>
 						<span class="words">
 							<span class="name">{item.paint.name}</span>
-							{#if item.showBrand || item.brand !== settings.brand}
+							{#if item.showBrand || item.brand !== (brand ?? settings.brand)}
 								<span class="meta">{BRANDS[item.brand].brand}</span>
 							{/if}
 							<span class="meta">{item.meta}</span>
