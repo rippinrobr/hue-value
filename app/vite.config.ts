@@ -32,8 +32,9 @@ export default defineConfig({
 					scope: '/',
 					display: 'standalone',
 					orientation: 'any',
-					background_color: '#17161c',
-					theme_color: '#17161c',
+					// Field notebook paper: the splash screen and title bar of the installed app.
+					background_color: '#efe9dc',
+					theme_color: '#efe9dc',
 					icons: [
 						{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
 						{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

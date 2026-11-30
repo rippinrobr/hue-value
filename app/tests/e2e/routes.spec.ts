@@ -41,3 +41,20 @@ test('the holding pages lead home', async ({ page }) => {
 	await page.getByRole('link', { name: 'Back to my study' }).click();
 	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
 });
+
+test('the browser bar follows Appearance, before and after a reload', async ({ page }) => {
+	const bar = page.locator('meta[name="theme-color"]');
+	await page.emulateMedia({ colorScheme: 'light' });
+	await page.goto('/settings');
+	await expect(bar.first()).toHaveAttribute('content', '#efe9dc');
+	await page.getByRole('button', { name: 'Dark', exact: true }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#1c1a17');
+	// The script in app.html applies it before the first paint.
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#1c1a17');
+	await page.getByRole('button', { name: 'Match device' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+	await expect(bar.first()).toHaveAttribute('content', '#efe9dc');
+});

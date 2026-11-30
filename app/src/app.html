@@ -4,11 +4,14 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="text-scale" content="scale" />
-		<meta name="theme-color" content="#17161c" />
+		<!-- The browser bar matches the page: paper in light, the dark page in dark. The script
+			below keeps both on the theme the app shows, when Appearance overrides the device. -->
+		<meta name="theme-color" content="#efe9dc" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-title" content="Hue &amp; Value" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<link rel="icon" href="%sveltekit.assets%/icons/icon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/icons/apple-touch-icon.png" />
@@ -26,6 +29,9 @@
 					appearance === 'dark' ||
 					(appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+				document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+					meta.setAttribute('content', dark ? '#1c1a17' : '#efe9dc');
+				});
 			})();
 		</script>
 		%sveltekit.head%

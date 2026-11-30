@@ -7,8 +7,15 @@ const DARK = '(prefers-color-scheme: dark)';
 
 let following: MediaQueryList | null = null;
 
+/** The page color in each theme, which the browser bar and status bar take on. */
+export const THEME_COLOR = { light: '#efe9dc', dark: '#1c1a17' } as const;
+
 function set(dark: boolean) {
 	document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	// Both theme-color tags, so the bar matches the app even when Appearance overrides the device.
+	for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+		meta.setAttribute('content', THEME_COLOR[dark ? 'dark' : 'light']);
+	}
 }
 
 function onDeviceChange(event: MediaQueryListEvent) {
