@@ -55,7 +55,10 @@ test('moving on before a slow analysis finishes shows matching results', async (
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'zorn-artisan'));
 
 	// And the other way, from a limited palette back to one color.
-	await page.getByRole('button', { name: 'Palette', exact: true }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'paints' })
+		.click();
 	await page.getByRole('button', { name: /^One color/ }).click();
 	await page.getByRole('button', { name: 'See my values' }).click();
 	await toMixes(page);
@@ -241,11 +244,20 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	const lit = page.locator('.tones [aria-pressed="true"]');
 	await page.getByRole('button', { name: 'Tone 2', exact: true }).click();
 	await expect(lit).toHaveCount(1);
-	await page.getByRole('button', { name: 'Palette', exact: true }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'paints' })
+		.click();
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'Mix', exact: true }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'mix' })
+		.click();
 	await expect(lit).toHaveCount(1);
-	await page.getByRole('navigation').getByRole('button', { name: 'Values' }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'values' })
+		.click();
 	await page.getByRole('button', { name: 'More colors' }).click();
 	await expect(page.locator('[aria-label^="Color scale"] [aria-pressed="true"]')).toHaveCount(1);
 });

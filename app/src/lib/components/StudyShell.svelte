@@ -8,11 +8,15 @@
 
 	let { step, children }: { step: Step; children: Snippet } = $props();
 
-	const tabs: { id: Step; label: string }[] = [
-		{ id: 'palette', label: 'Palette' },
-		{ id: 'values', label: 'Values' },
-		{ id: 'mix', label: 'Mix' }
+	// The handwritten step bar. Photo is the start screen, so it's always done; steps before
+	// this one are ticked, this one is underlined in pencil, and later ones stay reachable.
+	const steps: { id: Step | 'photo'; label: string }[] = [
+		{ id: 'photo', label: 'photo' },
+		{ id: 'palette', label: 'paints' },
+		{ id: 'values', label: 'values' },
+		{ id: 'mix', label: 'mix' }
 	];
+	const current = $derived(steps.findIndex((s) => s.id === step));
 	// On phones the picture takes as much height as each step can spare.
 	const stage: Record<Step, string> = {
 		palette: 'min(36dvh, 300px)',
@@ -24,9 +28,10 @@
 	let making = $state(false);
 	let failed = $state(false);
 
-	function go(next: Step) {
+	function go(next: Step | 'photo') {
 		if (step === 'palette') studio.savePrefs();
-		goToStep(next);
+		if (next === 'photo') startOver();
+		else goToStep(next);
 	}
 
 	async function save() {
@@ -43,8 +48,40 @@
 </script>
 
 <div class="study" style:--stage={stage[step]} style:--ratio={ratio}>
+	<nav class="steps" aria-label="Study steps">
+		{#each steps as item, i (item.id)}
+			<button
+				type="button"
+				class:done={i < current}
+				aria-current={i === current ? 'step' : undefined}
+				onclick={() => i !== current && go(item.id)}
+			>
+				{#if i < current}
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
+					>
+				{/if}
+				<span class="name">{item.label}</span>
+			</button>
+		{/each}
+	</nav>
+
 	<div class="stage">
-		<Picture fill brush={step === 'values'} />
+		<!-- The picture on a card, taped onto the paper on wide windows. -->
+		<div class="sheet">
+			<span class="tape left" aria-hidden="true"></span>
+			<span class="tape right" aria-hidden="true"></span>
+			<div class="frame">
+				<Picture fill brush={step === 'values'} />
+			</div>
+		</div>
 		<button type="button" class="on-picture new" aria-label="New photo" onclick={startOver}>
 			<svg
 				width="20"
@@ -79,18 +116,6 @@
 	</div>
 
 	<div class="panel">
-		<nav class="tabs" aria-label="Study steps">
-			{#each tabs as tab, i (tab.id)}
-				<button
-					type="button"
-					aria-current={step === tab.id ? 'step' : undefined}
-					onclick={() => step !== tab.id && go(tab.id)}
-				>
-					<span class="number" aria-hidden="true">{i + 1}</span>
-					{tab.label}
-				</button>
-			{/each}
-		</nav>
 		<main class="content">
 			{#if failed}<p class="message" role="alert">Could not make the sheet. Try again.</p>{/if}
 			{#if studio.message}<p class="message" role="alert">{studio.message}</p>{/if}
@@ -100,7 +125,7 @@
 </div>
 
 <style>
-	/* Phones: the picture on top, the step below it, the tabs along the bottom. */
+	/* Phones: the step bar, the picture on a card below it, then the step. */
 	.study {
 		--panel: var(--bg);
 		display: flex;
@@ -109,48 +134,115 @@
 		overflow: hidden;
 	}
 
+	/* The step bar, handwritten: ✓ photo ✓ paints values mix. */
+	.steps {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0
+			max(12px, env(safe-area-inset-left));
+		font-family: var(--font-hand);
+		font-size: 17px;
+	}
+
+	.steps button {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		min-height: 44px;
+		padding: 0 6px;
+		border: 0;
+		background: none;
+		color: var(--text-secondary);
+	}
+
+	.steps button:hover .name {
+		color: var(--text);
+	}
+
+	.steps .done {
+		color: var(--text);
+	}
+
+	.steps .done .name {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 4px;
+	}
+
+	.steps [aria-current] {
+		cursor: default;
+	}
+
+	.steps [aria-current] .name,
+	.steps [aria-current]:hover .name {
+		color: var(--accent);
+		font-weight: 700;
+		border-bottom: 2px solid var(--accent);
+	}
+
 	.stage {
 		position: relative;
 		flex: none;
-		height: min(var(--stage), calc(100vw * var(--ratio)));
+		/* As tall as the step can spare, but no taller than the picture needs. */
+		height: min(var(--stage), calc((100vw - 48px) * var(--ratio) + 16px));
 		min-height: 180px;
-		padding-top: env(safe-area-inset-top);
+		margin: 4px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+	}
+
+	.sheet {
+		position: relative;
+		height: 100%;
+		padding: 8px;
 		background: var(--surface);
+		box-shadow: var(--shadow);
+	}
+
+	.frame {
+		height: 100%;
+	}
+
+	/* Tape only shows when the picture is pinned up on a wide window. */
+	.tape {
+		display: none;
 	}
 
 	.on-picture {
 		position: absolute;
-		top: calc(12px + env(safe-area-inset-top));
+		top: 16px;
 		display: grid;
 		place-items: center;
 		height: 44px;
-		border: 0;
-		border-radius: 14px;
-		background: var(--bg);
-		box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+		border: var(--fn-button-outline) solid var(--text);
+		border-radius: var(--fn-button-radius);
+		background: var(--surface);
+		color: var(--text);
 		font-size: 15px;
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.new {
-		left: 12px;
+		left: 16px;
 		width: 44px;
 	}
 
 	.settings {
-		left: 64px;
+		left: 66px;
 		width: 44px;
-		color: var(--text);
 	}
 
 	.save {
-		right: 12px;
+		right: 16px;
 		padding: 0 16px;
-		color: var(--accent);
+		border-color: var(--primary);
+		background: var(--primary);
+		color: var(--on-primary);
 	}
 
 	.save:not(:disabled):hover {
-		color: var(--accent-hover);
+		border-color: var(--primary-hover);
+		background: var(--primary-hover);
 	}
 
 	.panel {
@@ -169,7 +261,8 @@
 		max-width: 640px;
 		margin: 0 auto;
 		overflow-y: auto;
-		padding: 16px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+		padding: 16px max(20px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom))
+			max(20px, env(safe-area-inset-left));
 	}
 
 	/* The step scrolls as a whole; nothing inside it gets squeezed. */
@@ -177,131 +270,151 @@
 		flex-shrink: 0;
 	}
 
-	.tabs {
-		order: 2;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 6px;
-		padding: 6px 12px max(14px, env(safe-area-inset-bottom));
-		background: var(--bar);
-		border-top: 1px solid var(--line);
-	}
-
-	.tabs button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 8px;
-		min-height: 52px;
-		border: 0;
-		border-radius: 14px;
-		background: none;
-		color: var(--text-secondary);
-		font-size: 16px;
-		font-weight: 600;
-	}
-
-	.tabs button:hover {
-		color: var(--text);
-	}
-
-	.tabs button[aria-current] {
-		color: var(--accent);
-		font-weight: 800;
-	}
-
-	.number {
-		display: grid;
-		place-items: center;
-		width: 22px;
-		height: 22px;
-		border-radius: 11px;
-		border: 1.5px solid currentColor;
-		font-size: 12px;
-		font-weight: 800;
-	}
-
-	.tabs button[aria-current] .number {
-		border-color: var(--accent);
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-
 	/* Tall tablets keep the phone layout, with a bigger picture. */
 	@media (min-width: 600px) and (min-height: 900px) {
 		.stage {
-			height: min(calc(var(--stage) * 1.6), calc(100vw * var(--ratio)));
+			height: min(calc(var(--stage) * 1.6), calc((100vw - 48px) * var(--ratio) + 16px));
 		}
 	}
 
-	/* Wide windows: the picture fills the window, the step sits in a side panel. */
+	/* Wide windows: the picture pinned up large on the left, the step on a page down the right. */
 	@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
 		.study {
-			--panel: var(--bar);
-			flex-direction: row;
+			--panel: var(--surface);
+			display: grid;
+			grid-template-columns: 1fr clamp(340px, 32vw, 480px);
+			grid-template-rows: auto 1fr;
+		}
+
+		.steps {
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0 max(24px, env(safe-area-inset-right)) 0 24px;
+			padding: max(12px, env(safe-area-inset-top)) 0 6px;
+			border-bottom: 1px solid var(--line);
+			font-size: 18px;
+		}
+
+		.steps::before {
+			/* The page behind the step bar and the step. */
+			content: '';
+			position: fixed;
+			inset: 0 0 0 auto;
+			z-index: -1;
+			width: clamp(340px, 32vw, 480px);
+			background: var(--surface);
+			box-shadow:
+				-1px 0 0 var(--line),
+				-8px 0 24px rgb(60 40 20 / 0.08);
 		}
 
 		.stage {
-			flex: 1;
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			display: flex;
+			align-items: center;
+			justify-content: center;
 			height: 100dvh;
 			min-width: 0;
-			padding: 72px 24px 76px max(24px, env(safe-area-inset-left));
+			margin: 0;
+			padding: 80px 32px 96px max(32px, env(safe-area-inset-left));
 		}
 
-		.on-picture {
-			top: 16px;
+		/* The card hugs the picture: as wide as the window allows, as tall as the height does. */
+		.sheet {
+			width: min(100%, calc((100dvh - 200px) / var(--ratio) + 24px));
+			height: auto;
+			padding: 12px;
+			background: none;
+			box-shadow: none;
+		}
+
+		/* The paper is tilted a little; the picture stays square, so brushing lands where it should. */
+		.sheet::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: var(--surface);
+			box-shadow:
+				0 1px 2px rgb(0 0 0 / 0.12),
+				0 10px 24px rgb(60 40 20 / 0.14);
+			transform: rotate(-0.8deg);
+		}
+
+		.frame {
+			height: auto;
+			aspect-ratio: 1 / var(--ratio);
+		}
+
+		.tape {
+			display: block;
+			position: absolute;
+			top: -10px;
+			z-index: 1;
+			width: 96px;
+			height: 28px;
+			background: var(--fn-tape);
+		}
+
+		.tape.left {
+			left: -14px;
+			transform: rotate(-24deg);
+		}
+
+		.tape.right {
+			right: -12px;
+			transform: rotate(18deg);
 		}
 
 		.new {
-			left: max(16px, env(safe-area-inset-left));
+			left: max(20px, env(safe-area-inset-left));
 		}
 
 		.settings {
-			left: calc(max(16px, env(safe-area-inset-left)) + 52px);
+			left: calc(max(20px, env(safe-area-inset-left)) + 52px);
 		}
 
 		.save {
-			right: 16px;
+			right: 20px;
 		}
 
-		.stage :global(.views) {
-			left: max(16px, env(safe-area-inset-left));
-			bottom: 16px;
+		/* Under the picture: the photo / value map tabs on the left, enlarge on the right. */
+		.sheet :global(.views) {
+			left: 0;
+			bottom: -64px;
 		}
 
-		.stage :global(.enlarge) {
-			right: 16px;
-			bottom: 16px;
+		.sheet :global(.enlarge) {
+			right: 0;
+			bottom: -64px;
 		}
 
 		.panel {
-			flex: none;
-			width: clamp(340px, 32vw, 480px);
-			background: var(--panel);
-			border-left: 1px solid var(--line);
-		}
-
-		.tabs {
-			order: 0;
-			padding: max(12px, env(safe-area-inset-top)) 12px 12px;
-			border-top: 0;
-			border-bottom: 1px solid var(--line);
+			grid-column: 2;
+			grid-row: 2;
+			min-height: 0;
 		}
 
 		.content {
 			max-width: none;
-			padding: 20px max(24px, env(safe-area-inset-right)) 0 24px;
+			padding: 20px max(28px, env(safe-area-inset-right)) 0 28px;
 		}
 	}
 
 	/* A short landscape phone: tighter, so more of the step fits. */
 	@media (orientation: landscape) and (max-height: 500px) {
 		.stage {
-			padding: 64px 12px 68px max(12px, env(safe-area-inset-left));
+			padding: 64px 16px 80px max(16px, env(safe-area-inset-left));
 		}
 
-		.tabs button {
-			min-height: 44px;
+		.sheet {
+			width: min(100%, calc((100dvh - 168px) / var(--ratio) + 24px));
+		}
+
+		.sheet :global(.views),
+		.sheet :global(.enlarge) {
+			bottom: -56px;
 		}
 	}
 </style>
