@@ -261,19 +261,3 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	await page.getByRole('button', { name: 'More colors' }).click();
 	await expect(page.locator('[aria-label^="Color scale"] [aria-pressed="true"]')).toHaveCount(1);
 });
-
-test('mixes ticked off stay ticked until the recipes change', async ({ page }) => {
-	const steps = page.getByRole('navigation', { name: 'Study steps' });
-	const ticked = page.locator('button.mixed[aria-pressed="true"]');
-	await openExample(page);
-	await toMixes(page);
-	await page.getByRole('button', { name: 'Mixed tone 2' }).click();
-	await expect(ticked).toHaveCount(1);
-	await steps.getByRole('button', { name: 'values' }).click();
-	await steps.getByRole('button', { name: 'mix' }).click();
-	await expect(ticked).toHaveCount(1);
-	await steps.getByRole('button', { name: 'values' }).click();
-	await page.getByRole('button', { name: 'More tones' }).click();
-	await steps.getByRole('button', { name: 'mix' }).click();
-	await expect(ticked).toHaveCount(0);
-});

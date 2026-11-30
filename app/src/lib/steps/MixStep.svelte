@@ -1,10 +1,3 @@
-<script module lang="ts">
-	// Which mixes are ticked off. Kept outside the component so the ticks survive a trip to
-	// another step, and cleared when the recipes change: another tone count, palette or paint.
-	let ticked = $state<boolean[]>([]);
-	let tickedFor = '';
-</script>
-
 <script lang="ts">
 	import {
 		BRANDS,
@@ -47,27 +40,11 @@
 	const position = (i: number) =>
 		i === 0 ? ' · darkest' : i === zones.length - 1 ? ' · lightest' : '';
 	const arrow = 'M4 4C10 18 18 24 32 26M32 26l-7 1M32 26l-5-5';
-
-	const recipesFor = $derived(
-		`${settings.brand}|${settings.palette}|${settings.pig}|${settings.darks}|${zones.length}`
-	);
-	$effect.pre(() => {
-		if (recipesFor !== tickedFor) {
-			tickedFor = recipesFor;
-			ticked = [];
-		}
-	});
-
-	function tick(i: number) {
-		const next = [...ticked];
-		next[i] = !next[i];
-		ticked = next;
-	}
 </script>
 
 <div class="step-head">
 	<h1>Mixing notes</h1>
-	<p class="muted">{usedPaints}. Tick each pile off as you mix it.</p>
+	<p class="muted">{usedPaints}</p>
 </div>
 
 <div class="tones" role="group" aria-label="{unit}s, darkest to lightest">
@@ -120,7 +97,7 @@
 	</p>
 {/if}
 
-<!-- Every mix on one card: tap a row to find it on the picture, tick it once it's mixed. -->
+<!-- Every mix on one card: tap a row to find it on the picture. -->
 <div class="card list">
 	{#each zones as zone, i (i)}
 		{@const recipe = zoneRecipe(zone, settings)}
@@ -145,26 +122,6 @@
 					<span class="recipe">{recipe.main}</span>
 					{#if warning}<span class="warning">{warning}</span>{/if}
 				</span>
-			</button>
-			<button
-				type="button"
-				class="mixed"
-				aria-label="Mixed {unit.toLowerCase()} {i + 1}"
-				aria-pressed={!!ticked[i]}
-				onclick={() => tick(i)}
-			>
-				<span class="tick"
-					><svg
-						width="18"
-						height="18"
-						viewBox="0 0 16 16"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2.4"
-						stroke-linecap="round"
-						aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
-					></span
-				>
 			</button>
 		</div>
 	{/each}
@@ -230,17 +187,6 @@
 	.row.selected .meta {
 		color: var(--accent);
 		font-weight: 600;
-	}
-
-	.mixed {
-		flex: none;
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		padding: 0;
-		border: 0;
-		background: none;
 	}
 
 	/* A mix as a paint dab: the target on top, your mix below. */
