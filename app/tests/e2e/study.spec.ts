@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { expect, test, type Page } from '@playwright/test';
 import {
 	choosePhoto,
 	openExample,
@@ -150,6 +151,39 @@ test('the painting sheet saves as an image', async ({ page }) => {
 	await page.getByRole('button', { name: 'Save image' }).click();
 	expect((await download).suggestedFilename()).toMatch(/^painting-sheet-ultramarine-.*\.png$/);
 	await expect(page.getByRole('status')).toHaveText(/^Saved painting-sheet/);
+});
+
+/** Saves the example's painting sheet as a PDF and returns the file's text. */
+async function sheetPdf(page: Page) {
+	await openExample(page);
+	await toMixes(page);
+	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('heading', { name: /^Painting sheet/ }).waitFor();
+	const download = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Save PDF' }).click();
+	const file = await download;
+	expect(file.suggestedFilename()).toMatch(/^painting-sheet-ultramarine-.*\.pdf$/);
+	await expect(page.getByRole('status')).toHaveText(/^Saved painting-sheet-.*\.pdf\.$/);
+	if (process.env.SHEET_PDF) await file.saveAs(process.env.SHEET_PDF);
+	return Buffer.from(await readFile(await file.path())).toString('latin1');
+}
+
+test('the painting sheet saves as a PDF on letter pages, cut between blocks', async ({ page }) => {
+	const pdf = await sheetPdf(page);
+	expect(pdf.startsWith('%PDF-1.4')).toBe(true);
+	expect(pdf).toContain('/MediaBox [0 0 612 792]');
+	// The example's sheet runs to about three pages.
+	const pages = Number(pdf.match(/\/Count (\d+)/)?.[1]);
+	expect(pages).toBeGreaterThanOrEqual(2);
+	expect(pdf.match(/\/Subtype \/Image /g)).toHaveLength(pages);
+	expect(pdf).toContain('/Filter /FlateDecode');
+});
+
+test.describe('in Britain', () => {
+	test.use({ locale: 'en-GB' });
+	test('the PDF is on A4 pages', async ({ page }) => {
+		expect(await sheetPdf(page)).toContain('/MediaBox [0 0 595 842]');
+	});
 });
 
 test('the picture can be enlarged and closed', async ({ page }) => {

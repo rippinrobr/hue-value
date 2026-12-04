@@ -111,6 +111,22 @@ export const SHEET_FONTS = [
 	'600 28px "Work Sans Variable"'
 ];
 const GRID = 24;
+/** The sheet's width, and its margin, in pixels. */
+const SW = 1240;
+const PAD = 60;
+
+/** Where a painting sheet may be cut into pages: between blocks, never through one. Kept for
+ * each sheet drawn, by its canvas. */
+export const SHEET_BREAKS = new WeakMap<HTMLCanvasElement, number[]>();
+
+/** The sheet's paper: ivory with a pencil grid. */
+function paper(g: CanvasRenderingContext2D, width: number, height: number) {
+	g.fillStyle = COLORS.bg;
+	g.fillRect(0, 0, width, height);
+	g.fillStyle = COLORS.grid;
+	for (let x = GRID; x < width; x += GRID) g.fillRect(x, 0, 1, height);
+	for (let y = GRID; y < height; y += GRID) g.fillRect(0, y, width, 1);
+}
 
 export async function drawSheet(input: SheetInput) {
 	const { source, sourceWidth, sourceHeight, channels, study, settings, date } = input;
@@ -131,20 +147,16 @@ export async function drawSheet(input: SheetInput) {
 	const unit = mono ? 'Tone' : 'Color';
 	const C = COLORS;
 	const F = FONTS;
-	const SW = 1240;
-	const PAD = 60;
 	const CW = SW - 2 * PAD;
 	const canvas = document.createElement('canvas');
 	canvas.width = SW;
 	canvas.height = 9000;
 	const g = canvas.getContext('2d') as CanvasRenderingContext2D;
-	g.fillStyle = C.bg;
-	g.fillRect(0, 0, SW, canvas.height);
-	// Graph paper.
-	g.fillStyle = C.grid;
-	for (let x = GRID; x < SW; x += GRID) g.fillRect(x, 0, 1, canvas.height);
-	for (let y = GRID; y < canvas.height; y += GRID) g.fillRect(0, y, SW, 1);
+	paper(g, SW, canvas.height);
 	g.textBaseline = 'top';
+	const breaks: number[] = [];
+	// Breaks sit in the gaps between blocks: handwriting reaches a little above its line.
+	const canBreak = (at: number) => breaks.push(at);
 	const font = (weight: number, size: number, family: string) => {
 		g.font = `${weight} ${size}px ${family}`;
 	};
@@ -168,6 +180,7 @@ export async function drawSheet(input: SheetInput) {
 	};
 	// A section heading, written in pencil under a rule.
 	const section = (title: string, top: number) => {
+		canBreak(top);
 		let y = top;
 		g.fillStyle = C.line;
 		g.fillRect(PAD, y, CW, 2);
@@ -269,6 +282,7 @@ export async function drawSheet(input: SheetInput) {
 		font(400, 20, F.b);
 		yy = wrap(item.desc, PAD + 56, yy + 2, CW - 56, 28, C.muted);
 		y = Math.max(yy, y + 40) + 16;
+		canBreak(y - 8);
 	}
 	y += 14;
 
@@ -315,6 +329,7 @@ export async function drawSheet(input: SheetInput) {
 		g.fillStyle = C.line;
 		g.fillRect(PAD, y, CW, 1);
 		y += 18;
+		canBreak(y - 9);
 	});
 	font(400, 20, F.m);
 	g.fillStyle = C.muted;
@@ -376,6 +391,7 @@ export async function drawSheet(input: SheetInput) {
 			h = Math.max(h, yy - y);
 		}
 		y += h + 18;
+		canBreak(y - 9);
 	}
 	y += 24;
 
@@ -390,8 +406,10 @@ export async function drawSheet(input: SheetInput) {
 		g.fillText(`${i + 1}.`, PAD, y - 3);
 		font(400, 21, F.b);
 		y = wrap(tip, PAD + 40, y, CW - 40, 30) + 12;
+		canBreak(y - 6);
 	});
 	y += 24;
+	canBreak(y - 12);
 	g.fillStyle = C.line;
 	g.fillRect(PAD, y, CW, 2);
 	y += 22;
@@ -409,5 +427,33 @@ export async function drawSheet(input: SheetInput) {
 	out.width = SW;
 	out.height = Math.ceil(y + PAD);
 	(out.getContext('2d') as CanvasRenderingContext2D).drawImage(canvas, 0, 0);
+	SHEET_BREAKS.set(out, breaks);
 	return out;
+}
+
+/** The sheet's pages for printing, each `pageHeight` sheet pixels tall. Pages are cut only
+ * where `SHEET_BREAKS` allows, unless a single block is taller than a page; every page after
+ * the first starts below a top margin, on the same grid. */
+export function sheetPages(sheet: HTMLCanvasElement, pageHeight: number) {
+	const breaks = SHEET_BREAKS.get(sheet) ?? [];
+	const pages: HTMLCanvasElement[] = [];
+	let start = 0;
+	while (start < sheet.height) {
+		// The top margin, rounded so the sheet's grid lines carry on from the page's own.
+		const top = start === 0 ? 0 : PAD + ((((start - PAD) % GRID) + GRID) % GRID);
+		let end = sheet.height;
+		if (end - start > pageHeight - top) {
+			const last = start + pageHeight - top - PAD / 2;
+			end = Math.max(...breaks.filter((b) => b > start + PAD && b <= last), 0) || last;
+		}
+		const page = document.createElement('canvas');
+		page.width = sheet.width;
+		page.height = pageHeight;
+		const g = page.getContext('2d') as CanvasRenderingContext2D;
+		paper(g, page.width, page.height);
+		g.drawImage(sheet, 0, start, sheet.width, end - start, 0, top, sheet.width, end - start);
+		pages.push(page);
+		start = end;
+	}
+	return pages;
 }
