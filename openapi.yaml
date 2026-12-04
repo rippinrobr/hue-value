@@ -432,6 +432,76 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /v1/palettes/public:
+    get:
+      tags: [palettes]
+      operationId: listPublicPalettes
+      summary: Palettes their owners have made public, newest change first
+      description: |
+        Open to everyone, signed in or not. Pages through the list with `cursor`: pass the
+        `next` value from one page to get the following one. A palette made private again, or
+        deleted, drops out of the list.
+      parameters:
+        - name: q
+          in: query
+          description: Only palettes whose name contains this, ignoring the case of the letters A to Z.
+          schema: { type: string, maxLength: 60 }
+        - name: line
+          in: query
+          description: Only palettes from this product line.
+          schema: { type: string }
+        - name: kind
+          in: query
+          schema: { $ref: '#/components/schemas/PaletteKind' }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+        - name: cursor
+          in: query
+          description: The `next` value from the previous page.
+          schema: { type: string }
+      responses:
+        '200':
+          description: One page of public palettes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [palettes]
+                properties:
+                  palettes:
+                    type: array
+                    items: { $ref: '#/components/schemas/PublicPalette' }
+                  next:
+                    type: string
+                    description: Pass as `cursor` for the next page. Absent on the last page.
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/palettes/{id}/copy:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [palettes]
+      operationId: copyPalette
+      summary: Copy a public palette, or one of your own, into your palettes
+      description: |
+        The copy is private and belongs to the signed-in account, with the same name, line,
+        kind and tubes. Changing it later leaves the original as it is.
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: The copy.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Palette' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /v1/palettes/{id}:
     parameters:
       - name: id
@@ -824,8 +894,28 @@ components:
           items: { $ref: '#/components/schemas/PaletteTube' }
         isPublic:
           type: boolean
-          description: Always false until public palettes arrive.
+          description: Whether everyone can see and copy it, in the public palettes.
+        copiedFrom:
+          type: string
+          description: The palette this one was copied from, while that palette exists. It may since have been made private.
         createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    PublicPalette:
+      type: object
+      description: A palette someone has made public. Who made it shows by display name only.
+      required: [id, name, line, kind, tubes, author, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string, example: Earthy four }
+        line: { type: string, example: artisan }
+        kind: { $ref: '#/components/schemas/PaletteKind' }
+        tubes:
+          type: array
+          items: { $ref: '#/components/schemas/PaletteTube' }
+        author:
+          type: string
+          description: The owner's display name, or empty when they haven't set one.
         updatedAt: { type: string, format: date-time }
 
     PaletteInput:
@@ -838,6 +928,9 @@ components:
         tubes:
           type: array
           items: { $ref: '#/components/schemas/PaletteTubeInput' }
+        isPublic:
+          type: boolean
+          description: Share it in the public palettes. False when left out.
 
     PaletteUpdate:
       type: object
@@ -849,3 +942,4 @@ components:
           type: array
           description: Replaces the tubes.
           items: { $ref: '#/components/schemas/PaletteTubeInput' }
+        isPublic: { type: boolean }

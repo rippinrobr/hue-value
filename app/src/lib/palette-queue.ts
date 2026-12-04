@@ -43,7 +43,8 @@ export function localPalette(id: string, input: PaletteInput, at: string, was?: 
 		name: input.name,
 		line: input.line,
 		kind: input.kind,
-		isPublic: was?.isPublic ?? false,
+		isPublic: input.isPublic ?? was?.isPublic ?? false,
+		...(was?.copiedFrom === undefined ? {} : { copiedFrom: was.copiedFrom }),
 		createdAt: was?.createdAt ?? at,
 		updatedAt: at,
 		tubes: input.tubes.map((t) => {

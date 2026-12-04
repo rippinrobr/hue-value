@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { enqueue, renamed, withChanges, type Change, type Palette } from './palette-queue';
+import {
+	enqueue,
+	localPalette,
+	renamed,
+	withChanges,
+	type Change,
+	type Palette
+} from './palette-queue';
 
 const input = (name: string) => ({
 	name,
@@ -66,6 +73,30 @@ describe('withChanges', () => {
 			['Yellow Ochre', 'PY42'],
 			['Ivory Black', 'PBk9']
 		]);
+	});
+});
+
+describe('localPalette', () => {
+	const was = (isPublic: boolean, copiedFrom?: string) =>
+		({
+			id: 'p1',
+			createdAt: '2026-01-01T00:00:00Z',
+			isPublic,
+			...(copiedFrom ? { copiedFrom } : {})
+		}) as Palette;
+
+	it('takes isPublic from the change, else keeps what the palette had', () => {
+		expect(localPalette('p1', { ...input('A'), isPublic: true }, at, was(false)).isPublic).toBe(
+			true
+		);
+		expect(localPalette('p1', input('A'), at, was(true)).isPublic).toBe(true);
+		expect(localPalette('local-1', input('A'), at).isPublic).toBe(false);
+	});
+
+	it('keeps the palette it was copied from, and adds none when there was none', () => {
+		expect(localPalette('p1', input('A'), at, was(false, 'p0')).copiedFrom).toBe('p0');
+		expect(localPalette('p1', input('A'), at, was(false))).not.toHaveProperty('copiedFrom');
+		expect(localPalette('local-1', input('A'), at)).not.toHaveProperty('copiedFrom');
 	});
 });
 
