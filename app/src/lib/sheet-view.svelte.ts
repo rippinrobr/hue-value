@@ -3,7 +3,7 @@ import {
 	drawSheet,
 	renderFullMap,
 	requirePaint,
-	limitedDef,
+	studyPalette,
 	sheetText,
 	saveName
 } from '#lib/engine/index.ts';
@@ -43,7 +43,7 @@ const subject = () => {
 	const { studied } = studio;
 	return studio.studiedMono
 		? requirePaint(studied.brand, studied.pig).name
-		: limitedDef(studied.palette).title;
+		: studyPalette(studied).title;
 };
 
 /** The canvas, title, and file name for whatever the enlarged view should show. */

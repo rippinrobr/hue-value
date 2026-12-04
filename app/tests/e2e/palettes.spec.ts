@@ -118,3 +118,90 @@ test('My palettes is reached from the account and from the palette step', async 
 	await page.getByRole('link', { name: 'my palettes →' }).click();
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 });
+
+/** Opens the example photo and goes to the Palette step. */
+async function paletteStep(page: Page) {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'paints' })
+		.click();
+}
+
+test('paint a study from a saved limited palette, and it is still chosen after a reload', async ({
+	page
+}) => {
+	await fakeApi(page);
+	await signUp(page);
+	await page.goto('/palettes/new');
+	await page.getByLabel('name').fill('Earthy four');
+	await page.getByRole('button', { name: 'Limited' }).click();
+	await addTube(page, 'PY42', 'Yellow Ochre');
+	await addTube(page, 'PR101', 'Burnt Sienna');
+	await addTube(page, 'PB29', 'French Ultramarine');
+	await addTube(page, 'PBk9', 'Ivory Black');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	await expect(page.getByRole('link', { name: /Earthy four/ })).toBeVisible();
+
+	await paletteStep(page);
+	const mine = page.getByRole('button', { name: /^Earthy four/ });
+	await mine.click();
+	await expect(mine).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.getByRole('button', { name: /^One color/ })).toHaveAttribute(
+		'aria-pressed',
+		'false'
+	);
+	await expect(
+		page.getByText('Uses Yellow Ochre, Burnt Sienna, French Ultramarine, Ivory Black and')
+	).toBeVisible();
+
+	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await expect(page.getByText('Earthy four · Winsor & Newton Artisan')).toBeVisible();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'mix' })
+		.click();
+	await expect(
+		page.getByText(/^Yellow Ochre, Burnt Sienna, French Ultramarine, Ivory Black and/)
+	).toBeVisible();
+
+	// Remembered on this device, like a built-in palette.
+	await page.reload();
+	await paletteStep(page);
+	await expect(page.getByRole('button', { name: /^Earthy four/ })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	// A built-in palette takes over again.
+	await page.getByRole('button', { name: /^Zorn/ }).click();
+	await expect(page.getByRole('button', { name: /^Earthy four/ })).toHaveAttribute(
+		'aria-pressed',
+		'false'
+	);
+});
+
+test('a saved one-color palette deepens the darks with its own darkener', async ({ page }) => {
+	await fakeApi(page);
+	await signUp(page);
+	await page.goto('/palettes/new');
+	await page.getByLabel('name').fill('Ochre and black');
+	await addTube(page, 'PY42', 'Yellow Ochre');
+	await addTube(page, 'PBk9', 'Ivory Black');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	await expect(page.getByRole('link', { name: /Ochre and black/ })).toBeVisible();
+
+	await paletteStep(page);
+	await page.getByRole('button', { name: /^Ochre and black/ }).click();
+	await expect(page.getByRole('button', { name: 'Its darkener' })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await expect(page.getByText('darks deepened with Ivory Black')).toBeVisible();
+	await page.getByRole('button', { name: 'Its partner' }).click();
+	await expect(page.getByText('this palette has no partner')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'edit' })).toHaveAttribute(
+		'href',
+		/\/palettes\/[^/]+$/
+	);
+});
