@@ -31,6 +31,14 @@
 		<a class="button" href={resolve('/account')}>Sign in</a>
 	{:else}
 		{#if palettes.message}<p class="message" role="alert">{palettes.message}</p>{/if}
+		{#if palettes.pending}
+			<p class="hand-note" role="status">
+				saved on this device: {palettes.pending === 1
+					? 'one change goes'
+					: `${palettes.pending} changes go`}
+				to your account when Hue &amp; Value can be reached
+			</p>
+		{/if}
 		{#if palettes.loaded && !palettes.list.length}
 			<p class="hand-note">no palettes yet: make one from the tubes you own</p>
 		{/if}
@@ -39,6 +47,7 @@
 				<a class="card palette" href={resolve('/palettes/[id]', { id: p.id })}>
 					<span class="title">
 						<span class="name">{p.name}</span>
+						{#if palettes.isPending(p.id)}<span class="unsent">not sent yet</span>{/if}
 						<span class="count">
 							{p.kind === 'monochrome' ? 'one color' : `${p.tubes.length} tubes`}
 						</span>
@@ -91,6 +100,14 @@
 	.name {
 		font-size: 16px;
 		font-weight: 600;
+	}
+
+	/* Made or changed offline, and not on the account yet. */
+	.unsent {
+		margin-left: auto;
+		font-family: var(--font-hand);
+		font-size: 14px;
+		color: var(--accent);
 	}
 
 	.count,

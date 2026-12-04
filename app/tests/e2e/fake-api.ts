@@ -52,6 +52,8 @@ export interface Fake {
 	calls: string[];
 	resetTokens: Map<string, string>;
 	n: number;
+	/** While true, every request fails as if there were no connection. */
+	offline: boolean;
 }
 
 export async function fakeApi(page: Page): Promise<Fake> {
@@ -64,7 +66,8 @@ export async function fakeApi(page: Page): Promise<Fake> {
 		settings: new Map(),
 		palettes: new Map(),
 		patches: [],
-		n: 0
+		n: 0,
+		offline: false
 	};
 	const userById = (id: string) => [...fake.users.values()].find((x) => x.id === id)!;
 	const cors = {
@@ -96,6 +99,7 @@ export async function fakeApi(page: Page): Promise<Fake> {
 	};
 	await page.route(`${API}/**`, async (route) => {
 		const req = route.request();
+		if (fake.offline) return route.abort('internetdisconnected');
 		if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
 		const path = new URL(req.url()).pathname;
 		fake.calls.push(`${req.method()} ${path}`);

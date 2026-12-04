@@ -205,3 +205,108 @@ test('a saved one-color palette deepens the darks with its own darkener', async 
 		/\/palettes\/[^/]+$/
 	);
 });
+
+test('palettes made and changed offline are kept on the device and sent when back online', async ({
+	page,
+	context
+}) => {
+	const fake = await fakeApi(page);
+	await signUp(page);
+	await page.goto('/palettes/new');
+	await page.getByLabel('name').fill('Online one');
+	await addTube(page, 'PB29', 'French Ultramarine');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	await expect(page.getByRole('link', { name: /Online one/ })).toBeVisible();
+	expect(fake.palettes.size).toBe(1);
+
+	// Offline: the list still opens after a reload, from the copy on the device.
+	fake.offline = true;
+	await context.setOffline(true);
+	await page.reload();
+	await expect(page.getByRole('link', { name: /Online one/ })).toBeVisible();
+
+	// A new palette, an edit and a delete, all kept on the device.
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await page.getByLabel('name').fill('Made offline');
+	await page.getByRole('button', { name: 'Limited' }).click();
+	await addTube(page, 'PY42', 'Yellow Ochre');
+	await addTube(page, 'PBk9', 'Ivory Black');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	const made = page.getByRole('link', { name: /Made offline/ });
+	await expect(made).toContainText('not sent yet');
+	await expect(page.getByRole('status')).toContainText('one change goes to your account');
+
+	await made.click();
+	await page.getByLabel('name').fill('Made offline, renamed');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('link', { name: /Online one/ }).click();
+	page.once('dialog', (dialog) => dialog.accept());
+	await page.getByRole('button', { name: 'Delete' }).click();
+	await expect(page.getByRole('link', { name: /Online one/ })).toBeHidden();
+	// Two or three: an edit made while an earlier send is still trying goes on its own.
+	await expect(page.getByRole('status')).toContainText(/[23] changes go/);
+	// Nothing reached the account, and a reload keeps the changes.
+	expect([...fake.palettes.values()].map((p) => p.name)).toEqual(['Online one']);
+	await page.reload();
+	await expect(page.getByRole('link', { name: /Made offline, renamed/ })).toContainText(
+		'not sent yet'
+	);
+	await expect(page.getByRole('link', { name: /Online one/ })).toBeHidden();
+
+	// Back online: the changes go, in order, and the list matches the account.
+	fake.offline = false;
+	await context.setOffline(false);
+	await expect(page.getByRole('status')).toBeHidden();
+	await expect(page.getByRole('link', { name: /Made offline, renamed/ })).not.toContainText(
+		'not sent yet'
+	);
+	await expect
+		.poll(() => [...fake.palettes.values()].map((p) => p.name))
+		.toEqual(['Made offline, renamed']);
+	// One new palette was made offline, so the account made exactly one more.
+	expect(fake.calls.filter((c) => c === 'POST /v1/palettes')).toHaveLength(2);
+});
+
+test('signing out warns about unsent palette changes and takes the palettes off the device', async ({
+	page,
+	context
+}) => {
+	const fake = await fakeApi(page);
+	await signUp(page);
+	// Both screens load before going offline.
+	await page.goto('/palettes');
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await page.getByLabel('name').fill('Unsent');
+	fake.offline = true;
+	await context.setOffline(true);
+	await addTube(page, 'PB29', 'French Ultramarine');
+	await page.getByRole('button', { name: 'Save palette' }).click();
+	await expect(page.getByRole('link', { name: /Unsent/ })).toContainText('not sent yet');
+
+	// The page loads again, but the API still can't be reached.
+	await context.setOffline(false);
+	await page.goto('/account');
+	let warning = '';
+	page.once('dialog', (dialog) => {
+		warning = dialog.message();
+		dialog.dismiss();
+	});
+	await page.getByRole('button', { name: 'Sign out' }).click();
+	await expect.poll(() => warning).toContain('1 palette change hasn’t been sent yet');
+	await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+
+	page.once('dialog', (dialog) => dialog.accept());
+	await page.getByRole('button', { name: 'Sign out' }).click();
+	await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+	const left = await page.evaluate(
+		() =>
+			new Promise<number>((resolve) => {
+				const open = indexedDB.open('huevalue');
+				open.onsuccess = () => {
+					const count = open.result.transaction('kv').objectStore('kv').count();
+					count.onsuccess = () => resolve(count.result);
+				};
+			})
+	);
+	expect(left).toBe(0);
+});
