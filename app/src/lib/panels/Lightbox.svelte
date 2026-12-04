@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { saveCanvas } from '#lib/save.ts';
+	import { saveCanvas, saveSheetPdf } from '#lib/save.ts';
 	import { currentSheetText, currentView, sheetView } from '#lib/sheet-view.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 
@@ -18,8 +18,18 @@
 		};
 	});
 
+	let busy = $state(false);
+
 	async function save() {
 		if (view) message = await saveCanvas(view.canvas, view.fileName);
+	}
+
+	async function savePdf() {
+		if (!view) return;
+		busy = true;
+		message = 'Making the PDF…';
+		message = await saveSheetPdf(view.canvas, view.fileName.replace(/\.png$/, '.pdf'));
+		busy = false;
 	}
 
 	async function copy() {
@@ -40,6 +50,7 @@
 			<button type="button" class="button small" onclick={save}>Save image</button>
 		{/if}
 		{#if view?.kind === 'sheet'}
+			<button type="button" class="button small" disabled={busy} onclick={savePdf}>Save PDF</button>
 			<button type="button" class="button soft small" onclick={copy}>Copy as text</button>
 		{/if}
 	</div>
