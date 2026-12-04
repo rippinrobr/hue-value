@@ -69,7 +69,7 @@
 	onMount(async () => {
 		if (!account.signedIn) return;
 		if (!palettes.loaded) await palettes.load();
-		studio.updateSaved(palettes.list);
+		studio.updateSaved((id) => palettes.find(id));
 	});
 	/** "PY184 + PY154": a tube's pigments. */
 	const pigments = (code: string) => code.split(/,\s*/).join(' + ');

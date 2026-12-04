@@ -3,6 +3,7 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { account } from '#lib/account.svelte.ts';
+	import { palettes } from '#lib/palettes.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 
 	type Mode = 'signin' | 'signup' | 'reset';
@@ -23,6 +24,22 @@
 	onMount(() => {
 		if (account.signedIn) account.check();
 	});
+
+	/** Signs out, after a warning when palette changes haven't been sent, and takes the
+	 * account's palettes off the device. */
+	async function signOut() {
+		const n = palettes.pending;
+		if (
+			n &&
+			!confirm(
+				`${n} palette ${n === 1 ? 'change hasn’t' : 'changes haven’t'} been sent yet and will be lost. Sign out anyway?`
+			)
+		) {
+			return;
+		}
+		await palettes.forget();
+		await account.signOut();
+	}
 
 	function close() {
 		if (cameFromApp) history.back();
@@ -81,7 +98,7 @@
 		</div>
 		<p class="hand-note">your settings follow you to every device you sign in on</p>
 		<a class="hand-link left" href={resolve('/palettes')}>my palettes →</a>
-		<button type="button" class="button soft" onclick={() => account.signOut()}>Sign out</button>
+		<button type="button" class="button soft" onclick={signOut}>Sign out</button>
 	</Overlay>
 {:else}
 	<Overlay title={titles[mode]} close="close" onclose={close}>

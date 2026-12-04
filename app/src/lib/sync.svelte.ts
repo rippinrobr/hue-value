@@ -7,6 +7,7 @@
 // the account a moment later; one made offline goes when the app next opens online.
 import { untrack } from 'svelte';
 import { account } from '#lib/account.svelte.ts';
+import { palettes } from '#lib/palettes.svelte.ts';
 import { studio, type SyncedPrefs } from '#lib/studio.svelte.ts';
 
 /** Changes come in bursts (a brand switch also picks a paint), so they're sent together. */
@@ -27,8 +28,18 @@ export function startSync() {
 	// On signing in, and when the app opens already signed in.
 	$effect.root(() => {
 		$effect(() => {
-			if (account.user?.id) untrack(() => void reconcile());
+			if (account.user?.id) {
+				untrack(() => {
+					void reconcile();
+					// Fetches the palettes too, so they're on the device for painting offline.
+					void palettes.load();
+				});
+			}
 		});
+	});
+	// Palette changes made offline go as soon as the connection is back.
+	window.addEventListener('online', () => {
+		if (account.signedIn) void palettes.sync();
 	});
 }
 

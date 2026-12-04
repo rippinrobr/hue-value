@@ -308,9 +308,10 @@ class Studio {
 		return true;
 	}
 
-	/** Takes the newest copy of the saved palette in use, if it changed. */
-	updateSaved(list: Palette[]) {
-		const fresh = this.saved && list.find((p) => p.id === this.saved?.id);
+	/** Takes the newest copy of the saved palette in use, if it changed. `find` looks a
+	 * palette up by id, including the id it had before it was sent. */
+	updateSaved(find: (id: string) => Palette | undefined) {
+		const fresh = this.saved && find(this.saved.id);
 		if (fresh && fresh.updatedAt !== this.saved?.updatedAt) this.chooseSaved(fresh);
 	}
 
