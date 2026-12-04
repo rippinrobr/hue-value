@@ -1,7 +1,11 @@
 export type RGB = [number, number, number];
 export type BrandId = 'artisan' | 'cobra';
-export type PaletteId = 'mono' | 'zorn' | 'primary' | 'warmcool';
-export type LimitedPaletteId = Exclude<PaletteId, 'mono'>;
+/** 'custom' is a limited palette the painter saved; its tubes are in `StudySettings.saved`. */
+export type PaletteId = 'mono' | 'zorn' | 'primary' | 'warmcool' | 'custom';
+/** The palettes every study offers, as the account's settings name them. */
+export type BuiltinPaletteId = Exclude<PaletteId, 'custom'>;
+/** The built-in limited palettes. */
+export type LimitedPaletteId = 'zorn' | 'primary' | 'warmcool';
 export type Darks = 'near' | 'comp';
 export type Contrast = 'soft' | 'natural' | 'punchy' | 'bold';
 export type Key = 'darker' | 'natural' | 'brighter';
@@ -36,8 +40,25 @@ export interface Pigment {
 	s: number;
 }
 
+/**
+ * A palette the painter saved, as a study uses it. A one-color one keeps its main tube in
+ * `pig` and names its own darkener and partner; a limited one (palette 'custom') lists its
+ * tubes. Either way the study's brand is the palette's.
+ */
+export interface SavedPalette {
+	id: string;
+	name: string;
+	/** Every tube, main first. */
+	tubes: string[];
+	/** One color only: the tubes that deepen the darks, or null for none. */
+	near?: string | null;
+	comp?: string | null;
+}
+
 export interface StudySettings {
 	palette: PaletteId;
+	/** A saved palette in use, or absent for the built-in ones. */
+	saved?: SavedPalette | null;
 	nColors: number;
 	darks: Darks;
 	contrast: Contrast;

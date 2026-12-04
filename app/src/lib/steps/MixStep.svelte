@@ -4,9 +4,9 @@
 		grayHex,
 		hex,
 		mixWarning,
-		paintById,
-		paletteTubes,
+		darksChoice,
 		requirePaint,
+		studyTubes,
 		targetSwatch,
 		zoneRecipe
 	} from '#lib/engine/index.ts';
@@ -22,14 +22,14 @@
 	const usedPaints = $derived(
 		studio.studiedMono
 			? `${paint.name} and ${BRANDS[settings.brand].white}`
-			: `${paletteTubes(settings.palette, settings.brand)
+			: `${studyTubes(settings)
 					.map((t) => t.name)
 					.join(', ')} and ${BRANDS[settings.brand].white}`
 	);
 	const needsDarks = $derived(
 		studio.studiedMono && zones.some((z) => (z.v?.near.deep ?? 0) > 0 || (z.v?.comp.deep ?? 0) > 0)
 	);
-	const partner = $derived(paintById(settings.brand, paint[settings.darks]));
+	const darks = $derived(darksChoice(settings));
 	// The tone shown large: the one picked, or the darkest until one is.
 	const current = $derived(studio.selected ?? 0);
 	const shown = $derived(zones[current]);
@@ -85,15 +85,12 @@
 {#if needsDarks}
 	<Choice
 		label="Mix the darks with"
-		options={[
-			{ id: 'near', label: 'Same family' },
-			{ id: 'comp', label: 'Complement' }
-		]}
+		options={darks.options}
 		value={studio.settings.darks}
-		onchange={(darks) => studio.change({ darks })}
+		onchange={(d) => studio.change({ darks: d })}
 	/>
 	<p class="hand-note">
-		{partner ? `darks deepened with ${partner.name}` : 'no darker partner in this range'}
+		{darks.note}
 	</p>
 {/if}
 

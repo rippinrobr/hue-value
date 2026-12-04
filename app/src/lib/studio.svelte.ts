@@ -13,11 +13,13 @@ import {
 	type AnalysisClient,
 	type BrandId,
 	type Medium,
-	type PaletteId,
+	type BuiltinPaletteId,
+	type SavedPalette,
 	type Study,
 	type StudySettings
 } from '#lib/engine/index.ts';
 import { applyAppearance, isAppearance, type Appearance } from '#lib/theme.ts';
+import type { Palette } from '#lib/palettes.svelte.ts';
 
 const PREFS_KEY = 'valuemix.prefs';
 
@@ -25,8 +27,11 @@ interface Prefs {
 	brand?: BrandId;
 	med?: Medium;
 	remember?: boolean;
-	palette?: PaletteId;
+	/** The last built-in palette. */
+	palette?: BuiltinPaletteId;
 	pig?: string;
+	/** A saved palette in use, as the account had it when it was picked. */
+	saved?: Palette;
 	/** Read before the first paint by the script in app.html, so keep the key and values. */
 	appearance?: Appearance;
 	/** When the settings an account keeps (all but appearance) last changed, for sync. */
@@ -38,7 +43,7 @@ export interface SyncedPrefs {
 	line: BrandId;
 	medium: Medium;
 	remember: boolean;
-	palette: PaletteId;
+	palette: BuiltinPaletteId;
 	/** The default paint, or '' when the last one picked isn't in the default line. */
 	paint: string;
 }
@@ -51,7 +56,23 @@ function readPrefs(): Prefs {
 	}
 }
 
-const PALETTES: PaletteId[] = ['mono', 'zorn', 'primary', 'warmcool'];
+const PALETTES: BuiltinPaletteId[] = ['mono', 'zorn', 'primary', 'warmcool'];
+
+/** A saved palette as a study uses it, or null when its tubes aren't all in the catalog. */
+function forStudy(p: Palette): SavedPalette | null {
+	const line = p.line as BrandId;
+	if (!BRANDS[line] || !p.tubes.every((t) => paintById(line, t.item))) return null;
+	const role = (r: string) => p.tubes.find((t) => t.role === r)?.item ?? null;
+	const main = p.kind === 'monochrome' ? role('main') : null;
+	return {
+		id: p.id,
+		name: p.name,
+		tubes: main
+			? [main, ...p.tubes.filter((t) => t.item !== main).map((t) => t.item)]
+			: p.tubes.map((t) => t.item),
+		...(p.kind === 'monochrome' ? { near: role('darkener'), comp: role('partner') } : {})
+	};
+}
 
 class Studio {
 	settings = $state<StudySettings>({ ...DEFAULT_SETTINGS, show: 'map' });
@@ -70,6 +91,11 @@ class Studio {
 	brushSize = $state(28);
 	/** Skip the Palette step and use the last palette. */
 	remember = $state(false);
+	/** The last built-in palette picked. A saved palette in use doesn't change it, so the
+	 * account's synced palette is always one every device has. */
+	builtin = $state<BuiltinPaletteId>('mono');
+	/** The saved palette in use, as it was when picked, or null. */
+	saved = $state.raw<Palette | null>(null);
 	appearance = $state<Appearance>('system');
 	message = $state('');
 
@@ -92,8 +118,12 @@ class Studio {
 		if (isAppearance(prefs.appearance)) this.appearance = prefs.appearance;
 		applyAppearance(this.appearance);
 		// The last palette comes back either way: "remember" only skips the step.
-		if (prefs.palette && PALETTES.includes(prefs.palette)) this.settings.palette = prefs.palette;
+		if (prefs.palette && PALETTES.includes(prefs.palette)) {
+			this.settings.palette = prefs.palette;
+			this.builtin = prefs.palette;
+		}
 		if (prefs.pig && paintById(this.settings.brand, prefs.pig)) this.settings.pig = prefs.pig;
+		if (prefs.saved) this.#useSaved(prefs.saved);
 		this.changedAt = prefs.changedAt ?? '';
 	}
 
@@ -123,7 +153,7 @@ class Studio {
 			line: this.defaultBrand,
 			medium: this.settings.med,
 			remember: this.remember,
-			palette: this.settings.palette,
+			palette: this.builtin,
 			paint: paintById(this.defaultBrand, this.settings.pig) ? this.settings.pig : ''
 		};
 	}
@@ -151,8 +181,9 @@ class Studio {
 			med: this.settings.med,
 			remember: this.remember,
 			appearance: this.appearance,
-			palette: this.settings.palette,
+			palette: this.builtin,
 			pig: this.settings.pig,
+			saved: this.saved ?? undefined,
 			changedAt: this.changedAt || undefined
 		};
 		try {
@@ -168,7 +199,9 @@ class Studio {
 	applySynced(remote: SyncedPrefs, at: string) {
 		this.defaultBrand = remote.line;
 		this.remember = remote.remember;
+		this.builtin = remote.palette;
 		if (!this.photo) {
+			this.#dropSaved();
 			this.settings.brand = remote.line;
 			this.settings.med = remote.medium;
 			this.settings.palette = remote.palette;
@@ -260,12 +293,52 @@ class Studio {
 		return this.refresh();
 	}
 
-	choosePalette(palette: PaletteId) {
+	choosePalette(palette: BuiltinPaletteId) {
+		this.#dropSaved();
+		this.builtin = palette;
 		this.savePrefsLater();
 		return this.change({ palette });
 	}
 
+	/** Uses one of the account's saved palettes. False when it can't be used here. */
+	chooseSaved(palette: Palette) {
+		if (!this.#useSaved(palette)) return false;
+		this.savePrefsLater();
+		this.refresh();
+		return true;
+	}
+
+	/** Takes the newest copy of the saved palette in use, if it changed. */
+	updateSaved(list: Palette[]) {
+		const fresh = this.saved && list.find((p) => p.id === this.saved?.id);
+		if (fresh && fresh.updatedAt !== this.saved?.updatedAt) this.chooseSaved(fresh);
+	}
+
+	#useSaved(palette: Palette) {
+		const saved = forStudy(palette);
+		if (!saved) return false;
+		this.saved = palette;
+		this.settings.brand = palette.line as BrandId;
+		this.settings.saved = saved;
+		if (palette.kind === 'monochrome') {
+			this.settings.palette = 'mono';
+			this.settings.pig = saved.tubes[0];
+		} else {
+			this.settings.palette = 'custom';
+		}
+		return true;
+	}
+
+	/** Back to the built-in palettes: the last one picked, keeping a one-color study's paint. */
+	#dropSaved() {
+		if (!this.saved) return;
+		this.saved = null;
+		this.settings.saved = null;
+		if (this.settings.palette === 'custom') this.settings.palette = this.builtin;
+	}
+
 	choosePaint(id: string, brand: BrandId) {
+		this.#dropSaved();
 		this.settings.pig = id;
 		this.settings.brand = brand;
 		this.savePrefsLater();
@@ -278,6 +351,7 @@ class Studio {
 
 	/** Switching brand keeps the same tube when the other range has it. */
 	setBrand(brand: BrandId) {
+		this.#dropSaved();
 		const from = this.settings.brand;
 		this.defaultBrand = brand;
 		if (from !== brand) {

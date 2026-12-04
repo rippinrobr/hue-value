@@ -1,6 +1,6 @@
 // Everything the app says about a study: recipes, paint lists, tips and the sheet text.
 import { grayHex, hex, labOf } from './color';
-import { BRANDS, limitedDef, paintById, paletteTubes, requirePaint } from './catalog';
+import { BRANDS, darkPartner, paintById, requirePaint, studyPalette, studyTubes } from './catalog';
 import { WHITE, mix } from './mixing';
 import { fmt, nice, parts } from './parts';
 import type {
@@ -137,7 +137,7 @@ export function saveName(
 	const mono = isMono(settings);
 	const word = mono
 		? requirePaint(settings.brand, settings.pig).label
-		: limitedDef(settings.palette).name;
+		: studyPalette(settings).name;
 	const slug = word
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
@@ -155,7 +155,7 @@ const OPTIONAL_OIL = {
 
 function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 	const p = requirePaint(settings.brand, settings.pig);
-	const b = paintById(settings.brand, p[settings.darks]);
+	const b = darkPartner(settings);
 	const pal = BRANDS[settings.brand];
 	const deepCount = zones.filter((z) => (z.deep as number) > 0).length;
 	const paints: PaintListItem[] = [
@@ -194,9 +194,9 @@ function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 }
 
 function limitedPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
-	const def = limitedDef(settings.palette);
+	const def = studyPalette(settings);
 	const pal = BRANDS[settings.brand];
-	const tubes = paletteTubes(settings.palette, settings.brand);
+	const tubes = studyTubes(settings);
 	const n = zones.length;
 	const used = (j: number) => zones.filter((z) => (z.w as number[])[j] > 0.001).length;
 	const list: PaintListItem[] = tubes.map((t, j) => ({
@@ -228,7 +228,7 @@ const PUNCHY: Contrast[] = ['punchy', 'bold'];
 
 function monoTips(settings: StudySettings, brightened: boolean) {
 	const p = requirePaint(settings.brand, settings.pig);
-	const b = paintById(settings.brand, p[settings.darks]);
+	const b = darkPartner(settings);
 	const tips = [
 		'Mix every tone before you start painting, in separate puddles, lightest to darkest. Make more of the tones with the largest share of the image.',
 		`For the light tones, add the ${short(p)} into the white a little at a time. ${p.name} is far stronger than white, so going the other way wastes paint.`,
@@ -250,7 +250,7 @@ function monoTips(settings: StudySettings, brightened: boolean) {
 }
 
 function limitedTips(settings: StudySettings) {
-	const t = paletteTubes(settings.palette, settings.brand);
+	const t = studyTubes(settings);
 	const tips = [
 		'Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.',
 		'Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.'
@@ -289,7 +289,7 @@ export const workingTips = (settings: StudySettings, brightened: boolean) =>
 export function studyTitle(settings: StudySettings) {
 	return isMono(settings)
 		? `${requirePaint(settings.brand, settings.pig).name} value study`
-		: `${limitedDef(settings.palette).title} study`;
+		: `${studyPalette(settings).title} study`;
 }
 
 export function studyMeta(zones: Zone[], settings: StudySettings) {
@@ -346,3 +346,25 @@ export function sheetText(study: Study, channels: PhotoMask, settings: StudySett
 
 export const targetSwatch = (z: Zone, settings: StudySettings) =>
 	isMono(settings) ? grayHex(z.L) : hex(z.target as number[]);
+
+/** The "Mix the darks with" choice for a one-color study: its options and the note under it.
+ * A saved palette names its own darkener and partner, so the options say so. */
+export function darksChoice(settings: StudySettings) {
+	const saved = settings.saved;
+	const options: { id: 'near' | 'comp'; label: string }[] = saved
+		? [
+				{ id: 'near', label: 'Its darkener' },
+				{ id: 'comp', label: 'Its partner' }
+			]
+		: [
+				{ id: 'near', label: 'Same family' },
+				{ id: 'comp', label: 'Complement' }
+			];
+	const b = darkPartner(settings);
+	const note = b
+		? `darks deepened with ${b.name}`
+		: saved
+			? `this palette has no ${settings.darks === 'near' ? 'darkener' : 'partner'}`
+			: 'no darker partner in this range';
+	return { options, note };
+}

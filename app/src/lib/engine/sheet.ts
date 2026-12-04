@@ -1,7 +1,7 @@
 // The painting sheet: one tall image with the photo, map, tones, mixes, settings and tips.
 // This module draws on a canvas, so it only runs in the browser.
 import { adjustedLightness, hasBrightenedArea } from './analysis';
-import { BRANDS, limitedDef, paintById, paletteTubes, requirePaint } from './catalog';
+import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './catalog';
 import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
 import { gamutNote, paintList, studyTitle, workingTips, zoneRecipe } from './text';
 import type { PhotoMask, Study, StudySettings } from './types';
@@ -126,8 +126,8 @@ export async function drawSheet(input: SheetInput) {
 	const mono = settings.palette === 'mono';
 	const pal = BRANDS[settings.brand];
 	const p = requirePaint(settings.brand, settings.pig);
-	const partner = mono ? paintById(settings.brand, p[settings.darks]) : null;
-	const tubes = mono ? [] : paletteTubes(settings.palette, settings.brand);
+	const partner = mono ? darkPartner(settings) : null;
+	const tubes = mono ? [] : studyTubes(settings);
 	const unit = mono ? 'Tone' : 'Color';
 	const C = COLORS;
 	const F = FONTS;
@@ -338,7 +338,7 @@ export async function drawSheet(input: SheetInput) {
 		? [
 				['Brand', pal.brand],
 				['Paint', paintType],
-				['Palette', limitedDef(settings.palette).name],
+				['Palette', studyPalette(settings).name],
 				['Paints', `${tubes.map((t) => t.name).join(', ')}, ${pal.white}`],
 				['Number of colors', String(n)],
 				['Contrast', cap(settings.contrast)],
@@ -349,7 +349,7 @@ export async function drawSheet(input: SheetInput) {
 		: [
 				['Brand', pal.brand],
 				['Paint', paintType],
-				['Palette', 'Monochromatic'],
+				['Palette', settings.saved ? `Monochromatic · ${settings.saved.name}` : 'Monochromatic'],
 				['Color', `${p.name} (${p.code})`],
 				[
 					'Dark tones',

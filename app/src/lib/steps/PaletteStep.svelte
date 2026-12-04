@@ -2,22 +2,27 @@
 	import {
 		BRANDS,
 		LIMITED_PALETTES,
+		darksChoice,
 		hex,
 		mix,
 		paintById,
 		paintNote,
 		paletteTubes,
 		requirePaint,
-		type LimitedPaletteId,
-		type PaletteId
+		studyTubes,
+		type BrandId,
+		type BuiltinPaletteId,
+		type LimitedPaletteId
 	} from '#lib/engine/index.ts';
+	import { onMount } from 'svelte';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
+	import { palettes, type Palette } from '#lib/palettes.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import Choice from '#lib/components/Choice.svelte';
 
-	const OPTIONS: { id: PaletteId; name: string; blurb: string }[] = [
+	const OPTIONS: { id: BuiltinPaletteId; name: string; blurb: string }[] = [
 		{ id: 'mono', name: 'One color', blurb: 'One paint plus white. A pure value study.' },
 		{
 			id: 'zorn',
@@ -38,11 +43,34 @@
 
 	const brand = $derived(studio.settings.brand);
 	const paint = $derived(requirePaint(brand, studio.settings.pig));
-	const partner = $derived(paintById(brand, paint[studio.settings.darks]));
+	const darks = $derived(darksChoice(studio.settings));
 	const selected = $derived(studio.settings.palette);
-	const limited = $derived(selected === 'mono' ? undefined : LIMITED_PALETTES[selected]);
+	/** The saved palette in use, if any. */
+	const saved = $derived(studio.saved);
+	const limited = $derived(
+		selected === 'mono' || selected === 'custom' ? undefined : LIMITED_PALETTES[selected]
+	);
 	/** The tubes a palette uses. One dab is one tube, however many pigments are in it. */
-	const tubes = (id: PaletteId) => (id === 'mono' ? [paint] : paletteTubes(id, brand));
+	const tubes = (id: BuiltinPaletteId) => (id === 'mono' ? [paint] : paletteTubes(id, brand));
+	/** A saved palette's tubes, main first. */
+	const savedTubes = (p: Palette) =>
+		p.tubes
+			.toSorted((a, b) => Number(b.role === 'main') - Number(a.role === 'main'))
+			.flatMap((t) => paintById(p.line as BrandId, t.item) ?? []);
+	let cannot = $state('');
+
+	function pickSaved(p: Palette) {
+		cannot = studio.chooseSaved(p)
+			? ''
+			: `“${p.name}” uses a tube this version of the app doesn't know yet. Reload to update.`;
+	}
+
+	// The account's palettes, and the newest copy of the one in use.
+	onMount(async () => {
+		if (!account.signedIn) return;
+		if (!palettes.loaded) await palettes.load();
+		studio.updateSaved(palettes.list);
+	});
 	/** "PY184 + PY154": a tube's pigments. */
 	const pigments = (code: string) => code.split(/,\s*/).join(' + ');
 	/** The tube's color straight from the tube. */
@@ -61,7 +89,7 @@
 		<button
 			type="button"
 			class="palette"
-			aria-pressed={selected === option.id}
+			aria-pressed={!saved && selected === option.id}
 			onclick={() => studio.choosePalette(option.id)}
 		>
 			<span class="title">
@@ -81,7 +109,74 @@
 	{/each}
 </div>
 
-{#if selected === 'mono'}
+{#if account.signedIn}
+	<div class="mine-head">
+		<h2 class="hand-note">your palettes</h2>
+		<a class="hand-link" href={resolve('/palettes')}>my palettes →</a>
+	</div>
+	{#if palettes.list.length}
+		<div class="palettes">
+			{#each palettes.list as p (p.id)}
+				{@const list = savedTubes(p)}
+				<button
+					type="button"
+					class="palette"
+					aria-pressed={saved?.id === p.id}
+					onclick={() => pickSaved(p)}
+				>
+					<span class="title">
+						<span class="name">{p.name}</span>
+						<span class="count">{list.length} {list.length === 1 ? 'tube' : 'tubes'}</span>
+					</span>
+					<span class="blurb">
+						{p.kind === 'monochrome' ? 'One color' : 'Limited'} · {BRANDS[p.line as BrandId]
+							?.brand ?? p.line}
+					</span>
+					<span class="tubes">
+						{#each list as t (t.id)}
+							<span class="tube" title={t.name}>
+								<span class="dab" style:background={tube(t)}></span>
+								<span class="codes">{pigments(t.code)}</span>
+							</span>
+						{/each}
+					</span>
+				</button>
+			{/each}
+		</div>
+	{:else if palettes.loading}
+		<p class="muted small">Looking for your palettes…</p>
+	{:else if palettes.message}
+		<p class="muted small">{palettes.message}</p>
+	{:else}
+		<p class="muted small">None yet. Build one from My palettes and it shows up here.</p>
+	{/if}
+	{#if cannot}<p class="message" role="alert">{cannot}</p>{/if}
+{/if}
+
+{#if saved && selected === 'mono'}
+	<div class="paint">
+		<span class="dab big" style:background={tube(paint)}></span>
+		<span class="words">
+			<span class="paint-name">{paint.name}</span>
+			<span class="codes">{pigments(paint.code)}</span>
+		</span>
+		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>edit</a>
+	</div>
+	<Choice
+		label="Mix the darks with"
+		options={darks.options}
+		value={studio.settings.darks}
+		onchange={(d) => studio.change({ darks: d })}
+	/>
+	<p class="hand-note">{darks.note}</p>
+{:else if saved}
+	<p class="muted small">
+		Uses {studyTubes(studio.settings)
+			.map((t) => t.name)
+			.join(', ')} and {BRANDS[brand].white}.
+		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>edit</a>
+	</p>
+{:else if selected === 'mono'}
 	<button type="button" class="paint" onclick={() => openPanel('picker')}>
 		<span class="dab big" style:background={tube(paint)}></span>
 		<span class="words">
@@ -93,16 +188,11 @@
 	<p class="muted small">{paintNote(paint)}</p>
 	<Choice
 		label="Mix the darks with"
-		options={[
-			{ id: 'near', label: 'Same family' },
-			{ id: 'comp', label: 'Complement' }
-		]}
+		options={darks.options}
 		value={studio.settings.darks}
-		onchange={(darks) => studio.change({ darks })}
+		onchange={(d) => studio.change({ darks: d })}
 	/>
-	<p class="hand-note">
-		{partner ? `darks deepened with ${partner.name}` : 'no darker partner in this range'}
-	</p>
+	<p class="hand-note">{darks.note}</p>
 {:else if limited}
 	<div class="about">
 		<p class="muted small">
@@ -118,10 +208,6 @@
 				.join(', ')} and {BRANDS[brand].white}.
 		</p>
 	</div>
-{/if}
-
-{#if account.signedIn}
-	<a class="hand-link mine" href={resolve('/palettes')}>my palettes →</a>
 {/if}
 
 <div class="step-actions">
@@ -248,8 +334,17 @@
 		font-size: 14px;
 	}
 
-	.mine {
-		align-self: flex-start;
+	.mine-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.mine-head h2 {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 400;
 	}
 
 	.about {

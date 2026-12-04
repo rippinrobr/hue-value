@@ -1,6 +1,6 @@
 // Turns a photo's pixels into tone or color groups, then solves a mix for each group.
 import { LIN, LfromY, YfromL, labOf, linOfLab, lumY } from './color';
-import { WHITE_TUBE, paintById, paletteTubes, requirePaint } from './catalog';
+import { WHITE_TUBE, darkPartner, requirePaint, studyTubes } from './catalog';
 import { mix, mix2, solve, solveDeep, solveRecipe } from './mixing';
 import type {
 	Contrast,
@@ -262,7 +262,7 @@ function groupColors(channels: ImageChannels, Lpix: Float32Array, settings: Stud
 }
 
 function mixLimited(zones: Zone[], settings: StudySettings) {
-	const comps = [...paletteTubes(settings.palette, settings.brand), WHITE_TUBE];
+	const comps = [...studyTubes(settings), WHITE_TUBE];
 	const shift = settings.med === 'acrylic' ? 3 : 0;
 	for (const z of zones) {
 		const r = solveRecipe([Math.min(100, z.L + shift), z.a as number, z.b as number], comps);
@@ -275,10 +275,7 @@ function mixLimited(zones: Zone[], settings: StudySettings) {
 
 function mixMono(zones: Zone[], settings: StudySettings) {
 	const p = requirePaint(settings.brand, settings.pig);
-	const partners = {
-		near: paintById(settings.brand, p.near),
-		comp: paintById(settings.brand, p.comp)
-	};
+	const partners = { near: darkPartner(settings, 'near'), comp: darkPartner(settings, 'comp') };
 	const shift = settings.med === 'acrylic' ? 3 : 0;
 	const pureL = LfromY(lumY(mix(1, p)));
 	for (const z of zones) {

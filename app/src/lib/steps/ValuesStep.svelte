@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BRANDS, LIMITED_PALETTES, requirePaint } from '#lib/engine/index.ts';
+	import { BRANDS, requirePaint, studyPalette } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import ToneStrip from '#lib/components/ToneStrip.svelte';
@@ -10,11 +10,14 @@
 	const tones = $derived(studio.mono ? studio.settings.n : studio.settings.nColors);
 	const max = $derived(studio.mono ? 9 : 12);
 	const settings = $derived(studio.settings);
-	// What the study is painted with, under the title: "French Ultramarine + white".
+	// What the study is painted with, under the title: "French Ultramarine + white", or a
+	// saved one-color palette's name.
 	const paints = $derived(
 		settings.palette === 'mono'
-			? `${requirePaint(settings.brand, settings.pig).name} + white`
-			: `${LIMITED_PALETTES[settings.palette].name} · ${BRANDS[settings.brand].brand}`
+			? settings.saved
+				? `${settings.saved.name} · ${BRANDS[settings.brand].brand}`
+				: `${requirePaint(settings.brand, settings.pig).name} + white`
+			: `${studyPalette(settings).name} · ${BRANDS[settings.brand].brand}`
 	);
 
 	function setTones(value: number) {
