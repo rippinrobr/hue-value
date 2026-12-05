@@ -3,8 +3,12 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
+	"io/fs"
 	"testing"
 	"time"
+
+	"github.com/rippinrobr/hue-value/api/migrations"
 )
 
 func TestUsers(t *testing.T) {
@@ -165,5 +169,32 @@ func TestSettingsStore(t *testing.T) {
 	}
 	if err := s.SetDisplayName(ctx, "nobody", "x"); !errors.Is(err, ErrNotFound) {
 		t.Errorf("renaming a missing account: %v", err)
+	}
+}
+
+// Settings saved before v0.4.0 said "oil" for water-mixable oil; migration 0007 moves them.
+func TestOilSettingsBecomeWaterMixable(t *testing.T) {
+	s, ctx := open(t), context.Background()
+	now := time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC)
+	for i, medium := range []string{"oil", "acrylic"} {
+		id := fmt.Sprintf("u%d", i)
+		if err := s.CreateUser(ctx, User{ID: id, Email: id + "@b.co", PasswordHash: "h", CreatedAt: now}); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.SaveSettings(ctx, Settings{UserID: id, Line: "artisan", Medium: medium, Palette: "mono", UpdatedAt: now}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sql, err := fs.ReadFile(migrations.FS, "0007_water_mixable_oil.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.DB.ExecContext(ctx, string(sql)); err != nil {
+		t.Fatal(err)
+	}
+	for id, want := range map[string]string{"u0": "water-mixable-oil", "u1": "acrylic"} {
+		if got, err := s.SettingsFor(ctx, id); err != nil || got.Medium != want {
+			t.Errorf("%s: medium %q, %v; want %q", id, got.Medium, err, want)
+		}
 	}
 }

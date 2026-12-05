@@ -94,7 +94,7 @@ func TestSettings(t *testing.T) {
 
 	var st settingsBody
 	if code := send(t, h, http.MethodGet, "/v1/me/settings", "", tok, &st); code != http.StatusOK ||
-		st != (settingsBody{Line: "artisan", Medium: "oil", Palette: "mono", UpdatedAt: now}) {
+		st != (settingsBody{Line: "artisan", Medium: "water-mixable-oil", Palette: "mono", UpdatedAt: now}) {
 		t.Fatalf("defaults: %d %+v", code, st)
 	}
 
@@ -125,8 +125,8 @@ func TestSettings(t *testing.T) {
 		t.Errorf("clearing the paint: %+v", st)
 	}
 
-	// Every medium is accepted, and oil stays oil: it's water-mixable oil, as it always was.
-	for _, medium := range []string{"traditional-oil", "gouache", "watercolor", "charcoal", "graphite", "oil"} {
+	// Every medium is accepted.
+	for _, medium := range []string{"oil", "gouache", "watercolor", "charcoal", "graphite", "water-mixable-oil"} {
 		if code := send(t, h, http.MethodPatch, "/v1/me/settings", `{"medium":"`+medium+`"}`, tok, &st); code != http.StatusOK || st.Medium != medium {
 			t.Errorf("medium %s: %d %+v", medium, code, st)
 		}
