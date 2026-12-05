@@ -108,8 +108,12 @@ func (h *handlers) GetSettings(ctx context.Context, _ apigen.GetSettingsRequestO
 }
 
 var (
-	paintingMedia = []apigen.PaintingMedium{apigen.PaintingMediumOil, apigen.PaintingMediumAcrylic}
-	paletteIDs    = []apigen.PaletteId{apigen.Mono, apigen.Zorn, apigen.Primary, apigen.Warmcool}
+	paintingMedia = []apigen.PaintingMedium{
+		apigen.PaintingMediumOil, apigen.PaintingMediumAcrylic, apigen.PaintingMediumTraditionalOil,
+		apigen.PaintingMediumGouache, apigen.PaintingMediumWatercolor, apigen.PaintingMediumCharcoal,
+		apigen.PaintingMediumGraphite,
+	}
+	paletteIDs = []apigen.PaletteId{apigen.Mono, apigen.Zorn, apigen.Primary, apigen.Warmcool}
 )
 
 func (h *handlers) UpdateSettings(ctx context.Context, req apigen.UpdateSettingsRequestObject) (apigen.UpdateSettingsResponseObject, error) {
@@ -136,7 +140,7 @@ func (h *handlers) UpdateSettings(ctx context.Context, req apigen.UpdateSettings
 	}
 	if b.Medium != nil {
 		if !slices.Contains(paintingMedia, *b.Medium) {
-			return bad("The medium must be oil or acrylic, not %q.", *b.Medium), nil
+			return bad("The medium must be oil, acrylic, traditional-oil, gouache, watercolor, charcoal or graphite, not %q.", *b.Medium), nil
 		}
 		st.Medium = string(*b.Medium)
 	}

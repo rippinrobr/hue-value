@@ -125,9 +125,16 @@ func TestSettings(t *testing.T) {
 		t.Errorf("clearing the paint: %+v", st)
 	}
 
+	// Every medium is accepted, and oil stays oil: it's water-mixable oil, as it always was.
+	for _, medium := range []string{"traditional-oil", "gouache", "watercolor", "charcoal", "graphite", "oil"} {
+		if code := send(t, h, http.MethodPatch, "/v1/me/settings", `{"medium":"`+medium+`"}`, tok, &st); code != http.StatusOK || st.Medium != medium {
+			t.Errorf("medium %s: %d %+v", medium, code, st)
+		}
+	}
+
 	for _, body := range []string{
 		`{"line":"prismacolor"}`,
-		`{"medium":"watercolor"}`,
+		`{"medium":"crayon"}`,
 		`{"palette":"rainbow"}`,
 		`{"paint":"no-such-paint"}`,
 		`{"line":"artisan","paint":"` + cobra + `"}`,
