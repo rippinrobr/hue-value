@@ -1,2 +1,5 @@
 .wrangler
 .DS_Store
+
+# Local scratch commands (may hold credentials)
+local-test.txt
