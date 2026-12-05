@@ -5,8 +5,8 @@
 	import { BRANDS, type BrandId } from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
-	import { pigments, tube, tubeColor } from '#lib/tubes.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
+	import PaletteTubes from '#lib/components/PaletteTubes.svelte';
 
 	let cameFromApp = $state(false);
 	afterNavigate(({ type }) => {
@@ -24,6 +24,7 @@
 </svelte:head>
 
 <Overlay title="My palettes" close="close" onclose={close}>
+	<a class="hand-link left" href={resolve('/palettes/public')}>browse palettes others share →</a>
 	{#if !account.signedIn}
 		<div class="card note">
 			<p>Sign in to save your own palettes and use them on every device.</p>
@@ -47,22 +48,17 @@
 				<a class="card palette" href={resolve('/palettes/[id]', { id: p.id })}>
 					<span class="title">
 						<span class="name">{p.name}</span>
-						{#if palettes.isPending(p.id)}<span class="unsent">not sent yet</span>{/if}
+						{#if palettes.isPending(p.id)}
+							<span class="unsent">not sent yet</span>
+						{:else if p.isPublic}
+							<span class="shared">shared</span>
+						{/if}
 						<span class="count">
 							{p.kind === 'monochrome' ? 'one color' : `${p.tubes.length} tubes`}
 						</span>
 					</span>
 					<span class="muted small">{BRANDS[p.line as BrandId]?.brand ?? p.line}</span>
-					<span class="tubes">
-						{#each p.tubes as t (t.item)}
-							{@const paint = tube(p.line, t.item)}
-							<span class="tube" title={t.name}>
-								{#if paint}<span class="dab" style:background={tubeColor(paint)}></span>{/if}
-								<span class="codes">{pigments(t.code)}</span>
-								{#if t.role !== 'main'}<span class="role">{t.role}</span>{/if}
-							</span>
-						{/each}
-					</span>
+					<PaletteTubes line={p.line} tubes={p.tubes} />
 				</a>
 			{/each}
 		</div>
@@ -102,39 +98,26 @@
 		font-weight: 600;
 	}
 
-	/* Made or changed offline, and not on the account yet. */
-	.unsent {
+	/* Made or changed offline, and not on the account yet; or shared with everyone. */
+	.unsent,
+	.shared {
 		margin-left: auto;
 		font-family: var(--font-hand);
 		font-size: 14px;
 		color: var(--accent);
 	}
 
-	.count,
-	.codes,
-	.role {
+	.count {
 		font-family: var(--font-hand);
 		font-size: 15px;
+		color: var(--text-secondary);
 	}
 
-	.count,
-	.role {
-		color: var(--text-secondary);
+	.left {
+		align-self: flex-start;
 	}
 
 	.small {
 		font-size: 13px;
-	}
-
-	.tubes {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px 14px;
-	}
-
-	.tube {
-		display: flex;
-		align-items: center;
-		gap: 6px;
 	}
 </style>

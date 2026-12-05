@@ -14,6 +14,8 @@
 	let busy = $state(false);
 	let message = $state('');
 	let sent = $state(false);
+	let renaming = $state(false);
+	let newName = $state('');
 	let cameFromApp = $state(false);
 
 	afterNavigate(({ type }) => {
@@ -39,6 +41,22 @@
 		}
 		await palettes.forget();
 		await account.signOut();
+	}
+
+	function startRename() {
+		newName = account.user?.displayName ?? '';
+		message = '';
+		renaming = true;
+	}
+
+	async function rename(event: SubmitEvent) {
+		event.preventDefault();
+		busy = true;
+		message = '';
+		const result = await account.rename(newName);
+		busy = false;
+		if (!result.ok) message = result.message ?? 'That didn’t save. Try again.';
+		else renaming = false;
 	}
 
 	function close() {
@@ -92,10 +110,34 @@
 
 {#if account.user}
 	<Overlay title="Your account" close="done" onclose={close}>
-		<div class="card who">
-			<span class="name">{account.user.displayName || 'Signed in'}</span>
-			<span class="muted">{account.user.email}</span>
-		</div>
+		{#if renaming}
+			<form class="card form" onsubmit={rename}>
+				<label class="field">
+					<span>your name</span>
+					<input type="text" bind:value={newName} autocomplete="name" maxlength="60" />
+				</label>
+				<span class="muted small"
+					>Shown on the palettes you share. Leave it empty to show none.</span
+				>
+				{#if message}<p class="message" role="alert">{message}</p>{/if}
+				<div class="buttons">
+					<button type="button" class="button soft" onclick={() => (renaming = false)}>
+						Cancel
+					</button>
+					<button type="submit" class="button grow" disabled={busy}>
+						{busy ? 'Saving…' : 'Save name'}
+					</button>
+				</div>
+			</form>
+		{:else}
+			<div class="card who">
+				<span class="name">{account.user.displayName || 'Signed in'}</span>
+				<span class="muted">{account.user.email}</span>
+			</div>
+			<button type="button" class="hand-link left" onclick={startRename}>
+				{account.user.displayName ? 'change your name' : 'add your name'}
+			</button>
+		{/if}
 		<p class="hand-note">your settings follow you to every device you sign in on</p>
 		<a class="hand-link left" href={resolve('/palettes')}>my palettes →</a>
 		<button type="button" class="button soft" onclick={signOut}>Sign out</button>
@@ -216,5 +258,14 @@
 
 	.left {
 		align-self: flex-start;
+	}
+
+	.buttons {
+		display: flex;
+		gap: 10px;
+	}
+
+	.buttons .grow {
+		flex: 1;
 	}
 </style>
