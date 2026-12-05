@@ -617,10 +617,13 @@ export interface components {
 			displayName?: string;
 		};
 		/**
-		 * @description What the study's tips are written for.
+		 * @description What a study is made with. `oil` is water-mixable oil, as it has been since the first
+		 *     release, and `traditional-oil` is oil paint thinned with solvent. gouache and watercolor
+		 *     are water-based paints; charcoal and graphite draw values only.
 		 * @enum {string}
 		 */
-		PaintingMedium: 'oil' | 'acrylic';
+		PaintingMedium:
+			'oil' | 'acrylic' | 'traditional-oil' | 'gouache' | 'watercolor' | 'charcoal' | 'graphite';
 		/** @enum {string} */
 		PaletteId: 'mono' | 'zorn' | 'primary' | 'warmcool';
 		Settings: {

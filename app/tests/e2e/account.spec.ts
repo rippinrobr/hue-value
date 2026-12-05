@@ -184,6 +184,36 @@ test('signing in on another device brings the account settings with it', async (
 	expect(fake.patches).toHaveLength(0);
 });
 
+test('a medium this version does not offer yet leaves the device its own', async ({ page }) => {
+	const fake = await fakeApi(page);
+	fake.users.set('e@example.com', {
+		id: 'u1',
+		email: 'e@example.com',
+		password: 'correct horse',
+		displayName: '',
+		createdAt: '2026-11-01T00:00:00Z'
+	});
+	fake.settings.set('u1', {
+		line: 'cobra',
+		medium: 'charcoal',
+		remember: false,
+		palette: 'mono',
+		paint: '',
+		updatedAt: new Date().toISOString()
+	});
+	await page.goto('/account');
+	await page.getByLabel('email').fill('e@example.com');
+	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByRole('button', { name: 'Sign in' }).click();
+	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
+	await page.goto('/settings');
+	// The rest of the account's settings arrive; the medium stays the device's.
+	await expect
+		.poll(() => pressed(page))
+		.toEqual(expect.arrayContaining(['Water-mixable oil', 'Cobra']));
+	expect(fake.patches).toHaveLength(0);
+});
+
 test("signing in mid-study leaves the study's paint alone; the next study uses the account's", async ({
 	page
 }) => {
