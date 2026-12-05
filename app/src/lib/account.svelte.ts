@@ -149,16 +149,31 @@ class Account {
 	 * name. A sign-in that has ended, by a password reset or after 30 days unused, signs out. */
 	async check() {
 		const result = await this.authed((headers) => this.api.GET('/v1/me', { headers }));
-		if (!result?.data || !this.#refreshToken) return;
-		this.user = result.data;
+		if (result?.data) this.#keepUser(result.data);
+	}
+
+	#keepUser(user: User) {
+		if (!this.#refreshToken) return;
+		this.user = user;
 		try {
 			localStorage.setItem(
 				KEY,
-				JSON.stringify({ refreshToken: this.#refreshToken, user: result.data } satisfies Saved)
+				JSON.stringify({ refreshToken: this.#refreshToken, user } satisfies Saved)
 			);
 		} catch {
 			// Kept for this visit.
 		}
+	}
+
+	/** Changes the name shown on the palettes this account shares. Empty shows no name. */
+	async rename(displayName: string): Promise<Result> {
+		const result = await this.authed((headers) =>
+			this.api.PATCH('/v1/me', { headers, body: { displayName: displayName.trim() } })
+		);
+		if (!result) return { ok: false, message: OFFLINE };
+		if (!result.data) return { ok: false, message: result.error?.message ?? 'That didn’t save.' };
+		this.#keepUser(result.data);
+		return { ok: true };
 	}
 
 	async requestReset(email: string): Promise<Result> {

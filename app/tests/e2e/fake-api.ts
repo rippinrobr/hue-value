@@ -25,7 +25,8 @@ function paletteFrom(id: string, owner: string, body: Record<string, unknown>) {
 		line,
 		kind: body.kind,
 		tubes,
-		isPublic: false,
+		isPublic: (body.isPublic as boolean) ?? false,
+		...(body.copiedFrom ? { copiedFrom: body.copiedFrom } : {}),
 		createdAt: (body.createdAt as string) ?? now,
 		updatedAt: now
 	};
@@ -139,10 +140,12 @@ export async function fakeApi(page: Page): Promise<Fake> {
 			case 'POST /v1/auth/logout':
 				fake.access.delete(bearer);
 				return route.fulfill(json(fake.access.has(bearer) ? 401 : 204));
-			case 'GET /v1/me': {
+			case 'GET /v1/me':
+			case 'PATCH /v1/me': {
 				const id = fake.access.get(bearer);
 				if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
 				const u = [...fake.users.values()].find((x) => x.id === id)!;
+				if (req.method() === 'PATCH') u.displayName = body.displayName ?? u.displayName;
 				return route.fulfill(
 					json(200, { id, email: u.email, displayName: u.displayName, createdAt: '' })
 				);
@@ -178,6 +181,31 @@ export async function fakeApi(page: Page): Promise<Fake> {
 				fake.palettes.set(saved.id as string, saved);
 				return route.fulfill(json(201, shown(saved)));
 			}
+			case 'GET /v1/palettes/public': {
+				const query = new URL(req.url()).searchParams;
+				const q = (query.get('q') ?? '').toLowerCase();
+				const limit = Number(query.get('limit') ?? 20);
+				const from = Number(query.get('cursor') ?? 0);
+				const found = [...fake.palettes.values()]
+					.filter((p) => p.isPublic)
+					.filter((p) => (p.name as string).toLowerCase().includes(q))
+					.filter((p) => !query.get('line') || p.line === query.get('line'))
+					.filter((p) => !query.get('kind') || p.kind === query.get('kind'))
+					.reverse();
+				const page = found.slice(from, from + limit).map((p) => ({
+					id: p.id,
+					name: p.name,
+					line: p.line,
+					kind: p.kind,
+					tubes: p.tubes,
+					author: userById(p.owner).displayName,
+					updatedAt: p.updatedAt
+				}));
+				const more = from + limit < found.length;
+				return route.fulfill(
+					json(200, { palettes: page, ...(more ? { next: String(from + limit) } : {}) })
+				);
+			}
 			case 'POST /v1/auth/password-reset':
 				return route.fulfill(json(202));
 			case 'POST /v1/auth/password-reset/confirm': {
@@ -193,6 +221,22 @@ export async function fakeApi(page: Page): Promise<Fake> {
 				fake.resetTokens.delete(body.token);
 				return route.fulfill(json(204));
 			}
+		}
+		const copy = path.match(/^\/v1\/palettes\/([^/]+)\/copy$/);
+		if (copy && req.method() === 'POST') {
+			const id = fake.access.get(bearer);
+			if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
+			const p = fake.palettes.get(copy[1]);
+			if (!p || (!p.isPublic && p.owner !== id))
+				return route.fulfill(json(404, { code: 'not_found', message: 'No palette.' }));
+			const saved = paletteFrom(`p${++fake.n}`, id, {
+				...p,
+				isPublic: false,
+				copiedFrom: p.id,
+				createdAt: undefined
+			});
+			fake.palettes.set(saved.id as string, saved);
+			return route.fulfill(json(201, shown(saved)));
 		}
 		const one = path.match(/^\/v1\/palettes\/([^/]+)$/);
 		if (one) {

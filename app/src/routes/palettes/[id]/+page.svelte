@@ -23,6 +23,7 @@
 	let line = $state<BrandId>('artisan');
 	let kind = $state<PaletteKind>('monochrome');
 	let tubes = $state<PaletteTubeInput[]>([]);
+	let isPublic = $state(false);
 	let picking = $state(false);
 	let busy = $state(false);
 	let message = $state('');
@@ -38,6 +39,7 @@
 				line = p.line as BrandId;
 				kind = p.kind;
 				tubes = p.tubes.map((t) => ({ item: t.item, role: t.role }));
+				isPublic = p.isPublic;
 			} else {
 				message = palettes.message || 'You have no palette with that id.';
 			}
@@ -112,7 +114,10 @@
 	async function save() {
 		busy = true;
 		message = '';
-		const result = await palettes.save({ name, line, kind, tubes }, isNew ? undefined : id);
+		const result = await palettes.save(
+			{ name, line, kind, tubes, isPublic },
+			isNew ? undefined : id
+		);
 		busy = false;
 		if (!result.ok) {
 			message = result.message ?? 'That didn’t save. Try again.';
@@ -219,6 +224,23 @@
 					</button>
 				{/if}
 			</div>
+
+			<label class="card share">
+				<input
+					type="checkbox"
+					bind:checked={isPublic}
+					aria-labelledby="share-title"
+					aria-describedby="share-note"
+				/>
+				<span class="words">
+					<span class="name" id="share-title">Share in public palettes</span>
+					<span class="muted small" id="share-note">
+						Anyone can see and copy it{account.user?.displayName
+							? `, with your name, ${account.user.displayName}`
+							: ', with no name: add one on your account'}.
+					</span>
+				</span>
+			</label>
 
 			{#if message}<p class="message" role="alert">{message}</p>{/if}
 			<div class="actions-row">
@@ -327,6 +349,20 @@
 
 	.add {
 		align-self: flex-start;
+	}
+
+	.share {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 14px;
+	}
+
+	.share input {
+		flex: none;
+		width: 22px;
+		height: 22px;
+		accent-color: var(--accent);
 	}
 
 	.actions-row {

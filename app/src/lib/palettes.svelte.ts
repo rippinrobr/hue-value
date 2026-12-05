@@ -244,6 +244,31 @@ class Palettes {
 		return this.#change({ op: 'delete', id: target, at: new Date().toISOString() });
 	}
 
+	/** Copies a public palette, or one of the account's own, into the account's palettes. The
+	 * account makes the copy, so it needs a connection. */
+	async copy(id: string): Promise<Result & { palette?: Palette }> {
+		if (!(await this.#open())) return { ok: false, message: 'Sign in to copy palettes.' };
+		const user = this.#user;
+		const result = await account.authed((headers) =>
+			account.api.POST('/v1/palettes/{id}/copy', { headers, params: { path: { id } } })
+		);
+		if (!result || result.response.status >= 500) return { ok: false, message: OFFLINE };
+		if (!result.data) {
+			return {
+				ok: false,
+				message:
+					result.response.status === 404
+						? 'That palette isn’t shared any more.'
+						: (result.error?.message ?? 'That didn’t copy. Try again.')
+			};
+		}
+		if (this.#user !== user) return { ok: false, message: 'Sign in to copy palettes.' };
+		this.#server = [result.data, ...this.#server];
+		this.#show();
+		await this.#keep();
+		return { ok: true, palette: result.data };
+	}
+
 	/** Removes this account's copy from the device, unsent changes too, as on signing out. */
 	async forget() {
 		const user = this.#user || account.user?.id;
