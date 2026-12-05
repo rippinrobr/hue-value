@@ -3,6 +3,7 @@
 	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { goToStep, openPanel, startOver, type Step } from '#lib/nav.ts';
+	import { studySteps } from '#lib/study-steps.ts';
 	import { makeSheet } from '#lib/sheet-view.svelte.ts';
 	import Picture from '#lib/components/Picture.svelte';
 	import { resolve } from '$app/paths';
@@ -11,12 +12,12 @@
 
 	// The handwritten step bar. Photo is the start screen, so it's always done; steps before
 	// this one are ticked, this one is underlined in pencil, and later ones stay reachable.
-	const steps: { id: Step | 'photo'; label: string }[] = [
+	// The study's medium decides which steps it has: charcoal has no paints to choose or mix.
+	const LABELS: Record<Step, string> = { palette: 'paints', values: 'values', mix: 'mix' };
+	const steps = $derived<{ id: Step | 'photo'; label: string }[]>([
 		{ id: 'photo', label: 'photo' },
-		{ id: 'palette', label: 'paints' },
-		{ id: 'values', label: 'values' },
-		{ id: 'mix', label: 'mix' }
-	];
+		...studySteps(studio.settings.med).map((id) => ({ id, label: LABELS[id] }))
+	]);
 	const current = $derived(steps.findIndex((s) => s.id === step));
 	// On phones the picture takes as much height as each step can spare.
 	const stage: Record<Step, string> = {

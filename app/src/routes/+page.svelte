@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { closePanel, goToStep } from '#lib/nav.ts';
+	import { firstStep, shownStep } from '#lib/study-steps.ts';
 	import StartStep from '#lib/steps/StartStep.svelte';
 	import PaletteStep from '#lib/steps/PaletteStep.svelte';
 	import ValuesStep from '#lib/steps/ValuesStep.svelte';
@@ -13,13 +14,13 @@
 	import Lightbox from '#lib/panels/Lightbox.svelte';
 
 	// A reload loses the photo, so the study starts again from the first screen.
-	const step = $derived(studio.photo ? page.state.step : undefined);
+	const step = $derived(studio.photo ? shownStep(studio.settings.med, page.state.step) : undefined);
 	const overlay = $derived(studio.photo ? page.state.overlay : undefined);
 
 	async function drop(event: DragEvent) {
 		event.preventDefault();
 		if (await studio.openFile(event.dataTransfer?.files[0])) {
-			goToStep(studio.remember ? 'values' : 'palette');
+			goToStep(firstStep(studio.settings.med, studio.remember));
 		}
 	}
 

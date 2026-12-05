@@ -107,10 +107,16 @@ class Studio {
 	saved = $state.raw<Palette | null>(null);
 	appearance = $state<Appearance>('system');
 	message = $state('');
+	/** A photo is opening, from the pick until its sharper results are in. The start screen
+	 * waits, and another photo can't start opening until this one is done. */
+	opening = $state(false);
 
 	#client: AnalysisClient | null = null;
 	/** The brand set in Settings, as opposed to one picked for a single study. */
 	defaultBrand = $state<BrandId>('artisan');
+	/** The medium the next study is made with: the last one chosen, on the start screen or in
+	 * Settings. A study keeps its own in `settings.med`. */
+	defaultMedium = $state<Medium>(DEFAULT_SETTINGS.med);
 	/** When the synced settings last changed on this device; empty if never. */
 	changedAt = '';
 	/** Told when a synced setting changes, so a signed-in account can be updated. */
@@ -122,7 +128,7 @@ class Studio {
 			this.settings.brand = prefs.brand;
 			this.defaultBrand = prefs.brand;
 		}
-		if (prefs.med && isOffered(prefs.med)) this.settings.med = prefs.med;
+		if (prefs.med && isOffered(prefs.med)) this.defaultMedium = prefs.med;
 		this.remember = prefs.remember === true;
 		if (isAppearance(prefs.appearance)) this.appearance = prefs.appearance;
 		applyAppearance(this.appearance);
@@ -160,7 +166,7 @@ class Studio {
 	syncedPrefs(): SyncedPrefs {
 		return {
 			line: this.defaultBrand,
-			medium: this.settings.med,
+			medium: this.defaultMedium,
 			remember: this.remember,
 			palette: this.builtin,
 			paint: paintById(this.defaultBrand, this.settings.pig) ? this.settings.pig : ''
@@ -188,7 +194,7 @@ class Studio {
 		const prefs: Prefs = {
 			v: PREFS_VERSION,
 			brand: this.defaultBrand,
-			med: this.settings.med,
+			med: this.defaultMedium,
 			remember: this.remember,
 			appearance: this.appearance,
 			palette: this.builtin,
@@ -208,12 +214,12 @@ class Studio {
 	 * way keeps its own paint and palette, and the next one starts from these. */
 	applySynced(remote: SyncedPrefs, at: string) {
 		this.defaultBrand = remote.line;
+		this.defaultMedium = remote.medium;
 		this.remember = remote.remember;
 		this.builtin = remote.palette;
 		if (!this.photo) {
 			this.#dropSaved();
 			this.settings.brand = remote.line;
-			this.settings.med = remote.medium;
 			this.settings.palette = remote.palette;
 			if (remote.paint && paintById(remote.line, remote.paint)) this.settings.pig = remote.paint;
 			else if (!paintById(remote.line, this.settings.pig)) this.settings.pig = 'blue';
@@ -224,7 +230,6 @@ class Studio {
 			const prefs = readPrefs();
 			prefs.v = PREFS_VERSION;
 			prefs.brand = remote.line;
-			prefs.med = remote.medium;
 			prefs.palette = remote.palette;
 			if (remote.paint) prefs.pig = remote.paint;
 			try {
@@ -236,52 +241,80 @@ class Studio {
 	}
 
 	async #setPhoto(image: CanvasImageSource, width: number, height: number, label: string) {
-		this.#client ??= createAnalysisClient();
+		const client = (this.#client ??= createAnalysisClient());
 		const reduced = photoPixels(image, width, height);
+		const size = { width: reduced.width, height: reduced.height };
+		const thumbnail = thumbnailOf(image, width, height);
+		// The open study stays as it was until the new photo has loaded.
+		await client.load(reduced.pixels, size.width, size.height);
 		this.photo = { image, width, height };
-		this.size = { width: reduced.width, height: reduced.height };
+		this.size = size;
 		this.display = sharpSize(width, height);
-		this.mask = new Float32Array(reduced.width * reduced.height);
+		this.mask = new Float32Array(size.width * size.height);
 		this.settings.label = label;
+		// A new study is made with the medium chosen for it.
+		this.settings.med = this.defaultMedium;
 		this.selected = -1;
-		this.thumbnail = thumbnailOf(image, width, height);
-		await this.#client.load(reduced.pixels, reduced.width, reduced.height);
+		this.thumbnail = thumbnail;
 		await this.refresh();
 		// The first results come from the small copy, then the screen sharpens.
 		if (this.display.width > this.size.width) {
 			const sharp = sharpPixels(image, width, height);
-			await this.#client.loadSharp(sharp.pixels, sharp.width, sharp.height);
+			await client.loadSharp(sharp.pixels, sharp.width, sharp.height);
 			await this.refresh();
+		}
+	}
+
+	/** Opens one photo at a time: resolves false at once if another is still opening. */
+	async #open(read: () => Promise<boolean>) {
+		if (this.opening) return false;
+		this.message = '';
+		this.opening = true;
+		try {
+			return await read();
+		} catch (error) {
+			console.error(error);
+			this.message = 'Something went wrong reading this photo. Try choosing it again.';
+			return false;
+		} finally {
+			this.opening = false;
 		}
 	}
 
 	/** Resolves true once the photo has opened. */
 	openFile(file: File | undefined) {
-		this.message = '';
-		if (!file || !file.type.startsWith('image/')) {
-			this.message = 'That file is not an image. Choose a JPG, PNG or HEIC photo.';
-			return Promise.resolve(false);
-		}
-		const url = URL.createObjectURL(file);
-		const image = new Image();
-		return new Promise<boolean>((resolve) => {
-			image.onload = async () => {
+		return this.#open(async () => {
+			if (!file || !file.type.startsWith('image/')) {
+				this.message = 'That file is not an image. Choose a JPG, PNG or HEIC photo.';
+				return false;
+			}
+			const url = URL.createObjectURL(file);
+			try {
+				const image = new Image();
+				const loaded = await new Promise<boolean>((resolve) => {
+					image.onload = () => resolve(true);
+					image.onerror = () => resolve(false);
+					image.src = url;
+				});
+				if (!loaded) {
+					this.message = 'This browser could not open that photo. Try saving it as JPG first.';
+					return false;
+				}
 				await this.#setPhoto(image, image.width, image.height, file.name);
+				return true;
+			} finally {
 				URL.revokeObjectURL(url);
-				resolve(true);
-			};
-			image.onerror = () => {
-				this.message = 'This browser could not open that photo. Try saving it as JPG first.';
-				resolve(false);
-			};
-			image.src = url;
+			}
 		});
 	}
 
+	/** Resolves true once the example has opened. */
 	openExample() {
-		this.message = '';
-		const canvas = exampleCanvas();
-		return this.#setPhoto(canvas, canvas.width, canvas.height, 'Example still life');
+		return this.#open(async () => {
+			const canvas = exampleCanvas();
+			await this.#setPhoto(canvas, canvas.width, canvas.height, 'Example still life');
+			return true;
+		});
 	}
 
 	/** Reruns the analysis. A newer change replaces this one if it arrives first. */
@@ -376,10 +409,11 @@ class Studio {
 		return this.refresh();
 	}
 
+	/** Chooses the medium for the next study, as the start screen and Settings do. A study
+	 * already open keeps its own. */
 	setMedium(med: Medium) {
-		this.settings.med = med;
+		this.defaultMedium = med;
 		this.savePrefs();
-		return this.refresh();
 	}
 
 	setRemember(on: boolean) {

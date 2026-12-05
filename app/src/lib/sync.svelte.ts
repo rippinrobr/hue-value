@@ -73,7 +73,7 @@ export async function reconcile() {
 				line: remote.line as SyncedPrefs['line'],
 				// An account may name a medium this version doesn't offer yet, chosen in a newer
 				// one; this one then keeps the device's own.
-				medium: isOffered(remote.medium) ? remote.medium : studio.settings.med,
+				medium: isOffered(remote.medium) ? remote.medium : studio.defaultMedium,
 				remember: remote.remember,
 				palette: remote.palette,
 				paint: remote.paint
