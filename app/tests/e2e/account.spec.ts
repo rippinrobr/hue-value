@@ -149,7 +149,33 @@ test('signing up keeps the settings on the device and sends them to the account'
 
 	// A change while signed in reaches the account a moment later.
 	await page.getByRole('button', { name: 'Water-mixable oil' }).click();
-	await expect.poll(() => fake.patches.at(-1)).toMatchObject({ medium: 'oil' });
+	await expect.poll(() => fake.patches.at(-1)).toMatchObject({ medium: 'water-mixable-oil' });
+});
+
+test('oil saved before it meant traditional oil is water-mixable oil, here and in the account', async ({
+	page
+}) => {
+	const fake = await fakeApi(page);
+	await page.addInitScript(() => {
+		if (!localStorage.getItem('valuemix.prefs')) {
+			localStorage.setItem(
+				'valuemix.prefs',
+				JSON.stringify({ brand: 'cobra', med: 'oil', changedAt: '2026-11-30T00:00:00Z' })
+			);
+		}
+	});
+	await page.goto('/settings');
+	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Water-mixable oil']));
+	await page.goto('/account');
+	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByLabel('email').fill('old@example.com');
+	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByRole('button', { name: 'Create my account' }).click();
+	await expect.poll(() => fake.patches.length).toBe(1);
+	expect(fake.patches[0]).toMatchObject({ line: 'cobra', medium: 'water-mixable-oil' });
+	// Saved again with its version, so a later traditional oil can't be mistaken for it.
+	const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('valuemix.prefs')!));
+	expect(saved).toMatchObject({ v: 2, med: 'water-mixable-oil' });
 });
 
 test('signing in on another device brings the account settings with it', async ({ page }) => {

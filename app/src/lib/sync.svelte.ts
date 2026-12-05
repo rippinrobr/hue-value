@@ -8,12 +8,8 @@
 import { untrack } from 'svelte';
 import { account } from '#lib/account.svelte.ts';
 import { palettes } from '#lib/palettes.svelte.ts';
+import { isOffered } from '#lib/engine/index.ts';
 import { studio, type SyncedPrefs } from '#lib/studio.svelte.ts';
-
-/** The media this version of the app offers. An account may name another, chosen in a newer
- * version; this one then keeps the device's own. */
-const known = (medium: string): medium is SyncedPrefs['medium'] =>
-	medium === 'oil' || medium === 'acrylic';
 
 /** Changes come in bursts (a brand switch also picks a paint), so they're sent together. */
 const WAIT = 800;
@@ -75,7 +71,9 @@ export async function reconcile() {
 		studio.applySynced(
 			{
 				line: remote.line as SyncedPrefs['line'],
-				medium: known(remote.medium) ? remote.medium : studio.settings.med,
+				// An account may name a medium this version doesn't offer yet, chosen in a newer
+				// one; this one then keeps the device's own.
+				medium: isOffered(remote.medium) ? remote.medium : studio.settings.med,
 				remember: remote.remember,
 				palette: remote.palette,
 				paint: remote.paint

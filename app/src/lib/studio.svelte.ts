@@ -12,7 +12,8 @@ import {
 	sharpSize,
 	type AnalysisClient,
 	type BrandId,
-	type PaintingMedium,
+	isOffered,
+	type Medium,
 	type BuiltinPaletteId,
 	type SavedPalette,
 	type Study,
@@ -23,9 +24,13 @@ import type { Palette } from '#lib/palettes.svelte.ts';
 
 const PREFS_KEY = 'valuemix.prefs';
 
+/** The version of the saved preferences. Before 2, `med: 'oil'` meant water-mixable oil. */
+const PREFS_VERSION = 2;
+
 interface Prefs {
+	v?: number;
 	brand?: BrandId;
-	med?: PaintingMedium;
+	med?: Medium;
 	remember?: boolean;
 	/** The last built-in palette. */
 	palette?: BuiltinPaletteId;
@@ -41,7 +46,7 @@ interface Prefs {
 /** The settings an account keeps, as the API names them. Appearance stays per device. */
 export interface SyncedPrefs {
 	line: BrandId;
-	medium: PaintingMedium;
+	medium: Medium;
 	remember: boolean;
 	palette: BuiltinPaletteId;
 	/** The default paint, or '' when the last one picked isn't in the default line. */
@@ -49,11 +54,15 @@ export interface SyncedPrefs {
 }
 
 function readPrefs(): Prefs {
+	let prefs: Prefs;
 	try {
-		return JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null') ?? {};
+		prefs = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null') ?? {};
 	} catch {
 		return {};
 	}
+	// Saved before oil meant traditional oil, when the only oil offered was water-mixable.
+	if (!prefs.v && prefs.med === 'oil') prefs.med = 'water-mixable-oil';
+	return prefs;
 }
 
 const PALETTES: BuiltinPaletteId[] = ['mono', 'zorn', 'primary', 'warmcool'];
@@ -113,7 +122,7 @@ class Studio {
 			this.settings.brand = prefs.brand;
 			this.defaultBrand = prefs.brand;
 		}
-		if (prefs.med === 'oil' || prefs.med === 'acrylic') this.settings.med = prefs.med;
+		if (prefs.med && isOffered(prefs.med)) this.settings.med = prefs.med;
 		this.remember = prefs.remember === true;
 		if (isAppearance(prefs.appearance)) this.appearance = prefs.appearance;
 		applyAppearance(this.appearance);
@@ -177,6 +186,7 @@ class Studio {
 		if (at) this.changedAt = at;
 		else if (changed) this.changedAt = new Date().toISOString();
 		const prefs: Prefs = {
+			v: PREFS_VERSION,
 			brand: this.defaultBrand,
 			med: this.settings.med,
 			remember: this.remember,
@@ -212,6 +222,7 @@ class Studio {
 		if (this.photo) {
 			// Kept for the next study, without changing this one.
 			const prefs = readPrefs();
+			prefs.v = PREFS_VERSION;
 			prefs.brand = remote.line;
 			prefs.med = remote.medium;
 			prefs.palette = remote.palette;
@@ -365,7 +376,7 @@ class Studio {
 		return this.refresh();
 	}
 
-	setMedium(med: PaintingMedium) {
+	setMedium(med: Medium) {
 		this.settings.med = med;
 		this.savePrefs();
 		return this.refresh();

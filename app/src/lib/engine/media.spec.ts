@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MEDIA, studyMedium, type Medium } from './media';
+import { MEDIA, OFFERED_MEDIA, isOffered, studyMedium, type Medium } from './media';
 
 const ALL: Medium[] = [
 	'oil',
@@ -50,8 +50,11 @@ describe('MEDIA', () => {
 });
 
 describe('studyMedium', () => {
-	it('reads the stored oil setting as water-mixable oil, as it has always meant', () => {
-		expect(studyMedium({ med: 'oil' }).id).toBe('water-mixable-oil');
-		expect(studyMedium({ med: 'acrylic' }).id).toBe('acrylic');
+	it('is the settings medium, and only water-mixable oil and acrylic are offered so far', () => {
+		expect(studyMedium({ med: 'oil' }).id).toBe('oil');
+		expect(studyMedium({ med: 'water-mixable-oil' }).id).toBe('water-mixable-oil');
+		expect(OFFERED_MEDIA).toEqual(['water-mixable-oil', 'acrylic']);
+		expect(isOffered('acrylic')).toBe(true);
+		expect(isOffered('oil')).toBe(false);
 	});
 });

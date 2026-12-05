@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { MEDIA, studyMedium } from '#lib/engine/index.ts';
+	import { MEDIA, OFFERED_MEDIA, studyMedium } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
@@ -29,10 +29,7 @@
 	<div class="card group">
 		<Choice
 			label="Your paint"
-			options={[
-				{ id: 'oil', label: MEDIA['water-mixable-oil'].label },
-				{ id: 'acrylic', label: MEDIA.acrylic.label }
-			]}
+			options={OFFERED_MEDIA.map((id) => ({ id, label: MEDIA[id].label }))}
 			value={studio.settings.med}
 			onchange={(medium) => studio.setMedium(medium)}
 		/>

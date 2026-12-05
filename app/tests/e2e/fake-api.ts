@@ -156,7 +156,7 @@ export async function fakeApi(page: Page): Promise<Fake> {
 				if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
 				const saved = fake.settings.get(id) ?? {
 					line: 'artisan',
-					medium: 'oil',
+					medium: 'water-mixable-oil',
 					remember: false,
 					palette: 'mono',
 					paint: '',

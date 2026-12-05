@@ -6,8 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] API: release v0.4.0, then merge the app mapping right after #phase1 #api
-- [ ] App: send and read `water-mixable-oil`; stored device `oil` becomes water-mixable oil #phase1
 - [ ] Choose the medium first when starting a study #phase2
 - [ ] Steps follow the medium: value-only has no Palette or Mix #phase2
 - [ ] Settings: "Your paint" becomes the default medium #phase2
@@ -47,6 +45,8 @@ kanban-plugin: board
 - [x] Engine: Medium values and MEDIA table (group, label, drying shift, tips) #phase1 (#29)
 - [x] API: widen PaintingMedium #phase1 #api (#30)
 - [x] API: `oil` means traditional oil, `water-mixable-oil` added, saved settings moved #phase1 #api (#31)
+- [x] App: send and read `water-mixable-oil`; old device `oil` moved over #phase1 (#32)
+- [x] API: released v0.4.0 #phase1 #api
 - [x] Public palettes in the API (#25), released as v0.3.0
 - [x] Public palettes screens in the app (#27)
 - [x] Research and plan for choosing the medium
