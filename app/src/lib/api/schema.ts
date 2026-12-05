@@ -346,6 +346,51 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	'/v1/palettes/public': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Palettes their owners have made public, newest change first
+		 * @description Open to everyone, signed in or not. Pages through the list with `cursor`: pass the
+		 *     `next` value from one page to get the following one. A palette made private again, or
+		 *     deleted, drops out of the list.
+		 */
+		get: operations['listPublicPalettes'];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/v1/palettes/{id}/copy': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Copy a public palette, or one of your own, into your palettes
+		 * @description The copy is private and belongs to the signed-in account, with the same name, line,
+		 *     kind and tubes. Changing it later leaves the original as it is.
+		 */
+		post: operations['copyPalette'];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	'/v1/palettes/{id}': {
 		parameters: {
 			query?: never;
@@ -654,10 +699,26 @@ export interface components {
 			kind: components['schemas']['PaletteKind'];
 			/** @description In the order they were given. */
 			tubes: components['schemas']['PaletteTube'][];
-			/** @description Always false until public palettes arrive. */
+			/** @description Whether everyone can see and copy it, in the public palettes. */
 			isPublic: boolean;
+			/** @description The palette this one was copied from, while that palette exists. It may since have been made private. */
+			copiedFrom?: string;
 			/** Format: date-time */
 			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
+		};
+		/** @description A palette someone has made public. Who made it shows by display name only. */
+		PublicPalette: {
+			id: string;
+			/** @example Earthy four */
+			name: string;
+			/** @example artisan */
+			line: string;
+			kind: components['schemas']['PaletteKind'];
+			tubes: components['schemas']['PaletteTube'][];
+			/** @description The owner's display name, or empty when they haven't set one. */
+			author: string;
 			/** Format: date-time */
 			updatedAt: string;
 		};
@@ -671,6 +732,8 @@ export interface components {
 			line: string;
 			kind: components['schemas']['PaletteKind'];
 			tubes: components['schemas']['PaletteTubeInput'][];
+			/** @description Share it in the public palettes. False when left out. */
+			isPublic?: boolean;
 		};
 		PaletteUpdate: {
 			name?: string;
@@ -678,6 +741,7 @@ export interface components {
 			kind?: components['schemas']['PaletteKind'];
 			/** @description Replaces the tubes. */
 			tubes?: components['schemas']['PaletteTubeInput'][];
+			isPublic?: boolean;
 		};
 	};
 	responses: {
@@ -1248,6 +1312,65 @@ export interface operations {
 			};
 			400: components['responses']['BadRequest'];
 			401: components['responses']['Unauthorized'];
+		};
+	};
+	listPublicPalettes: {
+		parameters: {
+			query?: {
+				/** @description Only palettes whose name contains this, ignoring the case of the letters A to Z. */
+				q?: string;
+				/** @description Only palettes from this product line. */
+				line?: string;
+				kind?: components['schemas']['PaletteKind'];
+				limit?: number;
+				/** @description The `next` value from the previous page. */
+				cursor?: string;
+			};
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description One page of public palettes. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': {
+						palettes: components['schemas']['PublicPalette'][];
+						/** @description Pass as `cursor` for the next page. Absent on the last page. */
+						next?: string;
+					};
+				};
+			};
+			400: components['responses']['BadRequest'];
+		};
+	};
+	copyPalette: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description The copy. */
+			201: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Palette'];
+				};
+			};
+			400: components['responses']['BadRequest'];
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
 		};
 	};
 	getPalette: {
