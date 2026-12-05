@@ -1,6 +1,7 @@
 // Everything the app says about a study: recipes, paint lists, tips and the sheet text.
 import { grayHex, hex, labOf } from './color';
 import { BRANDS, darkPartner, paintById, requirePaint, studyPalette, studyTubes } from './catalog';
+import { studyMedium, type StudyKind } from './media';
 import { WHITE, mix } from './mixing';
 import { fmt, nice, parts } from './parts';
 import type {
@@ -147,11 +148,17 @@ export function saveName(
 	return `${prefix}${slug}-${zones.length}${mono ? '-tones.png' : '-colors.png'}`;
 }
 
-const OPTIONAL_OIL = {
-	chip: 'transparent',
-	name: 'Water-mixable linseed oil or medium',
-	desc: 'Optional. A drop loosens stiff mixes. Clean brushes with water.'
-};
+/** The medium's optional extra, such as a painting medium, in the paint list. */
+function extra(settings: StudySettings, kind: StudyKind): PaintListItem[] {
+	const e = studyMedium(settings).extra;
+	return e ? [{ chip: 'transparent', name: e.name, desc: e.desc(kind) }] : [];
+}
+
+/** The medium's tip about drying or layering. */
+function dryTip(settings: StudySettings, kind: StudyKind): string[] {
+	const tip = studyMedium(settings).dryTip;
+	return tip ? [tip(kind)] : [];
+}
 
 function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 	const p = requirePaint(settings.brand, settings.pig);
@@ -181,15 +188,7 @@ function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 			}`
 		});
 	}
-	paints.push(
-		settings.med === 'oil'
-			? OPTIONAL_OIL
-			: {
-					chip: 'transparent',
-					name: 'Acrylic retarder or slow-drying medium',
-					desc: 'Optional. Keeps your tone puddles workable longer on the palette.'
-				}
-	);
+	paints.push(...extra(settings, 'mono'));
 	return paints;
 }
 
@@ -209,15 +208,7 @@ function limitedPaints(zones: Zone[], settings: StudySettings): PaintListItem[] 
 		name: `${pal.brand} ${pal.white}`,
 		desc: `Lightens every mix. Used in ${used(tubes.length)} of ${n} mixes, so have plenty.`
 	});
-	list.push(
-		settings.med === 'oil'
-			? OPTIONAL_OIL
-			: {
-					chip: 'transparent',
-					name: 'Acrylic retarder or slow-drying medium',
-					desc: 'Optional. Keeps your color puddles workable longer on the palette.'
-				}
-	);
+	list.push(...extra(settings, 'limited'));
 	return list;
 }
 
@@ -236,9 +227,7 @@ function monoTips(settings: StudySettings, brightened: boolean) {
 			? `For the darkest tones, add the ${short(b)} into the ${short(p)} with the knife tip, a little at a time. Too much shifts the hue.`
 			: `The darkest tone is ${p.name} straight from the tube.`,
 		'Check each puddle by dabbing it on a scrap card and holding it against the same area of a grayscale print of your photo. Squint to compare.',
-		settings.med === 'acrylic'
-			? 'Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.'
-			: 'Keep the oil content low in early layers (fat over lean), especially if you will paint color over this study later.',
+		...dryTip(settings, 'mono'),
 		'Paint in tone order: block in the darkest shapes first, then work up to the lights.'
 	];
 	if (PUNCHY.includes(settings.contrast) || settings.key === 'brighter' || brightened) {
@@ -275,9 +264,7 @@ function limitedTips(settings: StudySettings) {
 		);
 	}
 	tips.push(
-		settings.med === 'acrylic'
-			? 'Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.'
-			: 'Keep the oil content low in early layers (fat over lean).',
+		...dryTip(settings, 'limited'),
 		'Paint from dark to light: block in the darkest shapes first, then work up to the lights.'
 	);
 	return tips;
@@ -293,7 +280,10 @@ export function studyTitle(settings: StudySettings) {
 }
 
 export function studyMeta(zones: Zone[], settings: StudySettings) {
-	const brand = BRANDS[settings.brand].brand + (settings.med === 'acrylic' ? ' acrylic' : '');
+	// The catalog's lines are water-mixable oils, so only another medium is named.
+	const medium = studyMedium(settings);
+	const brand =
+		BRANDS[settings.brand].brand + (medium.id === 'water-mixable-oil' ? '' : ` ${medium.noun}`);
 	if (!isMono(settings)) return `${zones.length} colors · ${brand}`;
 	const vmin = (zones[0].L / 10).toFixed(1);
 	const vmax = (zones[zones.length - 1].L / 10).toFixed(1);

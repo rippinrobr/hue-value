@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { MEDIA, studyMedium } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
@@ -29,16 +30,14 @@
 		<Choice
 			label="Your paint"
 			options={[
-				{ id: 'oil', label: 'Water-mixable oil' },
-				{ id: 'acrylic', label: 'Acrylic' }
+				{ id: 'oil', label: MEDIA['water-mixable-oil'].label },
+				{ id: 'acrylic', label: MEDIA.acrylic.label }
 			]}
 			value={studio.settings.med}
 			onchange={(medium) => studio.setMedium(medium)}
 		/>
 		<p class="hand-note">
-			{studio.settings.med === 'acrylic'
-				? 'dries a little darker, so wet mixes are set slightly lighter than the target'
-				: 'dries close to its wet color, so mixes match the target directly'}
+			{studyMedium(studio.settings).drying}
 		</p>
 	</div>
 	<div class="card group">

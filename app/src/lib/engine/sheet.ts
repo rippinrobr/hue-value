@@ -3,6 +3,7 @@
 import { adjustedLightness, hasBrightenedArea } from './analysis';
 import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './catalog';
 import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
+import { studyMedium } from './media';
 import { gamutNote, paintList, studyTitle, workingTips, zoneRecipe } from './text';
 import type { PhotoMask, Study, StudySettings } from './types';
 
@@ -198,7 +199,7 @@ export async function drawSheet(input: SheetInput) {
 	const when = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 	font(400, 22, F.m);
 	y = wrap(
-		`${when} · ${settings.label} · ${pal.brand} ${settings.med === 'oil' ? 'water-mixable oil' : 'acrylic'}`,
+		`${when} · ${settings.label} · ${pal.brand} ${studyMedium(settings).noun}`,
 		PAD,
 		y + 8,
 		CW,
@@ -346,7 +347,7 @@ export async function drawSheet(input: SheetInput) {
 	y = section('Settings', y);
 	const brightened = hasBrightenedArea(channels, settings);
 	const cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
-	const paintType = settings.med === 'oil' ? 'Water-mixable oil' : 'Acrylic';
+	const paintType = studyMedium(settings).label;
 	const lifted = brightened ? `Yes, lifted ${settings.lift}` : 'None';
 	const mapShows = settings.show === 'values' ? 'Values in gray' : 'Paint colors';
 	const rows = !mono

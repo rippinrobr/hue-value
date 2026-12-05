@@ -12,7 +12,7 @@ import {
 	sharpSize,
 	type AnalysisClient,
 	type BrandId,
-	type Medium,
+	type PaintingMedium,
 	type BuiltinPaletteId,
 	type SavedPalette,
 	type Study,
@@ -25,7 +25,7 @@ const PREFS_KEY = 'valuemix.prefs';
 
 interface Prefs {
 	brand?: BrandId;
-	med?: Medium;
+	med?: PaintingMedium;
 	remember?: boolean;
 	/** The last built-in palette. */
 	palette?: BuiltinPaletteId;
@@ -41,7 +41,7 @@ interface Prefs {
 /** The settings an account keeps, as the API names them. Appearance stays per device. */
 export interface SyncedPrefs {
 	line: BrandId;
-	medium: Medium;
+	medium: PaintingMedium;
 	remember: boolean;
 	palette: BuiltinPaletteId;
 	/** The default paint, or '' when the last one picked isn't in the default line. */
@@ -365,7 +365,7 @@ class Studio {
 		return this.refresh();
 	}
 
-	setMedium(med: Medium) {
+	setMedium(med: PaintingMedium) {
 		this.settings.med = med;
 		this.savePrefs();
 		return this.refresh();

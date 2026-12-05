@@ -2,6 +2,7 @@ export * from './analysis';
 export * from './catalog';
 export * from './client';
 export * from './color';
+export * from './media';
 export * from './mixing';
 export * from './parts';
 export * from './photo';
