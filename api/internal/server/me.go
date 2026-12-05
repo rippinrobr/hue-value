@@ -14,7 +14,7 @@ import (
 
 // defaultSettings are the app's own defaults, for an account that never saved any.
 func defaultSettings(u store.User) store.Settings {
-	return store.Settings{UserID: u.ID, Line: "artisan", Medium: "oil", Palette: "mono", UpdatedAt: u.CreatedAt}
+	return store.Settings{UserID: u.ID, Line: "artisan", Medium: "water-mixable-oil", Palette: "mono", UpdatedAt: u.CreatedAt}
 }
 
 // signedIn returns the account the request's access token belongs to, or false when there's
@@ -109,7 +109,7 @@ func (h *handlers) GetSettings(ctx context.Context, _ apigen.GetSettingsRequestO
 
 var (
 	paintingMedia = []apigen.PaintingMedium{
-		apigen.PaintingMediumOil, apigen.PaintingMediumAcrylic, apigen.PaintingMediumTraditionalOil,
+		apigen.PaintingMediumOil, apigen.PaintingMediumWaterMixableOil, apigen.PaintingMediumAcrylic,
 		apigen.PaintingMediumGouache, apigen.PaintingMediumWatercolor, apigen.PaintingMediumCharcoal,
 		apigen.PaintingMediumGraphite,
 	}
@@ -140,7 +140,7 @@ func (h *handlers) UpdateSettings(ctx context.Context, req apigen.UpdateSettings
 	}
 	if b.Medium != nil {
 		if !slices.Contains(paintingMedia, *b.Medium) {
-			return bad("The medium must be oil, acrylic, traditional-oil, gouache, watercolor, charcoal or graphite, not %q.", *b.Medium), nil
+			return bad("The medium must be oil, water-mixable-oil, acrylic, gouache, watercolor, charcoal or graphite, not %q.", *b.Medium), nil
 		}
 		st.Medium = string(*b.Medium)
 	}

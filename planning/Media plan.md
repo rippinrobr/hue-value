@@ -100,8 +100,8 @@ Each phase is one or more PRs, and each item is a card on [[Board]]. The API goe
 
 ### Phase 1: the medium model
 1. **Engine:** `Medium` becomes `oil | water-mixable-oil | acrylic | gouache | watercolor | charcoal | graphite`, with a `MEDIA` table giving each one's group (opaque, transparent, value-only), label, drying shift and tips.
-2. **API (done, #30):** `PaintingMedium` is `oil, acrylic, traditional-oil, gouache, watercolor, charcoal, graphite`. `oil` keeps meaning water-mixable oil, because installed apps send and read it that way. Real oil paint is `traditional-oil`. Release as `v0.4.0` before the app sends the new values.
-3. **App settings and sync:** map the engine's media to the API's values (`water-mixable-oil` ↔ `oil`, `oil` ↔ `traditional-oil`), on the device and in the account. Until then, the app keeps its own medium if the account names one it doesn't offer.
+2. **API (done, #30 and #31):** `PaintingMedium` is `oil, water-mixable-oil, acrylic, gouache, watercolor, charcoal, graphite`, the same ids as the engine. `oil` is traditional oil. Before v0.4.0 it meant water-mixable oil, so migration 0007 moves saved settings to `water-mixable-oil`.
+3. **App settings and sync:** send and read `water-mixable-oil`, and move the device's stored `oil` to it. **Ship it with the v0.4.0 release:** push the tag, then merge the app straight after. Until the app ships, it still sends `oil` for water-mixable oil, which v0.4.0 reads as traditional oil.
 
 ### Phase 2: medium first
 4. **New first screen** when starting a study: pick the medium, then the photo. The last choice is pre-selected.

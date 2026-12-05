@@ -617,13 +617,14 @@ export interface components {
 			displayName?: string;
 		};
 		/**
-		 * @description What a study is made with. `oil` is water-mixable oil, as it has been since the first
-		 *     release, and `traditional-oil` is oil paint thinned with solvent. gouache and watercolor
-		 *     are water-based paints; charcoal and graphite draw values only.
+		 * @description What a study is made with. `oil` is traditional oil paint, thinned with solvent, and
+		 *     `water-mixable-oil` is oil that thins and cleans up with water. Before v0.4.0, `oil`
+		 *     meant water-mixable oil, and saved settings were moved over. gouache and watercolor are
+		 *     water-based paints; charcoal and graphite draw values only.
 		 * @enum {string}
 		 */
 		PaintingMedium:
-			'oil' | 'acrylic' | 'traditional-oil' | 'gouache' | 'watercolor' | 'charcoal' | 'graphite';
+			'oil' | 'water-mixable-oil' | 'acrylic' | 'gouache' | 'watercolor' | 'charcoal' | 'graphite';
 		/** @enum {string} */
 		PaletteId: 'mono' | 'zorn' | 'primary' | 'warmcool';
 		Settings: {
