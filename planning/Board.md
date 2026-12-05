@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Engine: Medium values and MEDIA table (group, label, drying shift, tips) #phase1
 - [ ] API: widen PaintingMedium, keep `oil` = water-mixable; release v0.4.0 #phase1 #api
 - [ ] App: migrate stored `oil` to `water-mixable-oil` on device and account #phase1
 - [ ] Choose the medium first when starting a study #phase2
@@ -45,6 +44,7 @@ kanban-plugin: board
 
 ## Done
 
+- [x] Engine: Medium values and MEDIA table (group, label, drying shift, tips) #phase1 (#29)
 - [x] Public palettes in the API (#25), released as v0.3.0
 - [x] Public palettes screens in the app (#27)
 - [x] Research and plan for choosing the medium
