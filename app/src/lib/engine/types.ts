@@ -10,9 +10,8 @@ export type Darks = 'near' | 'comp';
 export type Contrast = 'soft' | 'natural' | 'punchy' | 'bold';
 export type Key = 'darker' | 'natural' | 'brighter';
 export type ToneMode = 'fit' | 'even';
-/** The medium as settings store it and the API names it: `oil` is water-mixable oil. The
- * engine reads it through `studyMedium`. */
-export type PaintingMedium = 'oil' | 'acrylic';
+import type { Medium } from './media';
+
 export type MapView = 'photo' | 'values' | 'map';
 
 export interface Paint {
@@ -70,7 +69,7 @@ export interface StudySettings {
 	n: number;
 	mode: ToneMode;
 	pig: string;
-	med: PaintingMedium;
+	med: Medium;
 	show: MapView;
 	label: string;
 }
@@ -86,7 +85,7 @@ export const DEFAULT_SETTINGS: StudySettings = {
 	n: 5,
 	mode: 'fit',
 	pig: 'blue',
-	med: 'oil',
+	med: 'water-mixable-oil',
 	show: 'values',
 	label: 'Example still life'
 };

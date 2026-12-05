@@ -131,7 +131,12 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 	}
 };
 
-/** The study's medium. Settings still store the two values the API knows, and `oil` there
- * has always meant water-mixable oil. */
+/** The media a study can be made with so far. */
+export const OFFERED_MEDIA: Medium[] = ['water-mixable-oil', 'acrylic'];
+
+export const isOffered = (medium: string): medium is Medium =>
+	(OFFERED_MEDIA as string[]).includes(medium);
+
+/** The study's medium. */
 export const studyMedium = (settings: Pick<StudySettings, 'med'>): MediumInfo =>
-	MEDIA[settings.med === 'oil' ? 'water-mixable-oil' : settings.med];
+	MEDIA[settings.med];
