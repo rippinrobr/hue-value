@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { MEDIA, OFFERED_MEDIA, studyMedium } from '#lib/engine/index.ts';
+	import { MEDIA, MEDIUM_OPTIONS } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
@@ -28,14 +28,13 @@
 <Overlay title="Settings" close="done" onclose={close}>
 	<div class="card group">
 		<Choice
-			label="Your paint"
-			options={OFFERED_MEDIA.map((id) => ({ id, label: MEDIA[id].label }))}
-			value={studio.settings.med}
+			label="Medium for new studies"
+			options={MEDIUM_OPTIONS}
+			value={studio.defaultMedium}
 			onchange={(medium) => studio.setMedium(medium)}
 		/>
-		<p class="hand-note">
-			{studyMedium(studio.settings).drying}
-		</p>
+		<p class="hand-note">{MEDIA[studio.defaultMedium].drying}</p>
+		<p class="hand-note">new studies start with this; pick another on the start screen</p>
 	</div>
 	<div class="card group">
 		<Choice

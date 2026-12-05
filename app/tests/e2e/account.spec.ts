@@ -150,6 +150,14 @@ test('signing up keeps the settings on the device and sends them to the account'
 	// A change while signed in reaches the account a moment later.
 	await page.getByRole('button', { name: 'Water-mixable oil' }).click();
 	await expect.poll(() => fake.patches.at(-1)).toMatchObject({ medium: 'water-mixable-oil' });
+
+	// So does the medium chosen on the start screen.
+	await page.goto('/');
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Acrylic' })
+		.click();
+	await expect.poll(() => fake.patches.at(-1)).toMatchObject({ medium: 'acrylic' });
 });
 
 test('oil saved before it meant traditional oil is water-mixable oil, here and in the account', async ({

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { BRANDS, requirePaint, studyPalette } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
-	import { goToStep, openPanel } from '#lib/nav.ts';
+	import { goToStep, openPanel, startOver } from '#lib/nav.ts';
+	import { stepAfter, stepBefore } from '#lib/study-steps.ts';
 	import ToneStrip from '#lib/components/ToneStrip.svelte';
 	import Counter from '#lib/components/Counter.svelte';
 	import TuneControls from '#lib/components/TuneControls.svelte';
@@ -19,6 +20,9 @@
 				: `${requirePaint(settings.brand, settings.pig).name} + white`
 			: `${studyPalette(settings).name} · ${BRANDS[settings.brand].brand}`
 	);
+
+	const back = $derived(stepBefore(studio.settings.med, 'values'));
+	const next = $derived(stepAfter(studio.settings.med, 'values'));
 
 	function setTones(value: number) {
 		studio.change(studio.mono ? { n: value } : { nColors: value });
@@ -55,10 +59,16 @@
 
 <div class="step-actions">
 	<div class="pair">
-		<button type="button" class="button soft back" onclick={() => goToStep('palette')}>Back</button>
-		<button type="button" class="button grow" onclick={() => goToStep('mix')}>
-			Write down the mixes
-		</button>
+		<button
+			type="button"
+			class="button soft back"
+			onclick={() => (back ? goToStep(back) : startOver())}>Back</button
+		>
+		{#if next}
+			<button type="button" class="button grow" onclick={() => goToStep(next)}>
+				Write down the mixes
+			</button>
+		{/if}
 	</div>
 </div>
 
