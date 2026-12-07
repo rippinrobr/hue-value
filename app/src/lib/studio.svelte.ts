@@ -13,6 +13,8 @@ import {
 	type AnalysisClient,
 	type BrandId,
 	isOffered,
+	isToneStudy,
+	isValueOnly,
 	type Medium,
 	type BuiltinPaletteId,
 	type SavedPalette,
@@ -142,12 +144,18 @@ class Studio {
 		this.changedAt = prefs.changedAt ?? '';
 	}
 
+	/** A study in tones, not colors: one color, or charcoal or graphite. */
 	get mono() {
-		return this.settings.palette === 'mono';
+		return isToneStudy(this.settings);
 	}
 
 	get studiedMono() {
-		return this.studied.palette === 'mono';
+		return isToneStudy(this.studied);
+	}
+
+	/** Charcoal or graphite: drawn, with no paints. */
+	get drawn() {
+		return isValueOnly(this.settings);
 	}
 
 	get brightened() {

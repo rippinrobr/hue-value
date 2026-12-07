@@ -1,24 +1,27 @@
 <script lang="ts">
-	import { BRANDS, requirePaint, studyPalette } from '#lib/engine/index.ts';
+	import { BRANDS, requirePaint, studyMedium, studyPalette } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { goToStep, openPanel, startOver } from '#lib/nav.ts';
 	import { stepAfter, stepBefore } from '#lib/study-steps.ts';
 	import ToneStrip from '#lib/components/ToneStrip.svelte';
 	import Counter from '#lib/components/Counter.svelte';
 	import TuneControls from '#lib/components/TuneControls.svelte';
+	import ToneTools from '#lib/components/ToneTools.svelte';
 	import { wide } from '#lib/layout.svelte.ts';
 
 	const tones = $derived(studio.mono ? studio.settings.n : studio.settings.nColors);
 	const max = $derived(studio.mono ? 9 : 12);
 	const settings = $derived(studio.settings);
-	// What the study is painted with, under the title: "French Ultramarine + white", or a
-	// saved one-color palette's name.
+	// What the study is made with, under the title: "French Ultramarine + white", a saved
+	// one-color palette's name, or "Charcoal".
 	const paints = $derived(
-		settings.palette === 'mono'
-			? settings.saved
-				? `${settings.saved.name} · ${BRANDS[settings.brand].brand}`
-				: `${requirePaint(settings.brand, settings.pig).name} + white`
-			: `${studyPalette(settings).name} · ${BRANDS[settings.brand].brand}`
+		studio.drawn
+			? studyMedium(settings).label
+			: settings.palette === 'mono'
+				? settings.saved
+					? `${settings.saved.name} · ${BRANDS[settings.brand].brand}`
+					: `${requirePaint(settings.brand, settings.pig).name} + white`
+				: `${studyPalette(settings).name} · ${BRANDS[settings.brand].brand}`
 	);
 
 	const back = $derived(stepBefore(studio.settings.med, 'values'));
@@ -54,6 +57,14 @@
 {:else}
 	<button type="button" class="hand-link adjust" onclick={() => openPanel('tune')}>
 		adjust contrast &amp; brightness →
+	</button>
+{/if}
+
+<!-- Charcoal and graphite end here: each tone's tool, and what to set out. -->
+{#if studio.drawn}
+	<ToneTools />
+	<button type="button" class="hand-link adjust" onclick={() => openPanel('paints')}>
+		what to set out, and tips →
 	</button>
 {/if}
 

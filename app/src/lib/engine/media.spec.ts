@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { MEDIA, OFFERED_MEDIA, isOffered, studyMedium, type Medium } from './media';
+import {
+	MEDIA,
+	OFFERED_MEDIA,
+	isOffered,
+	isToneStudy,
+	isValueOnly,
+	studyMedium,
+	type Medium
+} from './media';
 
 const ALL: Medium[] = [
 	'oil',
@@ -50,11 +58,22 @@ describe('MEDIA', () => {
 });
 
 describe('studyMedium', () => {
-	it('is the settings medium, and only water-mixable oil and acrylic are offered so far', () => {
+	it('is the settings medium, and water-mixable oil, acrylic, charcoal and graphite are offered', () => {
 		expect(studyMedium({ med: 'oil' }).id).toBe('oil');
 		expect(studyMedium({ med: 'water-mixable-oil' }).id).toBe('water-mixable-oil');
-		expect(OFFERED_MEDIA).toEqual(['water-mixable-oil', 'acrylic']);
+		expect(OFFERED_MEDIA).toEqual(['water-mixable-oil', 'acrylic', 'charcoal', 'graphite']);
+		expect(isOffered('charcoal')).toBe(true);
 		expect(isOffered('acrylic')).toBe(true);
 		expect(isOffered('oil')).toBe(false);
+	});
+});
+
+describe('isValueOnly and isToneStudy', () => {
+	it('makes charcoal and graphite tone studies whatever palette was last chosen', () => {
+		expect(isValueOnly({ med: 'charcoal' })).toBe(true);
+		expect(isValueOnly({ med: 'acrylic' })).toBe(false);
+		expect(isToneStudy({ med: 'graphite', palette: 'zorn' })).toBe(true);
+		expect(isToneStudy({ med: 'acrylic', palette: 'mono' })).toBe(true);
+		expect(isToneStudy({ med: 'acrylic', palette: 'zorn' })).toBe(false);
 	});
 });
