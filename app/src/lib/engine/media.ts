@@ -132,13 +132,22 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 };
 
 /** The media a study can be made with so far. */
-export const OFFERED_MEDIA: Medium[] = ['water-mixable-oil', 'acrylic'];
+export const OFFERED_MEDIA: Medium[] = ['water-mixable-oil', 'acrylic', 'charcoal', 'graphite'];
 
 /** The offered media as choices, for the start screen and Settings. */
 export const MEDIUM_OPTIONS = OFFERED_MEDIA.map((id) => ({ id, label: MEDIA[id].label }));
 
 export const isOffered = (medium: string): medium is Medium =>
 	(OFFERED_MEDIA as string[]).includes(medium);
+
+/** True for charcoal and graphite: no paint, a drawing tool for each tone. */
+export const isValueOnly = (settings: Pick<StudySettings, 'med'>) =>
+	MEDIA[settings.med].group === 'value';
+
+/** True when the study is in tones, not colors: a one-color palette, or a value-only medium
+ * whatever palette was last chosen. */
+export const isToneStudy = (settings: Pick<StudySettings, 'med' | 'palette'>) =>
+	settings.palette === 'mono' || isValueOnly(settings);
 
 /** The study's medium. */
 export const studyMedium = (settings: Pick<StudySettings, 'med'>): MediumInfo =>

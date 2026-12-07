@@ -3,7 +3,8 @@
 import { adjustedLightness, hasBrightenedArea } from './analysis';
 import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './catalog';
 import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
-import { studyMedium } from './media';
+import { isToneStudy, studyMedium } from './media';
+import { drawingMedium } from './drawing';
 import { gamutNote, paintList, studyTitle, workingTips, zoneRecipe } from './text';
 import type { PhotoMask, Study, StudySettings } from './types';
 
@@ -41,7 +42,7 @@ export function renderFullMap(input: Omit<SheetInput, 'date'>) {
 	});
 	const kx = W / w;
 	const ky = H / h;
-	const mono = settings.palette === 'mono';
+	const mono = isToneStudy(settings);
 	for (let y = 0, i = 0; y < h; y++) {
 		const row = Math.min(H - 1, Math.floor(y * ky)) * W;
 		for (let x = 0; x < w; x++, i += 4) {
@@ -140,7 +141,9 @@ export async function drawSheet(input: SheetInput) {
 		// Falls back to system fonts.
 	}
 	const { zones } = study;
-	const mono = settings.palette === 'mono';
+	const mono = isToneStudy(settings);
+	// Charcoal and graphite are drawn: tools in place of paints and recipes.
+	const drawn = drawingMedium(settings);
 	const pal = BRANDS[settings.brand];
 	const p = requirePaint(settings.brand, settings.pig);
 	const partner = mono ? darkPartner(settings) : null;
@@ -199,7 +202,7 @@ export async function drawSheet(input: SheetInput) {
 	const when = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 	font(400, 22, F.m);
 	y = wrap(
-		`${when} · ${settings.label} · ${pal.brand} ${studyMedium(settings).noun}`,
+		`${when} · ${settings.label} · ${drawn ? studyMedium(settings).label : `${pal.brand} ${studyMedium(settings).noun}`}`,
 		PAD,
 		y + 8,
 		CW,
@@ -258,16 +261,18 @@ export async function drawSheet(input: SheetInput) {
 	});
 	y += th + 18;
 	font(400, 20, F.b);
-	const caption = !mono
-		? `Mixed from ${tubes.map((t) => t.name).join(', ')} and ${pal.white}.`
-		: settings.darks === 'comp'
-			? `Darks deepened with the complement${partner ? `, ${partner.name}` : ''}.`
-			: `Darks kept in the same color family${partner ? `, deepened with ${partner.name}` : ''}.`;
+	const caption = drawn
+		? `Drawn in ${studyMedium(settings).noun}, with the paper as the lightest value.`
+		: !mono
+			? `Mixed from ${tubes.map((t) => t.name).join(', ')} and ${pal.white}.`
+			: settings.darks === 'comp'
+				? `Darks deepened with the complement${partner ? `, ${partner.name}` : ''}.`
+				: `Darks kept in the same color family${partner ? `, deepened with ${partner.name}` : ''}.`;
 	y = wrap(caption, PAD, y, CW, 28, C.muted);
 	y += 30;
 
 	// paints
-	y = section('Paints', y);
+	y = section(drawn ? 'What to set out' : 'Paints', y);
 	for (const item of paintList(zones, settings)) {
 		g.beginPath();
 		g.arc(PAD + 20, y + 18, 18, 0, Math.PI * 2);
@@ -288,7 +293,7 @@ export async function drawSheet(input: SheetInput) {
 	y += 14;
 
 	// mixes
-	y = section('Mixing recipes · parts by volume', y);
+	y = section(drawn ? 'What to draw each tone with' : 'Mixing recipes · parts by volume', y);
 	zones.forEach((z, i) => {
 		const r = zoneRecipe(z, settings);
 		const sw = 104;
@@ -311,7 +316,7 @@ export async function drawSheet(input: SheetInput) {
 		yy = wrap(r.sub, x, yy + 2, w, 28, C.muted);
 		const warn = mono
 			? z.short
-				? 'As dark as these paints go. The real tone is a little darker.'
+				? (drawn?.shortNote ?? 'As dark as these paints go. The real tone is a little darker.')
 				: ''
 			: gamutNote(z);
 		if (warn) {
@@ -335,9 +340,11 @@ export async function drawSheet(input: SheetInput) {
 	font(400, 20, F.m);
 	g.fillStyle = C.muted;
 	g.fillText(
-		mono
-			? 'Swatch top: target value in gray · bottom: predicted mix'
-			: 'Swatch top: photo color · bottom: predicted mix',
+		drawn
+			? 'Swatch top: target value in gray · bottom: as dark as it can be drawn'
+			: mono
+				? 'Swatch top: target value in gray · bottom: predicted mix'
+				: 'Swatch top: photo color · bottom: predicted mix',
 		PAD,
 		y
 	);
@@ -350,34 +357,39 @@ export async function drawSheet(input: SheetInput) {
 	const paintType = studyMedium(settings).label;
 	const lifted = brightened ? `Yes, lifted ${settings.lift}` : 'None';
 	const mapShows = settings.show === 'values' ? 'Values in gray' : 'Paint colors';
-	const rows = !mono
-		? [
-				['Brand', pal.brand],
-				['Paint', paintType],
-				['Palette', studyPalette(settings).name],
-				['Paints', `${tubes.map((t) => t.name).join(', ')}, ${pal.white}`],
-				['Number of colors', String(n)],
-				['Contrast', cap(settings.contrast)],
-				['Key', cap(settings.key)],
-				['Brightened area', lifted],
-				['Map shows', mapShows]
-			]
-		: [
-				['Brand', pal.brand],
-				['Paint', paintType],
-				['Palette', settings.saved ? `Monochromatic · ${settings.saved.name}` : 'Monochromatic'],
-				['Color', `${p.name} (${p.code})`],
-				[
-					'Dark tones',
-					`${settings.darks === 'comp' ? 'Complement' : 'Same family'}${partner ? ` · ${partner.name}` : ''}`
-				],
-				['Number of tones', String(n)],
-				['Tones chosen', settings.mode === 'even' ? 'Even steps' : 'Fit the photo'],
-				['Contrast', cap(settings.contrast)],
-				['Key', cap(settings.key)],
-				['Brightened area', lifted],
-				['Map shows', mapShows]
-			];
+	const toneRows = [
+		['Number of tones', String(n)],
+		['Tones chosen', settings.mode === 'even' ? 'Even steps' : 'Fit the photo'],
+		['Contrast', cap(settings.contrast)],
+		['Key', cap(settings.key)],
+		['Brightened area', lifted]
+	];
+	const rows = drawn
+		? [['Medium', paintType], ...toneRows]
+		: !mono
+			? [
+					['Brand', pal.brand],
+					['Paint', paintType],
+					['Palette', studyPalette(settings).name],
+					['Paints', `${tubes.map((t) => t.name).join(', ')}, ${pal.white}`],
+					['Number of colors', String(n)],
+					['Contrast', cap(settings.contrast)],
+					['Key', cap(settings.key)],
+					['Brightened area', lifted],
+					['Map shows', mapShows]
+				]
+			: [
+					['Brand', pal.brand],
+					['Paint', paintType],
+					['Palette', settings.saved ? `Monochromatic · ${settings.saved.name}` : 'Monochromatic'],
+					['Color', `${p.name} (${p.code})`],
+					[
+						'Dark tones',
+						`${settings.darks === 'comp' ? 'Complement' : 'Same family'}${partner ? ` · ${partner.name}` : ''}`
+					],
+					...toneRows,
+					['Map shows', mapShows]
+				];
 	const colW = (CW - 40) / 2;
 	for (let i = 0; i < rows.length; i += 2) {
 		let h = 0;
@@ -416,7 +428,9 @@ export async function drawSheet(input: SheetInput) {
 	y += 22;
 	font(400, 18, F.b);
 	y = wrap(
-		'Ratios are estimates from a paint-mixing model. Brands vary, so mix the first tone, test it on a card next to your reference, and adjust. Made with Hue & Value.',
+		drawn
+			? 'Tools and pressures are a starting point. Papers and brands vary, so test a patch of each tone next to your reference. Made with Hue & Value.'
+			: 'Ratios are estimates from a paint-mixing model. Brands vary, so mix the first tone, test it on a card next to your reference, and adjust. Made with Hue & Value.',
 		PAD,
 		y,
 		CW,

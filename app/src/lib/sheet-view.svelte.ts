@@ -2,7 +2,9 @@
 import {
 	drawSheet,
 	renderFullMap,
+	isValueOnly,
 	requirePaint,
+	studyMedium,
 	studyPalette,
 	sheetText,
 	saveName
@@ -41,6 +43,7 @@ export async function makeSheet() {
 
 const subject = () => {
 	const { studied } = studio;
+	if (isValueOnly(studied)) return studyMedium(studied).label;
 	return studio.studiedMono
 		? requirePaint(studied.brand, studied.pig).name
 		: studyPalette(studied).title;
@@ -54,7 +57,7 @@ export function currentView() {
 		return {
 			kind: 'sheet' as ViewKind,
 			canvas: sheetView.sheet,
-			title: `Painting sheet · ${subject()}`,
+			title: `${isValueOnly(studied) ? 'Drawing' : 'Painting'} sheet · ${subject()}`,
 			fileName: saveName('sheet', study.zones, studied, now())
 		};
 	}

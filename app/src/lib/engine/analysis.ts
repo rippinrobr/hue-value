@@ -1,7 +1,8 @@
 // Turns a photo's pixels into tone or color groups, then solves a mix for each group.
 import { LIN, LfromY, YfromL, labOf, linOfLab, lumY } from './color';
 import { WHITE_TUBE, darkPartner, requirePaint, studyTubes } from './catalog';
-import { studyMedium } from './media';
+import { isToneStudy, isValueOnly, studyMedium } from './media';
+import { drawingMedium, toneTool } from './drawing';
 import { mix, mix2, solve, solveDeep, solveRecipe } from './mixing';
 import type {
 	Contrast,
@@ -307,15 +308,27 @@ function mixMono(zones: Zone[], settings: StudySettings) {
 	}
 }
 
+/** A drawn tone is the gray of its value, as near as the darkest tool reaches. */
+function drawTones(zones: Zone[], settings: StudySettings) {
+	const medium = drawingMedium(settings);
+	if (!medium) return;
+	for (const z of zones) {
+		const y = YfromL(Math.max(z.L, medium.floor));
+		z.mix = [y, y, y];
+		z.short = toneTool(medium, z.L).short;
+	}
+}
+
 /** The whole analysis: adjust the photo, group it, and solve a mix for every group. */
 export function analyze(channels: ImageChannels, settings: StudySettings): Study {
 	const Lpix = new Float32Array(channels.Lraw.length);
 	for (let i = 0; i < Lpix.length; i++) {
 		Lpix[i] = adjustedLightness(channels.Lraw[i], channels.mask[i], settings);
 	}
-	const mono = settings.palette === 'mono';
+	const mono = isToneStudy(settings);
 	const study = mono ? groupTones(Lpix, settings) : groupColors(channels, Lpix, settings);
-	if (mono) mixMono(study.zones, settings);
+	if (isValueOnly(settings)) drawTones(study.zones, settings);
+	else if (mono) mixMono(study.zones, settings);
 	else mixLimited(study.zones, settings);
 	return study;
 }
@@ -335,7 +348,7 @@ export function sharpMap(
 	settings: StudySettings
 ): SharpMap {
 	const { width: W, height: H, Lraw, Araw, Braw } = sharp;
-	const mono = settings.palette === 'mono';
+	const mono = isToneStudy(settings);
 	const k = zones.length;
 	const assign = new Uint8Array(W * H);
 	// Lightness, adjusted, for pixels outside the brushed area: a table in tenths.

@@ -385,3 +385,52 @@ test('choosing the medium for the next study leaves the open one alone', async (
 	await page.goBack();
 	await stillWaterMixable(page);
 });
+
+test('a charcoal study is values alone, with a tool for each tone and a drawing sheet', async ({
+	page
+}) => {
+	await start(page);
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Charcoal' })
+		.click();
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+
+	// No paints to choose or mix: the steps are photo and values.
+	const steps = page.getByRole('navigation', { name: 'Study steps' }).getByRole('button');
+	await expect(steps).toHaveText(['photo', 'values']);
+	await expect(page.getByRole('button', { name: 'Write down the mixes' })).toHaveCount(0);
+
+	// Each tone gets a charcoal tool and pressure, or the bare paper, darkest first.
+	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
+	await expect(tools).toHaveCount(5);
+	await expect(tools.first()).toContainText(/Tone 1 · darkest.*(compressed|pencil).*pressure/i);
+	for (const tool of await tools.all()) {
+		await expect(tool).toContainText(/(charcoal|the paper)/i);
+	}
+
+	await page.getByRole('button', { name: 'what to set out, and tips' }).click();
+	await page.getByRole('heading', { name: 'Before you draw' }).waitFor();
+	await expect(page.getByText('Kneaded eraser')).toBeVisible();
+	await page.getByRole('button', { name: 'Back to the values' }).click();
+
+	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('heading', { name: 'Drawing sheet · Charcoal' }).waitFor();
+	const download = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Save image' }).click();
+	expect((await download).suggestedFilename()).toMatch(/^drawing-sheet-charcoal-.*\.png$/);
+});
+
+test('a graphite study gives each tone a pencil grade', async ({ page }) => {
+	await start(page);
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Graphite' })
+		.click();
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await expect(page.getByText('Graphite', { exact: true })).toBeVisible();
+	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
+	await expect(tools.first()).toContainText(/\b[2-8]?[HB]B? pencil, (light|medium|firm) pressure/);
+});

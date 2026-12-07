@@ -22,15 +22,20 @@
 	let strokes = $state(0);
 	let down = false;
 
-	const views = [
+	const VIEWS = [
 		{ id: 'photo', label: 'photo' },
 		{ id: 'values', label: 'values' },
 		{ id: 'map', label: 'paint' }
 	] as const;
+	// A charcoal or graphite drawing has no paint, so its map is the values.
+	const views = $derived(studio.drawn ? VIEWS.slice(0, 2) : VIEWS);
+	const shown = $derived(
+		studio.drawn && studio.settings.show === 'map' ? 'values' : studio.settings.show
+	);
 	const brushActive = $derived(brush && studio.brushing);
 
 	function draw() {
-		const { study, photo, size, display, settings, selected, mask } = studio;
+		const { study, photo, size, display, selected, mask } = studio;
 		if (!canvas || !study || !photo) return;
 		// Drawn at the sharp size, so a large picture stays crisp.
 		const W = display.width || size.width;
@@ -38,11 +43,11 @@
 		canvas.width = W;
 		canvas.height = H;
 		const g = canvas.getContext('2d') as CanvasRenderingContext2D;
-		if (settings.show === 'photo') {
+		if (shown === 'photo') {
 			g.drawImage(photo.image, 0, 0, W, H);
 		} else {
 			const colors = study.zones.map((z) => {
-				if (settings.show === 'map') return z.mix.map(toSRGB);
+				if (shown === 'map') return z.mix.map(toSRGB);
 				const v = toSRGB(YfromL(z.L));
 				return [v, v, v];
 			});
@@ -156,7 +161,7 @@
 			{#each views as view (view.id)}
 				<button
 					type="button"
-					aria-pressed={studio.settings.show === view.id}
+					aria-pressed={shown === view.id}
 					onclick={() => (studio.settings.show = view.id)}
 				>
 					{view.label}

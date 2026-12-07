@@ -1,10 +1,12 @@
 <script lang="ts">
-	import { paintList, workingTips, zoneRecipe } from '#lib/engine/index.ts';
+	import { isValueOnly, paintList, workingTips, zoneRecipe } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import { closePanel } from '#lib/nav.ts';
 
 	const zones = $derived(studio.study?.zones ?? []);
+	// Charcoal and graphite: tools to set out, and each says which tones it draws.
+	const drawn = $derived(isValueOnly(studio.studied));
 	const paints = $derived(paintList(zones, studio.studied));
 	const tips = $derived(workingTips(studio.studied, studio.painted));
 	const recipes = $derived(
@@ -24,11 +26,11 @@
 	}
 </script>
 
-<Overlay title="Before you paint">
-	<h2>Set out on the palette</h2>
+<Overlay title={drawn ? 'Before you draw' : 'Before you paint'}>
+	<h2>{drawn ? 'Set out' : 'Set out on the palette'}</h2>
 	<ul class="card">
 		{#each paints as paint (paint.name)}
-			{@const count = paint.chip === 'transparent' ? '' : uses(paint.name)}
+			{@const count = drawn || paint.chip === 'transparent' ? '' : uses(paint.name)}
 			<li>
 				<span class="dab" class:empty={paint.chip === 'transparent'} style:background={paint.chip}
 				></span>
@@ -46,7 +48,9 @@
 			<li><span class="number" aria-hidden="true">{i + 1}.</span>{tip}</li>
 		{/each}
 	</ol>
-	<button type="button" class="button back" onclick={closePanel}>Back to my mixing notes</button>
+	<button type="button" class="button back" onclick={closePanel}
+		>{drawn ? 'Back to the values' : 'Back to my mixing notes'}</button
+	>
 </Overlay>
 
 <style>

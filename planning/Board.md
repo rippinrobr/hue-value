@@ -6,9 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3
-- [ ] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3
-- [ ] Sheet and PDF for value-only media #phase3
 - [ ] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api
 - [ ] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data
 - [ ] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data
@@ -35,13 +32,16 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] Choose the medium first when starting a study #phase2
-- [ ] Steps follow the medium: value-only has no Palette or Mix #phase2
-- [ ] Settings: "Your paint" becomes the default medium #phase2
+- [ ] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3
+- [ ] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3
+- [ ] Sheet and PDF for value-only media #phase3
 
 
 ## Done
 
+- [x] Choose the medium first when starting a study #phase2 (#33)
+- [x] Steps follow the medium: value-only has no Palette or Mix #phase2 (#33)
+- [x] Settings: "Your paint" becomes the default medium #phase2 (#33)
 - [x] Engine: Medium values and MEDIA table (group, label, drying shift, tips) #phase1 (#29)
 - [x] API: widen PaintingMedium #phase1 #api (#30)
 - [x] API: `oil` means traditional oil, `water-mixable-oil` added, saved settings moved #phase1 #api (#31)

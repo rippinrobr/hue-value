@@ -1,7 +1,8 @@
 // Everything the app says about a study: recipes, paint lists, tips and the sheet text.
 import { grayHex, hex, labOf } from './color';
 import { BRANDS, darkPartner, paintById, requirePaint, studyPalette, studyTubes } from './catalog';
-import { studyMedium, type StudyKind } from './media';
+import { isToneStudy, studyMedium, type StudyKind } from './media';
+import { drawingMedium, toneTool, toneToolText, type DrawingMedium } from './drawing';
 import { WHITE, mix } from './mixing';
 import { fmt, nice, parts } from './parts';
 import type {
@@ -15,7 +16,10 @@ import type {
 	Zone
 } from './types';
 
-const isMono = (s: StudySettings) => s.palette === 'mono';
+// A study in tones: one color, or a value-only medium. Charcoal and graphite are drawn, so
+// they get tools in place of paints, recipes and tips.
+const isMono = isToneStudy;
+const drawn = drawingMedium;
 
 // A paint's name inside a sentence: favorites read as 'the blue', others keep their proper name.
 const short = (t: Paint) => (t.fav ? t.label.toLowerCase() : t.label);
@@ -110,10 +114,13 @@ export function gamutNote(z: Zone) {
 		: 'This is the closest this palette gets. The hue is a little off from the photo.';
 }
 
-export const zoneRecipe = (z: Zone, settings: StudySettings) =>
-	isMono(settings)
+export function zoneRecipe(z: Zone, settings: StudySettings): Recipe {
+	const d = drawn(settings);
+	if (d) return toneToolText(toneTool(d, z.L));
+	return isMono(settings)
 		? ratioText(z, requirePaint(settings.brand, settings.pig), settings)
 		: recipeText(z);
+}
 
 export function paintNote(p: Paint) {
 	if (p.note) return p.note;
@@ -123,11 +130,15 @@ export function paintNote(p: Paint) {
 
 /** The sentence under a mix when it can't reach its target. */
 export const mixWarning = (z: Zone, settings: StudySettings) =>
-	isMono(settings)
+	drawn(settings)
 		? z.short
-			? 'As dark as these two paints go. The real tone is a bit darker, so judge it against its neighbors.'
+			? (drawn(settings) as DrawingMedium).shortNote
 			: ''
-		: gamutNote(z);
+		: isMono(settings)
+			? z.short
+				? 'As dark as these two paints go. The real tone is a bit darker, so judge it against its neighbors.'
+				: ''
+			: gamutNote(z);
 
 export function saveName(
 	kind: 'sheet' | 'values' | 'map',
@@ -136,14 +147,18 @@ export function saveName(
 	date: Date
 ) {
 	const mono = isMono(settings);
-	const word = mono
-		? requirePaint(settings.brand, settings.pig).label
-		: studyPalette(settings).name;
+	const d = drawn(settings);
+	const word = d
+		? studyMedium(settings).label
+		: mono
+			? requirePaint(settings.brand, settings.pig).label
+			: studyPalette(settings).name;
 	const slug = word
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
-	if (kind === 'sheet') return `painting-sheet-${slug}-${date.toISOString().slice(0, 10)}.png`;
+	if (kind === 'sheet')
+		return `${d ? 'drawing' : 'painting'}-sheet-${slug}-${date.toISOString().slice(0, 10)}.png`;
 	const prefix = kind === 'values' ? 'values-' : mono ? 'value-map-' : 'color-map-';
 	return `${prefix}${slug}-${zones.length}${mono ? '-tones.png' : '-colors.png'}`;
 }
@@ -212,8 +227,36 @@ function limitedPaints(zones: Zone[], settings: StudySettings): PaintListItem[] 
 	return list;
 }
 
-export const paintList = (zones: Zone[], settings: StudySettings) =>
-	isMono(settings) ? monoPaints(zones, settings) : limitedPaints(zones, settings);
+/** "Tones 1 and 2.", or "Every tone." */
+function whichTones(numbers: number[], of: number) {
+	if (numbers.length === of) return 'Every tone.';
+	if (numbers.length === 1) return `Tone ${numbers[0]}.`;
+	return `Tones ${numbers.slice(0, -1).join(', ')} and ${numbers.at(-1)}.`;
+}
+
+/** A drawing's tools, lightest first, each saying which tones it draws, then the paper and
+ * eraser. */
+function drawingTools(zones: Zone[], d: DrawingMedium): PaintListItem[] {
+	const tones = d.tools.map(() => [] as number[]);
+	zones.forEach((z, i) => tones[d.tools.indexOf(toneTool(d, z.L).tool)].push(i + 1));
+	const list: PaintListItem[] = [];
+	d.tools.forEach((t, j) => {
+		if (!tones[j].length) return;
+		list.push({
+			chip: grayHex(t.id === 'paper' ? 96 : (t.lightest + t.darkest) / 2),
+			name: t.name,
+			desc: `${t.desc} ${whichTones(tones[j], zones.length)}`
+		});
+	});
+	for (const e of d.extras) list.push({ chip: 'transparent', ...e });
+	return list;
+}
+
+export function paintList(zones: Zone[], settings: StudySettings) {
+	const d = drawn(settings);
+	if (d) return drawingTools(zones, d);
+	return isMono(settings) ? monoPaints(zones, settings) : limitedPaints(zones, settings);
+}
 
 const PUNCHY: Contrast[] = ['punchy', 'bold'];
 
@@ -270,10 +313,14 @@ function limitedTips(settings: StudySettings) {
 	return tips;
 }
 
-export const workingTips = (settings: StudySettings, brightened: boolean) =>
-	isMono(settings) ? monoTips(settings, brightened) : limitedTips(settings);
+export function workingTips(settings: StudySettings, brightened: boolean) {
+	const d = drawn(settings);
+	if (d) return d.tips;
+	return isMono(settings) ? monoTips(settings, brightened) : limitedTips(settings);
+}
 
 export function studyTitle(settings: StudySettings) {
+	if (drawn(settings)) return `${studyMedium(settings).label} value study`;
 	return isMono(settings)
 		? `${requirePaint(settings.brand, settings.pig).name} value study`
 		: `${studyPalette(settings).title} study`;
@@ -282,8 +329,9 @@ export function studyTitle(settings: StudySettings) {
 export function studyMeta(zones: Zone[], settings: StudySettings) {
 	// The catalog's lines are water-mixable oils, so only another medium is named.
 	const medium = studyMedium(settings);
-	const brand =
-		BRANDS[settings.brand].brand + (medium.id === 'water-mixable-oil' ? '' : ` ${medium.noun}`);
+	const brand = drawn(settings)
+		? medium.label
+		: BRANDS[settings.brand].brand + (medium.id === 'water-mixable-oil' ? '' : ` ${medium.noun}`);
 	if (!isMono(settings)) return `${zones.length} colors · ${brand}`;
 	const vmin = (zones[0].L / 10).toFixed(1);
 	const vmax = (zones[zones.length - 1].L / 10).toFixed(1);
@@ -301,7 +349,11 @@ export function adjustmentSummary(settings: StudySettings, brightened: boolean) 
 }
 
 export const toneWarning = (z: Zone, settings: StudySettings) =>
-	isMono(settings) ? (z.short ? 'darkest reachable with these paints' : '') : gamutNote(z);
+	isMono(settings)
+		? z.short
+			? `darkest reachable with ${drawn(settings) ? studyMedium(settings).noun : 'these paints'}`
+			: ''
+		: gamutNote(z);
 
 /** The plain-text version of the painting sheet. */
 export function sheetText(study: Study, channels: PhotoMask, settings: StudySettings) {
@@ -314,7 +366,7 @@ export function sheetText(study: Study, channels: PhotoMask, settings: StudySett
 		studyTitle(settings).toUpperCase(),
 		`${settings.label} · ${studyMeta(zones, settings)} · ${adjustmentSummary(settings, summaryArea)}`,
 		'',
-		'PAINTS'
+		drawn(settings) ? 'WHAT TO SET OUT' : 'PAINTS'
 	];
 	for (const item of paintList(zones, settings)) out.push(`- ${item.name}: ${item.desc}`);
 	out.push('', `${mono ? 'TONES' : 'COLORS'} (darkest to lightest)`);
@@ -329,7 +381,9 @@ export function sheetText(study: Study, channels: PhotoMask, settings: StudySett
 	workingTips(settings, anyMask).forEach((tip, i) => out.push(`${i + 1}. ${tip}`));
 	out.push(
 		'',
-		'Ratios are model estimates by volume. Test each mix on a card against your reference.'
+		drawn(settings)
+			? 'Tools and pressures are a starting point. Papers and brands vary, so test a patch of each tone against your reference.'
+			: 'Ratios are model estimates by volume. Test each mix on a card against your reference.'
 	);
 	return out.join('\n');
 }
