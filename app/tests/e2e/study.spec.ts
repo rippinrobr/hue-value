@@ -91,6 +91,20 @@ test('a file that is not an image is refused', async ({ page }) => {
 	await expect(page.getByRole('alert')).toHaveText(/not an image/);
 });
 
+test('a photo the browser cannot open is refused, and the start screen still works', async ({
+	page
+}) => {
+	await start(page);
+	await page
+		.locator('input[type=file]')
+		.first()
+		.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a png') });
+	await expect(page.getByRole('alert')).toHaveText(/This browser could not open that photo/);
+	await expect(page.locator('[aria-disabled="true"]')).toHaveCount(0);
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await expect(page.getByRole('heading', { name: 'Value study' })).toBeVisible();
+});
+
 test('brushing brightens an area, and it can be cleared', async ({ page }) => {
 	await openExample(page);
 	await page.getByRole('button', { name: 'adjust contrast & brightness' }).click();
@@ -299,4 +313,75 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 		.click();
 	await page.getByRole('button', { name: 'More colors' }).click();
 	await expect(page.locator('[aria-label^="Color scale"] [aria-pressed="true"]')).toHaveCount(1);
+});
+
+test('the medium is chosen first, and the study is mixed for it', async ({ page }) => {
+	await start(page);
+	const working = page.getByRole('group', { name: 'Working in' });
+	await expect(working.getByRole('button', { name: 'Water-mixable oil' })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await working.getByRole('button', { name: 'Acrylic' }).click();
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await toMixes(page);
+	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
+
+	// The last choice is ready for the next study.
+	await page.reload();
+	await expect(
+		page.getByRole('group', { name: 'Working in' }).getByRole('button', { name: 'Acrylic' })
+	).toHaveAttribute('aria-pressed', 'true');
+});
+
+/** Checks the open study still works in water-mixable oil, not acrylic, from its paint list. */
+async function stillWaterMixable(page: Page) {
+	await page.getByRole('button', { name: 'Paints to set out' }).click();
+	await expect(page.getByText('Water-mixable linseed oil or medium')).toBeVisible();
+	await expect(page.getByText('Acrylic retarder or slow-drying medium')).toHaveCount(0);
+	await page.getByRole('button', { name: 'back to my mixing notes' }).click();
+	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
+}
+
+test('the medium in Settings is for new studies; an open study keeps its own', async ({ page }) => {
+	await openExample(page);
+	await toMixes(page);
+	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
+
+	await page.getByRole('link', { name: 'Settings' }).click();
+	await page
+		.getByRole('group', { name: 'Medium for new studies' })
+		.getByRole('button', { name: 'Acrylic' })
+		.click();
+	await expect(
+		page
+			.getByRole('group', { name: 'Medium for new studies' })
+			.getByRole('button', { name: 'Acrylic' })
+	).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('button', { name: 'done' }).click();
+	await stillWaterMixable(page);
+
+	// The next study starts with it.
+	await page.getByRole('button', { name: 'New photo' }).click();
+	await expect(
+		page.getByRole('group', { name: 'Working in' }).getByRole('button', { name: 'Acrylic' })
+	).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await toMixes(page);
+	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
+});
+
+test('choosing the medium for the next study leaves the open one alone', async ({ page }) => {
+	await openExample(page);
+	await toMixes(page);
+	await page.getByRole('button', { name: 'New photo' }).click();
+	const acrylic = page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Acrylic' });
+	await acrylic.click();
+	await expect(acrylic).toHaveAttribute('aria-pressed', 'true');
+	await page.goBack();
+	await stillWaterMixable(page);
 });

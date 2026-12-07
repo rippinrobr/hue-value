@@ -6,9 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Choose the medium first when starting a study #phase2
-- [ ] Steps follow the medium: value-only has no Palette or Mix #phase2
-- [ ] Settings: "Your paint" becomes the default medium #phase2
 - [ ] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3
 - [ ] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3
 - [ ] Sheet and PDF for value-only media #phase3
@@ -38,6 +35,9 @@ kanban-plugin: board
 
 ## In progress
 
+- [ ] Choose the medium first when starting a study #phase2
+- [ ] Steps follow the medium: value-only has no Palette or Mix #phase2
+- [ ] Settings: "Your paint" becomes the default medium #phase2
 
 
 ## Done

@@ -3,7 +3,9 @@
 	import { account } from '#lib/account.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { goToStep } from '#lib/nav.ts';
-	import { exampleCanvas } from '#lib/engine/index.ts';
+	import { MEDIUM_OPTIONS, exampleCanvas } from '#lib/engine/index.ts';
+	import { firstStep } from '#lib/study-steps.ts';
+	import Choice from '#lib/components/Choice.svelte';
 
 	let library = $state<HTMLInputElement>();
 	let camera = $state<HTMLInputElement>();
@@ -13,7 +15,7 @@
 		const input = event.currentTarget as HTMLInputElement;
 		const opened = await studio.openFile(input.files?.[0]);
 		input.value = '';
-		if (opened) goToStep(studio.remember ? 'values' : 'palette');
+		if (opened) goToStep(firstStep(studio.settings.med, studio.remember));
 	}
 
 	// The pencil note's arrow, from the note up to the photo.
@@ -28,8 +30,15 @@
 	const firstName = $derived(account.user?.displayName.split(' ')[0] ?? '');
 
 	async function example() {
-		await studio.openExample();
-		goToStep('values');
+		// The example brings its own palette, so the Palette step is skipped.
+		if (await studio.openExample()) goToStep(firstStep(studio.settings.med, true));
+	}
+
+	// While a photo opens the buttons stay focusable but do nothing, so focus stays put.
+	function unlessOpening(action: () => void) {
+		return () => {
+			if (!studio.opening) action();
+		};
 	}
 </script>
 
@@ -83,6 +92,15 @@
 
 	<h1>What are we painting today?</h1>
 
+	<!-- The medium comes first: it decides the paints, the steps and the mixes. -->
+	<Choice
+		label="Working in"
+		options={MEDIUM_OPTIONS}
+		value={studio.defaultMedium}
+		onchange={(medium) => studio.setMedium(medium)}
+		disabled={studio.opening}
+	/>
+
 	<!-- The example, taped onto the page. -->
 	<figure class="photo">
 		<img src={preview} alt="Example still life with a sphere and a dark box" />
@@ -110,7 +128,16 @@
 	{/if}
 
 	<div class="buttons">
-		<button type="button" class="button" onclick={() => library?.click()}>
+		<!-- Always there, so it's read out when it appears. -->
+		<div class="opening" aria-live="polite">
+			{#if studio.opening}<p class="hand-note">opening the photo…</p>{/if}
+		</div>
+		<button
+			type="button"
+			class="button"
+			aria-disabled={studio.opening}
+			onclick={unlessOpening(() => library?.click())}
+		>
 			<svg
 				width="20"
 				height="20"
@@ -126,10 +153,18 @@
 			>
 			Choose a photo
 		</button>
-		<button type="button" class="button soft camera" onclick={() => camera?.click()}
-			>Take a photo</button
+		<button
+			type="button"
+			class="button soft camera"
+			aria-disabled={studio.opening}
+			onclick={unlessOpening(() => camera?.click())}>Take a photo</button
 		>
-		<button type="button" class="hand-link" onclick={example}>or try the example</button>
+		<button
+			type="button"
+			class="hand-link"
+			aria-disabled={studio.opening}
+			onclick={unlessOpening(example)}>or try the example</button
+		>
 		<p class="privacy">Your photos stay on this device.</p>
 	</div>
 	<input bind:this={library} type="file" accept="image/*" hidden onchange={picked} />
@@ -299,6 +334,20 @@
 
 	.camera {
 		min-height: 52px;
+	}
+
+	.buttons [aria-disabled='true'] {
+		pointer-events: none;
+	}
+
+	.opening {
+		text-align: center;
+		color: var(--accent);
+	}
+
+	/* Empty, it takes no room but stays a live region. */
+	.opening:empty {
+		margin-bottom: -10px;
 	}
 
 	.privacy {

@@ -3,12 +3,14 @@
 		label,
 		options,
 		value,
-		onchange
+		onchange,
+		disabled = false
 	}: {
 		label: string;
 		options: { id: T; label: string }[];
 		value: T;
 		onchange: (value: T) => void;
+		disabled?: boolean;
 	} = $props();
 </script>
 
@@ -16,7 +18,12 @@
 	<span class="label">{label}</span>
 	<div class="options" style:--count={options.length}>
 		{#each options as option (option.id)}
-			<button type="button" aria-pressed={option.id === value} onclick={() => onchange(option.id)}>
+			<button
+				type="button"
+				aria-pressed={option.id === value}
+				{disabled}
+				onclick={() => onchange(option.id)}
+			>
 				{option.label}
 			</button>
 		{/each}
@@ -54,7 +61,7 @@
 		text-transform: lowercase;
 	}
 
-	button:not([aria-pressed='true']):hover {
+	button:not([aria-pressed='true']):not(:disabled):hover {
 		border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 	}
 
