@@ -61,6 +61,21 @@ func TestLoadRefusesBrokenSeeds(t *testing.T) {
 	}
 }
 
+func TestLoadRefusesAnUnknownMedium(t *testing.T) {
+	dir := t.TempDir()
+	for _, f := range []string{"paints.json", "pigments.json"} {
+		b, _ := os.ReadFile(filepath.Join(dataDir, f))
+		_ = os.WriteFile(filepath.Join(dir, f), b, 0o600)
+	}
+	// The phrase lines used before v0.5.0, in place of the medium's id.
+	brands := `{"artisan":{"brand":"Winsor & Newton","line":"Artisan","medium":"water-mixable oil","label":"A","white":"W"},` +
+		`"cobra":{"brand":"Royal Talens","line":"Cobra","medium":"water-mixable-oil","label":"C","white":"W"}}`
+	_ = os.WriteFile(filepath.Join(dir, "brands.json"), []byte(brands), 0o600)
+	if _, err := Load(dir); err == nil {
+		t.Fatal("an unknown medium was accepted")
+	}
+}
+
 type goldenSearch struct {
 	Query  string `json:"query"`
 	Brand  string `json:"brand"`

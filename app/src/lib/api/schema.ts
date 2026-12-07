@@ -441,8 +441,6 @@ export interface components {
 			name: string;
 			lines: components['schemas']['Line'][];
 		};
-		/** @enum {string} */
-		Medium: 'water-mixable oil' | 'oil' | 'acrylic' | 'watercolor' | 'colored pencil';
 		Line: {
 			/** @example artisan */
 			id: string;
@@ -458,7 +456,8 @@ export interface components {
 			 * @example Winsor & Newton Artisan
 			 */
 			label: string;
-			medium: components['schemas']['Medium'];
+			/** @description What the line's paints are, named as a study's medium is. Before v0.5.0 this was a phrase such as `water-mixable oil`. */
+			medium: components['schemas']['PaintingMedium'];
 			/**
 			 * @description The line's titanium white.
 			 * @example Titanium White
@@ -843,6 +842,8 @@ export interface operations {
 			query?: {
 				/** @description Only the lines of this brand. */
 				brand?: string;
+				/** @description Only the lines of this medium. */
+				medium?: components['schemas']['PaintingMedium'];
 			};
 			header?: never;
 			path?: never;
@@ -861,6 +862,7 @@ export interface operations {
 					};
 				};
 			};
+			400: components['responses']['BadRequest'];
 		};
 	};
 	getLine: {

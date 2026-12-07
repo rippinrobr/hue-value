@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"fmt"
 	"slices"
 
 	"github.com/rippinrobr/hue-value/api/internal/apigen"
@@ -37,7 +38,7 @@ func (h *handlers) line(l catalog.Line) apigen.Line {
 		Brand:     l.Brand,
 		Name:      l.Name,
 		Label:     l.Label,
-		Medium:    apigen.Medium(l.Medium),
+		Medium:    apigen.PaintingMedium(l.Medium),
 		White:     l.White,
 		ItemCount: len(h.cat.LineItems(l.ID)),
 	}
@@ -58,9 +59,14 @@ func (h *handlers) ListBrands(ctx context.Context, _ apigen.ListBrandsRequestObj
 }
 
 func (h *handlers) ListLines(ctx context.Context, req apigen.ListLinesRequestObject) (apigen.ListLinesResponseObject, error) {
+	if m := req.Params.Medium; m != nil && !catalog.Media[string(*m)] {
+		return apigen.ListLines400JSONResponse{BadRequestJSONResponse: badRequest(
+			fmt.Errorf("%q is not a medium.", *m))}, nil
+	}
 	lines := []apigen.Line{}
 	for _, l := range h.cat.Lines {
-		if req.Params.Brand == nil || *req.Params.Brand == l.Brand {
+		if (req.Params.Brand == nil || *req.Params.Brand == l.Brand) &&
+			(req.Params.Medium == nil || string(*req.Params.Medium) == l.Medium) {
 			lines = append(lines, h.line(l))
 		}
 	}
