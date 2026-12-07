@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api
 - [ ] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data
 - [ ] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data
 - [ ] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data
@@ -32,13 +31,14 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3
-- [ ] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3
-- [ ] Sheet and PDF for value-only media #phase3
+- [ ] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api
 
 
 ## Done
 
+- [x] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3 (#34)
+- [x] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3 (#34)
+- [x] Sheet and PDF for value-only media #phase3 (#34)
 - [x] Choose the medium first when starting a study #phase2 (#33)
 - [x] Steps follow the medium: value-only has no Palette or Mix #phase2 (#33)
 - [x] Settings: "Your paint" becomes the default medium #phase2 (#33)

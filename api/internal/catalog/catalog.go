@@ -90,6 +90,12 @@ func (c *Catalog) HasLine(id string) bool {
 	return false
 }
 
+// Media are what a line's paints can be, named as a study's medium is in openapi.yaml.
+var Media = map[string]bool{
+	"oil": true, "water-mixable-oil": true, "acrylic": true, "gouache": true,
+	"watercolor": true, "charcoal": true, "graphite": true,
+}
+
 // Families lists the color families in the order the app shows them, with their titles.
 var Families = [][2]string{
 	{"blue", "Blues"},
@@ -146,6 +152,9 @@ func Load(dir string) (*Catalog, error) {
 	seenBrand := map[string]bool{}
 	for _, id := range lineOrder {
 		l := lines[id]
+		if !Media[l.Medium] {
+			return nil, fmt.Errorf("brands.json: line %q has unknown medium %q", id, l.Medium)
+		}
 		brand := slug(l.Brand)
 		if !seenBrand[brand] {
 			seenBrand[brand] = true

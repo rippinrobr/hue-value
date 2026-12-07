@@ -103,7 +103,7 @@ func TestBrandsAndLines(t *testing.T) {
 	get(t, h, http.MethodGet, "/v1/brands", &brands)
 	if len(brands.Brands) != 2 || brands.Brands[0].Name != "Winsor & Newton" ||
 		len(brands.Brands[0].Lines) != 1 || brands.Brands[0].Lines[0].ItemCount != 36 ||
-		brands.Brands[0].Lines[0].Medium != "water-mixable oil" {
+		brands.Brands[0].Lines[0].Medium != "water-mixable-oil" {
 		t.Errorf("brands %+v", brands)
 	}
 
@@ -113,6 +113,18 @@ func TestBrandsAndLines(t *testing.T) {
 	get(t, h, http.MethodGet, "/v1/lines?brand=royal-talens", &lines)
 	if len(lines.Lines) != 1 || lines.Lines[0].ID != "cobra" {
 		t.Errorf("royal-talens lines %+v", lines)
+	}
+	get(t, h, http.MethodGet, "/v1/lines?medium=water-mixable-oil", &lines)
+	if len(lines.Lines) != 2 {
+		t.Errorf("water-mixable oil lines %+v", lines)
+	}
+	get(t, h, http.MethodGet, "/v1/lines?medium=acrylic", &lines)
+	if len(lines.Lines) != 0 {
+		t.Errorf("acrylic lines %+v", lines)
+	}
+	var bad errorBody
+	if rec := get(t, h, http.MethodGet, "/v1/lines?medium=crayon", &bad); rec.Code != 400 {
+		t.Errorf("unknown medium: %d %+v", rec.Code, bad)
 	}
 	var line struct {
 		Label     string `json:"label"`

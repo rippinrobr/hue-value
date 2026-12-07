@@ -109,9 +109,8 @@ func (h *handlers) GetSettings(ctx context.Context, _ apigen.GetSettingsRequestO
 
 var (
 	paintingMedia = []apigen.PaintingMedium{
-		apigen.PaintingMediumOil, apigen.PaintingMediumWaterMixableOil, apigen.PaintingMediumAcrylic,
-		apigen.PaintingMediumGouache, apigen.PaintingMediumWatercolor, apigen.PaintingMediumCharcoal,
-		apigen.PaintingMediumGraphite,
+		apigen.Oil, apigen.WaterMixableOil, apigen.Acrylic, apigen.Gouache, apigen.Watercolor,
+		apigen.Charcoal, apigen.Graphite,
 	}
 	paletteIDs = []apigen.PaletteId{apigen.Mono, apigen.Zorn, apigen.Primary, apigen.Warmcool}
 )

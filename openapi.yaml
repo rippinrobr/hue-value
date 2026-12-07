@@ -59,6 +59,10 @@ paths:
           in: query
           description: Only the lines of this brand.
           schema: { type: string, example: winsor-newton }
+        - name: medium
+          in: query
+          description: Only the lines of this medium.
+          schema: { $ref: '#/components/schemas/PaintingMedium' }
       responses:
         '200':
           description: The lines.
@@ -71,6 +75,7 @@ paths:
                   lines:
                     type: array
                     items: { $ref: '#/components/schemas/Line' }
+        '400': { $ref: '#/components/responses/BadRequest' }
 
   /v1/lines/{line}:
     get:
@@ -623,10 +628,6 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Line' }
 
-    Medium:
-      type: string
-      enum: [water-mixable oil, oil, acrylic, watercolor, colored pencil]
-
     Line:
       type: object
       required: [id, brand, name, label, medium, white, itemCount]
@@ -635,7 +636,10 @@ components:
         brand: { type: string, description: The brand's id., example: winsor-newton }
         name: { type: string, example: Artisan }
         label: { type: string, description: How the app names the line., example: Winsor & Newton Artisan }
-        medium: { $ref: '#/components/schemas/Medium' }
+        medium:
+          description: What the line's paints are, named as a study's medium is. Before v0.5.0
+            this was a phrase such as `water-mixable oil`.
+          allOf: [{ $ref: '#/components/schemas/PaintingMedium' }]
         white: { type: string, description: The line's titanium white., example: Titanium White }
         itemCount: { type: integer, example: 36 }
 
