@@ -162,8 +162,8 @@
 				>
 			{/if}
 		</a>
-		<!-- The mixes step has its own Save painting sheet. -->
-		{#if step !== 'mix'}
+		<!-- The last step has its own Save painting sheet: mixes, or a drawing's values. -->
+		{#if step !== 'mix' && !(step === 'values' && studio.drawn)}
 			<button type="button" class="on-picture save" disabled={saving.making} onclick={saveSheet}>
 				{saving.making ? 'Making…' : 'Save sheet'}
 			</button>
