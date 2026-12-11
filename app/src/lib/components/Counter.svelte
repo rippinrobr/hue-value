@@ -6,9 +6,10 @@
 		value,
 		min,
 		max,
+		showValue = true,
 		onchange
 	}: {
-		/** What's counted, as the buttons name it: "Fewer tones". */
+		/** What's counted, as the buttons name it: "Fewer values". */
 		label: string;
 		/** What the row says: "How many values?". */
 		heading?: string;
@@ -17,6 +18,8 @@
 		value: number;
 		min: number;
 		max: number;
+		/** Show the count between the buttons. Off when the heading says it: "5 values". */
+		showValue?: boolean;
 		onchange: (value: number) => void;
 	} = $props();
 </script>
@@ -33,7 +36,7 @@
 			disabled={value <= min}
 			onclick={() => onchange(value - 1)}>−</button
 		>
-		<output aria-live="polite">{value}</output>
+		<output aria-live="polite" class:visually-hidden={!showValue}>{value}</output>
 		<button
 			type="button"
 			aria-label="More {label.toLowerCase()}"

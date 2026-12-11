@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { BRANDS, requirePaint, studyMedium, studyPalette } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
-	import { goToStep, openPanel, startOver } from '#lib/nav.ts';
-	import { stepAfter, stepBefore } from '#lib/study-steps.ts';
+	import { goToStep, openPanel } from '#lib/nav.ts';
+	import { stepAfter } from '#lib/study-steps.ts';
 	import ToneStrip from '#lib/components/ToneStrip.svelte';
 	import Counter from '#lib/components/Counter.svelte';
 	import TuneControls from '#lib/components/TuneControls.svelte';
@@ -11,20 +10,6 @@
 
 	const tones = $derived(studio.mono ? studio.settings.n : studio.settings.nColors);
 	const max = $derived(studio.mono ? 9 : 12);
-	const settings = $derived(studio.settings);
-	// What the study is made with, under the title: "French Ultramarine + white", a saved
-	// one-color palette's name, or "Charcoal".
-	const paints = $derived(
-		studio.drawn
-			? studyMedium(settings).label
-			: settings.palette === 'mono'
-				? settings.saved
-					? `${settings.saved.name} · ${BRANDS[settings.brand].brand}`
-					: `${requirePaint(settings.brand, settings.pig).name} + white`
-				: `${studyPalette(settings).name} · ${BRANDS[settings.brand].brand}`
-	);
-
-	const back = $derived(stepBefore(studio.settings.med, 'values'));
 	const next = $derived(stepAfter(studio.settings.med, 'values'));
 
 	function setTones(value: number) {
@@ -32,23 +17,18 @@
 	}
 </script>
 
-<div class="step-head title-row">
-	<h1>Value study</h1>
-	<p class="muted">{paints}</p>
-</div>
+<!-- The header above names the step; the heading is for screen readers. -->
+<h1 class="visually-hidden">Value study</h1>
 
-<div class="scale">
-	<span class="caption">{studio.mono ? 'value scale, dark to light' : 'colors, dark to light'}</span
-	>
-	<ToneStrip />
-</div>
+<ToneStrip />
 <Counter
-	label={studio.mono ? 'Tones' : 'Colors'}
-	heading={studio.mono ? 'How many values?' : 'How many colors?'}
-	note="fewer = bolder study"
+	label={studio.mono ? 'Values' : 'Colors'}
+	heading="{tones} {studio.mono ? 'values' : 'colors'}"
+	note="Fewer makes a bolder study"
 	value={tones}
 	min={3}
 	{max}
+	showValue={false}
 	onchange={setTones}
 />
 <!-- With room to spare the adjustments sit here, and brushing happens on the big picture. -->
@@ -56,7 +36,7 @@
 	<TuneControls />
 {:else}
 	<button type="button" class="hand-link adjust" onclick={() => openPanel('tune')}>
-		adjust contrast &amp; brightness →
+		Adjust contrast and brightness
 	</button>
 {/if}
 
@@ -64,52 +44,19 @@
 {#if studio.drawn}
 	<ToneTools />
 	<button type="button" class="hand-link adjust" onclick={() => openPanel('paints')}>
-		what to set out, and tips →
+		What to set out, and tips
 	</button>
 {/if}
 
-<div class="step-actions">
-	<div class="pair">
-		<button
-			type="button"
-			class="button soft back"
-			onclick={() => (back ? goToStep(back) : startOver())}>Back</button
-		>
-		{#if next}
-			<button type="button" class="button grow" onclick={() => goToStep(next)}>
-				Write down the mixes
-			</button>
-		{/if}
+{#if next}
+	<div class="step-actions">
+		<button type="button" class="button" onclick={() => goToStep(next)}>See the mixes</button>
 	</div>
-</div>
+{/if}
 
 <style>
-	.title-row {
-		flex-direction: row;
-		align-items: baseline;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 4px 12px;
-	}
-
-	.title-row .muted {
-		font-size: 14px;
-	}
-
-	.scale {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	.caption {
-		font-family: var(--font-hand);
-		font-size: 17px;
-		color: var(--text-secondary);
-	}
-
 	.adjust {
-		justify-content: flex-start;
-		color: var(--accent);
+		align-self: flex-start;
+		margin: -8px 0;
 	}
 </style>

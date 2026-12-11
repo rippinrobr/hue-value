@@ -35,7 +35,6 @@ export async function choosePhoto(page: Page) {
 	await page.locator('input[type=file]').first().setInputFiles(stillLife);
 }
 
-export const toMixes = (page: Page) =>
-	page.getByRole('button', { name: 'Write down the mixes' }).click();
+export const toMixes = (page: Page) => page.getByRole('button', { name: 'See the mixes' }).click();
 
 export const shownRecipes = (page: Page) => page.locator('.recipe');

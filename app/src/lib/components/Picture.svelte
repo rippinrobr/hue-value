@@ -23,9 +23,9 @@
 	let down = false;
 
 	const VIEWS = [
-		{ id: 'photo', label: 'photo' },
-		{ id: 'values', label: 'values' },
-		{ id: 'map', label: 'paint' }
+		{ id: 'photo', label: 'Photo' },
+		{ id: 'values', label: 'Values' },
+		{ id: 'map', label: 'Mixes' }
 	] as const;
 	// A charcoal or graphite drawing has no paint, so its map is the values.
 	const views = $derived(studio.drawn ? VIEWS.slice(0, 2) : VIEWS);
@@ -227,31 +227,30 @@
 		touch-action: none;
 	}
 
-	/* Notebook tabs: the one showing is a card, the others are the darker tab paper. */
+	/* Photo / Values / Mixes: words, the one showing underlined. */
 	.views {
 		position: absolute;
 		left: 12px;
 		bottom: 12px;
 		display: flex;
-		gap: 4px;
+		gap: 22px;
 	}
 
 	.views button {
 		min-height: 44px;
-		padding: 0 14px;
+		padding: 0;
 		border: 0;
-		border-radius: 8px;
-		background: var(--fn-tab);
+		background: none;
 		color: var(--text-secondary);
-		font-family: var(--font-hand);
-		font-size: 17px;
-		font-weight: 700;
+		font-size: 15px;
 	}
 
 	.views button[aria-pressed='true'] {
-		background: var(--surface);
 		color: var(--text);
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
 	}
 
 	.enlarge {
@@ -262,9 +261,9 @@
 		place-items: center;
 		width: 44px;
 		height: 44px;
-		border: var(--fn-button-outline) solid var(--text);
-		border-radius: var(--fn-button-radius);
-		background: var(--surface);
-		color: var(--text);
+		border: 0;
+		border-radius: 22px;
+		background: rgb(255 255 255 / 0.9);
+		color: #111111;
 	}
 </style>

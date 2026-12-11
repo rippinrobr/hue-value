@@ -269,7 +269,9 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 	});
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Try the example' }).click();
-	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
+	// The study's own paint, named on the mixes step.
+	await page.getByRole('button', { name: 'Forward to Mixes' }).click();
+	await expect(page.getByText('French Ultramarine and Titanium White')).toBeVisible();
 	await page.getByRole('link', { name: 'Sign in' }).click();
 	await page.getByLabel('email').fill('f@example.com');
 	await page.getByLabel('password', { exact: true }).fill('correct horse');
@@ -278,7 +280,7 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 	// Back to the study: it carries on with its own paint.
 	await page.goBack();
 	await page.goBack();
-	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
+	await expect(page.getByText('French Ultramarine and Titanium White')).toBeVisible();
 	// The account's settings are the defaults now.
 	await page.goto('/settings');
 	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
