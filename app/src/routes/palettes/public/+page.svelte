@@ -102,7 +102,7 @@
 	<title>Public palettes · Hue &amp; Value</title>
 </svelte:head>
 
-<Overlay title="Public palettes" close="close" onclose={close}>
+<Overlay title="Public palettes" close="Close" onclose={close}>
 	<p class="hand-note">palettes painters have shared: copy one to make it your own</p>
 	<label class="field">
 		<span>search by name</span>

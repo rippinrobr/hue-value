@@ -33,7 +33,7 @@
 	<title>New password · Hue &amp; Value</title>
 </svelte:head>
 
-<Overlay title="Choose a new password" close="close" onclose={() => goto(resolve('/'))}>
+<Overlay title="Choose a new password" close="Close" onclose={() => goto(resolve('/'))}>
 	{#if done}
 		<div class="card note">
 			<p>Your password is changed. Every device was signed out, so sign in with the new one.</p>

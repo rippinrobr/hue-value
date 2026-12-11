@@ -14,6 +14,7 @@
 	import { pigments, tube, tubeColor } from '#lib/tubes.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
+	import Toggle from '#lib/components/Toggle.svelte';
 	import ColorPicker from '#lib/panels/ColorPicker.svelte';
 
 	const id = $derived(page.params.id ?? 'new');
@@ -143,7 +144,7 @@
 <div inert={picking}>
 	<Overlay
 		title={isNew ? 'New palette' : 'Edit palette'}
-		close="close"
+		close="Close"
 		onclose={() => goto(resolve('/palettes'))}
 	>
 		{#if !account.signedIn}
@@ -225,22 +226,16 @@
 				{/if}
 			</div>
 
-			<label class="card share">
-				<input
-					type="checkbox"
-					bind:checked={isPublic}
-					aria-labelledby="share-title"
-					aria-describedby="share-note"
-				/>
-				<span class="words">
-					<span class="name" id="share-title">Share in public palettes</span>
-					<span class="muted small" id="share-note">
-						Anyone can see and copy it{account.user?.displayName
-							? `, with your name, ${account.user.displayName}`
-							: ', with no name: add one on your account'}.
-					</span>
-				</span>
-			</label>
+			<Toggle
+				label="Share in public palettes"
+				note={`Anyone can see and copy it${
+					account.user?.displayName
+						? `, with your name, ${account.user.displayName}`
+						: ', with no name: add one on your account'
+				}.`}
+				checked={isPublic}
+				onchange={(on) => (isPublic = on)}
+			/>
 
 			{#if message}<p class="message" role="alert">{message}</p>{/if}
 			<div class="actions-row">
@@ -349,20 +344,6 @@
 
 	.add {
 		align-self: flex-start;
-	}
-
-	.share {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 12px 14px;
-	}
-
-	.share input {
-		flex: none;
-		width: 22px;
-		height: 22px;
-		accent-color: var(--accent);
 	}
 
 	.actions-row {

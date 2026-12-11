@@ -4,7 +4,7 @@
 
 	let {
 		title,
-		close = 'close',
+		close = 'Close',
 		wide = false,
 		onclose = closePanel,
 		children
@@ -42,23 +42,19 @@
 		inset: 0;
 		z-index: 10;
 		overflow-y: auto;
-		background-color: var(--bg);
-		background-image:
-			linear-gradient(var(--fn-grid) 1px, transparent 1px),
-			linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
-		background-size: var(--fn-grid-size) var(--fn-grid-size);
+		background: var(--bg);
 	}
 
 	.body {
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 20px;
 		width: 100%;
 		max-width: 560px;
 		min-height: 100%;
 		margin: 0 auto;
-		padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
-			max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+		padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+			max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 	}
 
 	header {
@@ -73,9 +69,11 @@
 		white-space: nowrap;
 	}
 
+	/* The title, and Close or Done as a plain link at the right. */
 	header h1 {
-		font-size: 32px;
-		line-height: 1.05;
+		font-size: 28px;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
 	}
 
 	@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
@@ -83,7 +81,7 @@
 			display: grid;
 			place-items: center;
 			padding: 32px;
-			background: rgb(28 26 23 / 0.6);
+			background: rgb(0 0 0 / 0.45);
 		}
 
 		.body {
@@ -92,13 +90,9 @@
 			max-height: calc(100dvh - 64px);
 			overflow-y: auto;
 			padding: 24px 28px 28px;
-			/* A page of the notebook, on its graph paper. */
-			background-color: var(--bg);
-			background-image:
-				linear-gradient(var(--fn-grid) 1px, transparent 1px),
-				linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
-			background-size: var(--fn-grid-size) var(--fn-grid-size);
-			box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+			border-radius: 16px;
+			background: var(--bg);
+			box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
 		}
 
 		.body.wide {

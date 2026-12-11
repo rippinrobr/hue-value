@@ -316,22 +316,20 @@ a:hover {
 	color: var(--text-secondary);
 }
 
-/* A tick box, ticked when its row is done or chosen. */
+/* A check mark at the end of a row, shown when the row is chosen. */
 .tick {
 	flex: none;
 	display: grid;
 	place-items: center;
-	width: 28px;
-	height: 28px;
-	border: var(--fn-button-outline) solid var(--text);
-	border-radius: var(--fn-tick-radius);
+	width: 24px;
+	height: 24px;
 	color: transparent;
 }
 
 [aria-pressed='true'] > .tick,
 [aria-checked='true'] > .tick,
 .tick.on {
-	color: var(--accent);
+	color: var(--text);
 }
 
 /* A paint dab: a blob of paint, not a perfect circle. The ring shows dark paints on dark cards. */

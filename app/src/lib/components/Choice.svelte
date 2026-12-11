@@ -4,19 +4,23 @@
 		options,
 		value,
 		onchange,
-		disabled = false
+		disabled = false,
+		look = 'words'
 	}: {
 		label: string;
 		options: { id: T; label: string }[];
 		value: T;
 		onchange: (value: T) => void;
 		disabled?: boolean;
+		/** words: short options in a line, the chosen one underlined. rows: longer ones as a
+		 * list, the chosen one ticked. */
+		look?: 'words' | 'rows';
 	} = $props();
 </script>
 
 <div class="field" role="group" aria-label={label}>
 	<span class="label">{label}</span>
-	<div class="options" style:--count={options.length}>
+	<div class="options {look}">
 		{#each options as option (option.id)}
 			<button
 				type="button"
@@ -24,7 +28,18 @@
 				{disabled}
 				onclick={() => onchange(option.id)}
 			>
-				{option.label}
+				<!-- No space after the name, so the option's text is just its label. -->
+				<span class="name">{option.label}</span>{#if look === 'rows'}<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg
+					>{/if}
 			</button>
 		{/each}
 	</div>
@@ -39,35 +54,66 @@
 
 	.label {
 		font-size: 14px;
+		font-weight: 400;
+		color: var(--text-secondary);
 	}
 
-	.options {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 2px 4px;
-	}
-
-	/* Options are written in pencil; the chosen one is circled, as you'd mark it in a notebook. */
 	button {
 		min-height: 44px;
-		padding: 0 12px;
-		border: 2px solid transparent;
-		border-radius: 50% 46% 52% 48% / 60% 55% 45% 40%;
+		padding: 0;
+		border: 0;
 		background: transparent;
-		color: var(--text);
-		font-family: var(--font-hand);
-		font-size: 18px;
+		color: var(--text-secondary);
+		font-size: 16px;
 		font-weight: 400;
-		text-transform: lowercase;
-	}
-
-	button:not([aria-pressed='true']):not(:disabled):hover {
-		border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+		text-align: left;
 	}
 
 	button[aria-pressed='true'] {
-		border-color: var(--accent);
-		color: var(--accent);
-		font-weight: 700;
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	button:not([aria-pressed='true']):not(:disabled):hover {
+		color: var(--text);
+	}
+
+	/* Words in a line: the chosen one underlined. */
+	.words {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 22px;
+	}
+
+	.words button[aria-pressed='true'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+	}
+
+	/* A list: one option a row, the chosen one ticked. */
+	.rows {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.rows button {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 52px;
+		border-bottom: 1px solid var(--line);
+		color: var(--text);
+		font-size: 17px;
+	}
+
+	.rows svg {
+		flex: none;
+		color: transparent;
+	}
+
+	.rows button[aria-pressed='true'] svg {
+		color: var(--text);
 	}
 </style>
