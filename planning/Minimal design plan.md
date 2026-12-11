@@ -125,7 +125,8 @@ It replaces today's field-notebook look (graph paper, handwriting fonts, taped-i
 - **Picture views:** Photo, Values and Mixes. Mixes shows the picture in the mix colors, as "paint" does today.
 - **Take a photo:** not part of the redesign. It's a backlog card of its own.
 - **Medium name:** "Water-mixable oil".
+- **Rollout:** screen by screen. Each task merges to main and goes live on its own, so the app mixes the two looks for a while. Tasks 1 to 3 (foundation, components, header) go first, and every screen after them should work in both looks until its own task lands.
 
 ## Questions
 
-- **Rollout:** ship screen by screen (the live app mixes the two looks for a while) or all at once from a long-lived branch?
+None right now.
