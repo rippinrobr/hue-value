@@ -117,7 +117,7 @@ async function nestedAddresses(page, when) {
 		(await page.locator('.recipe').count()) === 5,
 		'a photo gets its mixes offline, through the worker'
 	);
-	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('button', { name: 'Save painting sheet' }).click();
 	await page.waitForSelector('text=Painting sheet ·', { timeout: 20000 });
 	const fonts = await page.evaluate(() =>
 		[...document.fonts]

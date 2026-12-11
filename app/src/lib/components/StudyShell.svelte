@@ -2,9 +2,9 @@
 	import type { Snippet } from 'svelte';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
-	import { goToStep, openPanel, startOver, type Step } from '#lib/nav.ts';
+	import { goToStep, startOver, type Step } from '#lib/nav.ts';
 	import { studySteps } from '#lib/study-steps.ts';
-	import { makeSheet } from '#lib/sheet-view.svelte.ts';
+	import { saveSheet, saving } from '#lib/sheet-view.svelte.ts';
 	import Picture from '#lib/components/Picture.svelte';
 	import { resolve } from '$app/paths';
 
@@ -37,25 +37,10 @@
 	};
 	const ratio = $derived(studio.size.width ? studio.size.height / studio.size.width : 0.75);
 
-	let making = $state(false);
-	let failed = $state(false);
-
 	function go(next: Step | 'photo') {
 		if (step === 'palette') studio.savePrefs();
 		if (next === 'photo') startOver();
 		else goToStep(next);
-	}
-
-	async function save() {
-		making = true;
-		failed = false;
-		try {
-			await makeSheet();
-			openPanel('lightbox');
-		} catch {
-			failed = true;
-		}
-		making = false;
 	}
 </script>
 
@@ -177,14 +162,19 @@
 				>
 			{/if}
 		</a>
-		<button type="button" class="on-picture save" disabled={making} onclick={save}>
-			{making ? 'Making…' : 'Save sheet'}
-		</button>
+		<!-- The mixes step has its own Save painting sheet. -->
+		{#if step !== 'mix'}
+			<button type="button" class="on-picture save" disabled={saving.making} onclick={saveSheet}>
+				{saving.making ? 'Making…' : 'Save sheet'}
+			</button>
+		{/if}
 	</div>
 
 	<div class="panel">
 		<main class="content">
-			{#if failed}<p class="message" role="alert">Could not make the sheet. Try again.</p>{/if}
+			{#if saving.failed}<p class="message" role="alert">
+					Could not make the sheet. Try again.
+				</p>{/if}
 			{#if studio.message}<p class="message" role="alert">{studio.message}</p>{/if}
 			{@render children()}
 		</main>
