@@ -184,11 +184,13 @@ function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 		{
 			chip: hex(mix(1, p)),
 			name: `${pal.brand} ${p.name} (${p.code})`,
+			label: p.name,
 			desc: 'Your main color. The light and middle tones are this plus white.'
 		},
 		{
 			chip: hex(WHITE.rgb),
 			name: `${pal.brand} ${pal.white}`,
+			label: pal.white,
 			desc: 'Opaque, strong white. The light tones are mostly white, so have plenty.'
 		}
 	];
@@ -196,6 +198,7 @@ function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 		paints.push({
 			chip: hex(mix(1, b)),
 			name: `${pal.brand} ${b.name} (${b.fav ? `${b.label.toLowerCase()}, ` : ''}small amount)`,
+			label: b.name,
 			desc: `${deepCount} dark tone${deepCount > 1 ? 's are' : ' is'} darker than ${p.name} can reach. ${
 				settings.darks === 'comp'
 					? `${b.label} is its complement, so it darkens and slightly grays it for quieter, richer shadows.`
@@ -216,11 +219,13 @@ function limitedPaints(zones: Zone[], settings: StudySettings): PaintListItem[] 
 	const list: PaintListItem[] = tubes.map((t, j) => ({
 		chip: hex(t.rgb),
 		name: `${pal.brand} ${t.name} (${t.code})`,
+		label: t.name,
 		desc: `${def.roles[j]} Used in ${used(j)} of ${n} mixes.`
 	}));
 	list.push({
 		chip: hex(WHITE.rgb),
 		name: `${pal.brand} ${pal.white}`,
+		label: pal.white,
 		desc: `Lightens every mix. Used in ${used(tubes.length)} of ${n} mixes, so have plenty.`
 	});
 	list.push(...extra(settings, 'limited'));
