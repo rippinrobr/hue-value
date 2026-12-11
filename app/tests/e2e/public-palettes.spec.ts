@@ -51,6 +51,7 @@ test('share a palette under your name, and it shows in the public palettes', asy
 		.getByRole('button', { name: /^Yellow Ochre/ })
 		.first()
 		.click();
+	await page.getByRole('button', { name: /^Add Yellow Ochre/ }).click();
 	const share = page.getByRole('switch', { name: /Share in public palettes/ });
 	await expect(share).not.toBeChecked();
 	await expect(page.getByText('with your name, Rob')).toBeVisible();

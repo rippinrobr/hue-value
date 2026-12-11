@@ -38,116 +38,128 @@
 			.filter((g) => g.items.length);
 		return { ...found, groups };
 	});
+	/** "PB15 · value 1.7 · Cobra · in use" */
+	const metaLine = (item: SearchItem) =>
+		[
+			item.meta,
+			item.showBrand || item.brand !== (brand ?? settings.brand) ? BRANDS[item.brand].brand : '',
+			isCurrent(item) ? (chosen ? 'in the palette' : 'in use') : ''
+		]
+			.filter(Boolean)
+			.join(' · ');
+	const key = (item: SearchItem) => `${item.brand}/${item.paint.id}`;
 	const isCurrent = (item: SearchItem) =>
 		chosen
 			? item.brand === brand && chosen.includes(item.paint.id)
 			: item.paint.id === settings.pig && item.brand === settings.brand;
 
-	function pick(item: SearchItem) {
-		if (onpick) return onpick(item);
-		studio.choosePaint(item.paint.id, item.brand);
+	// A tap chooses a row; the button under the list uses it. In a study the paint in use starts
+	// chosen; in the editor nothing is until a tube is tapped.
+	let picked = $state<SearchItem | null>(null);
+	const shownItems = $derived(result.groups.flatMap((g) => g.items));
+	const pending = $derived(
+		picked ?? (chosen ? null : (shownItems.find((i) => isCurrent(i)) ?? null))
+	);
+
+	function use() {
+		if (!pending) return;
+		if (onpick) return onpick(pending);
+		studio.choosePaint(pending.paint.id, pending.brand);
 		closePanel();
 	}
 </script>
 
-<Overlay title="Which tube?" onclose={onclose ?? closePanel}>
-	<label class="search">
-		<span class="hint">look up a name or pigment</span>
-		<input type="search" bind:value={query} placeholder="Phthalo, or PB29 PG7" autocomplete="off" />
-	</label>
-	{#if result.intro}<p class="muted">{result.intro}</p>{/if}
+<Overlay title="Choose a paint" onclose={onclose ?? closePanel}>
+	<input
+		type="search"
+		class="search"
+		aria-label="Search by name or pigment"
+		bind:value={query}
+		placeholder="Search: Phthalo, or PB29"
+		autocomplete="off"
+	/>
+	{#if result.intro}<p class="hand-note">{result.intro}</p>{/if}
 	{#each result.groups as group (group.title)}
 		<section>
-			<h2 class="hand-note">{group.title}</h2>
-			<div class="card items">
-				{#each group.items as item (`${item.brand}/${item.paint.id}`)}
-					{@const current = isCurrent(item)}
-					<button
-						type="button"
-						aria-current={current ? 'true' : undefined}
-						onclick={() => pick(item)}
-					>
-						<span class="dabs">
-							<span class="dab" style:background={hex(mix(1, item.paint))}></span>
-							<span class="dab" style:background={hex(mix(0.3, item.paint))}></span>
-						</span>
+			{#if result.groups.length > 1}<h2>{group.title}</h2>{/if}
+			<div class="items">
+				{#each group.items as item (key(item))}
+					{@const on = pending !== null && key(pending) === key(item)}
+					<button type="button" aria-pressed={on} onclick={() => (picked = item)}>
+						<span class="dot" style:background={hex(mix(1, item.paint))}></span>
 						<span class="words">
 							<span class="name">{item.paint.name}</span>
-							{#if item.showBrand || item.brand !== (brand ?? settings.brand)}
-								<span class="meta">{BRANDS[item.brand].brand}</span>
-							{/if}
-							<span class="meta">{item.meta}</span>
+							<span class="meta">{metaLine(item)}</span>
 						</span>
-						<span class="tick" class:on={current}
-							><svg
-								width="18"
-								height="18"
-								viewBox="0 0 16 16"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2.4"
-								stroke-linecap="round"
-								aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
-							></span
+						<svg
+							class="check"
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg
 						>
 					</button>
 				{/each}
 			</div>
 		</section>
 	{/each}
-	<p class="key">left dab: straight from the tube · right: with white</p>
+	<div class="step-actions">
+		<button type="button" class="button" disabled={!pending} onclick={use}>
+			{pending
+				? `${chosen ? 'Add' : 'Use'} ${pending.paint.name}`
+				: chosen
+					? 'Tap a tube to add it'
+					: 'Tap a paint'}
+		</button>
+	</div>
 </Overlay>
 
 <style>
+	/* A filled, rounded search field. */
 	.search {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-	}
-
-	.hint {
-		font-family: var(--font-hand);
-		font-size: 16px;
-		color: var(--text-secondary);
-	}
-
-	/* Written on a ruled line, not in a box. */
-	input {
-		height: 44px;
-		padding: 0 2px;
+		height: 48px;
+		padding: 0 18px;
 		border: 0;
-		border-bottom: var(--fn-button-outline) solid var(--text);
-		border-radius: 0;
-		background: transparent;
+		border-radius: 24px;
+		background: var(--control);
+		color: var(--text);
 		font-size: 16px;
 	}
 
-	input::placeholder {
+	.search::placeholder {
 		color: var(--text-secondary);
 	}
 
 	section {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 2px;
 	}
 
 	h2 {
-		font-size: 16px;
+		margin-top: 4px;
+		font-size: 14px;
 		font-weight: 400;
+		color: var(--text-secondary);
 	}
 
 	.items {
 		display: flex;
 		flex-direction: column;
-		padding: 2px 12px;
 	}
 
+	/* A row per tube; the chosen one is bold with a check. */
 	.items button {
-		display: flex;
+		display: grid;
+		grid-template-columns: 28px minmax(0, 1fr) 20px;
 		align-items: center;
-		gap: 12px;
-		min-height: 58px;
+		gap: 14px;
+		min-height: 56px;
 		padding: 6px 0;
 		border: 0;
 		border-bottom: 1px solid var(--line);
@@ -156,42 +168,39 @@
 		text-align: left;
 	}
 
-	.items button:last-child {
-		border-bottom: 0;
-	}
-
-	.dabs {
-		flex: none;
-		display: flex;
-		gap: 3px;
-	}
-
-	.dabs .dab {
-		width: 22px;
+	.dot {
+		width: 28px;
 		height: 28px;
+		border-radius: 14px;
+		/* An edge that shows on either page, so the darkest paints don't vanish. */
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
 	}
 
 	.words {
-		flex: 1;
 		display: flex;
 		flex-direction: column;
+		gap: 1px;
 		min-width: 0;
 	}
 
 	.name {
-		font-size: 15px;
-		font-weight: 600;
+		font-size: 16px;
 	}
 
 	.meta {
-		font-family: var(--font-hand);
-		font-size: 15px;
+		font-size: 14px;
 		color: var(--text-secondary);
 	}
 
-	.key {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
+	.check {
+		color: transparent;
+	}
+
+	[aria-pressed='true'] .name {
+		font-weight: 600;
+	}
+
+	[aria-pressed='true'] .check {
+		color: var(--text);
 	}
 </style>

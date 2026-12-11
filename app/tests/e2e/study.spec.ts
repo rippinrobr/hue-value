@@ -129,8 +129,9 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /French Ultramarine/ }).click();
 	await page.getByRole('searchbox').fill('PB15 phthalo');
-	await page.getByRole('button', { name: /Phthalo Blue 570/ }).click();
-	await expect(page.getByRole('button', { name: /Phthalo Blue 570/ })).toBeVisible();
+	await page.getByRole('button', { name: /^Phthalo Blue 570/ }).click();
+	await page.getByRole('button', { name: 'Use Phthalo Blue 570' }).click();
+	await expect(page.getByRole('button', { name: /^Phthalo Blue 570/ })).toBeVisible();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await expect(page.getByText('Phthalo Blue 570 and Titanium White 105')).toBeVisible();
