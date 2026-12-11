@@ -117,7 +117,7 @@
 	}
 
 	.mix[aria-pressed='true'] {
-		background: var(--fill);
+		background: var(--control);
 	}
 
 	/* First for screen readers ("Tone 2, …"), last on screen. */

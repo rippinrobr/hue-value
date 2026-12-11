@@ -434,7 +434,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 	// Each tone gets a charcoal tool and pressure, or the bare paper, darkest first.
 	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
 	await expect(tools).toHaveCount(5);
-	await expect(tools.first()).toContainText(/Tone 1 · darkest.*(compressed|pencil).*pressure/i);
+	await expect(tools.first()).toHaveAccessibleName(/^Tone 1, .*(compressed|pencil).*pressure/i);
 	for (const tool of await tools.all()) {
 		await expect(tool).toContainText(/(charcoal|the paper)/i);
 	}
@@ -444,7 +444,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 	await expect(page.getByText('Kneaded eraser')).toBeVisible();
 	await page.getByRole('button', { name: 'Back to the values' }).click();
 
-	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('button', { name: 'Save painting sheet' }).click();
 	await page.getByRole('heading', { name: 'Drawing sheet · Charcoal' }).waitFor();
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Save image' }).click();
@@ -460,5 +460,6 @@ test('a graphite study gives each tone a pencil grade', async ({ page }) => {
 	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
-	await expect(tools.first()).toContainText(/\b[2-8]?[HB]B? pencil, (light|medium|firm) pressure/);
+	await expect(tools.first()).toContainText(/\b[2-8]?[HB]B? pencil/);
+	await expect(tools.first()).toContainText(/(Light|Medium|Firm) pressure/);
 });

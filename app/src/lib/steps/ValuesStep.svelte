@@ -7,6 +7,7 @@
 	import TuneControls from '#lib/components/TuneControls.svelte';
 	import ToneTools from '#lib/components/ToneTools.svelte';
 	import { wide } from '#lib/layout.svelte.ts';
+	import { saveSheet, saving } from '#lib/sheet-view.svelte.ts';
 
 	const tones = $derived(studio.mono ? studio.settings.n : studio.settings.nColors);
 	const max = $derived(studio.mono ? 9 : 12);
@@ -20,7 +21,8 @@
 <!-- The header above names the step; the heading is for screen readers. -->
 <h1 class="visually-hidden">Value study</h1>
 
-<ToneStrip />
+<!-- Charcoal and graphite list each tone's tool below instead. -->
+{#if !studio.drawn}<ToneStrip />{/if}
 <Counter
 	label={studio.mono ? 'Values' : 'Colors'}
 	heading="{tones} {studio.mono ? 'values' : 'colors'}"
@@ -40,21 +42,31 @@
 	</button>
 {/if}
 
-<!-- Charcoal and graphite end here: each tone's tool, and what to set out. -->
+<!-- Charcoal and graphite end here: each tone's tool, and the sheet to save. -->
 {#if studio.drawn}
 	<ToneTools />
-	<button type="button" class="hand-link adjust" onclick={() => openPanel('paints')}>
-		What to set out, and tips
-	</button>
 {/if}
 
 {#if next}
 	<div class="step-actions">
 		<button type="button" class="button" onclick={() => goToStep(next)}>See the mixes</button>
 	</div>
+{:else}
+	<div class="step-actions">
+		<button type="button" class="button" disabled={saving.making} onclick={saveSheet}>
+			{saving.making ? 'Making…' : 'Save painting sheet'}
+		</button>
+		<button type="button" class="hand-link set-out" onclick={() => openPanel('paints')}>
+			What to set out, and tips
+		</button>
+	</div>
 {/if}
 
 <style>
+	.set-out {
+		align-self: center;
+	}
+
 	.adjust {
 		align-self: flex-start;
 		margin: -8px 0;

@@ -1,91 +1,77 @@
 <script lang="ts">
-	import { grayHex, mixWarning, zoneRecipe } from '#lib/engine/index.ts';
+	import { drawingMedium, grayHex, mixWarning, toneTool } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 
-	// What to draw each tone with, for charcoal and graphite: tap a row to find it on the
-	// picture. Results and their settings always stay a matching pair.
+	// What to draw each tone with, for charcoal and graphite: the tool, then the pressure. Tap a
+	// row to find it on the picture. Results and their settings always stay a matching pair.
 	const settings = $derived(studio.studied);
+	const medium = $derived(drawingMedium(settings));
 	const zones = $derived(studio.study?.zones ?? []);
-	const position = (i: number) =>
-		i === 0 ? ' · darkest' : i === zones.length - 1 ? ' · lightest' : '';
+	const pressure = (p: string | null) =>
+		p
+			? `${p[0].toUpperCase()}${p.slice(1)} pressure`
+			: 'Leave it bare, or lift with a kneaded eraser';
 </script>
 
-<section class="tools" aria-labelledby="tone-tools">
-	<h2 id="tone-tools" class="caption">draw each tone with</h2>
-	<div class="card list">
+{#if medium}
+	<section class="tools" aria-labelledby="tone-tools">
+		<h2 id="tone-tools" class="visually-hidden">Draw each tone with</h2>
 		{#each zones as zone, i (i)}
-			{@const tool = zoneRecipe(zone, settings)}
+			{@const t = toneTool(medium, zone.L)}
 			{@const warning = mixWarning(zone, settings)}
 			<button
 				type="button"
 				class="row"
-				class:selected={studio.selected === i}
 				aria-pressed={studio.selected === i}
 				onclick={() => studio.select(i)}
 			>
 				<span class="swatch" style:background={grayHex(zone.L)}></span>
 				<span class="words">
-					<span class="meta">
-						Tone {i + 1}{position(i)} · value {(zone.L / 10).toFixed(1)} · {Math.round(
-							zone.area * 100
-						)}% of picture
-					</span>
-					<span class="tool">{tool.main}</span>
+					<span class="visually-hidden"
+						>Tone {i + 1}, value {(zone.L / 10).toFixed(1)}, {Math.round(zone.area * 100)}% of the
+						picture:</span
+					>
+					<span class="tool">{t.tool.name}</span>
+					<span class="pressure">{pressure(t.pressure)}</span>
 					{#if warning}<span class="warning">{warning}</span>{/if}
 				</span>
 			</button>
 		{/each}
-	</div>
-</section>
+	</section>
+{/if}
 
 <style>
 	.tools {
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 2px;
 	}
 
-	.caption {
-		font-family: var(--font-hand);
-		font-size: 17px;
-		font-weight: 400;
-		color: var(--text-secondary);
-	}
-
-	.list {
-		display: flex;
-		flex-direction: column;
-		padding: 4px 14px;
-	}
-
+	/* A row per tone, darkest first; the one picked out on the picture is shaded. */
 	.row {
-		display: flex;
+		display: grid;
+		grid-template-columns: 32px minmax(0, 1fr);
 		align-items: center;
-		gap: 12px;
-		min-height: 64px;
-		padding: 8px 0;
+		gap: 14px;
+		min-height: 54px;
+		margin: 0 -12px;
+		padding: 6px 12px;
 		border: 0;
-		border-bottom: 1px solid var(--line);
+		border-radius: 12px;
 		background: none;
 		color: var(--text);
 		text-align: left;
 	}
 
-	.row:last-child {
-		border-bottom: 0;
+	.row[aria-pressed='true'] {
+		background: var(--control);
 	}
 
-	.row.selected .meta {
-		color: var(--accent);
-	}
-
-	/* The tone as a smudge of the drawing tool. */
 	.swatch {
-		flex: none;
-		width: 48px;
-		height: 36px;
-		border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
-		box-shadow: inset 0 0 0 1px var(--fn-dab-ring);
+		width: 32px;
+		height: 32px;
+		border-radius: 16px;
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 	}
 
 	.words {
@@ -95,19 +81,18 @@
 		min-width: 0;
 	}
 
-	.meta {
-		font-size: 14px;
-		font-weight: 600;
+	.tool {
+		font-size: 16px;
+		font-weight: 500;
 	}
 
-	.tool {
-		font-family: var(--font-hand);
-		font-size: 18px;
-		line-height: 1.25;
+	.pressure {
+		font-size: 14px;
+		color: var(--text-secondary);
 	}
 
 	.warning {
-		color: var(--danger);
 		font-size: 14px;
+		color: var(--danger);
 	}
 </style>

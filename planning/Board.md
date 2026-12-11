@@ -21,7 +21,6 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
-- [ ] Charcoal and graphite values: tool and pressure rows (H5) [[Minimal design plan#9. Charcoal and graphite values (H5)|plan]] #design
 - [ ] Color picker: Choose a paint, search, Use … (H6) [[Minimal design plan#10. Color picker (H6)|plan]] #design
 - [ ] Paints and tips: Before you paint (H8) [[Minimal design plan#11. Paints and tips (H8)|plan]] #design
 - [ ] Settings: underlined choices, Remember my palette toggle (H9) [[Minimal design plan#12. Settings (H9)|plan]] #design
@@ -42,11 +41,12 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] Mixes step: Your mixes, numbered recipes, Save painting sheet (H4) [[Minimal design plan#8. Mixes step (H4)|plan]] #design
+- [ ] Charcoal and graphite values: tool and pressure rows (H5) [[Minimal design plan#9. Charcoal and graphite values (H5)|plan]] #design
 
 
 ## Done
 
+- [x] Mixes step: Your mixes, numbered recipes, Save painting sheet (H4) [[Minimal design plan#8. Mixes step (H4)|plan]] #design (#45)
 - [x] Adjust panel: tones, contrast, brightness, brighten an area (H7) [[Minimal design plan#7. Adjust panel (H7)|plan]] #design (#44)
 - [x] Values step: edge-to-edge picture, Photo / Values / Mixes, value bar, See the mixes (H3) [[Minimal design plan#6. Values step (H3)|plan]] #design (#43)
 - [x] Palette step: Pick a palette, with pigment codes and Yours (H2) [[Minimal design plan#5. Palette step (H2)|plan]] #design (#42)
