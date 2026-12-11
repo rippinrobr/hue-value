@@ -1,48 +1,58 @@
 :root {
-	/* The roles the screens use, set from the Field notebook tokens below, so light and dark
-	   only redefine the tokens. */
-	--bg: var(--fn-paper);
-	--surface: var(--fn-card);
-	--control: var(--fn-card);
-	--bar: var(--fn-paper);
-	--border: var(--fn-ink);
-	--line: var(--fn-rule);
-	--text: var(--fn-ink);
-	--text-secondary: var(--fn-muted);
-	/* Pencil: links, notes, the current step, the chosen option, ticks and focus. */
-	--accent: var(--fn-pencil);
-	--accent-hover: var(--fn-pencil-hover);
-	--on-accent: var(--fn-card);
-	/* Ink: the primary button. */
-	--primary: var(--fn-ink);
-	--primary-hover: color-mix(in srgb, var(--fn-ink) 86%, var(--fn-paper));
-	--on-primary: var(--fn-on-ink);
-	--danger: var(--fn-danger);
-	--shadow: var(--fn-card-shadow);
+	/* The roles the screens use, set from the Minimal tokens below, so light and dark only
+	   redefine the tokens. */
+	--bg: var(--m-page);
+	--surface: var(--m-page);
+	--control: var(--m-fill);
+	--bar: var(--m-page);
+	--border: var(--m-text);
+	--line: var(--m-rule);
+	--text: var(--m-text);
+	--text-secondary: var(--m-muted);
+	/* Links, the current step, the chosen option, ticks and focus: plain text color. */
+	--accent: var(--m-text);
+	--accent-hover: var(--m-muted);
+	--on-accent: var(--m-page);
+	/* The one primary button on each screen: a black pill (white in dark mode). */
+	--primary: var(--m-text);
+	--primary-hover: color-mix(in srgb, var(--m-text) 82%, var(--m-page));
+	--on-primary: var(--m-page);
+	--danger: var(--m-danger);
+	--shadow: none;
 
-	/* Field notebook (M3.1, boards E1 to E8): warm graph paper, cards taped onto it, guidance
-	   handwritten in pencil red. Light values here; dark ones below, applied by the
-	   Appearance setting through data-theme on <html>. */
-	--fn-paper: #efe9dc;
-	--fn-grid: rgba(70, 90, 120, 0.13);
-	--fn-card: #fbfaf6;
-	--fn-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(60, 40, 20, 0.12);
-	--fn-ink: #2b2a28; /* text, primary button fill, outlines */
-	--fn-muted: #5f5a52; /* 5.6:1 on paper */
-	--fn-pencil: #a63d1a; /* links, notes, current step, chosen option, ticks: 5.3:1 on paper */
-	--fn-pencil-hover: #7d2c11;
-	--fn-on-ink: #efe9dc; /* text on the primary button */
-	--fn-rule: #d9d0bd; /* between rows on a card */
-	--fn-tab: #ddd3bf; /* the unselected Photo or Value map tab */
-	--fn-tape: rgba(232, 214, 160, 0.75);
-	--fn-dab-ring: transparent;
-	--fn-danger: #9e1b32; /* 6.5:1 on paper, and bluer than pencil so they don't read alike */
+	/* Minimal (design H): type, space and the picture. Light values here; dark ones below,
+	   applied by the Appearance setting through data-theme on <html>. */
+	--m-page: #ffffff;
+	--m-text: #111111;
+	--m-muted: #6b6b6b; /* 5.3:1 on the page */
+	--m-rule: #ececec; /* between rows */
+	--m-fill: #f5f5f5; /* round buttons, fields */
+	--m-danger: #b3261e; /* 6.2:1 on the page */
+	--m-ring: transparent; /* around swatches, so dark paints show on a dark page */
 
-	--font-body: 'Work Sans Variable', system-ui, -apple-system, sans-serif;
-	--font-hand: 'Kalam', 'Comic Sans MS', cursive;
+	/* The Field notebook names the screens still use, pointed at Minimal values until each
+	   screen's own task replaces them. Graph paper, tape and shadows are gone. */
+	--fn-paper: var(--m-page);
+	--fn-grid: transparent;
+	--fn-card: var(--m-page);
+	--fn-card-shadow: none;
+	--fn-ink: var(--m-text);
+	--fn-muted: var(--m-muted);
+	--fn-pencil: var(--m-text);
+	--fn-pencil-hover: var(--m-muted);
+	--fn-on-ink: var(--m-page);
+	--fn-rule: var(--m-rule);
+	--fn-tab: var(--m-fill);
+	--fn-tape: transparent;
+	--fn-dab-ring: var(--m-ring);
+	--fn-danger: var(--m-danger);
+
+	--font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+	/* Handwriting is gone: what was in pencil is now in Inter too. */
+	--font-hand: var(--font-body);
 
 	--fn-button-height: 56px;
-	--fn-button-radius: 6px;
+	--fn-button-radius: 28px;
 	--fn-button-outline: 1.5px;
 	--fn-tick-radius: 4px;
 	--fn-grid-size: 20px;
@@ -51,24 +61,17 @@
 	color-scheme: light;
 }
 
-/* Field notebook's dark values, for the Dark setting, and for Match device when the device is
-   dark. A script in app.html sets data-theme before the first paint. */
+/* Minimal's dark values, for the Dark setting, and for Match device when the device is dark.
+   A script in app.html sets data-theme before the first paint. */
 :root[data-theme='dark'] {
 	color-scheme: dark;
-	--fn-paper: #1c1a17;
-	--fn-grid: rgba(236, 229, 214, 0.06);
-	--fn-card: #292622;
-	--fn-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.45);
-	--fn-ink: #ece5d6;
-	--fn-muted: #b3aa9a; /* 6.5:1 on cards */
-	--fn-pencil: #f0956a; /* 6.6:1 on cards */
-	--fn-pencil-hover: #f7b08d;
-	--fn-on-ink: #1c1a17;
-	--fn-rule: #3b3732;
-	--fn-tab: #34302b;
-	--fn-tape: rgba(232, 214, 160, 0.4);
-	--fn-dab-ring: rgba(236, 229, 214, 0.22); /* so dark paints such as Ivory Black show */
-	--fn-danger: #ff8f9c; /* 6.9:1 on cards */
+	--m-page: #0f0f10;
+	--m-text: #f2f2f2;
+	--m-muted: #a3a3a3; /* 7.9:1 on the page */
+	--m-rule: #262628;
+	--m-fill: #262628;
+	--m-danger: #ff8a80; /* 8.2:1 on the page */
+	--m-ring: rgba(242, 242, 242, 0.22);
 }
 
 * {
@@ -77,12 +80,7 @@
 
 body {
 	margin: 0;
-	/* Graph paper: a grid of faint lines every 20 px. */
 	background-color: var(--bg);
-	background-image:
-		linear-gradient(var(--fn-grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--fn-grid) 1px, transparent 1px);
-	background-size: var(--fn-grid-size) var(--fn-grid-size);
 	color: var(--text);
 	font-size: 16px;
 	line-height: 1.4;
@@ -116,12 +114,12 @@ p {
 	margin: 0;
 }
 
-/* Titles are handwritten; everything read or tapped is in Work Sans. */
+/* Titles: large, semibold and tightly set. */
 h1 {
-	font-family: var(--font-hand);
-	font-size: 34px;
+	font-size: 36px;
 	line-height: 1.1;
-	font-weight: 700;
+	font-weight: 600;
+	letter-spacing: -0.03em;
 }
 
 h2 {
@@ -180,14 +178,14 @@ a:hover {
 	background: var(--primary-hover);
 }
 
-/* Secondary: an ink outline on the paper. */
+/* Secondary: an outline pill. Screens move to text links as their tasks land. */
 .button.soft {
 	background: transparent;
 	color: var(--text);
 }
 
 .button.soft:not(:disabled):hover {
-	background: color-mix(in srgb, var(--fn-ink) 7%, transparent);
+	background: var(--m-fill);
 }
 
 .button.small {
@@ -212,7 +210,7 @@ a:hover {
 	color: var(--accent-hover);
 }
 
-/* A card sits on the paper like a page taped in: square corners and a soft shadow. */
+/* A card is just a group on the page now: no shadow, rows split by rules. */
 .card {
 	border-radius: 0;
 	background: var(--surface);
@@ -274,7 +272,7 @@ a:hover {
 }
 
 .step-head h1 {
-	font-size: 24px;
+	font-size: 28px;
 }
 
 .step-actions {
@@ -289,9 +287,9 @@ a:hover {
 	background: linear-gradient(transparent, var(--panel, var(--bg)) 14px);
 }
 
-/* Notebook pieces the screens share. */
+/* Pieces the screens share. */
 
-/* A link or button written in pencil: "close", "change", "paints to set out". */
+/* A text link or button: "close", "change", "paints to set out". */
 .hand-link {
 	display: inline-flex;
 	align-items: center;
@@ -302,9 +300,8 @@ a:hover {
 	border: 0;
 	background: none;
 	color: var(--accent);
-	font-family: var(--font-hand);
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 500;
 	text-decoration: none;
 }
 
@@ -312,15 +309,14 @@ a:hover {
 	color: var(--accent-hover);
 }
 
-/* A note in pencil beside the work. */
+/* A short note beside the work. */
 .hand-note {
-	font-family: var(--font-hand);
-	font-size: 17px;
-	line-height: 1.25;
-	color: var(--accent);
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--text-secondary);
 }
 
-/* A tick box, ticked in pencil when its row is done or chosen. */
+/* A tick box, ticked when its row is done or chosen. */
 .tick {
 	flex: none;
 	display: grid;
@@ -356,7 +352,7 @@ a:hover {
 	border-radius: 50% 50% 38% 62% / 60% 40% 60% 40%;
 }
 
-/* A step's two buttons: Back in outline, the way on in ink. */
+/* A step's two buttons: Back in outline, the way on filled. */
 .step-actions .pair {
 	display: flex;
 	gap: 10px;
@@ -372,7 +368,7 @@ a:hover {
 	padding: 0;
 }
 
-/* A form field written on a ruled line, with its label in pencil above. */
+/* A form field: a filled box with its label above. */
 .field {
 	display: flex;
 	flex-direction: column;
@@ -380,18 +376,16 @@ a:hover {
 }
 
 .field > span {
-	font-family: var(--font-hand);
-	font-size: 16px;
+	font-size: 14px;
 	color: var(--text-secondary);
 }
 
 .field input {
-	height: 44px;
-	padding: 0 2px;
+	height: 52px;
+	padding: 0 18px;
 	border: 0;
-	border-bottom: var(--fn-button-outline) solid var(--text);
-	border-radius: 0;
-	background: transparent;
+	border-radius: 26px;
+	background: var(--m-fill);
 	font-size: 16px;
 }
 

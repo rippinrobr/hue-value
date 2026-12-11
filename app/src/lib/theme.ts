@@ -8,7 +8,7 @@ const DARK = '(prefers-color-scheme: dark)';
 let following: MediaQueryList | null = null;
 
 /** The page color in each theme, which the browser bar and status bar take on. */
-export const THEME_COLOR = { light: '#efe9dc', dark: '#1c1a17' } as const;
+export const THEME_COLOR = { light: '#ffffff', dark: '#0f0f10' } as const;
 
 function set(dark: boolean) {
 	document.documentElement.dataset.theme = dark ? 'dark' : 'light';

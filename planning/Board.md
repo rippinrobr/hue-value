@@ -21,7 +21,6 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
-- [ ] Foundation: Inter, light and dark tokens, remove the notebook look [[Minimal design plan#1. Foundation: tokens, Inter, and removing the notebook look|plan]] #design
 - [ ] Components: pill button, check-row and underline choices, stepper, toggle, sheets [[Minimal design plan#2. Shared components|plan]] #design
 - [ ] Study header: back and forward chevrons, Step n of N, progress bars [[Minimal design plan#3. Study header and step progress|plan]] #design
 - [ ] Start screen: What are we creating today? (H1) [[Minimal design plan#4. Start screen (H1)|plan]] #design
@@ -51,6 +50,7 @@ kanban-plugin: board
 
 ## In progress
 
+- [ ] Foundation: Inter, light and dark tokens, remove the notebook look [[Minimal design plan#1. Foundation: tokens, Inter, and removing the notebook look|plan]] #design
 
 
 ## Done

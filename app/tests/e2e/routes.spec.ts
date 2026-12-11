@@ -53,15 +53,15 @@ test('the browser bar follows Appearance, before and after a reload', async ({ p
 	const bar = page.locator('meta[name="theme-color"]');
 	await page.emulateMedia({ colorScheme: 'light' });
 	await page.goto('/settings');
-	await expect(bar.first()).toHaveAttribute('content', '#efe9dc');
+	await expect(bar.first()).toHaveAttribute('content', '#ffffff');
 	await page.getByRole('button', { name: 'Dark', exact: true }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#1c1a17');
+	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#0f0f10');
 	// The script in app.html applies it before the first paint.
 	await page.reload();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#1c1a17');
+	for (const meta of await bar.all()) await expect(meta).toHaveAttribute('content', '#0f0f10');
 	await page.getByRole('button', { name: 'Match device' }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-	await expect(bar.first()).toHaveAttribute('content', '#efe9dc');
+	await expect(bar.first()).toHaveAttribute('content', '#ffffff');
 });
