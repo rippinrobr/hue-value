@@ -11,6 +11,7 @@ import {
 } from '#lib/engine/index.ts';
 import { loadSheetFonts, now } from '#lib/save.ts';
 import { studio } from '#lib/studio.svelte.ts';
+import { openPanel } from '#lib/nav.ts';
 
 export type ViewKind = 'photo' | 'values' | 'map' | 'sheet';
 
@@ -39,6 +40,22 @@ export async function makeSheet() {
 	await loadSheetFonts();
 	sheetView.sheet = await drawSheet({ ...input(), date: now() });
 	sheetView.active = true;
+}
+
+/** Whether the painting sheet is being made, and whether the last try failed. */
+export const saving = $state({ making: false, failed: false });
+
+/** Makes the painting sheet and opens it in the enlarged view. */
+export async function saveSheet() {
+	saving.making = true;
+	saving.failed = false;
+	try {
+		await makeSheet();
+		openPanel('lightbox');
+	} catch {
+		saving.failed = true;
+	}
+	saving.making = false;
 }
 
 const subject = () => {

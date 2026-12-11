@@ -159,7 +159,7 @@ test('Settings stick, and Remember my palette skips the step', async ({ page }) 
 test('the painting sheet saves as an image', async ({ page }) => {
 	await openExample(page);
 	await toMixes(page);
-	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('button', { name: 'Save painting sheet' }).click();
 	await page.getByRole('heading', { name: /^Painting sheet/ }).waitFor();
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Save image' }).click();
@@ -171,7 +171,7 @@ test('the painting sheet saves as an image', async ({ page }) => {
 async function sheetPdf(page: Page) {
 	await openExample(page);
 	await toMixes(page);
-	await page.getByRole('button', { name: 'Save sheet' }).click();
+	await page.getByRole('button', { name: 'Save painting sheet' }).click();
 	await page.getByRole('heading', { name: /^Painting sheet/ }).waitFor();
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Save PDF' }).click();
@@ -227,11 +227,11 @@ test('back and forward move between steps and panels', async ({ page }) => {
 	await page.getByRole('dialog').waitFor();
 	await page.goBack();
 	await expect(page.getByRole('dialog')).toBeHidden();
-	await expect(heading).toHaveText('Mixing notes');
+	await expect(heading).toHaveText('Your mixes');
 	await page.goBack();
 	await expect(heading).toHaveText('Value study');
 	await page.goForward();
-	await expect(heading).toHaveText('Mixing notes');
+	await expect(heading).toHaveText('Your mixes');
 });
 
 test('a reload starts again, because photos are never stored', async ({ page }) => {
@@ -287,7 +287,7 @@ test('Settings opens from a study and comes back to the same step', async ({ pag
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page.getByRole('heading', { name: 'Settings' }).waitFor();
 	await page.getByRole('button', { name: 'Done' }).click();
-	await page.getByRole('heading', { name: 'Mixing notes' }).waitFor();
+	await page.getByRole('heading', { name: 'Your mixes' }).waitFor();
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
 });
 
@@ -295,7 +295,7 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	await openExample(page);
 	await toMixes(page);
 	const lit = page.locator('.tones [aria-pressed="true"]');
-	await page.getByRole('button', { name: 'Tone 2', exact: true }).click();
+	await page.getByRole('button', { name: /^Tone 2 / }).click();
 	await expect(lit).toHaveCount(1);
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
