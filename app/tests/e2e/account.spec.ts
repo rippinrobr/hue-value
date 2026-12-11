@@ -12,7 +12,7 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	await page.getByRole('button', { name: 'Create my account' }).click();
 
 	// On to the start, which says it worked and names the account.
-	await expect(page.getByRole('heading', { name: 'What are we painting today?' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'What are we creating today?' })).toBeVisible();
 	await expect(page.getByRole('status')).toHaveText('Account created. Welcome, Rob.');
 	await expect(page.getByRole('link', { name: 'Rob' })).toBeVisible();
 	await page.getByRole('link', { name: 'Rob' }).click();
@@ -117,7 +117,7 @@ test('forgot password emails a link, and the link sets a new password', async ({
 test('a study has its own way to sign in, and Close goes back to it', async ({ page }) => {
 	await fakeApi(page);
 	await page.goto('/');
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.getByRole('link', { name: 'Sign in' }).click();
 	await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
@@ -268,7 +268,7 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 		updatedAt: new Date().toISOString()
 	});
 	await page.goto('/');
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await expect(page.getByText('French Ultramarine + white')).toBeVisible();
 	await page.getByRole('link', { name: 'Sign in' }).click();
 	await page.getByLabel('email').fill('f@example.com');
