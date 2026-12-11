@@ -6,8 +6,8 @@
 		<meta name="text-scale" content="scale" />
 		<!-- The browser bar matches the page: paper in light, the dark page in dark. The script
 			below keeps both on the theme the app shows, when Appearance overrides the device. -->
-		<meta name="theme-color" content="#efe9dc" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-title" content="Hue &amp; Value" />
@@ -30,7 +30,7 @@
 					(appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 				document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-					meta.setAttribute('content', dark ? '#1c1a17' : '#efe9dc');
+					meta.setAttribute('content', dark ? '#0f0f10' : '#ffffff');
 				});
 			})();
 		</script>
