@@ -47,7 +47,6 @@ kanban-plugin: board
 
 ## Questions
 
-- [ ] Minimal design: ship screen by screen, or all at once from one branch? #design
 
 
 ## In progress
@@ -56,7 +55,7 @@ kanban-plugin: board
 
 ## Done
 
-- [x] Decided (minimal design): sheet and PDF go minimal, Photo / Values / Mixes views, Take a photo later, "Water-mixable oil" #design
+- [x] Decided (minimal design): sheet and PDF go minimal, Photo / Values / Mixes views, Take a photo later, "Water-mixable oil", ship screen by screen #design
 - [x] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api (#35, released v0.5.0)
 - [x] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3 (#34)
 - [x] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3 (#34)
