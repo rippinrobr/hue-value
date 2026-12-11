@@ -15,7 +15,7 @@
 
 {#if studio.mono}
 	<Choice
-		label="How tones are chosen"
+		label="Tones"
 		options={[
 			{ id: 'fit', label: 'Fit the photo' },
 			{ id: 'even', label: 'Even steps' }
@@ -38,7 +38,7 @@
 	/>
 {/if}
 <Choice
-	label="Overall brightness"
+	label="Brightness"
 	options={[
 		{ id: 'darker', label: 'Darker' },
 		{ id: 'natural', label: 'Natural' },
@@ -47,27 +47,26 @@
 	value={settings.key}
 	onchange={(key) => studio.change({ key })}
 />
-<div class="card brighten">
+<div class="brighten">
 	<div class="heading">
 		<span class="label">Brighten one area</span>
 		<button
 			type="button"
-			class="button small toggle"
-			class:soft={!studio.brushing}
+			class="hand-link"
 			aria-pressed={studio.brushing}
 			onclick={() => (studio.brushing = !studio.brushing)}
 		>
-			{studio.brushing ? 'Painting…' : 'Paint on picture'}
+			{studio.brushing ? 'Stop painting' : 'Paint on picture'}
 		</button>
 	</div>
 	{#if studio.brushing}
-		<p class="hand-note">rub over the bit you want brighter</p>
+		<p class="hand-note">Rub over the part you want brighter.</p>
 	{:else if !studio.painted}
-		<p class="hand-note">paint an area first, then set how much brighter it gets</p>
+		<p class="hand-note">Paint an area first, then set how much brighter it gets.</p>
 	{/if}
 	<!-- How much only lifts the painted area, so it waits until there is one. -->
 	<label class="slider" class:waiting={!studio.painted}>
-		How much
+		<span>How much</span>
 		<input
 			type="range"
 			min="0"
@@ -80,12 +79,12 @@
 		<output>{settings.lift}</output>
 	</label>
 	<label class="slider">
-		Brush size
+		<span>Brush size</span>
 		<input type="range" min="8" max="80" bind:value={studio.brushSize} />
 		<output>{studio.brushSize}</output>
 	</label>
 	{#if studio.painted}
-		<button type="button" class="button soft small" onclick={() => studio.clearMask()}>
+		<button type="button" class="hand-link clear" onclick={() => studio.clearMask()}>
 			Clear brightened area
 		</button>
 	{/if}
@@ -95,8 +94,7 @@
 	.brighten {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		padding: 12px 14px;
+		gap: 2px;
 	}
 
 	.heading {
@@ -106,28 +104,49 @@
 		gap: 10px;
 	}
 
+	.label {
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.heading .hand-link {
+		font-weight: 600;
+	}
+
+	.heading .hand-link[aria-pressed='true'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+	}
+
 	.slider {
 		display: grid;
-		grid-template-columns: 88px minmax(0, 1fr) 28px;
+		grid-template-columns: 84px minmax(0, 1fr) 32px;
 		align-items: center;
-		gap: 8px;
+		gap: 12px;
 		min-height: 44px;
-		font-size: 15px;
+		font-size: 14px;
+		color: var(--text-secondary);
 	}
 
 	.slider.waiting {
-		color: var(--text-secondary);
+		opacity: 0.6;
 	}
 
 	input[type='range'] {
 		width: 100%;
-		accent-color: var(--accent);
+		height: 44px;
+		margin: 0;
+		accent-color: var(--text);
 	}
 
 	output {
 		text-align: right;
-		font-family: var(--font-hand);
-		font-size: 20px;
-		font-weight: 700;
+		font-size: 14px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.clear {
+		align-self: flex-start;
 	}
 </style>
