@@ -21,7 +21,6 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
-- [ ] Study header: back and forward chevrons, Step n of N, progress bars [[Minimal design plan#3. Study header and step progress|plan]] #design
 - [ ] Start screen: What are we creating today? (H1) [[Minimal design plan#4. Start screen (H1)|plan]] #design
 - [ ] Palette step: Pick a palette, with pigment codes and Yours (H2) [[Minimal design plan#5. Palette step (H2)|plan]] #design
 - [ ] Values step: edge-to-edge picture, Photo / Values / Mixes, value bar, See the mixes (H3) [[Minimal design plan#6. Values step (H3)|plan]] #design
@@ -49,11 +48,12 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] Components: pill button, check-row and underline choices, stepper, toggle, sheets [[Minimal design plan#2. Shared components|plan]] #design
+- [ ] Study header: back and forward chevrons, Step n of N, progress bars [[Minimal design plan#3. Study header and step progress|plan]] #design
 
 
 ## Done
 
+- [x] Components: pill button, check-row and underline choices, stepper, toggle, sheets [[Minimal design plan#2. Shared components|plan]] #design (#39)
 - [x] Foundation: Inter, light and dark tokens, remove the notebook look [[Minimal design plan#1. Foundation: tokens, Inter, and removing the notebook look|plan]] #design (#38)
 - [x] Decided (minimal design): sheet and PDF go minimal, Photo / Values / Mixes views, Take a photo later, "Water-mixable oil", ship screen by screen #design
 - [x] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api (#35, released v0.5.0)

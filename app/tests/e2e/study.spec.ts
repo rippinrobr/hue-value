@@ -58,7 +58,7 @@ test('moving on before a slow analysis finishes shows matching results', async (
 	// And the other way, from a limited palette back to one color.
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
-		.getByRole('button', { name: 'paints' })
+		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 	await page.getByRole('button', { name: /^One color/ }).click();
 	await page.getByRole('button', { name: 'Squint at the values' }).click();
@@ -299,7 +299,7 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	await expect(lit).toHaveCount(1);
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
-		.getByRole('button', { name: 'paints' })
+		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 	await page.getByRole('button', { name: /^Zorn/ }).click();
 	await page
@@ -386,6 +386,20 @@ test('choosing the medium for the next study leaves the open one alone', async (
 	await stillWaterMixable(page);
 });
 
+test('the header names the step and moves back and forward', async ({ page }) => {
+	await openExample(page);
+	await expect(page.getByText('Step 3 of 4 ·')).toBeVisible();
+	await page.getByRole('button', { name: 'Forward to Mixes' }).click();
+	await expect(page.getByText('Step 4 of 4 ·')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Forward, this is the last step' })).toBeDisabled();
+	await page.getByRole('button', { name: 'Back to Values' }).first().click();
+	await expect(page.getByRole('heading', { name: 'Value study' })).toBeVisible();
+	const bars = page.getByRole('navigation', { name: 'Study steps' }).getByRole('button');
+	await expect(bars).toHaveCount(4);
+	await expect(bars.nth(2)).toHaveAttribute('aria-current', 'step');
+	await expect(bars.nth(3)).toHaveAccessibleName('Mixes, later');
+});
+
 test('a charcoal study is values alone, with a tool for each tone and a drawing sheet', async ({
 	page
 }) => {
@@ -399,7 +413,11 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 
 	// No paints to choose or mix: the steps are photo and values.
 	const steps = page.getByRole('navigation', { name: 'Study steps' }).getByRole('button');
-	await expect(steps).toHaveText(['photo', 'values']);
+	await expect(steps).toHaveCount(2);
+	await expect(steps.first()).toHaveAccessibleName('Back to Photo');
+	await expect(steps.last()).toHaveAccessibleName('Values');
+	await expect(page.getByText('Step 2 of 2 ·')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Forward, this is the last step' })).toBeDisabled();
 	await expect(page.getByRole('button', { name: 'Write down the mixes' })).toHaveCount(0);
 
 	// Each tone gets a charcoal tool and pressure, or the bare paper, darkest first.
