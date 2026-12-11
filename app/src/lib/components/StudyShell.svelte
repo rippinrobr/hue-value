@@ -10,15 +10,25 @@
 
 	let { step, children }: { step: Step; children: Snippet } = $props();
 
-	// The handwritten step bar. Photo is the start screen, so it's always done; steps before
-	// this one are ticked, this one is underlined in pencil, and later ones stay reachable.
-	// The study's medium decides which steps it has: charcoal has no paints to choose or mix.
-	const LABELS: Record<Step, string> = { palette: 'paints', values: 'values', mix: 'mix' };
+	// The header: back and forward around "Step 3 of 4 · Values", and a bar for each step under
+	// it, filled up to this one. Photo is the start screen, so it's always done, and later steps
+	// stay reachable. The study's medium decides which steps it has: charcoal has no paints to
+	// choose or mix.
+	const LABELS: Record<Step, string> = { palette: 'Palette', values: 'Values', mix: 'Mixes' };
 	const steps = $derived<{ id: Step | 'photo'; label: string }[]>([
-		{ id: 'photo', label: 'photo' },
+		{ id: 'photo', label: 'Photo' },
 		...studySteps(studio.settings.med).map((id) => ({ id, label: LABELS[id] }))
 	]);
 	const current = $derived(steps.findIndex((s) => s.id === step));
+	const before = $derived(steps[current - 1]);
+	const after = $derived(steps[current + 1]);
+	/** What a step's bar is called: "Back to Palette", "Values", "Mixes, later". */
+	const barName = (i: number) =>
+		i < current
+			? `Back to ${steps[i].label}`
+			: i > current
+				? `${steps[i].label}, later`
+				: steps[i].label;
 	// On phones the picture takes as much height as each step can spare.
 	const stage: Record<Step, string> = {
 		palette: 'min(36dvh, 300px)',
@@ -50,30 +60,64 @@
 </script>
 
 <div class="study" style:--stage={stage[step]} style:--ratio={ratio}>
-	<nav class="steps" aria-label="Study steps">
-		{#each steps as item, i (item.id)}
+	<header class="steps">
+		<div class="where">
 			<button
 				type="button"
-				class:done={i < current}
-				aria-current={i === current ? 'step' : undefined}
-				onclick={() => i !== current && go(item.id)}
+				class="arrow"
+				aria-label="Back to {before?.label}"
+				onclick={() => before && go(before.id)}
 			>
-				{#if i < current}
-					<svg
-						width="16"
-						height="16"
-						viewBox="0 0 16 16"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
-					>
-				{/if}
-				<span class="name">{item.label}</span>
+				<svg
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg
+				>
 			</button>
-		{/each}
-	</nav>
+			<span class="count">
+				<span class="of">Step {current + 1} of {steps.length} ·</span>
+				<span class="name">{steps[current].label}</span>
+			</span>
+			<button
+				type="button"
+				class="arrow"
+				aria-label={after ? `Forward to ${after.label}` : 'Forward, this is the last step'}
+				disabled={!after}
+				onclick={() => after && go(after.id)}
+			>
+				<svg
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg
+				>
+			</button>
+		</div>
+		<nav class="bars" aria-label="Study steps" style:--count={steps.length}>
+			{#each steps as item, i (item.id)}
+				<button
+					type="button"
+					class:filled={i <= current}
+					aria-label={barName(i)}
+					aria-current={i === current ? 'step' : undefined}
+					onclick={() => i !== current && go(item.id)}
+				>
+					<span></span>
+				</button>
+			{/each}
+		</nav>
+	</header>
 
 	<div class="stage">
 		<!-- The picture on a card, taped onto the paper on wide windows. -->
@@ -160,52 +204,90 @@
 		overflow: hidden;
 	}
 
-	/* The step bar, handwritten: ✓ photo ✓ paints values mix. */
+	/* The header: back, "Step 3 of 4 · Values", forward; then a thin bar for each step. */
 	.steps {
 		flex: none;
 		display: flex;
-		align-items: center;
-		gap: 4px;
+		flex-direction: column;
 		padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0
 			max(12px, env(safe-area-inset-left));
-		font-family: var(--font-hand);
-		font-size: 17px;
 	}
 
-	.steps button {
+	.where {
 		display: flex;
 		align-items: center;
-		gap: 4px;
-		min-height: 44px;
-		padding: 0 6px;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.arrow {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
 		border: 0;
+		border-radius: 22px;
 		background: none;
+		color: var(--text);
+	}
+
+	.arrow:not(:disabled):hover {
+		background: var(--control);
+	}
+
+	.arrow:disabled {
+		opacity: 0.25;
+	}
+
+	.count {
+		font-size: 15px;
+		text-align: center;
+	}
+
+	.of {
 		color: var(--text-secondary);
 	}
 
-	.steps button:hover .name {
-		color: var(--text);
+	.count .name {
+		font-weight: 600;
 	}
 
-	.steps .done {
-		color: var(--text);
+	.bars {
+		display: grid;
+		grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+		gap: 6px;
+		margin: -8px 12px 0;
 	}
 
-	.steps .done .name {
-		text-decoration: underline;
-		text-decoration-color: var(--accent);
-		text-underline-offset: 4px;
+	/* Each bar is a 44px target around a 3px line. */
+	.bars button {
+		display: flex;
+		align-items: center;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
 	}
 
-	.steps [aria-current] {
+	.bars span {
+		flex: 1;
+		height: 3px;
+		border-radius: 2px;
+		background: var(--line);
+	}
+
+	.bars .filled span {
+		background: var(--text);
+	}
+
+	.bars button:not([aria-current]):hover span {
+		background: var(--text-secondary);
+	}
+
+	.bars [aria-current] {
 		cursor: default;
-	}
-
-	.steps [aria-current] .name,
-	.steps [aria-current]:hover .name {
-		color: var(--accent);
-		font-weight: 700;
-		border-bottom: 2px solid var(--accent);
 	}
 
 	.stage {
@@ -328,9 +410,7 @@
 			grid-column: 2;
 			grid-row: 1;
 			margin: 0 max(24px, env(safe-area-inset-right)) 0 24px;
-			padding: max(12px, env(safe-area-inset-top)) 0 6px;
-			border-bottom: 1px solid var(--line);
-			font-size: 18px;
+			padding: max(12px, env(safe-area-inset-top)) 0 0;
 		}
 
 		.steps::before {
@@ -341,9 +421,7 @@
 			z-index: -1;
 			width: clamp(340px, 32vw, 480px);
 			background: var(--surface);
-			box-shadow:
-				-1px 0 0 var(--line),
-				-8px 0 24px rgb(60 40 20 / 0.08);
+			box-shadow: -1px 0 0 var(--line);
 		}
 
 		.stage {

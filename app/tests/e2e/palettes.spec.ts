@@ -113,7 +113,7 @@ test('My palettes is reached from the account and from the palette step', async 
 	await page.getByRole('button', { name: 'or try the example' }).click();
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
-		.getByRole('button', { name: 'paints' })
+		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 	await page.getByRole('link', { name: 'my palettes →' }).click();
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
@@ -125,7 +125,7 @@ async function paletteStep(page: Page) {
 	await page.getByRole('button', { name: 'or try the example' }).click();
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
-		.getByRole('button', { name: 'paints' })
+		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 }
 
