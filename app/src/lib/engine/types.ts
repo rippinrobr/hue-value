@@ -152,6 +152,9 @@ export interface Recipe {
 
 export interface PaintListItem {
 	chip: string;
+	/** The full name, for the sheet: "Winsor & Newton Artisan French Ultramarine (PB29)". */
 	name: string;
+	/** The paint's own name, as the recipes say it: "French Ultramarine". Paints only. */
+	label?: string;
 	desc: string;
 }

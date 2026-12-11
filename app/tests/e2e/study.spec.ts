@@ -52,7 +52,7 @@ test('moving on before a slow analysis finishes shows matching results', async (
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await page.getByRole('button', { name: 'Paints to set out' }).click();
-	await page.getByRole('button', { name: 'back to my mixing notes' }).click();
+	await page.getByRole('button', { name: 'Close' }).click();
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'zorn-artisan'));
 
 	// And the other way, from a limited palette back to one color.
@@ -209,6 +209,22 @@ test('the picture can be enlarged and closed', async ({ page }) => {
 	await expect(page.getByRole('dialog')).toBeHidden();
 });
 
+test('Before you paint says which mixes use each paint', async ({ page }) => {
+	await openExample(page);
+	await toMixes(page);
+	await page.getByRole('button', { name: 'Paints to set out' }).click();
+	await page.getByRole('heading', { name: 'Before you paint' }).waitFor();
+	const rows = page.getByRole('listitem');
+	await expect(rows.filter({ hasText: 'French Ultramarine' })).toContainText('In all 5 mixes');
+	await expect(rows.filter({ hasText: 'Titanium White' })).toContainText(
+		'In 4 of 5, so set out plenty'
+	);
+	await expect(rows.filter({ hasText: 'Phthalo Blue' })).toContainText('Only for the darkest');
+	await expect(page.getByRole('heading', { name: 'Tips' })).toBeVisible();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(page.getByRole('heading', { name: 'Your mixes' })).toBeVisible();
+});
+
 test('the keyboard stays inside an open panel', async ({ page }) => {
 	await openExample(page);
 	await toMixes(page);
@@ -352,7 +368,7 @@ async function stillWaterMixable(page: Page) {
 	await page.getByRole('button', { name: 'Paints to set out' }).click();
 	await expect(page.getByText('Water-mixable linseed oil or medium')).toBeVisible();
 	await expect(page.getByText('Acrylic retarder or slow-drying medium')).toHaveCount(0);
-	await page.getByRole('button', { name: 'back to my mixing notes' }).click();
+	await page.getByRole('button', { name: 'Close' }).click();
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
 }
 
@@ -443,7 +459,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 	await page.getByRole('button', { name: 'What to set out, and tips' }).click();
 	await page.getByRole('heading', { name: 'Before you draw' }).waitFor();
 	await expect(page.getByText('Kneaded eraser')).toBeVisible();
-	await page.getByRole('button', { name: 'Back to the values' }).click();
+	await page.getByRole('button', { name: 'Close' }).click();
 
 	await page.getByRole('button', { name: 'Save painting sheet' }).click();
 	await page.getByRole('heading', { name: 'Drawing sheet · Charcoal' }).waitFor();

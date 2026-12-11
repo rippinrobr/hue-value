@@ -2,147 +2,117 @@
 	import { isValueOnly, paintList, workingTips, zoneRecipe } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
-	import { closePanel } from '#lib/nav.ts';
 
 	const zones = $derived(studio.study?.zones ?? []);
 	// Charcoal and graphite: tools to set out, and each says which tones it draws.
 	const drawn = $derived(isValueOnly(studio.studied));
 	const paints = $derived(paintList(zones, studio.studied));
 	const tips = $derived(workingTips(studio.studied, studio.painted));
-	const recipes = $derived(
-		zones.map((z) => {
-			const r = zoneRecipe(z, studio.studied);
-			return `${r.main} ${r.sub ?? ''}`.toLowerCase();
-		})
-	);
+	// Each mix's recipe, to find which paints it uses. Only the recipe itself: a note under it
+	// can name a paint it leaves out ("No white").
+	const recipes = $derived(zones.map((z) => zoneRecipe(z, studio.studied).main.toLowerCase()));
 
-	/** "all 5" or "2 of 5": how many of the mixes use this paint. Nothing for the medium. */
-	function uses(name: string) {
-		const words = name.toLowerCase();
-		const key = /white/.test(words) ? 'white' : words;
-		const n = recipes.filter((r) => r.includes(key)).length;
+	/** Which mixes use a paint: "In all 5 mixes", "Only for the darkest", "In 2 of 5". Nothing
+	 * for the medium. */
+	function uses(label: string) {
+		const words = label.toLowerCase();
+		const white = /white/.test(words);
+		const key = white ? 'white' : words;
+		const using = recipes.flatMap((r, i) => (r.includes(key) ? [i] : []));
+		const n = using.length;
+		const all = recipes.length;
 		if (!n) return '';
-		return n === recipes.length ? `all ${n}` : `${n} of ${recipes.length}`;
+		if (n === all) return `In all ${n} mixes`;
+		if (n === 1 && using[0] === 0) return 'Only for the darkest';
+		if (n === 1 && using[0] === all - 1) return 'Only for the lightest';
+		return `In ${n} of ${all}${white && n > all / 2 ? ', so set out plenty' : ''}`;
 	}
 </script>
 
 <Overlay title={drawn ? 'Before you draw' : 'Before you paint'}>
-	<h2>{drawn ? 'Set out' : 'Set out on the palette'}</h2>
-	<ul class="card">
+	<h2 class="visually-hidden">Set out</h2>
+	<ul>
 		{#each paints as paint (paint.name)}
-			{@const count = drawn || paint.chip === 'transparent' ? '' : uses(paint.name)}
+			{@const count = paint.label ? uses(paint.label) : ''}
 			<li>
-				<span class="dab" class:empty={paint.chip === 'transparent'} style:background={paint.chip}
+				<span class="dot" class:empty={paint.chip === 'transparent'} style:background={paint.chip}
 				></span>
 				<span class="words">
-					<span class="name">{paint.name}</span>
-					<span class="desc">{paint.desc}</span>
+					<span class="name">{paint.label ?? paint.name}</span>
+					<span class="desc">{count || paint.desc}</span>
 				</span>
-				{#if count}<span class="count">{count}</span>{/if}
 			</li>
 		{/each}
 	</ul>
-	<h2>Working tips</h2>
-	<ol>
-		{#each tips as tip, i (tip)}
-			<li><span class="number" aria-hidden="true">{i + 1}.</span>{tip}</li>
+	<section class="tips">
+		<h2>Tips</h2>
+		{#each tips as tip (tip)}
+			<p>{tip}</p>
 		{/each}
-	</ol>
-	<button type="button" class="button back" onclick={closePanel}
-		>{drawn ? 'Back to the values' : 'Back to my mixing notes'}</button
-	>
+	</section>
 </Overlay>
 
 <style>
-	h2 {
-		margin-top: 4px;
-		font-size: 15px;
-	}
-
-	ul,
-	ol {
+	ul {
 		display: flex;
 		flex-direction: column;
+		gap: 14px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	ul {
-		padding: 4px 14px;
-	}
-
-	ul li {
-		display: flex;
+	li {
+		display: grid;
+		grid-template-columns: 32px minmax(0, 1fr);
 		align-items: center;
-		gap: 12px;
-		min-height: 64px;
-		padding: 8px 0;
-		border-bottom: 1px solid var(--line);
+		gap: 14px;
 	}
 
-	ul li:last-child {
-		border-bottom: 0;
-	}
-
-	.dab {
-		width: 40px;
+	.dot {
+		width: 32px;
 		height: 32px;
+		border-radius: 16px;
+		/* An edge that shows on either page, for white and the darkest paints. */
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
 	}
 
-	.dab.empty {
+	.dot.empty {
+		box-shadow: none;
 		border: 1.5px dashed var(--text-secondary);
-		border-radius: 50%;
 	}
 
 	.words {
-		flex: 1;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
 	}
 
 	.name {
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.desc {
+		font-size: 14px;
+		line-height: 1.4;
+		color: var(--text-secondary);
+	}
+
+	.tips {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-top: 8px;
+	}
+
+	.tips h2 {
 		font-size: 15px;
 		font-weight: 600;
 	}
 
-	.desc {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		line-height: 1.3;
-		color: var(--text-secondary);
-	}
-
-	.count {
-		flex: none;
-		font-family: var(--font-hand);
-		font-size: 17px;
-		font-weight: 700;
-		color: var(--accent);
-	}
-
-	ol {
-		gap: 8px;
-		font-size: 14px;
-		line-height: 1.45;
-	}
-
-	ol li {
-		display: grid;
-		grid-template-columns: 26px 1fr;
-		gap: 6px;
-	}
-
-	.back {
-		margin-top: 8px;
-	}
-
-	.number {
-		font-family: var(--font-hand);
-		font-size: 20px;
-		font-weight: 700;
-		line-height: 1;
-		color: var(--accent);
+	.tips p {
+		font-size: 16px;
+		line-height: 1.5;
 	}
 </style>
