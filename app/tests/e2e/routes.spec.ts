@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { start } from './helpers';
 
 for (const [address, heading, title] of [
-	['/', 'What are we painting today?', 'Hue & Value'],
+	['/', 'What are we creating today?', 'Hue & Value'],
 	['/settings', 'Settings', 'Settings · Hue & Value'],
 	['/palettes', 'My palettes', 'My palettes · Hue & Value'],
 	['/palettes/123', 'Edit palette', 'Palette · Hue & Value'],
@@ -18,13 +18,13 @@ for (const [address, heading, title] of [
 
 test('/index.html lands on the app', async ({ page }) => {
 	await page.goto('/index.html');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('What are we painting today?');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('What are we creating today?');
 });
 
 test('Done goes home when Settings was opened directly', async ({ page }) => {
 	await page.goto('/settings');
 	await page.getByRole('button', { name: 'Done' }).click();
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 	await expect(page).toHaveURL(/\/$/);
 });
 
@@ -33,20 +33,20 @@ test('Escape closes Settings', async ({ page }) => {
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page.getByRole('heading', { name: 'Settings' }).waitFor();
 	await page.keyboard.press('Escape');
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 });
 
 test('the holding pages lead home', async ({ page }) => {
 	await page.goto('/inventory');
 	await page.getByRole('link', { name: 'Back to my study' }).click();
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 });
 
 test('My palettes asks to sign in, and closes to the start', async ({ page }) => {
 	await page.goto('/palettes');
 	await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
 	await page.getByRole('button', { name: 'close' }).click();
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 });
 
 test('the browser bar follows Appearance, before and after a reload', async ({ page }) => {

@@ -101,7 +101,7 @@ test('a photo the browser cannot open is refused, and the start screen still wor
 		.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a png') });
 	await expect(page.getByRole('alert')).toHaveText(/This browser could not open that photo/);
 	await expect(page.locator('[aria-disabled="true"]')).toHaveCount(0);
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await expect(page.getByRole('heading', { name: 'Value study' })).toBeVisible();
 });
 
@@ -237,7 +237,7 @@ test('back and forward move between steps and panels', async ({ page }) => {
 test('a reload starts again, because photos are never stored', async ({ page }) => {
 	await openExample(page);
 	await page.reload();
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 });
 
 for (const [name, size, colorScheme] of [
@@ -315,6 +315,17 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	await expect(page.locator('[aria-label^="Color scale"] [aria-pressed="true"]')).toHaveCount(1);
 });
 
+test('the start screen says what each medium leads to', async ({ page }) => {
+	await start(page);
+	const working = page.getByRole('group', { name: 'Working in' });
+	await expect(page.getByText('You will pick a palette, check the values')).toBeVisible();
+	await working.getByRole('button', { name: 'Charcoal' }).click();
+	await expect(page.getByText('Each value gets a charcoal and a pressure.')).toBeVisible();
+	await working.getByRole('button', { name: 'Graphite' }).click();
+	await expect(page.getByText('a pencil grade, from 2H to 8B')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Take a photo' })).toBeVisible();
+});
+
 test('the medium is chosen first, and the study is mixed for it', async ({ page }) => {
 	await start(page);
 	const working = page.getByRole('group', { name: 'Working in' });
@@ -323,7 +334,7 @@ test('the medium is chosen first, and the study is mixed for it', async ({ page 
 		'true'
 	);
 	await working.getByRole('button', { name: 'Acrylic' }).click();
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
@@ -367,7 +378,7 @@ test('the medium in Settings is for new studies; an open study keeps its own', a
 	await expect(
 		page.getByRole('group', { name: 'Working in' }).getByRole('button', { name: 'Acrylic' })
 	).toHaveAttribute('aria-pressed', 'true');
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
@@ -408,7 +419,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 		.getByRole('group', { name: 'Working in' })
 		.getByRole('button', { name: 'Charcoal' })
 		.click();
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 
 	// No paints to choose or mix: the steps are photo and values.
@@ -446,7 +457,7 @@ test('a graphite study gives each tone a pencil grade', async ({ page }) => {
 		.getByRole('group', { name: 'Working in' })
 		.getByRole('button', { name: 'Graphite' })
 		.click();
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await expect(page.getByText('Graphite', { exact: true })).toBeVisible();
 	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');

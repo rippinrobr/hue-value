@@ -42,8 +42,8 @@ It replaces today's field-notebook look (graph paper, handwriting fonts, taped-i
 - "Hue & Value" at the top left; Sign in and the settings icon at the top right.
 - Title: "What are we creating today?"
 - "Working in": the media as check-mark rows, with a one-line note under them that changes with the medium.
-- "Choose a photo" as the black button. Under it, the link "Try the example", then "Photos stay on this device."
-- "Take a photo" from H1 is left out for now; it has its own card in the backlog.
+- "Choose a photo" as the black button. Under it, the links "Take a photo" and "Try the example", then "Photos stay on this device."
+- "Take a photo" isn't new: the app already opens the phone camera from the start screen, so it stays, as a link.
 
 ### 5. Palette step (H2)
 - Title: "Pick a palette", with "W&N Artisan, plus white" under it.
@@ -123,7 +123,7 @@ It replaces today's field-notebook look (graph paper, handwriting fonts, taped-i
 
 - **Saved sheet and PDF:** go minimal, like the rest.
 - **Picture views:** Photo, Values and Mixes. Mixes shows the picture in the mix colors, as "paint" does today.
-- **Take a photo:** not part of the redesign. It's a backlog card of its own.
+- **Take a photo:** first noted as new and put in the backlog, but the start screen already had it. It stays, as a link (task 4).
 - **Medium name:** "Water-mixable oil".
 - **Rollout:** screen by screen. Each task merges to main and goes live on its own, so the app mixes the two looks for a while. Tasks 1 to 3 (foundation, components, header) go first, and every screen after them should work in both looks until its own task lands.
 

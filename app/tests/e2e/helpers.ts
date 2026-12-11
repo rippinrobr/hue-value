@@ -21,12 +21,12 @@ export function recipes(image: string, name: string) {
 
 export async function start(page: Page) {
 	await page.goto('/');
-	await page.getByRole('heading', { name: 'What are we painting today?' }).waitFor();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 }
 
 export async function openExample(page: Page) {
 	await start(page);
-	await page.getByRole('button', { name: 'or try the example' }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 }
 
