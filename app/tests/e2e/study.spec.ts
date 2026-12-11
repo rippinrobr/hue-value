@@ -24,7 +24,7 @@ test("the example gives the same recipes as today's app", async ({ page }) => {
 
 test("a photo gives the same recipes as today's app", async ({ page }) => {
 	await choosePhoto(page);
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'mono-default'));
 });
@@ -32,7 +32,7 @@ test("a photo gives the same recipes as today's app", async ({ page }) => {
 test("a limited palette gives the same recipes as today's app", async ({ page }) => {
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'zorn-artisan'));
 });
@@ -49,7 +49,7 @@ test('moving on before a slow analysis finishes shows matching results', async (
 	});
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await page.getByRole('button', { name: 'Paints to set out' }).click();
 	await page.getByRole('button', { name: 'back to my mixing notes' }).click();
@@ -61,7 +61,7 @@ test('moving on before a slow analysis finishes shows matching results', async (
 		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 	await page.getByRole('button', { name: /^One color/ }).click();
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('still-life', 'mono-default'));
 });
@@ -131,7 +131,7 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 	await page.getByRole('searchbox').fill('PB15 phthalo');
 	await page.getByRole('button', { name: /Phthalo Blue 570/ }).click();
 	await expect(page.getByRole('button', { name: /Phthalo Blue 570/ })).toBeVisible();
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	await expect(page.getByText('Phthalo Blue 570 and Titanium White 105')).toBeVisible();
 });
@@ -139,7 +139,7 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 test('Settings stick, and Remember my palette skips the step', async ({ page }) => {
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.goto('/settings');
 	await page.getByRole('switch').click();
