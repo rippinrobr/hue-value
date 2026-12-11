@@ -379,12 +379,12 @@ test('the medium in Settings is for new studies; an open study keeps its own', a
 
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page
-		.getByRole('group', { name: 'Medium for new studies' })
+		.getByRole('group', { name: 'New studies start in' })
 		.getByRole('button', { name: 'Acrylic' })
 		.click();
 	await expect(
 		page
-			.getByRole('group', { name: 'Medium for new studies' })
+			.getByRole('group', { name: 'New studies start in' })
 			.getByRole('button', { name: 'Acrylic' })
 	).toHaveAttribute('aria-pressed', 'true');
 	await page.getByRole('button', { name: 'done' }).click();
