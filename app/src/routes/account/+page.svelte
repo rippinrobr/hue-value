@@ -109,7 +109,7 @@
 <svelte:window onkeydown={(event) => event.key === 'Escape' && close()} />
 
 {#if account.user}
-	<Overlay title="Your account" close="done" onclose={close}>
+	<Overlay title="Your account" close="Done" onclose={close}>
 		{#if renaming}
 			<form class="card form" onsubmit={rename}>
 				<label class="field">
@@ -143,7 +143,7 @@
 		<button type="button" class="button soft" onclick={signOut}>Sign out</button>
 	</Overlay>
 {:else}
-	<Overlay title={titles[mode]} close="close" onclose={close}>
+	<Overlay title={titles[mode]} close="Close" onclose={close}>
 		{#if mode !== 'reset'}
 			<p class="hand-note">
 				an account is optional: it keeps your settings on every device you use

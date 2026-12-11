@@ -5,6 +5,7 @@
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
+	import Toggle from '#lib/components/Toggle.svelte';
 
 	let cameFromApp = $state(false);
 
@@ -25,7 +26,7 @@
 
 <svelte:window onkeydown={(event) => event.key === 'Escape' && close()} />
 
-<Overlay title="Settings" close="done" onclose={close}>
+<Overlay title="Settings" close="Done" onclose={close}>
 	<div class="card group">
 		<Choice
 			label="Medium for new studies"
@@ -62,30 +63,12 @@
 			onchange={(appearance) => studio.setAppearance(appearance)}
 		/>
 	</div>
-	<button
-		type="button"
-		role="switch"
-		class="remember card"
-		aria-checked={studio.remember}
-		onclick={() => studio.setRemember(!studio.remember)}
-	>
-		<span class="words">
-			<span class="name">Remember my palette</span>
-			<span class="muted small">Skip the paints step and go straight to your values.</span>
-		</span>
-		<span class="tick"
-			><svg
-				width="18"
-				height="18"
-				viewBox="0 0 16 16"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2.4"
-				stroke-linecap="round"
-				aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
-			></span
-		>
-	</button>
+	<Toggle
+		label="Remember my palette"
+		note="Skip the paints step and go straight to your values."
+		checked={studio.remember}
+		onchange={(on) => studio.setRemember(on)}
+	/>
 	<p class="saved">
 		<svg
 			width="30"
@@ -112,29 +95,6 @@
 	.small {
 		font-size: 13px;
 		line-height: 1.4;
-	}
-
-	.remember {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		min-height: 64px;
-		padding: 12px 14px;
-		border: 0;
-		color: var(--text);
-		text-align: left;
-	}
-
-	.words {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-	}
-
-	.name {
-		font-size: 15px;
-		font-weight: 600;
 	}
 
 	.saved {

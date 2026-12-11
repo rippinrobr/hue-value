@@ -12,7 +12,7 @@
 		label: string;
 		/** What the row says: "How many values?". */
 		heading?: string;
-		/** A pencil note under the heading. */
+		/** A short note under the heading. */
 		note?: string;
 		value: number;
 		min: number;
@@ -49,49 +49,49 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px;
-		padding: 4px 0;
 	}
 
 	.words {
 		display: flex;
 		flex-direction: column;
+		gap: 2px;
 	}
 
 	.name {
-		font-size: 16px;
+		font-size: 17px;
 		font-weight: 600;
 	}
 
 	.note {
-		font-size: 16px;
+		font-size: 14px;
 	}
 
 	.controls {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 	}
 
+	/* Round, filled buttons either side of the count. */
 	button {
 		width: 44px;
 		height: 44px;
-		border: var(--fn-button-outline) solid var(--text);
+		border: 0;
 		border-radius: 22px;
-		background: transparent;
+		background: var(--control);
 		color: var(--text);
 		font-size: 22px;
 		line-height: 1;
 	}
 
 	button:not(:disabled):hover {
-		background: color-mix(in srgb, var(--fn-ink) 7%, transparent);
+		background: var(--line);
 	}
 
 	output {
-		width: 36px;
+		min-width: 28px;
 		text-align: center;
-		font-family: var(--font-hand);
-		font-size: 30px;
-		font-weight: 700;
+		font-size: 17px;
+		font-weight: 600;
 	}
 </style>

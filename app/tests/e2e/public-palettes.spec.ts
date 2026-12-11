@@ -51,10 +51,11 @@ test('share a palette under your name, and it shows in the public palettes', asy
 		.getByRole('button', { name: /^Yellow Ochre/ })
 		.first()
 		.click();
-	const share = page.getByRole('checkbox', { name: /Share in public palettes/ });
+	const share = page.getByRole('switch', { name: /Share in public palettes/ });
 	await expect(share).not.toBeChecked();
 	await expect(page.getByText('with your name, Rob')).toBeVisible();
-	await share.check();
+	await share.click();
+	await expect(share).toBeChecked();
 	await page.getByRole('button', { name: 'Save palette' }).click();
 
 	await expect(page.getByRole('link', { name: /Ochre study/ })).toContainText('shared');
@@ -105,7 +106,7 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 
 	await card.getByRole('link', { name: 'open it →' }).click();
 	await expect(page.getByLabel('name')).toHaveValue('Ochre glaze');
-	await expect(page.getByRole('checkbox', { name: /Share in public palettes/ })).not.toBeChecked();
+	await expect(page.getByRole('switch', { name: /Share in public palettes/ })).not.toBeChecked();
 	await page.goto('/palettes');
 	await expect(page.getByRole('link', { name: /Ochre glaze/ })).toBeVisible();
 });

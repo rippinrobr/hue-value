@@ -23,7 +23,7 @@
 	<title>My palettes · Hue &amp; Value</title>
 </svelte:head>
 
-<Overlay title="My palettes" close="close" onclose={close}>
+<Overlay title="My palettes" close="Close" onclose={close}>
 	<a class="hand-link left" href={resolve('/palettes/public')}>browse palettes others share →</a>
 	{#if !account.signedIn}
 		<div class="card note">
