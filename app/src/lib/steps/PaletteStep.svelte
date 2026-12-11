@@ -12,7 +12,8 @@
 		studyTubes,
 		type BrandId,
 		type BuiltinPaletteId,
-		type LimitedPaletteId
+		type LimitedPaletteId,
+		type Paint
 	} from '#lib/engine/index.ts';
 	import { onMount } from 'svelte';
 	import { studio } from '#lib/studio.svelte.ts';
@@ -22,23 +23,12 @@
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import Choice from '#lib/components/Choice.svelte';
 
-	const OPTIONS: { id: BuiltinPaletteId; name: string; blurb: string }[] = [
-		{ id: 'mono', name: 'One color', blurb: 'One paint plus white. A pure value study.' },
-		{
-			id: 'zorn',
-			name: LIMITED_PALETTES.zorn.name,
-			blurb: 'Earth yellow, warm red and black. Black stands in for blue.'
-		},
-		{
-			id: 'primary',
-			name: LIMITED_PALETTES.primary.name,
-			blurb: 'Yellow, magenta-leaning red and cyan-leaning blue. The widest range.'
-		},
-		{
-			id: 'warmcool',
-			name: LIMITED_PALETTES.warmcool.name,
-			blurb: 'Two strings, warm and cool, that combine into skin tones.'
-		}
+	const OPTIONS: { id: BuiltinPaletteId; name: string }[] = [
+		{ id: 'mono', name: 'One color' },
+		...(['zorn', 'primary', 'warmcool'] as const).map((id) => ({
+			id,
+			name: LIMITED_PALETTES[id].name
+		}))
 	];
 
 	const brand = $derived(studio.settings.brand);
@@ -78,69 +68,58 @@
 	const note = (id: LimitedPaletteId) => LIMITED_PALETTES[id].note?.[brand];
 </script>
 
+<!-- One row per palette: its name, a dot and the pigment codes for each tube, and a check
+     on the chosen one. -->
+{#snippet row(name: string, list: Paint[], chosen: boolean, pick: () => void)}
+	<button type="button" class="palette" aria-pressed={chosen} onclick={pick}>
+		<span class="words">
+			<span class="name">{name}</span>
+			<span class="tubes">
+				<span class="dots">
+					{#each list as t (t.id)}
+						<span class="dot" style:background={tube(t)}></span>
+					{/each}
+				</span>
+				<span class="codes">{list.map((t) => pigments(t.code)).join('\u00a0\u00a0 ')}</span>
+			</span>
+		</span>
+		<svg
+			class="check"
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg
+		>
+	</button>
+{/snippet}
+
 <div class="step-head">
 	<h1>Pick a palette</h1>
-	<p class="muted">{BRANDS[brand].brand} tubes, plus white</p>
+	<p class="muted">{BRANDS[brand].brand}, plus white</p>
 </div>
 
 <div class="palettes">
 	{#each OPTIONS as option (option.id)}
-		{@const list = tubes(option.id)}
-		<button
-			type="button"
-			class="palette"
-			aria-pressed={!saved && selected === option.id}
-			onclick={() => studio.choosePalette(option.id)}
-		>
-			<span class="title">
-				<span class="name">{option.name}</span>
-				<span class="count">{list.length} {list.length === 1 ? 'tube' : 'tubes'}</span>
-			</span>
-			<span class="blurb">{option.blurb}</span>
-			<span class="tubes">
-				{#each list as t (t.id)}
-					<span class="tube" title={t.name}>
-						<span class="dab" style:background={tube(t)}></span>
-						<span class="codes">{pigments(t.code)}</span>
-					</span>
-				{/each}
-			</span>
-		</button>
+		{@render row(option.name, tubes(option.id), !saved && selected === option.id, () =>
+			studio.choosePalette(option.id)
+		)}
 	{/each}
 </div>
 
 {#if account.signedIn}
 	<div class="mine-head">
-		<h2 class="hand-note">your palettes</h2>
-		<a class="hand-link" href={resolve('/palettes')}>my palettes →</a>
+		<h2>Yours</h2>
+		<a class="hand-link" href={resolve('/palettes')} aria-label="All your palettes">All</a>
 	</div>
 	{#if palettes.list.length}
 		<div class="palettes">
 			{#each palettes.list as p (p.id)}
-				{@const list = savedTubes(p)}
-				<button
-					type="button"
-					class="palette"
-					aria-pressed={saved?.id === p.id}
-					onclick={() => pickSaved(p)}
-				>
-					<span class="title">
-						<span class="name">{p.name}</span>
-						<span class="count">{list.length} {list.length === 1 ? 'tube' : 'tubes'}</span>
-					</span>
-					<span class="blurb">
-						{p.kind === 'monochrome' ? 'One color' : 'Limited'} · {BRANDS[p.line as BrandId]
-							?.brand ?? p.line}
-					</span>
-					<span class="tubes">
-						{#each list as t (t.id)}
-							<span class="tube" title={t.name}>
-								<span class="dab" style:background={tube(t)}></span>
-								<span class="codes">{pigments(t.code)}</span>
-							</span>
-						{/each}
-					</span>
-				</button>
+				{@render row(p.name, savedTubes(p), saved?.id === p.id, () => pickSaved(p))}
 			{/each}
 		</div>
 	{:else if palettes.loading}
@@ -148,19 +127,19 @@
 	{:else if palettes.message}
 		<p class="muted small">{palettes.message}</p>
 	{:else}
-		<p class="muted small">None yet. Build one from My palettes and it shows up here.</p>
+		<p class="muted small">None yet. Build one from All and it shows up here.</p>
 	{/if}
 	{#if cannot}<p class="message" role="alert">{cannot}</p>{/if}
 {/if}
 
 {#if saved && selected === 'mono'}
 	<div class="paint">
-		<span class="dab big" style:background={tube(paint)}></span>
+		<span class="dot big" style:background={tube(paint)}></span>
 		<span class="words">
 			<span class="paint-name">{paint.name}</span>
 			<span class="codes">{pigments(paint.code)}</span>
 		</span>
-		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>edit</a>
+		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>Edit</a>
 	</div>
 	<Choice
 		label="Mix the darks with"
@@ -174,16 +153,16 @@
 		Uses {studyTubes(studio.settings)
 			.map((t) => t.name)
 			.join(', ')} and {BRANDS[brand].white}.
-		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>edit</a>
+		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>Edit</a>
 	</p>
 {:else if selected === 'mono'}
 	<button type="button" class="paint" onclick={() => openPanel('picker')}>
-		<span class="dab big" style:background={tube(paint)}></span>
+		<span class="dot big" style:background={tube(paint)}></span>
 		<span class="words">
 			<span class="paint-name">{paint.name}</span>
 			<span class="codes">{pigments(paint.code)}</span>
 		</span>
-		<span class="hand-link">change</span>
+		<span class="hand-link">Change</span>
 	</button>
 	<p class="muted small">{paintNote(paint)}</p>
 	<Choice
@@ -219,7 +198,7 @@
 			goToStep('values');
 		}}
 	>
-		Squint at the values
+		Continue
 	</button>
 </div>
 
@@ -227,102 +206,92 @@
 	.palettes {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
 	}
 
-	/* One card per palette. The chosen one sits on the paper; the others are a little faded. */
+	/* A row per palette, ruled underneath; the chosen one is bold with a check. */
 	.palette {
 		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		width: 100%;
-		padding: 10px 14px 12px;
-		border: 0;
-		background: color-mix(in srgb, var(--surface) 55%, transparent);
-		color: var(--text);
-		text-align: left;
-	}
-
-	.palette:hover {
-		background: color-mix(in srgb, var(--surface) 80%, transparent);
-	}
-
-	.palette[aria-pressed='true'] {
-		background: var(--surface);
-		box-shadow: var(--shadow);
-		outline: 2px solid var(--accent);
-		outline-offset: -2px;
-	}
-
-	.title {
-		display: flex;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
-		gap: 8px;
-	}
-
-	.name {
-		font-size: 16px;
-		font-weight: 600;
-	}
-
-	.count {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
-	}
-
-	.blurb {
-		font-size: 13px;
-		line-height: 1.4;
-		color: var(--text-secondary);
-	}
-
-	.tubes {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px 14px;
-	}
-
-	.tube {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-
-	.codes {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
-	}
-
-	.tube .codes {
-		color: var(--text);
-	}
-
-	.paint {
-		display: flex;
-		align-items: center;
 		gap: 12px;
-		min-height: 56px;
-		padding: 8px 14px;
+		width: 100%;
+		min-height: 64px;
+		padding: 10px 0;
 		border: 0;
-		background: var(--surface);
-		box-shadow: var(--shadow);
+		border-bottom: 1px solid var(--line);
+		background: none;
 		color: var(--text);
 		text-align: left;
-	}
-
-	.dab.big {
-		width: 34px;
-		height: 28px;
 	}
 
 	.words {
 		display: flex;
 		flex-direction: column;
+		gap: 6px;
 		flex: 1;
 		min-width: 0;
+	}
+
+	.name {
+		font-size: 17px;
+	}
+
+	.palette[aria-pressed='true'] .name {
+		font-weight: 600;
+	}
+
+	.check {
+		flex: none;
+		color: transparent;
+	}
+
+	.palette[aria-pressed='true'] .check {
+		color: var(--text);
+	}
+
+	.tubes {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.dots {
+		display: flex;
+		flex: none;
+		gap: 4px;
+	}
+
+	.dot {
+		flex: none;
+		display: inline-block;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+	}
+
+	.dot.big {
+		width: 28px;
+		height: 28px;
+	}
+
+	.codes {
+		font-size: 14px;
+		color: var(--text-secondary);
+	}
+
+	/* The one paint of a one-color palette, and the way to change it. */
+	.paint {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 56px;
+		padding: 8px 0;
+		border: 0;
+		border-bottom: 1px solid var(--line);
+		background: none;
+		color: var(--text);
+		text-align: left;
 	}
 
 	.paint-name {
@@ -334,17 +303,29 @@
 		font-size: 14px;
 	}
 
+	/* "Edit" inside a sentence sits on its line rather than standing 44px tall. */
+	.small .hand-link {
+		display: inline;
+		min-height: 0;
+		font-size: inherit;
+	}
+
 	.mine-head {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
 		gap: 8px;
+		margin-bottom: -12px;
 	}
 
 	.mine-head h2 {
 		margin: 0;
-		font-size: 20px;
-		font-weight: 400;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.mine-head .hand-link {
+		font-size: 15px;
 	}
 
 	.about {

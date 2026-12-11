@@ -115,7 +115,7 @@ test('My palettes is reached from the account and from the palette step', async 
 		.getByRole('navigation', { name: 'Study steps' })
 		.getByRole('button', { name: 'Back to Palette' })
 		.click();
-	await page.getByRole('link', { name: 'my palettes →' }).click();
+	await page.getByRole('link', { name: 'All your palettes' }).click();
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 });
 
@@ -156,7 +156,7 @@ test('paint a study from a saved limited palette, and it is still chosen after a
 		page.getByText('Uses Yellow Ochre, Burnt Sienna, French Ultramarine, Ivory Black and')
 	).toBeVisible();
 
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByText('Earthy four · Winsor & Newton Artisan')).toBeVisible();
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
@@ -200,7 +200,7 @@ test('a saved one-color palette deepens the darks with its own darkener', async 
 	await expect(page.getByText('darks deepened with Ivory Black')).toBeVisible();
 	await page.getByRole('button', { name: 'Its partner' }).click();
 	await expect(page.getByText('this palette has no partner')).toBeVisible();
-	await expect(page.getByRole('link', { name: 'edit' })).toHaveAttribute(
+	await expect(page.getByRole('link', { name: 'Edit' })).toHaveAttribute(
 		'href',
 		/\/palettes\/[^/]+$/
 	);

@@ -109,7 +109,7 @@ async function nestedAddresses(page, when) {
 		.first()
 		.setInputFiles(path.join(app, 'tests/golden/images/still-life.png'));
 	await page.waitForSelector('text=Pick a palette');
-	await page.getByRole('button', { name: 'Squint at the values' }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await page.waitForSelector('text=Value study');
 	await page.getByRole('button', { name: 'Write down the mixes' }).click();
 	await page.waitForSelector('.recipe');
