@@ -120,10 +120,7 @@
 	</header>
 
 	<div class="stage">
-		<!-- The picture on a card, taped onto the paper on wide windows. -->
 		<div class="sheet">
-			<span class="tape left" aria-hidden="true"></span>
-			<span class="tape right" aria-hidden="true"></span>
 			<div class="frame">
 				<Picture fill brush={step === 'values'} />
 			</div>
@@ -294,26 +291,25 @@
 		position: relative;
 		flex: none;
 		/* As tall as the step can spare, but no taller than the picture needs. */
-		height: min(var(--stage), calc((100vw - 48px) * var(--ratio) + 16px));
+		height: min(var(--stage), calc(100vw * var(--ratio)));
 		min-height: 180px;
-		margin: 4px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+		/* Room under the picture for Photo / Values / Mixes. */
+		margin: 4px 0 44px;
 	}
 
+	/* Phones: the picture runs edge to edge. */
 	.sheet {
 		position: relative;
 		height: 100%;
-		padding: 8px;
-		background: var(--surface);
-		box-shadow: var(--shadow);
+	}
+
+	.sheet :global(.views) {
+		left: max(20px, env(safe-area-inset-left));
+		bottom: -48px;
 	}
 
 	.frame {
 		height: 100%;
-	}
-
-	/* Tape only shows when the picture is pinned up on a wide window. */
-	.tape {
-		display: none;
 	}
 
 	.on-picture {
@@ -322,10 +318,10 @@
 		display: grid;
 		place-items: center;
 		height: 44px;
-		border: var(--fn-button-outline) solid var(--text);
-		border-radius: var(--fn-button-radius);
-		background: var(--surface);
-		color: var(--text);
+		border: 0;
+		border-radius: 22px;
+		background: rgb(255 255 255 / 0.9);
+		color: #111111;
 		font-size: 15px;
 		font-weight: 600;
 	}
@@ -346,22 +342,19 @@
 	}
 
 	.initial {
-		font-family: var(--font-hand);
-		font-size: 20px;
-		font-weight: 700;
+		font-size: 17px;
+		font-weight: 600;
 		line-height: 1;
 	}
 
 	.save {
 		right: 16px;
 		padding: 0 16px;
-		border-color: var(--primary);
 		background: var(--primary);
 		color: var(--on-primary);
 	}
 
 	.save:not(:disabled):hover {
-		border-color: var(--primary-hover);
 		background: var(--primary-hover);
 	}
 
@@ -393,7 +386,7 @@
 	/* Tall tablets keep the phone layout, with a bigger picture. */
 	@media (min-width: 600px) and (min-height: 900px) {
 		.stage {
-			height: min(calc(var(--stage) * 1.6), calc((100vw - 48px) * var(--ratio) + 16px));
+			height: min(calc(var(--stage) * 1.6), calc(100vw * var(--ratio)));
 		}
 	}
 
@@ -436,51 +429,16 @@
 			padding: 80px 32px 96px max(32px, env(safe-area-inset-left));
 		}
 
-		/* The card hugs the picture: as wide as the window allows, as tall as the height does. */
+		/* The picture as wide as the window allows, as tall as the height does. */
 		.sheet {
-			width: min(100%, calc((100dvh - 200px) / var(--ratio) + 24px));
+			width: min(100%, calc((100dvh - 200px) / var(--ratio)));
 			height: auto;
-			padding: 12px;
 			background: none;
-			box-shadow: none;
-		}
-
-		/* The paper is tilted a little; the picture stays square, so brushing lands where it should. */
-		.sheet::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: -1;
-			background: var(--surface);
-			box-shadow:
-				0 1px 2px rgb(0 0 0 / 0.12),
-				0 10px 24px rgb(60 40 20 / 0.14);
-			transform: rotate(-0.8deg);
 		}
 
 		.frame {
 			height: auto;
 			aspect-ratio: 1 / var(--ratio);
-		}
-
-		.tape {
-			display: block;
-			position: absolute;
-			top: -10px;
-			z-index: 1;
-			width: 96px;
-			height: 28px;
-			background: var(--fn-tape);
-		}
-
-		.tape.left {
-			left: -14px;
-			transform: rotate(-24deg);
-		}
-
-		.tape.right {
-			right: -12px;
-			transform: rotate(18deg);
 		}
 
 		.new {
@@ -499,15 +457,17 @@
 			right: 20px;
 		}
 
-		/* Under the picture: the photo / value map tabs on the left, enlarge on the right. */
+		/* Under the picture: Photo / Values / Mixes on the left, enlarge on the right. */
 		.sheet :global(.views) {
 			left: 0;
-			bottom: -64px;
+			bottom: -56px;
 		}
 
 		.sheet :global(.enlarge) {
 			right: 0;
-			bottom: -64px;
+			bottom: -56px;
+			background: var(--control);
+			color: var(--text);
 		}
 
 		.panel {
@@ -529,7 +489,7 @@
 		}
 
 		.sheet {
-			width: min(100%, calc((100dvh - 168px) / var(--ratio) + 24px));
+			width: min(100%, calc((100dvh - 168px) / var(--ratio)));
 		}
 
 		.sheet :global(.views),

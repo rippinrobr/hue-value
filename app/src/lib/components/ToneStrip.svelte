@@ -12,41 +12,55 @@
 			type="button"
 			aria-label="{unit} {i + 1}"
 			aria-pressed={studio.selected === i}
-			style:background={hex(zone.mix)}
-			style:color={zone.L > 55 ? '#111' : '#f2f2f2'}
+			style:--tone={hex(zone.mix)}
 			onclick={() => studio.select(i)}
 		>
-			{i + 1}
+			<span></span>
 		</button>
 	{/each}
 </div>
 
 <style>
-	/* Separate swatches in an outlined box, like a value scale drawn in a notebook. */
+	/* One rounded bar, a band per tone. Each band is a 44px target around the 28px bar. */
 	.strip {
 		display: flex;
-		gap: 6px;
-		min-height: 52px;
-		margin: 4px;
-		outline: var(--fn-button-outline) solid var(--text);
-		outline-offset: 4px;
 	}
 
 	button {
 		flex: 1;
 		min-width: 0;
+		display: flex;
+		align-items: center;
+		height: 44px;
 		padding: 0;
 		border: 0;
-		border-radius: 0;
-		box-shadow: inset 0 0 0 1px var(--fn-dab-ring);
-		font-family: var(--font-hand);
-		font-size: 16px;
-		font-weight: 700;
+		background: none;
 	}
 
+	span {
+		flex: 1;
+		height: 28px;
+		background: var(--tone);
+	}
+
+	button:first-child span {
+		border-radius: 14px 0 0 14px;
+	}
+
+	button:last-child span {
+		border-radius: 0 14px 14px 0;
+	}
+
+	/* The tone picked out on the picture is ringed. */
+	/* Above its neighbours, so the ring isn't drawn under them. */
 	button[aria-pressed='true'] {
+		position: relative;
+		z-index: 1;
+	}
+
+	button[aria-pressed='true'] span {
 		box-shadow:
-			inset 0 0 0 3px var(--accent),
-			inset 0 0 0 5px var(--surface);
+			0 0 0 2px var(--bg),
+			0 0 0 4px var(--text);
 	}
 </style>

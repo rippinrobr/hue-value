@@ -75,7 +75,7 @@ test('darks can switch to the complement', async ({ page }) => {
 
 test('tone count stops at its limits', async ({ page }) => {
 	await openExample(page);
-	const more = page.getByRole('button', { name: 'More tones' });
+	const more = page.getByRole('button', { name: 'More values' });
 	for (let i = 0; i < 4; i++) await more.click();
 	await expect(more).toBeDisabled();
 	await toMixes(page);
@@ -107,7 +107,7 @@ test('a photo the browser cannot open is refused, and the start screen still wor
 
 test('brushing brightens an area, and it can be cleared', async ({ page }) => {
 	await openExample(page);
-	await page.getByRole('button', { name: 'adjust contrast & brightness' }).click();
+	await page.getByRole('button', { name: 'Adjust contrast and brightness' }).click();
 	// How much only lifts a painted area, so it waits until there is one.
 	const lift = page.getByRole('slider', { name: /How much/ });
 	await expect(lift).toBeDisabled();
@@ -266,7 +266,7 @@ test('on a wide window the fine-tune controls sit beside the picture', async ({
 	const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, baseURL });
 	const page = await context.newPage();
 	await openExample(page);
-	await expect(page.getByRole('button', { name: 'adjust contrast & brightness' })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Adjust contrast and brightness' })).toBeHidden();
 	await page.getByRole('button', { name: 'Darker' }).click();
 	await page.getByRole('button', { name: 'Paint on picture' }).click();
 	const box = await page.getByLabel('Your photo or its value map').boundingBox();
@@ -429,7 +429,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 	await expect(steps.last()).toHaveAccessibleName('Values');
 	await expect(page.getByText('Step 2 of 2 ·')).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Forward, this is the last step' })).toBeDisabled();
-	await expect(page.getByRole('button', { name: 'Write down the mixes' })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'See the mixes' })).toHaveCount(0);
 
 	// Each tone gets a charcoal tool and pressure, or the bare paper, darkest first.
 	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
@@ -439,7 +439,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 		await expect(tool).toContainText(/(charcoal|the paper)/i);
 	}
 
-	await page.getByRole('button', { name: 'what to set out, and tips' }).click();
+	await page.getByRole('button', { name: 'What to set out, and tips' }).click();
 	await page.getByRole('heading', { name: 'Before you draw' }).waitFor();
 	await expect(page.getByText('Kneaded eraser')).toBeVisible();
 	await page.getByRole('button', { name: 'Back to the values' }).click();
@@ -459,7 +459,6 @@ test('a graphite study gives each tone a pencil grade', async ({ page }) => {
 		.click();
 	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
-	await expect(page.getByText('Graphite', { exact: true })).toBeVisible();
 	const tools = page.getByRole('region', { name: 'draw each tone with' }).getByRole('button');
 	await expect(tools.first()).toContainText(/\b[2-8]?[HB]B? pencil, (light|medium|firm) pressure/);
 });

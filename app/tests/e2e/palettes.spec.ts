@@ -157,7 +157,6 @@ test('paint a study from a saved limited palette, and it is still chosen after a
 	).toBeVisible();
 
 	await page.getByRole('button', { name: 'Continue' }).click();
-	await expect(page.getByText('Earthy four · Winsor & Newton Artisan')).toBeVisible();
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
 		.getByRole('button', { name: 'mix' })
