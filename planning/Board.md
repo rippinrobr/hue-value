@@ -21,21 +21,43 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
+- [ ] Foundation: Inter, light and dark tokens, remove the notebook look [[Minimal design plan#1. Foundation: tokens, Inter, and removing the notebook look|plan]] #design
+- [ ] Components: pill button, check-row and underline choices, stepper, toggle, sheets [[Minimal design plan#2. Shared components|plan]] #design
+- [ ] Study header: back and forward chevrons, Step n of N, progress bars [[Minimal design plan#3. Study header and step progress|plan]] #design
+- [ ] Start screen: What are we creating today? (H1) [[Minimal design plan#4. Start screen (H1)|plan]] #design
+- [ ] Palette step: Pick a palette, with pigment codes and Yours (H2) [[Minimal design plan#5. Palette step (H2)|plan]] #design
+- [ ] Values step: edge-to-edge picture, Photo / Values / Mixes, value bar, See the mixes (H3) [[Minimal design plan#6. Values step (H3)|plan]] #design
+- [ ] Adjust panel: tones, contrast, brightness, brighten an area (H7) [[Minimal design plan#7. Adjust panel (H7)|plan]] #design
+- [ ] Mixes step: Your mixes, numbered recipes, Save painting sheet (H4) [[Minimal design plan#8. Mixes step (H4)|plan]] #design
+- [ ] Charcoal and graphite values: tool and pressure rows (H5) [[Minimal design plan#9. Charcoal and graphite values (H5)|plan]] #design
+- [ ] Color picker: Choose a paint, search, Use … (H6) [[Minimal design plan#10. Color picker (H6)|plan]] #design
+- [ ] Paints and tips: Before you paint (H8) [[Minimal design plan#11. Paints and tips (H8)|plan]] #design
+- [ ] Settings: underlined choices, Remember my palette toggle (H9) [[Minimal design plan#12. Settings (H9)|plan]] #design
+- [ ] Sign in and account (H10, H11) [[Minimal design plan#13. Sign in and account (H10, H11)|plan]] #design
+- [ ] My palettes and the palette editor (H12, H13) [[Minimal design plan#14. My palettes and the palette editor (H12, H13)|plan]] #design
+- [ ] Public palettes: search, filter, Copy (H14) [[Minimal design plan#15. Public palettes (H14)|plan]] #design
+- [ ] Painting sheet viewer, and the sheet and PDF restyled (H15) [[Minimal design plan#16. Painting sheet (H15)|plan]] #design
+- [ ] Wide windows: picture left, step column right (HW1, HW2) [[Minimal design plan#17. Wide windows (HW1, HW2)|plan]] #design
+- [ ] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design
+- [ ] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design
+- [ ] Take a photo: open the camera from the start screen #later
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
 - [ ] Later: inventory #later
 
 
 ## Questions
 
+- [ ] Minimal design: ship screen by screen, or all at once from one branch? #design
 
 
 ## In progress
 
-- [ ] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api
 
 
 ## Done
 
+- [x] Decided (minimal design): sheet and PDF go minimal, Photo / Values / Mixes views, Take a photo later, "Water-mixable oil" #design
+- [x] Catalog: lines carry brand and medium; /v1/lines filters by medium #phase4 #api (#35, released v0.5.0)
 - [x] Charcoal: tones with vine, willow, charcoal pencil or compressed stick for each #phase3 (#34)
 - [x] Graphite: tones with a grade (2H, HB, B, 2B, 4B, 6B, 8B) and pressure for each #phase3 (#34)
 - [x] Sheet and PDF for value-only media #phase3 (#34)
