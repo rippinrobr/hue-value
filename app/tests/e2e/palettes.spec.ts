@@ -15,12 +15,12 @@ async function addTube(page: Page, search: string, name: string) {
 	await page.getByRole('button', { name: '+ add a tube' }).click();
 	// The picker opens on top of the editor, where it can be seen. Both are fixed full-screen
 	// layers, so the one later in the page is drawn on top.
-	await expect(page.getByRole('dialog', { name: 'Which tube?' })).toBeVisible();
+	await expect(page.getByRole('dialog', { name: 'Choose a paint' })).toBeVisible();
 	expect(
 		await page.evaluate(() => {
 			const [picker, editor] = [...document.querySelectorAll('[role="dialog"]')].reduce(
 				(found, d) =>
-					d.getAttribute('aria-label') === 'Which tube?' ? [d, found[1]] : [found[0], d],
+					d.getAttribute('aria-label') === 'Choose a paint' ? [d, found[1]] : [found[0], d],
 				[null, null] as (Element | null)[]
 			);
 			return !!(
@@ -35,7 +35,8 @@ async function addTube(page: Page, search: string, name: string) {
 		.getByRole('button', { name: new RegExp(`^${name}`) })
 		.first()
 		.click();
-	await expect(page.getByRole('heading', { name: 'Which tube?' })).toBeHidden();
+	await page.getByRole('button', { name: /^Add / }).click();
+	await expect(page.getByRole('heading', { name: 'Choose a paint' })).toBeHidden();
 }
 
 test('make a one-color palette with a partner, then find it in My palettes', async ({ page }) => {
