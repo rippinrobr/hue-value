@@ -1,4 +1,5 @@
 <script lang="ts">
+	// A palette's tubes in a line: a dot for each, then their pigment codes.
 	import type { components } from '#lib/api/schema.ts';
 	import { pigments, tube, tubeColor } from '#lib/tubes.ts';
 
@@ -6,36 +7,40 @@
 </script>
 
 <span class="tubes">
-	{#each tubes as t (t.item)}
-		{@const paint = tube(line, t.item)}
-		<span class="tube" title={t.name}>
-			{#if paint}<span class="dab" style:background={tubeColor(paint)}></span>{/if}
-			<span class="codes">{pigments(t.code)}</span>
-			{#if t.role !== 'main'}<span class="role">{t.role}</span>{/if}
-		</span>
-	{/each}
+	<span class="dots" aria-hidden="true">
+		{#each tubes as t (t.item)}
+			{@const paint = tube(line, t.item)}
+			<span class="dot" style:background={paint ? tubeColor(paint) : 'transparent'}></span>
+		{/each}
+	</span>
+	<span class="codes">
+		{#each tubes as t, i (t.item)}{i ? '   ' : ''}{pigments(t.code)}{/each}
+	</span>
 </span>
 
 <style>
 	.tubes {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 6px 14px;
-	}
-
-	.tube {
-		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 10px;
+		min-width: 0;
 	}
 
-	.codes,
-	.role {
-		font-family: var(--font-hand);
-		font-size: 15px;
+	.dots {
+		flex: none;
+		display: flex;
+		gap: 4px;
 	}
 
-	.role {
+	.dot {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+	}
+
+	.codes {
+		font-size: 14px;
 		color: var(--text-secondary);
 	}
 </style>

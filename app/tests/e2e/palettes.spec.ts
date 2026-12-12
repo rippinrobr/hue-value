@@ -66,9 +66,8 @@ test('make a one-color palette with a partner, then find it in My palettes', asy
 
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 	const card = page.getByRole('link', { name: /Blue study/ });
-	await expect(card).toContainText('one color');
+	await expect(card).toContainText('One color · Artisan');
 	await expect(card).toContainText('PB29');
-	await expect(card).toContainText('partner');
 	const saved = [...fake.palettes.values()][0];
 	expect(saved).toMatchObject({ name: 'Blue study', line: 'artisan', kind: 'monochrome' });
 	expect((saved.tubes as { role: string }[]).map((t) => t.role)).toEqual(['main', 'partner']);
@@ -84,7 +83,7 @@ test('edit a palette: limited, another brand, then delete it', async ({ page }) 
 	await addTube(page, 'PY42', 'Yellow Ochre');
 	await addTube(page, 'PR101', 'Burnt Sienna');
 	await addTube(page, 'PBk9', 'Ivory Black');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await page.getByRole('link', { name: /Earthy/ }).click();
 
 	// Another brand keeps each tube's match there and says which had none.
@@ -92,7 +91,7 @@ test('edit a palette: limited, another brand, then delete it', async ({ page }) 
 	await page.getByRole('button', { name: 'Cobra' }).click();
 	await expect(page.getByText(/Yellow Ochre 227/)).toBeVisible();
 	await page.getByLabel('name').fill('Earthy Cobra');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Earthy Cobra/ })).toContainText('Cobra');
 	expect([...fake.palettes.values()][0]).toMatchObject({ name: 'Earthy Cobra', line: 'cobra' });
 
@@ -142,7 +141,7 @@ test('paint a study from a saved limited palette, and it is still chosen after a
 	await addTube(page, 'PR101', 'Burnt Sienna');
 	await addTube(page, 'PB29', 'French Ultramarine');
 	await addTube(page, 'PBk9', 'Ivory Black');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Earthy four/ })).toBeVisible();
 
 	await paletteStep(page);
@@ -188,7 +187,7 @@ test('a saved one-color palette deepens the darks with its own darkener', async 
 	await page.getByLabel('name').fill('Ochre and black');
 	await addTube(page, 'PY42', 'Yellow Ochre');
 	await addTube(page, 'PBk9', 'Ivory Black');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Ochre and black/ })).toBeVisible();
 
 	await paletteStep(page);
@@ -215,7 +214,7 @@ test('palettes made and changed offline are kept on the device and sent when bac
 	await page.goto('/palettes/new');
 	await page.getByLabel('name').fill('Online one');
 	await addTube(page, 'PB29', 'French Ultramarine');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Online one/ })).toBeVisible();
 	expect(fake.palettes.size).toBe(1);
 
@@ -231,20 +230,22 @@ test('palettes made and changed offline are kept on the device and sent when bac
 	await page.getByRole('button', { name: 'Limited' }).click();
 	await addTube(page, 'PY42', 'Yellow Ochre');
 	await addTube(page, 'PBk9', 'Ivory Black');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	const made = page.getByRole('link', { name: /Made offline/ });
 	await expect(made).toContainText('not sent yet');
-	await expect(page.getByRole('status')).toContainText('one change goes to your account');
+	await expect(page.getByRole('status')).toContainText(
+		'One change is saved here and goes to your account'
+	);
 
 	await made.click();
 	await page.getByLabel('name').fill('Made offline, renamed');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await page.getByRole('link', { name: /Online one/ }).click();
 	page.once('dialog', (dialog) => dialog.accept());
 	await page.getByRole('button', { name: 'Delete' }).click();
 	await expect(page.getByRole('link', { name: /Online one/ })).toBeHidden();
 	// Two or three: an edit made while an earlier send is still trying goes on its own.
-	await expect(page.getByRole('status')).toContainText(/[23] changes go/);
+	await expect(page.getByRole('status')).toContainText(/[23] changes are saved here and go/);
 	// Nothing reached the account, and a reload keeps the changes.
 	expect([...fake.palettes.values()].map((p) => p.name)).toEqual(['Online one']);
 	await page.reload();
@@ -280,7 +281,7 @@ test('signing out warns about unsent palette changes and takes the palettes off 
 	fake.offline = true;
 	await context.setOffline(true);
 	await addTube(page, 'PB29', 'French Ultramarine');
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Unsent/ })).toContainText('not sent yet');
 
 	// The page loads again, but the API still can't be reached.

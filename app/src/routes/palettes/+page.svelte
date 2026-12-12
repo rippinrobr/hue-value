@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { BRANDS, type BrandId } from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
@@ -17,6 +16,19 @@
 	onMount(() => {
 		palettes.load();
 	});
+
+	const LINES: Record<string, string> = { artisan: 'Artisan', cobra: 'Cobra' };
+
+	/** "One color · Artisan · shared", or "3 tubes · Cobra · not sent yet". */
+	function meta(p: (typeof palettes.list)[number]) {
+		const parts = [
+			p.kind === 'monochrome' ? 'One color' : `${p.tubes.length} tubes`,
+			LINES[p.line] ?? p.line
+		];
+		if (palettes.isPending(p.id)) parts.push('not sent yet');
+		else if (p.isPublic) parts.push('shared');
+		return parts.join(' · ');
+	}
 </script>
 
 <svelte:head>
@@ -24,64 +36,64 @@
 </svelte:head>
 
 <Overlay title="My palettes" close="Close" onclose={close}>
-	<a class="hand-link left" href={resolve('/palettes/public')}>browse palettes others share →</a>
 	{#if !account.signedIn}
-		<div class="card note">
-			<p>Sign in to save your own palettes and use them on every device.</p>
-		</div>
-		<a class="button" href={resolve('/account')}>Sign in</a>
+		<p class="muted small intro">Sign in to save your own palettes and use them on every device.</p>
+		<a class="hand-link left" href={resolve('/palettes/public')}>Browse palettes others share</a>
+		<div class="end"><a class="button" href={resolve('/account')}>Sign in</a></div>
 	{:else}
-		{#if palettes.message}<p class="message" role="alert">{palettes.message}</p>{/if}
 		{#if palettes.pending}
-			<p class="hand-note" role="status">
-				saved on this device: {palettes.pending === 1
-					? 'one change goes'
-					: `${palettes.pending} changes go`}
-				to your account when Hue &amp; Value can be reached
+			<p class="muted small intro" role="status">
+				{palettes.pending === 1
+					? 'One change is saved here and goes'
+					: `${palettes.pending} changes are saved here and go`} to your account when you’re back online.
 			</p>
 		{/if}
+		{#if palettes.message}<p class="message" role="alert">{palettes.message}</p>{/if}
 		{#if palettes.loaded && !palettes.list.length}
-			<p class="hand-note">no palettes yet: make one from the tubes you own</p>
+			<p class="muted small">No palettes yet. Make one from the tubes you own.</p>
 		{/if}
-		<div class="list">
-			{#each palettes.list as p (p.id)}
-				<a class="card palette" href={resolve('/palettes/[id]', { id: p.id })}>
-					<span class="title">
-						<span class="name">{p.name}</span>
-						{#if palettes.isPending(p.id)}
-							<span class="unsent">not sent yet</span>
-						{:else if p.isPublic}
-							<span class="shared">shared</span>
-						{/if}
-						<span class="count">
-							{p.kind === 'monochrome' ? 'one color' : `${p.tubes.length} tubes`}
+		{#if palettes.list.length}
+			<div class="list">
+				{#each palettes.list as p (p.id)}
+					<a class="palette" href={resolve('/palettes/[id]', { id: p.id })}>
+						<span class="title">
+							<span class="name">{p.name}</span>
+							<span class="muted small" aria-hidden="true">›</span>
 						</span>
-					</span>
-					<span class="muted small">{BRANDS[p.line as BrandId]?.brand ?? p.line}</span>
-					<PaletteTubes line={p.line} tubes={p.tubes} />
-				</a>
-			{/each}
+						<span class="muted small">{meta(p)}</span>
+						<PaletteTubes line={p.line} tubes={p.tubes} />
+					</a>
+				{/each}
+			</div>
+		{/if}
+		<a class="hand-link left" href={resolve('/palettes/public')}>Browse palettes others share</a>
+		<div class="end">
+			<a class="button" href={resolve('/palettes/[id]', { id: 'new' })}>New palette</a>
 		</div>
-		<a class="button" href={resolve('/palettes/[id]', { id: 'new' })}>New palette</a>
 	{/if}
 </Overlay>
 
 <style>
-	.note {
-		padding: 14px 16px;
+	.intro {
+		margin-top: -8px;
+	}
+
+	.small {
+		font-size: 14px;
+		line-height: 1.5;
 	}
 
 	.list {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
 	}
 
 	.palette {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
-		padding: 10px 14px 12px;
+		gap: 6px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--line);
 		color: var(--text);
 		text-decoration: none;
 	}
@@ -94,30 +106,18 @@
 	}
 
 	.name {
-		font-size: 16px;
-		font-weight: 600;
-	}
-
-	/* Made or changed offline, and not on the account yet; or shared with everyone. */
-	.unsent,
-	.shared {
-		margin-left: auto;
-		font-family: var(--font-hand);
-		font-size: 14px;
-		color: var(--accent);
-	}
-
-	.count {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
+		font-size: 17px;
+		font-weight: 500;
 	}
 
 	.left {
 		align-self: flex-start;
+		margin: -8px 0;
 	}
 
-	.small {
-		font-size: 13px;
+	.end {
+		display: flex;
+		flex-direction: column;
+		margin-top: auto;
 	}
 </style>
