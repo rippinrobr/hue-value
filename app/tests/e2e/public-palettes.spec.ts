@@ -52,12 +52,12 @@ test('share a palette under your name, and it shows in the public palettes', asy
 		.first()
 		.click();
 	await page.getByRole('button', { name: /^Add Yellow Ochre/ }).click();
-	const share = page.getByRole('switch', { name: /Share in public palettes/ });
+	const share = page.getByRole('switch', { name: /Share publicly/ });
 	await expect(share).not.toBeChecked();
 	await expect(page.getByText('with your name, Rob')).toBeVisible();
 	await share.click();
 	await expect(share).toBeChecked();
-	await page.getByRole('button', { name: 'Save palette' }).click();
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 
 	await expect(page.getByRole('link', { name: /Ochre study/ })).toContainText('shared');
 	expect([...fake.palettes.values()][0]).toMatchObject({ name: 'Ochre study', isPublic: true });
@@ -81,7 +81,7 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 	shared(fake, 3, 'Earth tones');
 
 	await page.goto('/palettes');
-	await page.getByRole('link', { name: 'browse palettes others share →' }).click();
+	await page.getByRole('link', { name: 'Browse palettes others share' }).click();
 	await expect(page.getByRole('heading', { name: 'Public palettes' })).toBeVisible();
 	await expect(page.getByRole('article')).toHaveCount(3);
 	await expect(page.getByRole('article', { name: 'Ochre glaze' })).toContainText('shared by Ada');
@@ -107,7 +107,7 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 
 	await card.getByRole('link', { name: 'open it →' }).click();
 	await expect(page.getByLabel('name')).toHaveValue('Ochre glaze');
-	await expect(page.getByRole('switch', { name: /Share in public palettes/ })).not.toBeChecked();
+	await expect(page.getByRole('switch', { name: /Share publicly/ })).not.toBeChecked();
 	await page.goto('/palettes');
 	await expect(page.getByRole('link', { name: /Ochre glaze/ })).toBeVisible();
 });

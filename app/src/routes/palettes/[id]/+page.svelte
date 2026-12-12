@@ -148,87 +148,91 @@
 		onclose={() => goto(resolve('/palettes'))}
 	>
 		{#if !account.signedIn}
-			<div class="card box"><p>Sign in to save your own palettes.</p></div>
-			<a class="button" href={resolve('/account')}>Sign in</a>
+			<p class="muted small">Sign in to save your own palettes.</p>
+			<div class="end"><a class="button" href={resolve('/account')}>Sign in</a></div>
 		{:else if ready}
-			<label class="field">
-				<span>name</span>
-				<input type="text" bind:value={name} maxlength="60" placeholder="Ultramarine study" />
+			<label class="title-field">
+				<span class="visually-hidden">Name</span>
+				<input type="text" bind:value={name} maxlength="60" placeholder="Name this palette" />
 			</label>
-			<Choice
-				label="Brand"
-				options={[
-					{ id: 'artisan', label: 'W&N Artisan' },
-					{ id: 'cobra', label: 'Cobra' }
-				]}
-				value={line}
-				onchange={setLine}
-			/>
-			<Choice
-				label="Kind"
-				options={[
-					{ id: 'monochrome', label: 'One color' },
-					{ id: 'limited', label: 'Limited' }
-				]}
-				value={kind}
-				onchange={setKind}
-			/>
-			<p class="hand-note">
-				{kind === 'monochrome'
-					? 'one main tube and white; a darkener deepens the darks in the same family, a partner is its complement'
-					: '2 to 6 tubes and white, mixed like the Zorn palette'}
-			</p>
+			<div class="pair">
+				<Choice
+					label="Line"
+					options={[
+						{ id: 'artisan', label: 'Artisan' },
+						{ id: 'cobra', label: 'Cobra' }
+					]}
+					value={line}
+					onchange={setLine}
+				/>
+				<Choice
+					label="Kind"
+					options={[
+						{ id: 'monochrome', label: 'One color' },
+						{ id: 'limited', label: 'Limited' }
+					]}
+					value={kind}
+					onchange={setKind}
+				/>
+			</div>
 			{#if note}<p class="muted small" role="status">{note}</p>{/if}
 
-			<div class="card tubes">
+			<div class="tubes">
 				{#each tubes as t, i (t.item)}
 					{@const paint = tube(line, t.item)}
-					<div class="row">
-						{#if paint}<span class="dab big" style:background={tubeColor(paint)}></span>{/if}
-						<span class="words">
-							<span class="name">{paint?.name ?? t.item}</span>
-							<span class="codes">{paint ? pigments(paint.code) : ''}</span>
-							{#if kind === 'monochrome'}
-								<span class="roles" role="group" aria-label="Role of {paint?.name ?? t.item}">
-									{#each ROLES as role (role)}
-										<button
-											type="button"
-											aria-pressed={t.role === role}
-											onclick={() => setRole(i, role)}>{role}</button
-										>
-									{/each}
-								</span>
-							{/if}
-						</span>
-						<button
-							type="button"
-							class="remove"
-							aria-label="Remove {paint?.name ?? t.item}"
-							onclick={() => remove(i)}
-						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg
+					{@const label = paint?.name ?? t.item}
+					<div class="tube">
+						<span class="head">
+							<span
+								class="dot"
+								style:background={paint ? tubeColor(paint) : 'transparent'}
+								aria-hidden="true"
+							></span>
+							<span class="words">
+								<span class="name">{label}</span>
+								<span class="muted small">{paint ? pigments(paint.code) : ''}</span>
+							</span>
+							<button
+								type="button"
+								class="remove"
+								aria-label="Remove {label}"
+								onclick={() => remove(i)}
 							>
-						</button>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg
+								>
+							</button>
+						</span>
+						{#if kind === 'monochrome'}
+							<span class="roles" role="group" aria-label="Role of {label}">
+								{#each ROLES as role (role)}
+									<button
+										type="button"
+										aria-pressed={t.role === role}
+										onclick={() => setRole(i, role)}>{role}</button
+									>
+								{/each}
+							</span>
+						{/if}
 					</div>
 				{/each}
-				{#if tubes.length < MAX[kind]}
-					<button type="button" class="hand-link add" onclick={() => (picking = true)}>
-						+ add a tube
-					</button>
-				{/if}
 			</div>
+			{#if tubes.length < MAX[kind]}
+				<button type="button" class="hand-link add" onclick={() => (picking = true)}>
+					+ Add a tube
+				</button>
+			{/if}
 
 			<Toggle
-				label="Share in public palettes"
-				note={`Anyone can see and copy it${
+				label="Share publicly"
+				note={`Anyone can copy it${
 					account.user?.displayName
 						? `, with your name, ${account.user.displayName}`
 						: ', with no name: add one on your account'
@@ -238,13 +242,15 @@
 			/>
 
 			{#if message}<p class="message" role="alert">{message}</p>{/if}
-			<div class="actions-row">
-				{#if !isNew}
-					<button type="button" class="button soft" disabled={busy} onclick={del}>Delete</button>
-				{/if}
-				<button type="button" class="button grow" disabled={busy || !!missing} onclick={save}>
-					{busy ? 'Saving…' : missing ? `To save, ${missing}` : 'Save palette'}
+			<div class="end">
+				<button type="button" class="button" disabled={busy || !!missing} onclick={save}>
+					{busy ? 'Saving…' : missing ? `To save, ${missing}` : 'Save'}
 				</button>
+				{#if !isNew}
+					<button type="button" class="hand-link delete" disabled={busy} onclick={del}>
+						Delete palette
+					</button>
+				{/if}
 			</div>
 		{/if}
 	</Overlay>
@@ -261,78 +267,98 @@
 {/if}
 
 <style>
-	.box {
-		padding: 14px 16px;
+	.small {
+		font-size: 14px;
+		line-height: 1.4;
 	}
 
-	.small {
-		font-size: 13px;
+	.title-field input {
+		width: 100%;
+		height: 52px;
+		padding: 0;
+		border: 0;
+		border-bottom: 1px solid var(--text);
+		border-radius: 0;
+		background: transparent;
+		color: var(--text);
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	.title-field input::placeholder {
+		color: var(--text-secondary);
+	}
+
+	.pair {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 28px;
 	}
 
 	.tubes {
 		display: flex;
 		flex-direction: column;
-		padding: 4px 14px;
+		margin-top: -8px;
 	}
 
-	.row {
+	.tube {
 		display: flex;
-		align-items: center;
-		gap: 12px;
-		min-height: 64px;
-		padding: 8px 0;
+		flex-direction: column;
+		padding: 10px 0;
 		border-bottom: 1px solid var(--line);
 	}
 
-	.dab.big {
-		width: 36px;
-		height: 30px;
+	.head {
+		display: grid;
+		grid-template-columns: 28px 1fr 44px;
+		gap: 14px;
+		align-items: center;
+	}
+
+	.dot {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
 	}
 
 	.words {
-		flex: 1;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
 	}
 
 	.name {
-		font-size: 15px;
-		font-weight: 600;
+		font-size: 16px;
+		font-weight: 500;
 	}
 
-	.codes {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
-	}
-
-	/* The tube's role, circled in pencil like any other choice. */
+	/* The tube's role as words, the chosen one underlined. */
 	.roles {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 2px;
+		gap: 0 22px;
+		padding-left: 42px;
 	}
 
 	.roles button {
-		min-height: 36px;
-		padding: 0 8px;
-		border: 2px solid transparent;
-		border-radius: 50% 46% 52% 48% / 60% 55% 45% 40%;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
 		background: none;
 		color: var(--text-secondary);
-		font-family: var(--font-hand);
-		font-size: 16px;
+		font-size: 14px;
 	}
 
 	.roles button[aria-pressed='true'] {
-		border-color: var(--accent);
-		color: var(--accent);
-		font-weight: 700;
+		color: var(--text);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
 	}
 
 	.remove {
-		flex: none;
 		display: grid;
 		place-items: center;
 		width: 44px;
@@ -344,14 +370,23 @@
 
 	.add {
 		align-self: flex-start;
+		margin: -12px 0;
 	}
 
-	.actions-row {
+	.end {
 		display: flex;
-		gap: 10px;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: auto;
 	}
 
-	.actions-row .grow {
-		flex: 1;
+	.delete {
+		align-self: center;
+		color: var(--danger);
+	}
+
+	.delete:hover {
+		color: var(--danger);
+		text-decoration: underline;
 	}
 </style>
