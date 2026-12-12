@@ -3,9 +3,9 @@ import { fakeApi, type Fake } from './fake-api';
 
 async function signUp(page: Page) {
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('painter@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect(page.getByRole('status')).toContainText('Account created');
 }
@@ -37,7 +37,7 @@ test('share a palette under your name, and it shows in the public palettes', asy
 	await signUp(page);
 
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'add your name' }).click();
+	await page.getByRole('button', { name: 'Add your name' }).click();
 	await page.getByLabel('your name').fill('Rob');
 	await page.getByRole('button', { name: 'Save name' }).click();
 	await expect(page.getByText('Rob', { exact: true })).toBeVisible();

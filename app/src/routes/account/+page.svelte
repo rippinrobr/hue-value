@@ -25,7 +25,13 @@
 	// Opening the account checks the sign-in is still good.
 	onMount(() => {
 		if (account.signedIn) account.check();
+		if (account.signedIn && !palettes.loaded) palettes.load();
 	});
+
+	const user = $derived(account.user);
+	const initial = $derived(
+		(user?.displayName || user?.email || '?').trim().charAt(0).toUpperCase()
+	);
 
 	/** Signs out, after a warning when palette changes haven't been sent, and takes the
 	 * account's palettes off the device. */
@@ -97,7 +103,7 @@
 
 	const titles: Record<Mode, string> = {
 		signin: 'Sign in',
-		signup: 'Create an account',
+		signup: 'Create account',
 		reset: 'Forgot your password?'
 	};
 </script>
@@ -108,90 +114,113 @@
 
 <svelte:window onkeydown={(event) => event.key === 'Escape' && close()} />
 
-{#if account.user}
-	<Overlay title="Your account" close="Done" onclose={close}>
+{#if user}
+	<Overlay title="Account" close="Done" onclose={close}>
+		<div class="who">
+			<span class="initial" aria-hidden="true">{initial}</span>
+			<span class="names">
+				<span class="name">{user.displayName || user.email}</span>
+				{#if user.displayName}<span class="muted small">{user.email}</span>{/if}
+			</span>
+		</div>
 		{#if renaming}
-			<form class="card form" onsubmit={rename}>
+			<form class="form" onsubmit={rename}>
 				<label class="field">
-					<span>your name</span>
-					<input type="text" bind:value={newName} autocomplete="name" maxlength="60" />
+					<span class="visually-hidden">Your name</span>
+					<input
+						type="text"
+						bind:value={newName}
+						placeholder="Your name"
+						autocomplete="name"
+						maxlength="60"
+					/>
 				</label>
-				<span class="muted small"
-					>Shown on the palettes you share. Leave it empty to show none.</span
-				>
+				<span class="muted small">Leave it empty to show no name.</span>
 				{#if message}<p class="message" role="alert">{message}</p>{/if}
-				<div class="buttons">
-					<button type="button" class="button soft" onclick={() => (renaming = false)}>
-						Cancel
-					</button>
-					<button type="submit" class="button grow" disabled={busy}>
-						{busy ? 'Saving…' : 'Save name'}
-					</button>
-				</div>
+				<button type="submit" class="button" disabled={busy}>
+					{busy ? 'Saving…' : 'Save name'}
+				</button>
+				<button type="button" class="hand-link center" onclick={() => (renaming = false)}>
+					Cancel
+				</button>
 			</form>
 		{:else}
-			<div class="card who">
-				<span class="name">{account.user.displayName || 'Signed in'}</span>
-				<span class="muted">{account.user.email}</span>
+			<div class="rows">
+				<a class="row" href={resolve('/palettes')}>
+					My palettes
+					{#if palettes.loaded}<span class="muted small">{palettes.list.length}</span>{/if}
+				</a>
+				<a class="row" href={resolve('/palettes/public')}>
+					Public palettes<span class="muted small" aria-hidden="true">›</span>
+				</a>
+				<button type="button" class="row" onclick={startRename}>
+					{user.displayName ? 'Change your name' : 'Add your name'}
+				</button>
 			</div>
-			<button type="button" class="hand-link left" onclick={startRename}>
-				{account.user.displayName ? 'change your name' : 'add your name'}
-			</button>
 		{/if}
-		<p class="hand-note">your settings follow you to every device you sign in on</p>
-		<a class="hand-link left" href={resolve('/palettes')}>my palettes →</a>
-		<button type="button" class="button soft" onclick={signOut}>Sign out</button>
+		<p class="muted small">
+			Your name shows on the palettes you share. Your settings follow you to every device you sign
+			in on.
+		</p>
+		<button type="button" class="hand-link center end" onclick={signOut}>Sign out</button>
 	</Overlay>
 {:else}
 	<Overlay title={titles[mode]} close="Close" onclose={close}>
 		{#if mode !== 'reset'}
-			<p class="hand-note">
-				an account is optional: it keeps your settings on every device you use
+			<p class="muted small intro">
+				Optional. It keeps your settings and palettes on every device. Photos are never uploaded.
 			</p>
 		{/if}
 		{#if sent}
-			<div class="card note">
-				<p>
-					If an account uses <strong>{email}</strong>, a link to choose a new password is on its
-					way. It works once, for an hour.
-				</p>
-			</div>
-			<button type="button" class="hand-link left" onclick={() => switchTo('signin')}>
-				back to sign in
+			<p>
+				If an account uses <strong>{email}</strong>, a link to choose a new password is on its way.
+				It works once, for an hour.
+			</p>
+			<button type="button" class="hand-link center" onclick={() => switchTo('signin')}>
+				Back to sign in
 			</button>
 		{:else}
-			<form class="card form" onsubmit={submit}>
-				{#if mode === 'signup'}
+			<form class="form" onsubmit={submit}>
+				<div class="fields">
+					{#if mode === 'signup'}
+						<label class="field">
+							<span class="visually-hidden">Your name, optional</span>
+							<input
+								type="text"
+								bind:value={name}
+								placeholder="Your name (optional)"
+								autocomplete="name"
+								maxlength="60"
+							/>
+						</label>
+					{/if}
 					<label class="field">
-						<span>your name <span class="optional">(optional)</span></span>
-						<input type="text" bind:value={name} autocomplete="name" maxlength="60" />
-					</label>
-				{/if}
-				<label class="field">
-					<span>email</span>
-					<input
-						type="email"
-						bind:value={email}
-						autocomplete="email"
-						required
-						inputmode="email"
-						autocapitalize="off"
-					/>
-				</label>
-				{#if mode !== 'reset'}
-					<label class="field">
-						<span>password</span>
+						<span class="visually-hidden">Email</span>
 						<input
-							type="password"
-							bind:value={password}
-							autocomplete={mode === 'signup' ? 'new-password' : 'current-password'}
+							type="email"
+							bind:value={email}
+							placeholder="Email"
+							autocomplete="email"
 							required
-							minlength={mode === 'signup' ? 8 : undefined}
-							maxlength="128"
+							inputmode="email"
+							autocapitalize="off"
 						/>
 					</label>
-					{#if mode === 'signup'}<span class="muted small">At least 8 characters.</span>{/if}
-				{/if}
+					{#if mode !== 'reset'}
+						<label class="field">
+							<span class="visually-hidden">Password</span>
+							<input
+								type="password"
+								bind:value={password}
+								placeholder={mode === 'signup' ? 'Password, 8 characters or more' : 'Password'}
+								autocomplete={mode === 'signup' ? 'new-password' : 'current-password'}
+								required
+								minlength={mode === 'signup' ? 8 : undefined}
+								maxlength="128"
+							/>
+						</label>
+					{/if}
+				</div>
 				{#if message}<p class="message" role="alert">{message}</p>{/if}
 				<button type="submit" class="button" disabled={busy}>
 					{busy
@@ -206,14 +235,14 @@
 			<div class="switch">
 				{#if mode === 'signin'}
 					<button type="button" class="hand-link" onclick={() => switchTo('signup')}>
-						new here? create an account
+						Create an account
 					</button>
-					<button type="button" class="hand-link" onclick={() => switchTo('reset')}>
-						forgot your password?
+					<button type="button" class="hand-link quiet" onclick={() => switchTo('reset')}>
+						Forgot your password?
 					</button>
 				{:else}
 					<button type="button" class="hand-link" onclick={() => switchTo('signin')}>
-						I have an account: sign in
+						I have an account
 					</button>
 				{/if}
 			</div>
@@ -222,27 +251,24 @@
 {/if}
 
 <style>
-	.who,
-	.note,
-	.form {
+	.intro {
+		margin-top: -8px;
+	}
+
+	.small {
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.form,
+	.fields {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		padding: 14px 16px;
+		gap: 10px;
 	}
 
-	.who {
-		gap: 2px;
-	}
-
-	.name {
-		font-size: 17px;
-		font-weight: 600;
-	}
-
-	.optional,
-	.small {
-		font-size: 13px;
+	.form {
+		gap: 20px;
 	}
 
 	.form .message {
@@ -253,19 +279,77 @@
 	.switch {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
+		align-items: center;
+		margin-top: -8px;
 	}
 
-	.left {
-		align-self: flex-start;
+	.quiet {
+		color: var(--text-secondary);
+		font-weight: 400;
 	}
 
-	.buttons {
+	.center {
+		align-self: center;
+	}
+
+	.end {
+		margin-top: auto;
+		color: var(--text-secondary);
+	}
+
+	.who {
 		display: flex;
-		gap: 10px;
+		align-items: center;
+		gap: 16px;
+		margin-top: 8px;
 	}
 
-	.buttons .grow {
-		flex: 1;
+	.initial {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--control);
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	.names {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.name {
+		font-size: 20px;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.rows {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 56px;
+		padding: 0;
+		border: 0;
+		border-bottom: 1px solid var(--line);
+		background: transparent;
+		color: var(--text);
+		font-size: 17px;
+		text-align: left;
+		text-decoration: none;
+	}
+
+	.row:hover {
+		color: var(--text-secondary);
 	}
 </style>

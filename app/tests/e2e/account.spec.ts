@@ -5,8 +5,8 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	const fake = await fakeApi(page);
 	await page.goto('/');
 	await page.getByRole('link', { name: 'sign in' }).click();
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
-	await page.getByLabel(/your name/).fill('Rob');
+	await page.getByRole('button', { name: 'Create an account' }).click();
+	await page.getByLabel(/your name/i).fill('Rob');
 	await page.getByLabel('email').fill('rob@example.com');
 	await page.getByLabel('password').fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
@@ -27,7 +27,7 @@ test('create an account, stay signed in after a reload, then sign out', async ({
 	// After a reload the access token is gone, so opening the account refreshes quietly.
 	const before = fake.calls.length;
 	await page.reload();
-	await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
 	await expect
 		.poll(() => fake.calls.slice(before))
 		.toEqual(expect.arrayContaining(['POST /v1/auth/refresh', 'GET /v1/me']));
@@ -63,7 +63,7 @@ test('a wrong password, and no connection, say so', async ({ page }) => {
 test('a sign-in that ended elsewhere signs this device out', async ({ page }) => {
 	const fake = await fakeApi(page);
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('b@example.com');
 	await page.getByLabel('password').fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
@@ -86,7 +86,7 @@ test('forgot password emails a link, and the link sets a new password', async ({
 		displayName: ''
 	});
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'forgot your password?' }).click();
+	await page.getByRole('button', { name: 'Forgot your password?' }).click();
 	await page.getByLabel('email').fill('c@example.com');
 	await page.getByRole('button', { name: 'Email me a link' }).click();
 	await expect(
@@ -138,9 +138,9 @@ test('signing up keeps the settings on the device and sends them to the account'
 	await page.getByRole('button', { name: 'Acrylic' }).click();
 	await page.getByRole('button', { name: 'Cobra' }).click();
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('d@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect.poll(() => fake.patches.length).toBe(1);
 	expect(fake.patches[0]).toMatchObject({ line: 'cobra', medium: 'acrylic' });
@@ -175,9 +175,9 @@ test('oil saved before it meant traditional oil is water-mixable oil, here and i
 	await page.goto('/settings');
 	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Water-mixable oil']));
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('old@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect.poll(() => fake.patches.length).toBe(1);
 	expect(fake.patches[0]).toMatchObject({ line: 'cobra', medium: 'water-mixable-oil' });
@@ -205,7 +205,7 @@ test('signing in on another device brings the account settings with it', async (
 	});
 	await page.goto('/account');
 	await page.getByLabel('email').fill('e@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
 	await page.goto('/settings');
@@ -237,7 +237,7 @@ test('a medium this version does not offer yet leaves the device its own', async
 	});
 	await page.goto('/account');
 	await page.getByLabel('email').fill('e@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
 	await page.goto('/settings');
@@ -274,7 +274,7 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 	await expect(page.getByText('French Ultramarine and Titanium White')).toBeVisible();
 	await page.getByRole('link', { name: 'Sign in' }).click();
 	await page.getByLabel('email').fill('f@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page.getByRole('status')).toContainText('Signed in');
 	// Back to the study: it carries on with its own paint.

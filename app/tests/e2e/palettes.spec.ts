@@ -3,9 +3,9 @@ import { fakeApi } from './fake-api';
 
 async function signUp(page: Page) {
 	await page.goto('/account');
-	await page.getByRole('button', { name: 'new here? create an account' }).click();
+	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('painter@example.com');
-	await page.getByLabel('password', { exact: true }).fill('correct horse');
+	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect(page.getByRole('status')).toContainText('Account created');
 }
@@ -108,7 +108,7 @@ test('My palettes is reached from the account and from the palette step', async 
 	await fakeApi(page);
 	await signUp(page);
 	await page.getByRole('link', { name: 'your account' }).click();
-	await page.getByRole('link', { name: 'my palettes →' }).click();
+	await page.getByRole('link', { name: /^My palettes/ }).click();
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Try the example' }).click();
