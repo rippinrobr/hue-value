@@ -36,8 +36,8 @@ func TestLoad(t *testing.T) {
 	if n := len(c.LineItems("artisan")); n != 36 {
 		t.Errorf("artisan has %d paints, want 36", n)
 	}
-	if n := len(c.LineItems("cobra")); n != 92 {
-		t.Errorf("cobra has %d paints, want 92", n)
+	if n := len(c.LineItems("cobra")); n != 93 {
+		t.Errorf("cobra has %d paints, want 93", n)
 	}
 	if len(c.Pigments) != 59 || c.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(c.Pigments), c.Pigments[0])

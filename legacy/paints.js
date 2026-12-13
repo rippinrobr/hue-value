@@ -156,6 +156,7 @@ const COBRA=[
  ['Olive Green Yellow 639','green','PG7, PY110, PR264',[['PY110',3],['PG7',.3],['PR264',.15]]],
  ['Chromium Oxide Green 668','green','PG17',[['PG17',1]]],
  ['Ultramarine Green 683','green','PB29, PY129',[['PY129',2],['PB29',1]]],
+ ['Titanium Buff 291','earth','PW7, PY42, PBk9',[['PW7',6],['PY42',.15],['PBk9',.008]]],
  ['Gold Ochre 231','earth','PY42',[['PY42',1],['PR101L',.15]]],
  ['Yellow Ochre 227','earth','PY42',[['PY42',1]]],
  ['Yellow Ochre Light 228','earth','PBr24',[['PBr24',1]]],

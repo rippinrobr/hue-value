@@ -131,7 +131,7 @@ func TestBrandsAndLines(t *testing.T) {
 		ItemCount int    `json:"itemCount"`
 	}
 	get(t, h, http.MethodGet, "/v1/lines/cobra", &line)
-	if line.Label != "Cobra" || line.ItemCount != 92 {
+	if line.Label != "Cobra" || line.ItemCount != 93 {
 		t.Errorf("cobra %+v", line)
 	}
 	var missing errorBody

@@ -827,7 +827,7 @@
 				]
 			},
 			{
-				"title": "Shares some of these pigments · 18",
+				"title": "Shares some of these pigments · 19",
 				"items": [
 					{
 						"name": "Burnt Sienna",
@@ -905,6 +905,11 @@
 						"meta": "PR264, PR101, PV19 · shares 1 of 2 · value 2.6"
 					},
 					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · shares 1 of 2 · value 8.3"
+					},
+					{
 						"name": "Viridian Hue",
 						"brand": "artisan",
 						"meta": "PG7, PY42, PY43 · shares 1 of 2 · value 2.8"
@@ -963,7 +968,7 @@
 	{
 		"query": "P Bk 9",
 		"brand": "artisan",
-		"intro": "5 matches in W&N Artisan and Cobra.",
+		"intro": "6 matches in W&N Artisan and Cobra.",
 		"groups": [
 			{
 				"title": "Blues",
@@ -972,6 +977,16 @@
 						"name": "Greyish Blue 562",
 						"brand": "cobra",
 						"meta": "PW7, PB29, PBk9 · value 3.1 at full strength"
+					}
+				]
+			},
+			{
+				"title": "Earths",
+				"items": [
+					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · value 8.3 at full strength"
 					}
 				]
 			},
@@ -1023,7 +1038,7 @@
 				]
 			},
 			{
-				"title": "Has all of these pigments, plus others · 3",
+				"title": "Has all of these pigments, plus others · 4",
 				"items": [
 					{
 						"name": "Lamp Black 702",
@@ -1039,6 +1054,11 @@
 						"name": "Payne's Grey 708",
 						"brand": "cobra",
 						"meta": "PBk9, PB15, PV19 · value 1.9"
+					},
+					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · value 8.3"
 					}
 				]
 			}
@@ -1731,6 +1751,11 @@
 						"meta": "PR290 · value 2.8 at full strength"
 					},
 					{
+						"name": "Titanium Buff 291",
+						"brand": "",
+						"meta": "PW7, PY42, PBk9 · value 8.3 at full strength"
+					},
+					{
 						"name": "Transparent Oxide Red 378",
 						"brand": "",
 						"meta": "PR101 · value 2.7 at full strength"
@@ -2395,7 +2420,7 @@
 				]
 			},
 			{
-				"title": "Shares some of these pigments · 18",
+				"title": "Shares some of these pigments · 19",
 				"items": [
 					{
 						"name": "Burnt Sienna",
@@ -2473,6 +2498,11 @@
 						"meta": "PR264, PR101, PV19 · shares 1 of 2 · value 2.6"
 					},
 					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · shares 1 of 2 · value 8.3"
+					},
+					{
 						"name": "Viridian Hue",
 						"brand": "artisan",
 						"meta": "PG7, PY42, PY43 · shares 1 of 2 · value 2.8"
@@ -2531,7 +2561,7 @@
 	{
 		"query": "P Bk 9",
 		"brand": "cobra",
-		"intro": "5 matches in W&N Artisan and Cobra.",
+		"intro": "6 matches in W&N Artisan and Cobra.",
 		"groups": [
 			{
 				"title": "Blues",
@@ -2540,6 +2570,16 @@
 						"name": "Greyish Blue 562",
 						"brand": "cobra",
 						"meta": "PW7, PB29, PBk9 · value 3.1 at full strength"
+					}
+				]
+			},
+			{
+				"title": "Earths",
+				"items": [
+					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · value 8.3 at full strength"
 					}
 				]
 			},
@@ -2591,7 +2631,7 @@
 				]
 			},
 			{
-				"title": "Has all of these pigments, plus others · 3",
+				"title": "Has all of these pigments, plus others · 4",
 				"items": [
 					{
 						"name": "Lamp Black 702",
@@ -2607,6 +2647,11 @@
 						"name": "Payne's Grey 708",
 						"brand": "cobra",
 						"meta": "PBk9, PB15, PV19 · value 1.9"
+					},
+					{
+						"name": "Titanium Buff 291",
+						"brand": "cobra",
+						"meta": "PW7, PY42, PBk9 · value 8.3"
 					}
 				]
 			}

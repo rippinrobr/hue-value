@@ -33,9 +33,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Painting sheet viewer, and the sheet and PDF restyled (H15) [[Minimal design plan#16. Painting sheet (H15)|plan]] #design
+- [ ] Cobra: add Titanium Buff 291, the last missing color (Artisan and Cobra now complete) #data
 
 ## Done
+- [x] Painting sheet viewer, and the sheet and PDF restyled (H15) [[Minimal design plan#16. Painting sheet (H15)|plan]] #design (#53)
 - [x] Public palettes: search, filter, Copy (H14) [[Minimal design plan#15. Public palettes (H14)|plan]] #design (#52)
 - [x] My palettes and the palette editor (H12, H13) [[Minimal design plan#14. My palettes and the palette editor (H12, H13)|plan]] #design (#51)
 - [x] Sign in and account (H10, H11) [[Minimal design plan#13. Sign in and account (H10, H11)|plan]] #design (#50)

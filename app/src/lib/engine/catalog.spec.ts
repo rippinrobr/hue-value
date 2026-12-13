@@ -25,7 +25,7 @@ function blended(recipe: [string, number][]) {
 describe('catalog', () => {
 	it('has both full ranges', () => {
 		expect(BRANDS.artisan.paints).toHaveLength(36);
-		expect(BRANDS.cobra.paints).toHaveLength(92);
+		expect(BRANDS.cobra.paints).toHaveLength(93);
 	});
 
 	it('keeps paint ids unique within a brand', () => {
