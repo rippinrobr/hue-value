@@ -462,7 +462,7 @@ test('a charcoal study is values alone, with a tool for each tone and a drawing 
 	await page.getByRole('button', { name: 'Close' }).click();
 
 	await page.getByRole('button', { name: 'Save painting sheet' }).click();
-	await page.getByRole('heading', { name: 'Drawing sheet · Charcoal' }).waitFor();
+	await page.getByRole('heading', { name: 'Drawing sheet' }).waitFor();
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Save image' }).click();
 	expect((await download).suggestedFilename()).toMatch(/^drawing-sheet-charcoal-.*\.png$/);

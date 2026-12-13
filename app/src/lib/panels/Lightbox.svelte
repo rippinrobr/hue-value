@@ -45,51 +45,67 @@
 </script>
 
 <Overlay title={view?.title ?? 'Picture'} wide>
-	<div class="tools">
-		{#if view && view.kind !== 'photo'}
-			<button type="button" class="button small" onclick={save}>Save image</button>
-		{/if}
-		{#if view?.kind === 'sheet'}
-			<button type="button" class="button small" disabled={busy} onclick={savePdf}>Save PDF</button>
-			<button type="button" class="button soft small" onclick={copy}>Copy as text</button>
-		{/if}
-	</div>
-	{#if message}<p class="muted" role="status">{message}</p>{/if}
-	{#if fallback}<textarea readonly aria-label="Painting sheet text" value={fallback}
-		></textarea>{/if}
 	<canvas bind:this={shown} class:fit={view?.kind !== 'sheet'} aria-label={view?.title}></canvas>
+	{#if view && view.kind !== 'photo'}
+		<div class="step-actions">
+			{#if message}<p class="muted" role="status">{message}</p>{/if}
+			{#if fallback}<textarea readonly aria-label="Painting sheet text" value={fallback}
+				></textarea>{/if}
+			{#if view.kind === 'sheet'}
+				<button type="button" class="button" disabled={busy} onclick={savePdf}>Save PDF</button>
+				<div class="links">
+					<button type="button" class="hand-link" onclick={save}>Save image</button>
+					<button type="button" class="hand-link" onclick={copy}>Copy as text</button>
+				</div>
+			{:else}
+				<button type="button" class="button" onclick={save}>Save image</button>
+			{/if}
+		</div>
+	{/if}
 </Overlay>
 
 <style>
-	.tools {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-
-	/* The picture or sheet on a card, like a page of the notebook. */
+	/* The sheet or picture as a page, lifted off the screen. */
 	canvas {
 		display: block;
 		width: 100%;
 		height: auto;
-		padding: 8px;
-		background: var(--surface);
-		box-shadow: var(--shadow);
+		border-radius: 4px;
+		background: #ffffff;
+		box-shadow:
+			0 1px 3px rgb(0 0 0 / 0.08),
+			0 8px 24px rgb(0 0 0 / 0.06);
 	}
 
 	/* A picture shows whole; a painting sheet scrolls. */
 	canvas.fit {
-		max-height: calc(100dvh - 140px);
+		max-height: calc(100dvh - 200px);
 		object-fit: contain;
+		box-shadow: none;
+		background: none;
+	}
+
+	.links {
+		display: flex;
+		justify-content: center;
+		gap: 28px;
+	}
+
+	.step-actions p {
+		margin: 0 0 8px;
+		text-align: center;
 	}
 
 	textarea {
 		width: 100%;
-		min-height: 180px;
-		padding: 10px;
-		border: var(--fn-button-outline) solid var(--border);
-		border-radius: 0;
-		background: var(--surface);
+		min-height: 160px;
+		margin-bottom: 8px;
+		padding: 12px;
+		border: 0;
+		border-radius: 12px;
+		background: var(--control);
 		color: var(--text);
+		font: inherit;
+		font-size: 14px;
 	}
 </style>

@@ -47,13 +47,11 @@ const bundled = await build({
 });
 const engine = bundled.output?.[0].code ?? bundled[0].output[0].code;
 
-// The sheet's fonts, the same files the app bundles.
+// The sheet's font, the same file the app bundles.
 const font = async (file) =>
 	(await readFile(path.join(appRoot, 'node_modules', file))).toString('base64');
 const fonts = `
-@font-face{font-family:Kalam;font-weight:400;src:url(data:font/woff2;base64,${await font('@fontsource/kalam/files/kalam-latin-400-normal.woff2')}) format('woff2')}
-@font-face{font-family:Kalam;font-weight:700;src:url(data:font/woff2;base64,${await font('@fontsource/kalam/files/kalam-latin-700-normal.woff2')}) format('woff2')}
-@font-face{font-family:'Work Sans Variable';font-weight:100 900;src:url(data:font/woff2;base64,${await font('@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2')}) format('woff2-variations')}
+@font-face{font-family:'Inter Variable';font-weight:100 900;src:url(data:font/woff2;base64,${await font('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')}) format('woff2-variations')}
 `;
 
 const brighten = { x: 0.4, y: 0.5, r: 0.2 };

@@ -87,32 +87,22 @@ export function renderFullMap(input: Omit<SheetInput, 'date'>) {
 	return canvas;
 }
 
-// Field notebook, always the light page: the sheet is saved, printed and shared, so it stays
-// on paper whatever the app's appearance.
+// Always a white page, whatever the app's appearance: the sheet is saved, printed and shared.
 const COLORS = {
-	bg: '#efe9dc', // paper
-	grid: 'rgba(70, 90, 120, 0.10)',
-	fg: '#2b2a28', // ink
-	muted: '#5f5a52',
-	line: '#d9d0bd', // rule
-	accent: '#a63d1a', // pencil
-	warn: '#9e1b32' // danger
+	bg: '#ffffff',
+	fg: '#111111',
+	muted: '#6b6b6b',
+	line: '#e4e4e4', // rules and outlines
+	warn: '#b3261e'
 };
-// d: handwritten titles and numbers · b: Work Sans for everything read · m: handwritten notes
-const FONTS = {
-	d: "Kalam,'Comic Sans MS',cursive",
-	b: "'Work Sans Variable','Work Sans',system-ui,-apple-system,sans-serif",
-	m: "Kalam,'Comic Sans MS',cursive"
-};
-/** Every face the sheet draws with, so drawing waits until each one has loaded. */
+/** Inter, the app's own face, for everything on the sheet. */
+const FONT = "'Inter Variable',Inter,system-ui,-apple-system,sans-serif";
+/** Every weight the sheet draws with, so drawing waits until each one has loaded. */
 export const SHEET_FONTS = [
-	'400 20px Kalam',
-	'700 26px Kalam',
-	'400 20px "Work Sans Variable"',
-	'500 23px "Work Sans Variable"',
-	'600 28px "Work Sans Variable"'
+	'400 20px "Inter Variable"',
+	'500 23px "Inter Variable"',
+	'600 28px "Inter Variable"'
 ];
-const GRID = 24;
 /** The sheet's width, and its margin, in pixels. */
 const SW = 1240;
 const PAD = 60;
@@ -121,13 +111,34 @@ const PAD = 60;
  * each sheet drawn, by its canvas. */
 export const SHEET_BREAKS = new WeakMap<HTMLCanvasElement, number[]>();
 
-/** The sheet's paper: ivory with a pencil grid. */
+/** The sheet's page: plain white. */
 function paper(g: CanvasRenderingContext2D, width: number, height: number) {
 	g.fillStyle = COLORS.bg;
 	g.fillRect(0, 0, width, height);
-	g.fillStyle = COLORS.grid;
-	for (let x = GRID; x < width; x += GRID) g.fillRect(x, 0, 1, height);
-	for (let y = GRID; y < height; y += GRID) g.fillRect(0, y, width, 1);
+}
+
+/** A round swatch, its top half one color and its bottom half another. */
+function splitDot(
+	g: CanvasRenderingContext2D,
+	cx: number,
+	cy: number,
+	r: number,
+	top: string,
+	bottom: string
+) {
+	g.fillStyle = top;
+	g.beginPath();
+	g.arc(cx, cy, r, Math.PI, 0);
+	g.fill();
+	g.fillStyle = bottom;
+	g.beginPath();
+	g.arc(cx, cy, r, 0, Math.PI);
+	g.fill();
+	g.strokeStyle = COLORS.line;
+	g.lineWidth = 1.5;
+	g.beginPath();
+	g.arc(cx, cy, r, 0, Math.PI * 2);
+	g.stroke();
 }
 
 export async function drawSheet(input: SheetInput) {
@@ -150,7 +161,6 @@ export async function drawSheet(input: SheetInput) {
 	const tubes = mono ? [] : studyTubes(settings);
 	const unit = mono ? 'Tone' : 'Color';
 	const C = COLORS;
-	const F = FONTS;
 	const CW = SW - 2 * PAD;
 	const canvas = document.createElement('canvas');
 	canvas.width = SW;
@@ -159,10 +169,10 @@ export async function drawSheet(input: SheetInput) {
 	paper(g, SW, canvas.height);
 	g.textBaseline = 'top';
 	const breaks: number[] = [];
-	// Breaks sit in the gaps between blocks: handwriting reaches a little above its line.
+	// Breaks sit in the gaps between blocks.
 	const canBreak = (at: number) => breaks.push(at);
-	const font = (weight: number, size: number, family: string) => {
-		g.font = `${weight} ${size}px ${family}`;
+	const font = (weight: number, size: number) => {
+		g.font = `${weight} ${size}px ${FONT}`;
 	};
 	const wrap = (text: string, x: number, top: number, maxW: number, lh: number, color?: string) => {
 		let y = top;
@@ -182,25 +192,25 @@ export async function drawSheet(input: SheetInput) {
 		}
 		return y;
 	};
-	// A section heading, written in pencil under a rule.
+	// A section heading under a thin rule.
 	const section = (title: string, top: number) => {
 		canBreak(top);
 		let y = top;
 		g.fillStyle = C.line;
 		g.fillRect(PAD, y, CW, 2);
-		y += 20;
-		font(700, 28, F.d);
-		g.fillStyle = C.accent;
+		y += 24;
+		font(600, 28);
+		g.fillStyle = C.fg;
 		g.fillText(title, PAD, y);
 		return y + 52;
 	};
 
 	let y = PAD;
 	// header
-	font(700, 56, F.d);
-	y = wrap(studyTitle(settings), PAD, y, CW, 70);
+	font(600, 52);
+	y = wrap(studyTitle(settings), PAD, y, CW, 64);
 	const when = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-	font(400, 22, F.m);
+	font(400, 22);
 	y = wrap(
 		`${when} · ${settings.label} · ${drawn ? studyMedium(settings).label : `${pal.brand} ${studyMedium(settings).noun}`}`,
 		PAD,
@@ -221,12 +231,8 @@ export async function drawSheet(input: SheetInput) {
 	const ox = (bw - dw) / 2;
 	g.drawImage(source, PAD + ox, y, dw, dh);
 	g.drawImage(map, PAD + bw + gap + ox, y, dw, dh);
-	g.strokeStyle = C.line;
-	g.lineWidth = 2;
-	g.strokeRect(PAD + ox, y, dw, dh);
-	g.strokeRect(PAD + bw + gap + ox, y, dw, dh);
 	y += dh + 12;
-	font(400, 21, F.m);
+	font(400, 21);
 	g.fillStyle = C.muted;
 	g.fillText('Reference photo', PAD + ox, y);
 	g.fillText(
@@ -239,28 +245,37 @@ export async function drawSheet(input: SheetInput) {
 	// tone scale
 	y = section(`${unit} scale · darkest to lightest`, y);
 	const n = zones.length;
-	const tg = 8;
-	const tw = (CW - tg * (n - 1)) / n;
+	const tw = CW / n;
 	const th = 130;
+	// One strip with rounded ends, a band for each tone.
+	g.save();
+	g.beginPath();
+	g.roundRect(PAD, y, CW, th, 16);
+	g.clip();
 	zones.forEach((z, i) => {
-		const x = PAD + i * (tw + tg);
 		g.fillStyle = hex(z.mix);
-		g.fillRect(x, y, tw, th);
-		g.strokeStyle = C.line;
-		g.lineWidth = 1.5;
-		g.strokeRect(x, y, tw, th);
+		g.fillRect(PAD + i * tw, y, tw + 1, th);
+	});
+	g.restore();
+	g.strokeStyle = C.line;
+	g.lineWidth = 1.5;
+	g.beginPath();
+	g.roundRect(PAD, y, CW, th, 16);
+	g.stroke();
+	zones.forEach((z, i) => {
+		const x = PAD + i * tw;
 		g.fillStyle = z.L > 55 ? '#111111' : '#f2f2f2';
-		font(700, 34, F.d);
-		g.fillText(String(i + 1), x + 12, y + 10);
-		font(400, 19, F.m);
+		font(600, 30);
+		g.fillText(String(i + 1), x + 14, y + 12);
+		font(400, 18);
 		g.fillText(
 			`${n > 7 ? '' : 'value '}${(z.L / 10).toFixed(1)}`,
-			x + (n > 7 ? 8 : 12),
-			y + th - 28
+			x + (n > 7 ? 10 : 14),
+			y + th - 30
 		);
 	});
 	y += th + 18;
-	font(400, 20, F.b);
+	font(400, 20);
 	const caption = drawn
 		? `Drawn in ${studyMedium(settings).noun}, with the paper as the lightest value.`
 		: !mono
@@ -283,9 +298,9 @@ export async function drawSheet(input: SheetInput) {
 		g.strokeStyle = C.line;
 		g.lineWidth = 2;
 		g.stroke();
-		font(600, 24, F.b);
+		font(600, 24);
 		let yy = wrap(item.name, PAD + 56, y, CW - 56, 32);
-		font(400, 20, F.b);
+		font(400, 20);
 		yy = wrap(item.desc, PAD + 56, yy + 2, CW - 56, 28, C.muted);
 		y = Math.max(yy, y + 40) + 16;
 		canBreak(y - 8);
@@ -301,7 +316,7 @@ export async function drawSheet(input: SheetInput) {
 		const w = CW - sw - 24;
 		const top = y;
 		const label = i === 0 ? ' · darkest' : i === n - 1 ? ' · lightest' : '';
-		font(400, 21, F.m);
+		font(400, 21);
 		let yy = wrap(
 			`${unit} ${i + 1} · value ${(z.L / 10).toFixed(1)}${label} · ${Math.round(z.area * 100)}% of picture`,
 			x,
@@ -310,9 +325,9 @@ export async function drawSheet(input: SheetInput) {
 			26,
 			C.muted
 		);
-		font(600, 28, F.b);
+		font(600, 28);
 		yy = wrap(r.main, x, yy + 4, w, 36);
-		font(400, 20, F.b);
+		font(400, 20);
 		yy = wrap(r.sub, x, yy + 2, w, 28, C.muted);
 		const warn = mono
 			? z.short
@@ -320,24 +335,25 @@ export async function drawSheet(input: SheetInput) {
 				: ''
 			: gamutNote(z);
 		if (warn) {
-			font(500, 19, F.b);
+			font(500, 19);
 			yy = wrap(warn, x, yy + 2, w, 26, C.warn);
 		}
 		const h = Math.max(sw, yy - top);
-		g.fillStyle = mono ? grayHex(z.L) : hex(z.target as number[]);
-		g.fillRect(PAD, top, sw, sw / 2);
-		g.fillStyle = hex(z.mix);
-		g.fillRect(PAD, top + sw / 2, sw, sw / 2);
-		g.strokeStyle = C.line;
-		g.lineWidth = 1.5;
-		g.strokeRect(PAD, top, sw, sw);
+		splitDot(
+			g,
+			PAD + sw / 2,
+			top + sw / 2,
+			sw / 2,
+			mono ? grayHex(z.L) : hex(z.target as number[]),
+			hex(z.mix)
+		);
 		y = top + h + 18;
 		g.fillStyle = C.line;
 		g.fillRect(PAD, y, CW, 1);
 		y += 18;
 		canBreak(y - 9);
 	});
-	font(400, 20, F.m);
+	font(400, 20);
 	g.fillStyle = C.muted;
 	g.fillText(
 		drawn
@@ -396,10 +412,10 @@ export async function drawSheet(input: SheetInput) {
 		for (let k = 0; k < 2 && i + k < rows.length; k++) {
 			const [key, val] = rows[i + k];
 			const x = PAD + k * (colW + 40);
-			font(400, 20, F.m);
+			font(400, 20);
 			g.fillStyle = C.muted;
 			g.fillText(key, x, y);
-			font(500, 23, F.b);
+			font(500, 23);
 			const yy = wrap(val, x, y + 26, colW, 30);
 			h = Math.max(h, yy - y);
 		}
@@ -414,10 +430,10 @@ export async function drawSheet(input: SheetInput) {
 		settings,
 		channels.mask.some((v) => v > 0)
 	).forEach((tip, i) => {
-		font(700, 26, F.d);
-		g.fillStyle = C.accent;
-		g.fillText(`${i + 1}.`, PAD, y - 3);
-		font(400, 21, F.b);
+		font(600, 21);
+		g.fillStyle = C.muted;
+		g.fillText(`${i + 1}.`, PAD, y);
+		font(400, 21);
 		y = wrap(tip, PAD + 40, y, CW - 40, 30) + 12;
 		canBreak(y - 6);
 	});
@@ -426,7 +442,7 @@ export async function drawSheet(input: SheetInput) {
 	g.fillStyle = C.line;
 	g.fillRect(PAD, y, CW, 2);
 	y += 22;
-	font(400, 18, F.b);
+	font(400, 18);
 	y = wrap(
 		drawn
 			? 'Tools and pressures are a starting point. Papers and brands vary, so test a patch of each tone next to your reference. Made with Hue & Value.'
@@ -448,14 +464,13 @@ export async function drawSheet(input: SheetInput) {
 
 /** The sheet's pages for printing, each `pageHeight` sheet pixels tall. Pages are cut only
  * where `SHEET_BREAKS` allows, unless a single block is taller than a page; every page after
- * the first starts below a top margin, on the same grid. */
+ * the first starts below a top margin. */
 export function sheetPages(sheet: HTMLCanvasElement, pageHeight: number) {
 	const breaks = SHEET_BREAKS.get(sheet) ?? [];
 	const pages: HTMLCanvasElement[] = [];
 	let start = 0;
 	while (start < sheet.height) {
-		// The top margin, rounded so the sheet's grid lines carry on from the page's own.
-		const top = start === 0 ? 0 : PAD + ((((start - PAD) % GRID) + GRID) % GRID);
+		const top = start === 0 ? 0 : PAD;
 		let end = sheet.height;
 		if (end - start > pageHeight - top) {
 			const last = start + pageHeight - top - PAD / 2;

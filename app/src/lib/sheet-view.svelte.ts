@@ -74,7 +74,7 @@ export function currentView() {
 		return {
 			kind: 'sheet' as ViewKind,
 			canvas: sheetView.sheet,
-			title: `${isValueOnly(studied) ? 'Drawing' : 'Painting'} sheet · ${subject()}`,
+			title: `${isValueOnly(studied) ? 'Drawing' : 'Painting'} sheet`,
 			fileName: saveName('sheet', study.zones, studied, now())
 		};
 	}
