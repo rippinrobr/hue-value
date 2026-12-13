@@ -2866,6 +2866,38 @@
 			]
 		},
 		{
+			"name": "Titanium Buff 291",
+			"family": "earth",
+			"code": "PW7, PY42, PBk9",
+			"id": "titanium-buff-291",
+			"rgb": [
+				0.671951513078002,
+				0.631117614862281,
+				0.39606968575381063
+			],
+			"s": 0.3544982137057486,
+			"label": "Titanium Buff",
+			"pureL": 83.06360645544204,
+			"hue": 104.59757179230348,
+			"chroma": 8.75029243243141,
+			"near": "paynes-grey-708",
+			"comp": null,
+			"recipe": [
+				[
+					"PW7",
+					6
+				],
+				[
+					"PY42",
+					0.15
+				],
+				[
+					"PBk9",
+					0.008
+				]
+			]
+		},
+		{
 			"name": "Gold Ochre 231",
 			"family": "earth",
 			"code": "PY42",
