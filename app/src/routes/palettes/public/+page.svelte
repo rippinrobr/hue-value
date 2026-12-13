@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { BRANDS, type BrandId } from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import type { components } from '#lib/api/schema.ts';
 	import { palettes, type PaletteKind } from '#lib/palettes.svelte.ts';
@@ -21,7 +20,6 @@
 	const close = () => (cameFromApp ? history.back() : goto(resolve('/palettes')));
 
 	let q = $state('');
-	let line = $state<BrandId | 'all'>('all');
 	let kind = $state<PaletteKind | 'all'>('all');
 
 	let list = $state<PublicPalette[]>([]);
@@ -47,7 +45,6 @@
 				params: {
 					query: {
 						q: q.trim() || undefined,
-						line: line === 'all' ? undefined : line,
 						kind: kind === 'all' ? undefined : kind,
 						cursor
 					}
@@ -73,11 +70,6 @@
 		typing = setTimeout(() => fetchPage(), 300);
 	}
 
-	function setLine(next: BrandId | 'all') {
-		line = next;
-		fetchPage();
-	}
-
 	function setKind(next: PaletteKind | 'all') {
 		kind = next;
 		fetchPage();
@@ -92,6 +84,8 @@
 		else copyMessage = { id: p.id, text: result.message ?? 'That didn’t copy. Try again.' };
 	}
 
+	const LINES: Record<string, string> = { artisan: 'Artisan', cobra: 'Cobra' };
+
 	onMount(() => {
 		fetchPage();
 		return () => clearTimeout(typing);
@@ -103,143 +97,174 @@
 </svelte:head>
 
 <Overlay title="Public palettes" close="Close" onclose={close}>
-	<p class="hand-note">palettes painters have shared: copy one to make it your own</p>
 	<label class="field">
-		<span>search by name</span>
-		<input type="search" bind:value={q} oninput={search} maxlength="60" placeholder="Zorn" />
+		<span class="visually-hidden">Search by name</span>
+		<input
+			type="search"
+			bind:value={q}
+			oninput={search}
+			maxlength="60"
+			placeholder="Search by name"
+		/>
 	</label>
-	<Choice
-		label="Brand"
-		options={[
-			{ id: 'all', label: 'Any' },
-			{ id: 'artisan', label: 'W&N Artisan' },
-			{ id: 'cobra', label: 'Cobra' }
-		]}
-		value={line}
-		onchange={setLine}
-	/>
-	<Choice
-		label="Kind"
-		options={[
-			{ id: 'all', label: 'Any' },
-			{ id: 'monochrome', label: 'One color' },
-			{ id: 'limited', label: 'Limited' }
-		]}
-		value={kind}
-		onchange={setKind}
-	/>
+	<div class="filter">
+		<Choice
+			label="Kind"
+			hideLabel
+			options={[
+				{ id: 'all', label: 'Any' },
+				{ id: 'monochrome', label: 'One color' },
+				{ id: 'limited', label: 'Limited' }
+			]}
+			value={kind}
+			onchange={setKind}
+		/>
+	</div>
 
 	{#if message}<p class="message" role="alert">{message}</p>{/if}
 	{#if loaded && !list.length && !loading}
-		<p class="hand-note">
-			{q.trim() || line !== 'all' || kind !== 'all'
-				? 'no shared palettes match'
-				: 'no one has shared a palette yet'}
+		<p class="muted small">
+			{q.trim() || kind !== 'all'
+				? 'No shared palettes match.'
+				: 'No one has shared a palette yet.'}
 		</p>
 	{/if}
 
-	<div class="list">
-		{#each list as p (p.id)}
-			<article class="card palette" aria-label={p.name}>
-				<span class="title">
-					<span class="name">{p.name}</span>
-					<span class="count">
-						{p.kind === 'monochrome' ? 'one color' : `${p.tubes.length} tubes`}
+	{#if list.length}
+		<div class="list">
+			{#each list as p (p.id)}
+				<article class="palette" aria-label={p.name}>
+					<span class="title">
+						<span class="name">{p.name}</span>
+						{#if copies[p.id]}
+							<span class="copied">
+								<span class="muted small" role="status">Copied</span>
+								<a
+									class="hand-link"
+									href={resolve('/palettes/[id]', { id: copies[p.id] })}
+									aria-label="Open your copy">Open</a
+								>
+							</span>
+						{:else if account.signedIn}
+							<button
+								type="button"
+								class="copy"
+								disabled={copying === p.id}
+								onclick={() => copy(p)}
+							>
+								{#if copying === p.id}Copying…{:else}Copy<span class="visually-hidden">
+										to my palettes</span
+									>{/if}
+							</button>
+						{/if}
 					</span>
-				</span>
-				<span class="muted small">
-					{BRANDS[p.line as BrandId]?.brand ?? p.line} · {p.author
-						? `shared by ${p.author}`
-						: 'shared without a name'}
-				</span>
-				<PaletteTubes line={p.line} tubes={p.tubes} />
-				{#if copies[p.id]}
-					<p class="done" role="status">
-						copied to your palettes:
-						<a class="hand-link" href={resolve('/palettes/[id]', { id: copies[p.id] })}>
-							open it →
-						</a>
-					</p>
-				{:else if account.signedIn}
-					<button
-						type="button"
-						class="button soft small copy"
-						disabled={copying === p.id}
-						onclick={() => copy(p)}
-					>
-						{copying === p.id ? 'Copying…' : 'Copy to my palettes'}
-					</button>
-				{/if}
-				{#if copyMessage?.id === p.id}
-					<p class="message" role="alert">{copyMessage.text}</p>
-				{/if}
-			</article>
-		{/each}
-	</div>
+					<span class="muted small">
+						{p.author ? `Shared by ${p.author}` : 'Shared without a name'} · {LINES[p.line] ??
+							p.line}
+					</span>
+					<PaletteTubes line={p.line} tubes={p.tubes} />
+					{#if copyMessage?.id === p.id}
+						<p class="message" role="alert">{copyMessage.text}</p>
+					{/if}
+				</article>
+			{/each}
+		</div>
+	{/if}
 
 	{#if loading}
-		<p class="hand-note" role="status">looking…</p>
+		<p class="muted small" role="status">Looking…</p>
 	{:else if next}
-		<button type="button" class="button soft" onclick={() => fetchPage(next)}>Show more</button>
+		<button type="button" class="hand-link more" onclick={() => fetchPage(next)}>Show more</button>
 	{/if}
 
 	{#if !account.signedIn}
-		<div class="card note">
-			<p>Sign in to copy a palette into your own and use it in your studies.</p>
+		<div class="end">
+			<p class="muted small">Sign in to copy a palette into your own and use it in your studies.</p>
+			<a class="button" href={resolve('/account')}>Sign in</a>
 		</div>
-		<a class="button" href={resolve('/account')}>Sign in</a>
 	{/if}
 </Overlay>
 
 <style>
-	.note {
-		padding: 14px 16px;
+	.field input {
+		height: 48px;
+		border-radius: 24px;
+	}
+
+	.filter {
+		margin: -8px 0;
+	}
+
+	.small {
+		font-size: 14px;
+		line-height: 1.5;
 	}
 
 	.list {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
 	}
 
 	.palette {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
-		padding: 10px 14px 12px;
+		gap: 6px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--line);
 	}
 
 	.title {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
-		gap: 8px;
+		gap: 12px;
 	}
 
 	.name {
-		font-size: 16px;
-		font-weight: 600;
-	}
-
-	.count {
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--text-secondary);
-	}
-
-	.small {
-		font-size: 13px;
+		font-size: 17px;
+		font-weight: 500;
 	}
 
 	.copy {
-		align-self: flex-start;
-		margin-top: 6px;
+		flex: none;
+		min-height: 36px;
+		padding: 0 14px;
+		border: 0;
+		border-radius: 18px;
+		background: var(--control);
+		color: var(--text);
+		font-size: 14px;
+		font-weight: 600;
 	}
 
-	.done {
-		margin: 6px 0 0;
-		font-family: var(--font-hand);
-		font-size: 15px;
-		color: var(--accent);
+	.copy:not(:disabled):hover {
+		background: var(--line);
+	}
+
+	.copied {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.copied .hand-link {
+		min-height: 36px;
+		font-size: 14px;
+	}
+
+	.more {
+		align-self: center;
+	}
+
+	.end {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-top: auto;
+	}
+
+	.end p {
+		margin: 0;
 	}
 </style>
