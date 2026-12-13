@@ -21,7 +21,6 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
-- [ ] Public palettes: search, filter, Copy (H14) [[Minimal design plan#15. Public palettes (H14)|plan]] #design
 - [ ] Painting sheet viewer, and the sheet and PDF restyled (H15) [[Minimal design plan#16. Painting sheet (H15)|plan]] #design
 - [ ] Wide windows: picture left, step column right (HW1, HW2) [[Minimal design plan#17. Wide windows (HW1, HW2)|plan]] #design
 - [ ] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design
@@ -35,9 +34,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] My palettes and the palette editor (H12, H13) [[Minimal design plan#14. My palettes and the palette editor (H12, H13)|plan]] #design
+- [ ] Public palettes: search, filter, Copy (H14) [[Minimal design plan#15. Public palettes (H14)|plan]] #design
 
 ## Done
+- [x] My palettes and the palette editor (H12, H13) [[Minimal design plan#14. My palettes and the palette editor (H12, H13)|plan]] #design (#51)
 - [x] Sign in and account (H10, H11) [[Minimal design plan#13. Sign in and account (H10, H11)|plan]] #design (#50)
 - [x] Settings: underlined choices, Remember my palette toggle (H9) [[Minimal design plan#12. Settings (H9)|plan]] #design (#49)
 - [x] Paints and tips: Before you paint (H8) [[Minimal design plan#11. Paints and tips (H8)|plan]] #design (#48)

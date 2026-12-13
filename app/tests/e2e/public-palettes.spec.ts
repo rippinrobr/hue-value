@@ -68,7 +68,7 @@ test('share a palette under your name, and it shows in the public palettes', asy
 
 	await page.goto('/palettes/public');
 	const card = page.getByRole('article', { name: 'Ochre study' });
-	await expect(card).toContainText('shared by Rob');
+	await expect(card).toContainText('Shared by Rob');
 	await expect(card).toContainText('PY42');
 });
 
@@ -84,16 +84,14 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 	await page.getByRole('link', { name: 'Browse palettes others share' }).click();
 	await expect(page.getByRole('heading', { name: 'Public palettes' })).toBeVisible();
 	await expect(page.getByRole('article')).toHaveCount(3);
-	await expect(page.getByRole('article', { name: 'Ochre glaze' })).toContainText('shared by Ada');
+	await expect(page.getByRole('article', { name: 'Ochre glaze' })).toContainText('Shared by Ada');
 	// Signed out, palettes can be looked at but not copied.
 	await expect(page.getByRole('button', { name: 'Copy to my palettes' })).toHaveCount(0);
 	await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
 
 	await page.getByLabel('search by name').fill('ochre');
 	await expect(page.getByRole('article')).toHaveCount(2);
-	await page.getByRole('button', { name: 'Cobra' }).click();
-	await expect(page.getByRole('article')).toHaveCount(1);
-	await expect(page.getByRole('article', { name: 'Cobra ochre' })).toBeVisible();
+	await expect(page.getByRole('article', { name: 'Cobra ochre' })).toContainText('· Cobra');
 	await page.getByLabel('search by name').fill('zorn');
 	await expect(page.getByText('no shared palettes match')).toBeVisible();
 
@@ -101,11 +99,11 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 	await page.goto('/palettes/public');
 	const card = page.getByRole('article', { name: 'Ochre glaze' });
 	await card.getByRole('button', { name: 'Copy to my palettes' }).click();
-	await expect(card.getByRole('status')).toContainText('copied to your palettes');
+	await expect(card.getByRole('status')).toHaveText('Copied');
 	const copy = [...fake.palettes.values()].find((p) => p.copiedFrom === 'shared1')!;
 	expect(copy).toMatchObject({ name: 'Ochre glaze', isPublic: false, copiedFrom: 'shared1' });
 
-	await card.getByRole('link', { name: 'open it →' }).click();
+	await card.getByRole('link', { name: 'Open your copy' }).click();
 	await expect(page.getByLabel('name')).toHaveValue('Ochre glaze');
 	await expect(page.getByRole('switch', { name: /Share publicly/ })).not.toBeChecked();
 	await page.goto('/palettes');

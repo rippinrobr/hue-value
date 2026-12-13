@@ -5,7 +5,8 @@
 		value,
 		onchange,
 		disabled = false,
-		look = 'words'
+		look = 'words',
+		hideLabel = false
 	}: {
 		label: string;
 		options: { id: T; label: string }[];
@@ -15,11 +16,13 @@
 		/** words: short options in a line, the chosen one underlined. rows: longer ones as a
 		 * list, the chosen one ticked. */
 		look?: 'words' | 'rows';
+		/** Keeps the name for screen readers only, where the options say it already. */
+		hideLabel?: boolean;
 	} = $props();
 </script>
 
 <div class="field" role="group" aria-label={label}>
-	<span class="label">{label}</span>
+	<span class={hideLabel ? 'visually-hidden' : 'label'}>{label}</span>
 	<div class="options {look}">
 		{#each options as option (option.id)}
 			<button
