@@ -74,7 +74,7 @@
 		height: 32px;
 		border-radius: 16px;
 		/* An edge that shows on either page, for white and the darkest paints. */
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
+		box-shadow: inset 0 0 0 1px var(--m-ring);
 	}
 
 	.dot.empty {

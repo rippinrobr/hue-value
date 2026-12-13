@@ -267,7 +267,7 @@
 		width: 14px;
 		height: 14px;
 		border-radius: 50%;
-		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+		box-shadow: inset 0 0 0 1px var(--m-ring);
 	}
 
 	.dot.big {

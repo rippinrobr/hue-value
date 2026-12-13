@@ -8,7 +8,7 @@ It replaces today's field-notebook look (graph paper, handwriting fonts, taped-i
 
 - **Type:** Inter only. Titles 36px semibold with tight tracking; body 16–17px; secondary text 13–15px.
 - **Color, light:** page `#ffffff`, text `#111111`, secondary `#6b6b6b`, rules `#ececec`, fills `#f5f5f5`.
-- **Color, dark:** page `#0f0f10`, text `#f2f2f2`, secondary `#a3a3a3`, rules and fills `#262628`.
+- **Color, dark:** page `#0f0f10`, text `#f2f2f2`, secondary `#a3a3a3`, rules `#262628`, fills `#1c1c1e`, swatch rings `rgb(255 255 255 / 0.14)`.
 - **One primary action per screen:** a black pill button 56px tall (white in dark mode). Everything else is a text link.
 - **Choices:**
   - long ones are list rows with a check mark

@@ -48,10 +48,10 @@
 		max-width: 456px;
 		margin: 0 auto;
 		padding: 14px 16px;
+		border: 1px solid var(--line);
+		border-radius: 16px;
 		background: var(--surface);
-		box-shadow:
-			var(--shadow),
-			0 12px 32px rgb(60 40 20 / 0.2);
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.2);
 	}
 
 	p {

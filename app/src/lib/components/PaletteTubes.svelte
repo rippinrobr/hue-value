@@ -36,7 +36,7 @@
 		width: 14px;
 		height: 14px;
 		border-radius: 50%;
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+		box-shadow: inset 0 0 0 1px var(--m-ring);
 	}
 
 	.codes {
