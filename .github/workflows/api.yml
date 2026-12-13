@@ -88,5 +88,5 @@ jobs:
           for i in $(seq 30); do curl -sf localhost:8080/v1/health && break; sleep 1; done
           echo
           curl -sf localhost:8080/v1/health | grep -q '"version":"${{ github.sha }}"'
-          curl -sf localhost:8080/v1/lines/cobra | grep -q '"itemCount":92'
+          curl -sf localhost:8080/v1/lines/cobra | grep -q '"itemCount":93'
           docker logs api
