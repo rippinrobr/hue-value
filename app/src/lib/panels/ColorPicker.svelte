@@ -173,7 +173,7 @@
 		height: 28px;
 		border-radius: 14px;
 		/* An edge that shows on either page, so the darkest paints don't vanish. */
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+		box-shadow: inset 0 0 0 1px var(--m-ring);
 	}
 
 	.words {

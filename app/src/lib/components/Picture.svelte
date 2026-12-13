@@ -263,7 +263,7 @@
 		height: 44px;
 		border: 0;
 		border-radius: 22px;
-		background: rgb(255 255 255 / 0.9);
-		color: #111111;
+		background: var(--m-on-picture);
+		color: var(--m-on-picture-text);
 	}
 </style>

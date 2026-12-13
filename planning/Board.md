@@ -21,7 +21,6 @@ kanban-plugin: board
 - [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
-- [ ] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design
 - [ ] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
 - [ ] Later: inventory #later
@@ -32,9 +31,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Wide windows: picture left, step column right (HW1, HW2) [[Minimal design plan#17. Wide windows (HW1, HW2)|plan]] #design
+- [ ] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design
 
 ## Done
+- [x] Wide windows: picture left, step column right (HW1, HW2) [[Minimal design plan#17. Wide windows (HW1, HW2)|plan]] #design (#55)
 - [x] Cobra: add Titanium Buff 291, the last missing color (Artisan and Cobra now complete) #data (#54)
 - [x] Painting sheet viewer, and the sheet and PDF restyled (H15) [[Minimal design plan#16. Painting sheet (H15)|plan]] #design (#53)
 - [x] Public palettes: search, filter, Copy (H14) [[Minimal design plan#15. Public palettes (H14)|plan]] #design (#52)
