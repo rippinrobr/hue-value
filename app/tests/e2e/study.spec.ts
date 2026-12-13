@@ -480,3 +480,21 @@ test('a graphite study gives each tone a pencil grade', async ({ page }) => {
 	await expect(tools.first()).toContainText(/\b[2-8]?[HB]B? pencil/);
 	await expect(tools.first()).toContainText(/(Light|Medium|Firm) pressure/);
 });
+
+test('on a wide window a bar across the top holds New photo, Sign in and Settings', async ({
+	browser,
+	baseURL
+}) => {
+	const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, baseURL });
+	const page = await context.newPage();
+	await openExample(page);
+	await expect(page.locator('.brand')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Save sheet' })).toBeVisible();
+	await page.getByRole('link', { name: 'Settings' }).click();
+	await page.getByRole('heading', { name: 'Settings' }).waitFor();
+	await page.goBack();
+	await page.getByRole('button', { name: 'New photo' }).click();
+	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
+	await context.close();
+});
