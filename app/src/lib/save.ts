@@ -48,14 +48,10 @@ async function saveFile(blob: Blob, name: string, shared: string) {
 	return `Saved ${name}.`;
 }
 
-/** The fonts the painting sheet draws with: the app's own Kalam and Work Sans, which are already
- * bundled and cached for offline use. Loading them here makes sure they're ready, even when no
- * screen has used a face the sheet needs. */
+/** The painting sheet draws in Inter, the app's own face, which is already bundled and cached
+ * for offline use. Loading each weight here makes sure it's ready, even when no screen has used
+ * it yet. */
 export async function loadSheetFonts() {
-	await Promise.all([
-		import('@fontsource/kalam/latin-400.css'),
-		import('@fontsource/kalam/latin-700.css'),
-		import('@fontsource-variable/work-sans')
-	]);
+	await import('@fontsource-variable/inter');
 	await Promise.all(SHEET_FONTS.map((font) => document.fonts.load(font)));
 }

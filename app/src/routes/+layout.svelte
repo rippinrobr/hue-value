@@ -1,6 +1,5 @@
 <script lang="ts">
-	// Field notebook type: Work Sans for everything read or tapped, Kalam for the handwriting.
-	// Only Kalam's Latin letters are bundled, which keeps the offline cache small.
+	// Inter for everything, on screen and on the painting sheet.
 	import '@fontsource-variable/inter';
 	import '../app.css';
 	import UpdatePrompt from '#lib/components/UpdatePrompt.svelte';

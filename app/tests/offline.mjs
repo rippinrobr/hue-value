@@ -85,7 +85,7 @@ async function nestedAddresses(page, when) {
 		'the analysis worker is cached'
 	);
 	check(
-		['kalam-latin-400', 'kalam-latin-700', 'work-sans-latin-wght'].every((font) =>
+		['inter-latin-wght'].every((font) =>
 			cached.some((u) => u.includes(font) && u.endsWith('.woff2'))
 		),
 		'the fonts are cached'
@@ -118,15 +118,15 @@ async function nestedAddresses(page, when) {
 		'a photo gets its mixes offline, through the worker'
 	);
 	await page.getByRole('button', { name: 'Save painting sheet' }).click();
-	await page.waitForSelector('text=Painting sheet ·', { timeout: 20000 });
+	await page.waitForSelector('role=heading[name="Painting sheet"]', { timeout: 20000 });
 	const fonts = await page.evaluate(() =>
 		[...document.fonts]
 			.filter((f) => f.status === 'loaded')
 			.map((f) => `${f.family.replace(/["']/g, '')} ${f.weight}`)
 	);
 	check(
-		fonts.includes('Kalam 700') && fonts.some((f) => f.startsWith('Work Sans')),
-		'the sheet draws offline with its fonts'
+		fonts.some((f) => f.startsWith('Inter')),
+		'the sheet draws offline with its font'
 	);
 	await context.setOffline(false);
 	check(!page.problems.length, `no page errors offline ${page.problems}`);
