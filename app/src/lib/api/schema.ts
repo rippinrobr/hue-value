@@ -416,6 +416,54 @@ export interface paths {
 		patch: operations['updatePalette'];
 		trace?: never;
 	};
+	'/v1/studies': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * The signed-in account's saved studies, newest save first
+		 * @description A saved study is its record only: the photo's name, the settings and palette, and the
+		 *     mixes. The photo, and the value map drawn from it, stay on the device that saved it.
+		 */
+		get: operations['listStudies'];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/v1/studies/{id}': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @description Chosen by the device that first saved the study, 8 to 64 letters, digits or hyphens. */
+				id: string;
+			};
+			cookie?: never;
+		};
+		/** One of the account's saved studies */
+		get: operations['getStudy'];
+		/**
+		 * Save a study, new or changed
+		 * @description Saves the study under this id, replacing what was saved before. When the account
+		 *     already holds a later save of it (a newer `savedAt`), that one is kept and returned
+		 *     instead, so the newest save wins on every device.
+		 */
+		put: operations['saveStudy'];
+		post?: never;
+		/** Delete a saved study */
+		delete: operations['deleteStudy'];
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -745,6 +793,59 @@ export interface components {
 			/** @description Replaces the tubes. */
 			tubes?: components['schemas']['PaletteTubeInput'][];
 			isPublic?: boolean;
+		};
+		StudyInput: {
+			/**
+			 * @description The photo's file name, 1 to 200 characters.
+			 * @example still-life.jpg
+			 */
+			name: string;
+			/**
+			 * @description What the study is, as the app names it, up to 120 characters.
+			 * @example Zorn palette study
+			 */
+			title?: string;
+			medium: components['schemas']['PaintingMedium'];
+			/**
+			 * @description The product line its paints are from.
+			 * @example artisan
+			 */
+			line: string;
+			/** @description The app's study settings, palette included, kept as sent. */
+			settings: {
+				[key: string]: unknown;
+			};
+			/** @description The study's results, a group per tone or color, kept as sent. */
+			mixes: {
+				[key: string]: unknown;
+			}[];
+			/**
+			 * Format: date-time
+			 * @description When the device saved it. The newest save of a study wins.
+			 */
+			savedAt: string;
+		};
+		Study: {
+			id: string;
+			/** @example still-life.jpg */
+			name: string;
+			/** @example Zorn palette study */
+			title: string;
+			medium: components['schemas']['PaintingMedium'];
+			/** @example artisan */
+			line: string;
+			settings: {
+				[key: string]: unknown;
+			};
+			mixes: {
+				[key: string]: unknown;
+			}[];
+			/** Format: date-time */
+			savedAt: string;
+			/** Format: date-time */
+			createdAt: string;
+			/** Format: date-time */
+			updatedAt: string;
 		};
 	};
 	responses: {
@@ -1450,6 +1551,106 @@ export interface operations {
 				};
 			};
 			400: components['responses']['BadRequest'];
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
+		};
+	};
+	listStudies: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description The studies. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': {
+						studies: components['schemas']['Study'][];
+					};
+				};
+			};
+			401: components['responses']['Unauthorized'];
+		};
+	};
+	getStudy: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @description Chosen by the device that first saved the study, 8 to 64 letters, digits or hyphens. */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description The study. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Study'];
+				};
+			};
+			401: components['responses']['Unauthorized'];
+			404: components['responses']['NotFound'];
+		};
+	};
+	saveStudy: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @description Chosen by the device that first saved the study, 8 to 64 letters, digits or hyphens. */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['StudyInput'];
+			};
+		};
+		responses: {
+			/** @description The study as the account now holds it. */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Study'];
+				};
+			};
+			400: components['responses']['BadRequest'];
+			401: components['responses']['Unauthorized'];
+		};
+	};
+	deleteStudy: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				/** @description Chosen by the device that first saved the study, 8 to 64 letters, digits or hyphens. */
+				id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Deleted. */
+			204: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content?: never;
+			};
 			401: components['responses']['Unauthorized'];
 			404: components['responses']['NotFound'];
 		};
