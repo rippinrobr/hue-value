@@ -1,6 +1,7 @@
 <script lang="ts">
 	import {
 		BRANDS,
+		fitLine,
 		hex,
 		lineOptions,
 		mix,
@@ -30,8 +31,9 @@
 
 	let query = $state('');
 	const settings = $derived(studio.settings);
-	// In a study the list browses any of the medium's lines, starting with the study's own.
-	let browse = $state<BrandId>(untrack(() => studio.settings.brand));
+	// In a study the list browses any of the medium's lines, starting with the study's own. A
+	// study on another medium's line, as a saved palette can put it, starts on the medium's.
+	let browse = $state<BrandId>(untrack(() => fitLine(studio.settings.brand, studio.settings.med)));
 	const shownBrand = $derived(brand ?? browse);
 	const brandOptions = $derived(lineOptions(settings.med));
 	const result = $derived.by(() => {

@@ -279,10 +279,11 @@ class Studio {
 		this.mask = new Float32Array(size.width * size.height);
 		this.settings.label = label;
 		// A new study is made with the medium chosen for it, from one of that medium's lines.
+		// A saved palette from another medium's line is put aside, as a built-in one would move.
 		this.settings.med = this.defaultMedium;
-		const lines = linesFor(this.settings.med);
-		if (!this.saved && !lines.includes(this.settings.brand)) {
-			this.#switchLine(lines.includes(this.defaultBrand) ? this.defaultBrand : lines[0]);
+		if (!linesFor(this.settings.med).includes(this.settings.brand)) {
+			this.#dropSaved();
+			this.#switchLine(fitLine(this.defaultBrand, this.settings.med));
 		}
 		this.selected = -1;
 		this.thumbnail = thumbnail;
