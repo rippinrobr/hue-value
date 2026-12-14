@@ -13,7 +13,6 @@ import {
 	photoPixels,
 	sharpPixels,
 	sharpSize,
-	studyTitle,
 	type AnalysisClient,
 	type BrandId,
 	isOffered,
@@ -27,7 +26,7 @@ import {
 } from '#lib/engine/index.ts';
 import { applyAppearance, isAppearance, type Appearance } from '#lib/theme.ts';
 import type { Palette } from '#lib/palettes.svelte.ts';
-import { savedStudies } from '#lib/saved-studies.svelte.ts';
+import { defaultName, savedStudies, studyName } from '#lib/saved-studies.svelte.ts';
 
 const PREFS_KEY = 'valuemix.prefs';
 
@@ -355,14 +354,21 @@ class Studio {
 		});
 	}
 
+	/** The saved study's name, or the one it would start with. */
+	get studyName() {
+		const saved = savedStudies.list.find((s) => s.id === this.savedStudyId);
+		return saved ? studyName(saved) : defaultName(this.settings.label);
+	}
+
 	/** True when the study on screen is saved on the device as it stands. */
 	get studySaved() {
 		return !!this.savedStudyId && this.savedResults === this.study;
 	}
 
-	/** Saves the study on this device, with its photo, settings and results; saving again
-	 * updates it. False when there's nothing to save or the device refused. */
-	async saveStudy() {
+	/** Saves the study on this device, with its photo, settings and results, under a name; saving
+	 * again updates it, keeping its name. False when there's nothing to save or the device
+	 * refused. */
+	async saveStudy(name?: string) {
 		if (!this.photo || !this.study || !this.#photoFile) return false;
 		const id = this.savedStudyId ?? crypto.randomUUID();
 		const study = this.study;
@@ -370,7 +376,7 @@ class Studio {
 		const saved = await savedStudies.save({
 			id,
 			name: this.settings.label,
-			title: studyTitle(studied),
+			title: name ?? this.studyName,
 			med: studied.med,
 			savedAt: new Date().toISOString(),
 			thumbnail: this.thumbnail,

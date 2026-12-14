@@ -2,6 +2,14 @@ import { expect, test, type Page } from '@playwright/test';
 import { fakeApi } from './fake-api';
 import { choosePhoto, openExample, recipes, shownRecipes, start, toMixes } from './helpers';
 
+/** Saves the study on screen, under its own name when one is given. */
+async function saveStudy(page: Page, name?: string) {
+	await page.getByRole('button', { name: 'Save study' }).click();
+	const field = page.getByLabel('Study name');
+	if (name) await field.fill(name);
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+}
+
 test('a study saved on the device opens again as it was, after a reload', async ({ page }) => {
 	// Counts the analyses asked of the worker: opening a saved study needs none.
 	await page.addInitScript(() => {
@@ -20,14 +28,15 @@ test('a study saved on the device opens again as it was, after a reload', async 
 	await toMixes(page);
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
 	await page.getByRole('button', { name: 'Save study' }).click();
+	// The name starts as the photo's.
+	await expect(page.getByLabel('Study name')).toHaveValue('Example still life');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeDisabled();
 
 	await page.reload();
 	await start(page);
 	const saved = page.getByRole('region', { name: 'Saved studies' });
-	await expect(saved.getByRole('button', { name: /^Example still life/ })).toContainText(
-		'French Ultramarine value study'
-	);
+	await expect(saved.getByRole('button', { name: /^Example still life/ })).toBeVisible();
 	await saved.getByRole('button', { name: /^Example still life/ }).click();
 	await expect(page.getByRole('heading', { name: 'Your mixes' })).toBeVisible();
 	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-default'));
@@ -44,14 +53,14 @@ test('a saved photo study keeps its photo; a change after opening is mixed and s
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
 	const before = await shownRecipes(page).allTextContents();
-	await page.getByRole('button', { name: 'Save study' }).click();
+	await saveStudy(page);
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeVisible();
 
 	await page.reload();
 	await start(page);
 	await page
 		.getByRole('region', { name: 'Saved studies' })
-		.getByRole('button', { name: /^still-life\.png/ })
+		.getByRole('button', { name: /^still-life still-life\.png/ })
 		.click();
 	await expect(shownRecipes(page)).toHaveText(before);
 
@@ -72,7 +81,7 @@ test('a saved photo study keeps its photo; a change after opening is mixed and s
 test('a saved study can be deleted from the device', async ({ page }) => {
 	await openExample(page);
 	await toMixes(page);
-	await page.getByRole('button', { name: 'Save study' }).click();
+	await saveStudy(page);
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeVisible();
 	await page.getByRole('button', { name: 'New study' }).click();
 	page.once('dialog', (dialog) => dialog.accept());
@@ -110,7 +119,7 @@ test('signed in, a saved study goes to the account without its photo, and opens 
 	await page.getByRole('button', { name: /^Zorn/ }).click();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
-	await page.getByRole('button', { name: 'Save study' }).click();
+	await saveStudy(page, 'Pear and bottle');
 	await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeDisabled();
 	// Read once saved: the mixes shown are then the ones saved.
 	const mixes = await shownRecipes(page).allTextContents();
@@ -123,6 +132,7 @@ test('signed in, a saved study goes to the account without its photo, and opens 
 		['line', 'medium', 'mixes', 'name', 'savedAt', 'settings', 'title'].sort()
 	);
 	expect(sent.name).toBe('still-life.png');
+	expect(sent.title).toBe('Pear and bottle');
 	expect(JSON.stringify(sent)).not.toMatch(/data:image|"mask"|"assign"|"thumbnail"/);
 	expect(JSON.stringify(sent).length).toBeLessThan(64 << 10);
 
@@ -133,12 +143,27 @@ test('signed in, a saved study goes to the account without its photo, and opens 
 	await signIn(second);
 	await start(second);
 	const list = second.getByRole('region', { name: 'Saved studies' });
-	const row = list.getByRole('button', { name: /^still-life\.png/ });
-	await expect(row).toContainText('Photo on another device');
+	const row = list.getByRole('button', { name: /^Pear and bottle/ });
+	await expect(row).toContainText('On another device');
 	await row.click();
 	await expect(second.getByRole('heading', { name: 'Your mixes' })).toBeVisible();
 	await expect(shownRecipes(second)).toHaveText(mixes);
 	await expect(second.getByText('Yellow Ochre, Cadmium Red Light, Ivory Black')).toBeVisible();
+	await expect(second.getByText(/still-life\.png · Zorn palette study/)).toBeVisible();
+
+	// Renamed there, the new name reaches the first device, which has the photo.
+	await second.getByRole('button', { name: 'Rename', exact: true }).click();
+	await second.getByLabel('Study name').fill('Pear, bottle and orange');
+	await second.getByRole('button', { name: 'Rename', exact: true }).click();
+	await expect(second.getByRole('heading', { name: 'Pear, bottle and orange' })).toBeVisible();
+	await page.reload();
+	await start(page);
+	await expect(
+		page.getByRole('region', { name: 'Saved studies' }).getByRole('button', {
+			name: /^Pear, bottle and orange still-life\.png/
+		})
+	).toBeVisible();
+	await expect.poll(() => fake.studyPuts.length).toBe(2);
 
 	// Deleted there, it goes from the account, and from the first device when it next syncs.
 	second.once('dialog', (d) => d.accept());
@@ -158,7 +183,7 @@ test('a study saved offline goes to the account once the connection is back', as
 	await openExample(page);
 	await toMixes(page);
 	fake.offline = true;
-	await page.getByRole('button', { name: 'Save study' }).click();
+	await saveStudy(page);
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeDisabled();
 	expect(fake.studies.size).toBe(0);
 
@@ -184,7 +209,49 @@ test('signed out, saving a study sends nothing', async ({ page }) => {
 	const fake = await fakeApi(page);
 	await openExample(page);
 	await toMixes(page);
-	await page.getByRole('button', { name: 'Save study' }).click();
+	await saveStudy(page);
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeDisabled();
 	expect(fake.calls.filter((c) => c.includes('/v1/studies'))).toEqual([]);
+});
+
+test('a saved study can be renamed from the list, and keeps its name when saved again', async ({
+	page
+}) => {
+	await openExample(page);
+	await toMixes(page);
+	await saveStudy(page, 'Blue jug');
+	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeDisabled();
+
+	await page.reload();
+	await start(page);
+	const list = page.getByRole('region', { name: 'Saved studies' });
+	await list.getByRole('button', { name: 'Rename Blue jug' }).click();
+	await expect(list.getByLabel('Study name')).toHaveValue('Blue jug');
+	// Escape leaves it as it was.
+	await list.getByLabel('Study name').press('Escape');
+	await expect(list.getByLabel('Study name')).toBeHidden();
+	await list.getByRole('button', { name: 'Rename Blue jug' }).click();
+	await list.getByLabel('Study name').fill('   ');
+	await list.getByRole('button', { name: 'Rename', exact: true }).click();
+	await expect(list.getByRole('alert')).toHaveText('Give the study a name.');
+	await list.getByLabel('Study name').fill('Blue jug, morning');
+	await list.getByLabel('Study name').press('Enter');
+	await expect(list.getByRole('button', { name: /^Blue jug, morning/ })).toBeVisible();
+
+	// Opened and changed, "Save changes" keeps the name without asking again.
+	await page.reload();
+	await start(page);
+	await list.getByRole('button', { name: /^Blue jug, morning/ }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'Back to Values' })
+		.click();
+	await page.getByRole('button', { name: 'Fewer values' }).click();
+	await toMixes(page);
+	await page.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeDisabled();
+	await page.reload();
+	await start(page);
+	await expect(list.getByRole('listitem')).toHaveCount(1);
+	await expect(list.getByRole('button', { name: /^Blue jug, morning/ })).toBeVisible();
 });

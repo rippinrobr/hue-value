@@ -22,7 +22,8 @@ export interface SavedStudySummary {
 	id: string;
 	/** The photo's file name, or "Example still life". */
 	name: string;
-	/** "Zorn study", "French Ultramarine value study". */
+	/** The study's own name, as the painter gave it. Studies saved before names could be given
+	 * have what the app called them: "Zorn palette study". */
 	title: string;
 	med: Medium;
 	savedAt: string;
@@ -81,6 +82,15 @@ interface Cached {
 	/** Ids deleted here and not yet deleted in the account. */
 	gone: string[];
 }
+
+/** What a study is called: its own name, or failing that its photo's. */
+export const studyName = (s: { name: string; title: string }) => s.title || s.name;
+
+/** The name a study starts with: its photo's, without the file type. */
+export const defaultName = (photo: string) => photo.replace(/\.[a-z0-9]{2,5}$/i, '') || photo;
+
+/** The account's message when it can't be reached. */
+const OFFLINE = "Can't reach Hue & Value right now. Check your connection and try again.";
 
 const later = (a: string, b: string) => Date.parse(a) > Date.parse(b);
 const offline = (result: { response: Response } | null) => !result || result.response.status >= 500;
@@ -190,6 +200,48 @@ class SavedStudies {
 		void this.sync();
 	}
 
+	/** Renames a study. One saved here is renamed here and in the account; one saved on
+	 * another device is renamed in the account, which needs a connection. Resolves with what
+	 * went wrong, if anything. */
+	async rename(id: string, title: string): Promise<string | void> {
+		const savedAt = new Date().toISOString();
+		const here = this.list.find((s) => s.id === id);
+		if (here) {
+			const full = await this.get(id);
+			if (!full) return 'That study is no longer on this device.';
+			await idbSet(key(id), { ...full, title, savedAt });
+			await this.#setList(this.list.map((s) => (s.id === id ? { ...s, title, savedAt } : s)));
+			void this.sync();
+			return;
+		}
+		if (!(await this.#open())) return 'Sign in to rename the studies in your account.';
+		const user = this.#user;
+		const held = this.remote.find((s) => s.id === id);
+		if (!held) return 'That study isn’t in your account any more.';
+		const result = await account.authed((headers) =>
+			account.api.PUT('/v1/studies/{id}', {
+				headers,
+				params: { path: { id } },
+				body: {
+					name: held.name,
+					title,
+					medium: held.medium,
+					line: held.line,
+					settings: held.settings,
+					mixes: held.mixes,
+					savedAt
+				}
+			})
+		);
+		if (this.#user !== user) return;
+		const saved = result?.data;
+		if (!saved) {
+			return offline(result) ? OFFLINE : (result?.error?.message ?? 'That didn’t rename.');
+		}
+		this.remote = this.remote.map((s) => (s.id === id ? saved : s));
+		await this.#keep();
+	}
+
 	async #setList(list: SavedStudySummary[]) {
 		this.list = list;
 		await idbSet(LIST, $state.snapshot(this.list));
@@ -274,9 +326,14 @@ class SavedStudies {
 				await this.#setList(this.list.filter((x) => x.id !== s.id));
 				continue;
 			}
+			if (held && later(held.savedAt, s.savedAt)) {
+				// Renamed on another device: only the name can change there, as only this device
+				// has the photo.
+				await this.#takeName(s.id, held.title, held.savedAt);
+				continue;
+			}
 			if (held && !later(s.savedAt, held.savedAt)) {
-				if (!later(held.savedAt, s.savedAt) && s.sent !== s.savedAt)
-					await this.#mark(s.id, s.savedAt);
+				if (s.sent !== s.savedAt) await this.#mark(s.id, s.savedAt);
 				continue;
 			}
 			const full = await this.get(s.id);
@@ -311,6 +368,17 @@ class SavedStudies {
 		if (this.#user !== user) return;
 		this.remote = remote;
 		await this.#keep();
+	}
+
+	/** Takes the name a study was given on another device. */
+	async #takeName(id: string, title: string, savedAt: string) {
+		const full = await this.get(id);
+		if (full) await idbSet(key(id), { ...full, title, savedAt, sent: savedAt });
+		await this.#setList(
+			this.list.map((s) =>
+				s.id === id ? { ...s, title, savedAt, owner: this.#user, sent: savedAt } : s
+			)
+		);
 	}
 
 	/** Notes that the account holds this save of one of this device's studies. */
