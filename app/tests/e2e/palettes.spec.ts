@@ -221,7 +221,9 @@ test('a new acrylic study puts aside a saved palette from a water-mixable line',
 	const lines = page.getByRole('group', { name: 'Brand to browse' });
 	await expect(lines.getByRole('button')).toHaveText([
 		'W&N Professional Acrylic',
-		'Rembrandt Acrylic'
+		'Rembrandt Acrylic',
+		'W&N Galeria',
+		'Van Gogh Acrylic'
 	]);
 	await expect(lines.getByRole('button', { name: 'W&N Professional Acrylic' })).toHaveAttribute(
 		'aria-pressed',

@@ -393,10 +393,17 @@ test('an oil study mixes from the oil lines', async ({ page }) => {
 	// Artisan's maker, Winsor & Newton, has an oil line, so the study moves to it.
 	await expect(page.getByText("Winsor & Newton Artists' Oil, plus white")).toBeVisible();
 
-	// The picker browses the three oil lines, and a search stays within them.
+	// The picker browses the oil lines, and a search stays within them.
 	await page.getByRole('button', { name: /Change$/ }).click();
 	const lines = page.getByRole('group', { name: 'Brand to browse' });
-	await expect(lines.getByRole('button')).toHaveText(['Gamblin', "W&N Artists' Oil", 'Rembrandt']);
+	await expect(lines.getByRole('button')).toHaveText([
+		'Gamblin',
+		"W&N Artists' Oil",
+		'Rembrandt',
+		'W&N Winton',
+		'Gamblin 1980',
+		'Van Gogh Oil'
+	]);
 	await lines.getByRole('button', { name: 'Rembrandt' }).click();
 	await page.getByRole('button', { name: /^Ultramarine Deep 506/ }).click();
 	await page.getByRole('button', { name: 'Use Ultramarine Deep 506' }).click();
