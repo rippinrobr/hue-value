@@ -18,12 +18,56 @@
 
 	let closeButton = $state<HTMLButtonElement>();
 
+	// Focus moves to Close on opening, and back to what opened the panel on closing. The opener
+	// is noted before the screen behind goes inert (which drops its focus), and focused again a
+	// frame after closing, once that screen can take focus.
+	const opener = document.activeElement as HTMLElement | null;
 	$effect(() => {
 		closeButton?.focus();
+		return () => {
+			requestAnimationFrame(() => {
+				if (opener?.isConnected && opener !== document.body) opener.focus();
+			});
+		};
 	});
+
+	const FOCUSABLE =
+		'a[href], button:not(:disabled), input:not(:disabled), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+	/** Escape closes; Tab stays inside. The innermost panel handles it, so a picker over the
+	 * palette editor closes on its own. */
+	function keydown(event: KeyboardEvent) {
+		if (event.key === 'Escape') {
+			event.stopPropagation();
+			onclose();
+		} else if (event.key === 'Tab') {
+			const dialog = event.currentTarget as HTMLElement;
+			const items = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+				(el) => el.closest('[role="dialog"]') === dialog && el.getClientRects().length
+			);
+			const first = items[0];
+			const last = items[items.length - 1];
+			if (!first) return;
+			event.stopPropagation();
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		}
+	}
 </script>
 
-<div class="overlay" role="dialog" aria-modal="true" aria-label={title}>
+<div
+	class="overlay"
+	role="dialog"
+	aria-modal="true"
+	aria-label={title}
+	tabindex="-1"
+	onkeydown={keydown}
+>
 	<div class="body" class:wide>
 		<header>
 			<h1>{title}</h1>
@@ -97,6 +141,14 @@
 
 		.body.wide {
 			max-width: min(1200px, 100%);
+		}
+
+		/* The dialog scrolls, so its sticky actions reach down over its bottom padding;
+		   otherwise the list shows through below them. */
+		.body :global(.step-actions) {
+			bottom: -28px;
+			margin-bottom: -28px;
+			padding-bottom: 28px;
 		}
 	}
 

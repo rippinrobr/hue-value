@@ -48,7 +48,7 @@
 	<canvas bind:this={shown} class:fit={view?.kind !== 'sheet'} aria-label={view?.title}></canvas>
 	{#if view && view.kind !== 'photo'}
 		<div class="step-actions">
-			{#if message}<p class="muted" role="status">{message}</p>{/if}
+			<p class="muted" class:visually-hidden={!message} role="status">{message}</p>
 			{#if fallback}<textarea readonly aria-label="Painting sheet text" value={fallback}
 				></textarea>{/if}
 			{#if view.kind === 'sheet'}

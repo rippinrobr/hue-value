@@ -175,7 +175,7 @@
 					onchange={setKind}
 				/>
 			</div>
-			{#if note}<p class="muted small" role="status">{note}</p>{/if}
+			<p class="muted small" class:visually-hidden={!note} role="status">{note}</p>
 
 			<div class="tubes">
 				{#each tubes as t, i (t.item)}

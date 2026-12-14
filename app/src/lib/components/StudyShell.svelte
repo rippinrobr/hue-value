@@ -106,11 +106,6 @@
 	</header>
 
 	<div class="stage">
-		<div class="sheet">
-			<div class="frame">
-				<Picture fill brush={step === 'values'} />
-			</div>
-		</div>
 		{#if wide.current}
 			<!-- Wide windows: a bar across the top of the picture side. -->
 			<div class="topbar">
@@ -200,6 +195,11 @@
 				</button>
 			{/if}
 		{/if}
+		<div class="sheet">
+			<div class="frame">
+				<Picture fill brush={step === 'values'} />
+			</div>
+		</div>
 	</div>
 
 	<div class="panel">
@@ -333,8 +333,10 @@
 		height: 100%;
 	}
 
+	/* Before the picture in the page, so they're reached first with Tab; drawn over it. */
 	.on-picture {
 		position: absolute;
+		z-index: 1;
 		top: 16px;
 		display: grid;
 		place-items: center;
@@ -414,6 +416,7 @@
 	/* The wide top bar is only drawn on wide windows (see the markup). */
 	.topbar {
 		position: absolute;
+		z-index: 1;
 		top: max(16px, env(safe-area-inset-top));
 		left: max(24px, env(safe-area-inset-left));
 		right: 24px;
