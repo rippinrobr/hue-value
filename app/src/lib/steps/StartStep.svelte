@@ -6,7 +6,8 @@
 	import { MEDIUM_OPTIONS, type Medium } from '#lib/engine/index.ts';
 	import { firstStep } from '#lib/study-steps.ts';
 	import Choice from '#lib/components/Choice.svelte';
-	import { savedStudies, type StudyListItem } from '#lib/saved-studies.svelte.ts';
+	import { savedStudies, studyName, type StudyListItem } from '#lib/saved-studies.svelte.ts';
+	import NameForm from '#lib/components/NameForm.svelte';
 	import { studySteps } from '#lib/study-steps.ts';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -57,21 +58,33 @@
 			goToStep(studySteps(studio.studied.med).at(-1) ?? 'values');
 		}
 	}
+	/** The study being renamed, if any. */
+	let renaming = $state<string | null>(null);
+	async function rename(id: string, name: string) {
+		const failed = await savedStudies.rename(id, name);
+		if (!failed) renaming = null;
+		return failed;
+	}
+
 	async function remove(saved: StudyListItem) {
+		const name = studyName(saved);
 		const inAccount = !saved.onDevice || (account.signedIn && !!saved.sent);
 		const question = !saved.onDevice
-			? `Delete “${saved.name}” from your account? Its mixes go from every device.`
+			? `Delete “${name}” from your account? Its mixes go from every device.`
 			: inAccount
-				? `Delete “${saved.name}” from this device and your account? Its photo stays wherever you keep it.`
-				: `Delete “${saved.name}” from this device? Its photo stays wherever you keep it.`;
+				? `Delete “${name}” from this device and your account? Its photo stays wherever you keep it.`
+				: `Delete “${name}” from this device? Its photo stays wherever you keep it.`;
 		if (confirm(question)) await savedStudies.remove(saved.id);
 	}
-	const when = (iso: string) =>
-		new Date(iso).toLocaleDateString(undefined, {
+	/** "Dec 14", or "Dec 14, 2025" for another year. */
+	const when = (iso: string) => {
+		const date = new Date(iso);
+		return date.toLocaleDateString(undefined, {
 			day: 'numeric',
 			month: 'short',
-			year: 'numeric'
+			...(date.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' })
 		});
+	};
 
 	// While a photo opens the buttons stay focusable but do nothing, so focus stays put.
 	function unlessOpening(action: () => void) {
@@ -181,58 +194,85 @@
 			<ul>
 				{#each savedStudies.all as saved (saved.id)}
 					<li>
-						<button
-							type="button"
-							class="open"
-							aria-disabled={studio.opening}
-							onclick={unlessOpening(() => reopen(saved))}
-						>
-							{#if saved.onDevice}
-								<img src={saved.thumbnail} alt="" />
-							{:else}
-								<!-- Saved on another device: the photo stays there. -->
-								<span class="no-photo" aria-hidden="true">
-									<svg
-										width="22"
-										height="22"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.6"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle
-											cx="9"
-											cy="11"
-											r="2"
-										></circle><path d="M21 16l-5-5-9 8"></path></svg
-									>
-								</span>
-							{/if}
-							<span class="words">
-								<span class="name">{saved.name}</span>
-								<span class="meta">
-									{saved.onDevice ? saved.title : 'Photo on another device'} · {when(saved.savedAt)}
-								</span>
-							</span>
-						</button>
-						<button
-							type="button"
-							class="delete"
-							aria-label="Delete {saved.name}"
-							onclick={() => remove(saved)}
-						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-								stroke-linecap="round"
-								aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg
+						{#if renaming === saved.id}
+							<NameForm
+								value={studyName(saved)}
+								action="Rename"
+								onsave={(name) => rename(saved.id, name)}
+								oncancel={() => (renaming = null)}
+							/>
+						{:else}
+							<button
+								type="button"
+								class="open"
+								aria-disabled={studio.opening}
+								onclick={unlessOpening(() => reopen(saved))}
 							>
-						</button>
+								{#if saved.onDevice}
+									<img src={saved.thumbnail} alt="" />
+								{:else}
+									<!-- Saved on another device: the photo stays there. -->
+									<span class="no-photo" aria-hidden="true">
+										<svg
+											width="22"
+											height="22"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.6"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle
+												cx="9"
+												cy="11"
+												r="2"
+											></circle><path d="M21 16l-5-5-9 8"></path></svg
+										>
+									</span>
+								{/if}
+								<span class="words">
+									<span class="name">{studyName(saved)}</span>
+									<span class="meta">
+										{saved.onDevice ? saved.name : 'On another device'} · {when(saved.savedAt)}
+									</span>
+								</span>
+							</button>
+							<button
+								type="button"
+								class="icon"
+								aria-label="Rename {studyName(saved)}"
+								onclick={() => (renaming = saved.id)}
+							>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"></path></svg
+								>
+							</button>
+							<button
+								type="button"
+								class="icon delete"
+								aria-label="Delete {studyName(saved)}"
+								onclick={() => remove(saved)}
+							>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg
+								>
+							</button>
+						{/if}
 					</li>
 				{/each}
 			</ul>
@@ -443,16 +483,23 @@
 		color: var(--text-secondary);
 	}
 
-	.delete {
+	.saved li :global(.name-form) {
+		padding: 16px 0 12px;
+	}
+
+	.icon {
 		display: grid;
 		flex: none;
 		place-items: center;
 		width: 44px;
 		height: 44px;
-		margin-right: -12px;
 		border: 0;
 		background: none;
 		color: var(--text-secondary);
+	}
+
+	.delete {
+		margin-right: -12px;
 	}
 
 	.privacy {

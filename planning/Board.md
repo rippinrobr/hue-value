@@ -27,9 +27,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Saved studies: sync with the account; without the photo, a study opens to its mixes #studies
+- [ ] Saved studies: name a study when saving it, rename it on any device #studies
 
 ## Done
+- [x] Saved studies: sync with the account; without the photo, a study opens to its mixes #studies (#70, #71, v0.9.1)
 - [x] Saved studies: API for the study record (name, settings, palette, mixes; no photo) #studies #api (#69, v0.9.0)
 - [x] Saved studies: save a study on the device with its photo, reopen it as saved #studies (#68)
 - [x] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data (#65, #66)
