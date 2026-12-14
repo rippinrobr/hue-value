@@ -690,6 +690,15 @@ export interface components {
 			 */
 			paint: string;
 			/**
+			 * @description The product lines the painter chose not to see, in catalog order. Empty shows every
+			 *     line, so lines added later show too. Every medium keeps at least one line shown.
+			 * @example [
+			 *       "winton",
+			 *       "galeria"
+			 *     ]
+			 */
+			hiddenLines: string[];
+			/**
 			 * Format: date-time
 			 * @description When they last changed; for an account that never saved them, when it was created.
 			 */
@@ -703,6 +712,8 @@ export interface components {
 			palette?: components['schemas']['PaletteId'];
 			/** @description An item id in the line; empty clears it. */
 			paint?: string;
+			/** @description Replaces the hidden lines. Each is a line id; a medium's last shown line can't be hidden. */
+			hiddenLines?: string[];
 		};
 		/**
 		 * @description monochrome: one main tube and white, with an optional darkener (deepens the darks in the

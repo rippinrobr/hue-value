@@ -911,7 +911,7 @@ components:
 
     Settings:
       type: object
-      required: [line, medium, remember, palette, paint, updatedAt]
+      required: [line, medium, remember, palette, paint, hiddenLines, updatedAt]
       properties:
         line: { type: string, description: The default product line., example: artisan }
         medium: { $ref: '#/components/schemas/PaintingMedium' }
@@ -923,6 +923,13 @@ components:
           type: string
           description: The default main paint, an item id in the line; empty for none.
           example: blue
+        hiddenLines:
+          type: array
+          description: |
+            The product lines the painter chose not to see, in catalog order. Empty shows every
+            line, so lines added later show too. Every medium keeps at least one line shown.
+          items: { type: string }
+          example: [winton, galeria]
         updatedAt:
           type: string
           format: date-time
@@ -936,6 +943,10 @@ components:
         remember: { type: boolean }
         palette: { $ref: '#/components/schemas/PaletteId' }
         paint: { type: string, description: An item id in the line; empty clears it. }
+        hiddenLines:
+          type: array
+          description: Replaces the hidden lines. Each is a line id; a medium's last shown line can't be hidden.
+          items: { type: string }
 
     PaletteKind:
       type: string

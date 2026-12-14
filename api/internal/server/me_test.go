@@ -2,8 +2,10 @@ package server
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -159,5 +161,55 @@ func TestSettingsAreSeparatePerAccount(t *testing.T) {
 	var st settingsBody
 	if send(t, h, http.MethodGet, "/v1/me/settings", "", b.AccessToken, &st); st.Palette != "mono" {
 		t.Errorf("one account's settings reached another: %+v", st)
+	}
+}
+
+func TestHiddenLines(t *testing.T) {
+	h, _, _ := newTestServerWithAccounts(t)
+	tok := signUp(t, h, "a@example.com", "correct horse").AccessToken
+	type body struct {
+		Line        string   `json:"line"`
+		HiddenLines []string `json:"hiddenLines"`
+	}
+	var st body
+	if send(t, h, http.MethodGet, "/v1/me/settings", "", tok, &st); st.HiddenLines == nil || len(st.HiddenLines) != 0 {
+		t.Fatalf("a new account sees every line: %+v", st)
+	}
+
+	// The oil lines, in catalog order; all but the first can be hidden.
+	var oil []string
+	for _, l := range testCatalog(t).Lines {
+		if l.Medium == "oil" {
+			oil = append(oil, l.ID)
+		}
+	}
+	if len(oil) < 3 {
+		t.Fatalf("the test needs three oil lines: %v", oil)
+	}
+	// Sent out of order and twice, they come back once each, in catalog order.
+	sent := fmt.Sprintf(`{"hiddenLines":[%q,%q,%q]}`, oil[2], oil[1], oil[2])
+	if code := send(t, h, http.MethodPatch, "/v1/me/settings", sent, tok, &st); code != http.StatusOK ||
+		!slices.Equal(st.HiddenLines, []string{oil[1], oil[2]}) {
+		t.Errorf("hide two: %d %+v", code, st)
+	}
+	// Other changes leave them be.
+	if send(t, h, http.MethodPatch, "/v1/me/settings", `{"palette":"zorn"}`, tok, &st); !slices.Equal(st.HiddenLines, []string{oil[1], oil[2]}) {
+		t.Errorf("a palette change dropped the hidden lines: %+v", st)
+	}
+	if send(t, h, http.MethodGet, "/v1/me/settings", "", tok, &st); !slices.Equal(st.HiddenLines, []string{oil[1], oil[2]}) {
+		t.Errorf("not saved: %+v", st)
+	}
+
+	var e errorBody
+	all, _ := json.Marshal(map[string][]string{"hiddenLines": oil})
+	if code := send(t, h, http.MethodPatch, "/v1/me/settings", string(all), tok, &e); code != http.StatusBadRequest ||
+		!strings.Contains(e.Message, "at least one oil line") {
+		t.Errorf("hiding every oil line: %d %+v", code, e)
+	}
+	if code := send(t, h, http.MethodPatch, "/v1/me/settings", `{"hiddenLines":["prismacolor"]}`, tok, &e); code != http.StatusBadRequest {
+		t.Errorf("an unknown line: %d %+v", code, e)
+	}
+	if send(t, h, http.MethodPatch, "/v1/me/settings", `{"hiddenLines":[]}`, tok, &st); len(st.HiddenLines) != 0 {
+		t.Errorf("showing them all again: %+v", st)
 	}
 }
