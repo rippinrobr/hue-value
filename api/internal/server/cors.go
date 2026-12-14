@@ -8,7 +8,7 @@ import (
 // corsMethods and corsHeaders are what the web app may send. Tokens travel in the
 // Authorization header, never cookies, so credentials aren't allowed.
 const (
-	corsMethods = "GET, POST, PATCH, DELETE, OPTIONS"
+	corsMethods = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
 	corsHeaders = "Authorization, Content-Type"
 	corsMaxAge  = "86400"
 )
