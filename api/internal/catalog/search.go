@@ -67,15 +67,16 @@ func (c *Catalog) Search(query, line string) SearchResult {
 			words = append(words, w)
 		}
 	}
+	lines := c.sameMedium(line)
 	if len(want) > 0 {
-		return c.byPigment(want, words)
+		return c.byPigment(want, words, lines)
 	}
 
 	q := strings.ToLower(raw)
 	flat := func(v string) string { return flatRE.ReplaceAllString(strings.ToLower(v), "") }
 	var list []Item
 	for _, it := range c.Items {
-		if q == "" && it.Line != line {
+		if q == "" && it.Line != line || q != "" && !slices.ContainsFunc(lines, func(l Line) bool { return l.ID == it.Line }) {
 			continue
 		}
 		if q == "" || strings.Contains(strings.ToLower(it.Name), q) || strings.Contains(flat(it.Code), flat(q)) {
@@ -84,7 +85,7 @@ func (c *Catalog) Search(query, line string) SearchResult {
 	}
 	if len(list) == 0 {
 		return SearchResult{
-			Intro:  "No color in either brand matches that. Try part of the name, or pigment codes like PB29 PG7.",
+			Intro:  fmt.Sprintf("No color in %s matches that. Try part of the name, or pigment codes like PB29 PG7.", either(lines)),
 			Groups: []SearchGroup{},
 		}
 	}
@@ -121,12 +122,49 @@ func (c *Catalog) Search(query, line string) SearchResult {
 		if len(list) == 1 {
 			es = ""
 		}
-		intro = fmt.Sprintf("%d match%s in W&N Artisan and Cobra.", len(list), es)
+		intro = fmt.Sprintf("%d match%s in %s.", len(list), es, lineNames(lines, "and"))
 	}
 	return SearchResult{Intro: intro, Groups: groups}
 }
 
-func (c *Catalog) byPigment(want, words []string) SearchResult {
+// sameMedium lists the lines a search spans: every line in the given line's medium.
+func (c *Catalog) sameMedium(line string) []Line {
+	medium := ""
+	for _, l := range c.Lines {
+		if l.ID == line {
+			medium = l.Medium
+		}
+	}
+	var out []Line
+	for _, l := range c.Lines {
+		if l.Medium == medium {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
+// lineNames names lines in a sentence: "W&N Artisan and Cobra".
+func lineNames(lines []Line, conj string) string {
+	names := make([]string, len(lines))
+	for i, l := range lines {
+		names[i] = strings.Replace(l.Label, "Winsor & Newton ", "W&N ", 1)
+	}
+	if len(names) < 2 {
+		return strings.Join(names, "")
+	}
+	return strings.Join(names[:len(names)-1], ", ") + " " + conj + " " + names[len(names)-1]
+}
+
+// either is "either brand" for two lines, or the lines by name.
+func either(lines []Line) string {
+	if len(lines) == 2 {
+		return "either brand"
+	}
+	return lineNames(lines, "or")
+}
+
+func (c *Catalog) byPigment(want, words []string, lines []Line) SearchResult {
 	type hit struct {
 		it         Item
 		hit, extra int
@@ -141,7 +179,7 @@ func (c *Catalog) byPigment(want, words []string) SearchResult {
 		return true
 	}
 	tiers := make([][]hit, 3)
-	for _, line := range c.Lines {
+	for _, line := range lines {
 		for _, it := range c.LineItems(line.ID) {
 			have := codesIn(it.Code)
 			n := 0
@@ -203,9 +241,13 @@ func (c *Catalog) byPigment(want, words []string) SearchResult {
 		groups = append(groups, g)
 	}
 	joined := strings.Join(want, " + ")
-	intro := fmt.Sprintf("No paint in either brand contains %s%s. Check the spelling and codes, or try fewer of them.", joined, nameBit)
+	intro := fmt.Sprintf("No paint in %s contains %s%s. Check the spelling and codes, or try fewer of them.", either(lines), joined, nameBit)
 	if len(groups) > 0 {
-		intro = fmt.Sprintf("Paints in both brands containing %s%s. Paints with the same pigments mix and tint very similarly.", joined, nameBit)
+		both := lineNames(lines, "and")
+		if len(lines) == 2 {
+			both = "both brands"
+		}
+		intro = fmt.Sprintf("Paints in %s containing %s%s. Paints with the same pigments mix and tint very similarly.", both, joined, nameBit)
 	}
 	return SearchResult{Intro: intro, Groups: groups}
 }

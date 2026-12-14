@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -25,12 +26,13 @@ func load(t *testing.T) *Catalog {
 
 func TestLoad(t *testing.T) {
 	c := load(t)
-	if len(c.Brands) != 2 || c.Brands[0] != (Brand{ID: "winsor-newton", Name: "Winsor & Newton"}) ||
-		c.Brands[1].ID != "royal-talens" {
+	if len(c.Brands) != 3 || c.Brands[0] != (Brand{ID: "winsor-newton", Name: "Winsor & Newton"}) ||
+		c.Brands[1].ID != "royal-talens" || c.Brands[2].ID != "gamblin" {
 		t.Errorf("brands %+v", c.Brands)
 	}
-	if len(c.Lines) != 2 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
-		c.Lines[1].Brand != "royal-talens" || c.Lines[0].White != "Titanium White" {
+	if len(c.Lines) != 5 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
+		c.Lines[1].Brand != "royal-talens" || c.Lines[0].White != "Titanium White" ||
+		c.Lines[2].ID != "gamblin" || c.Lines[3].Brand != "winsor-newton" || c.Lines[4].Medium != "oil" {
 		t.Errorf("lines %+v", c.Lines)
 	}
 	if n := len(c.LineItems("artisan")); n != 36 {
@@ -39,7 +41,12 @@ func TestLoad(t *testing.T) {
 	if n := len(c.LineItems("cobra")); n != 93 {
 		t.Errorf("cobra has %d paints, want 93", n)
 	}
-	if len(c.Pigments) != 59 || c.Pigments[0].Code != "PW6" {
+	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106} {
+		if n := len(c.LineItems(line)); n != want {
+			t.Errorf("%s has %d paints, want %d", line, n, want)
+		}
+	}
+	if len(c.Pigments) != 85 || c.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(c.Pigments), c.Pigments[0])
 	}
 	first := c.Items[0]
@@ -139,5 +146,28 @@ func TestSearchMatchesTheApp(t *testing.T) {
 				t.Errorf("items\n got %v\nwant %v", g, w)
 			}
 		})
+	}
+}
+
+func TestSearchStaysInTheMedium(t *testing.T) {
+	c := load(t)
+	r := c.Search("phthalo", "gamblin")
+	if r.Intro != "12 matches in Gamblin, W&N Artists' Oil and Rembrandt." {
+		t.Errorf("intro %q", r.Intro)
+	}
+	for _, g := range r.Groups {
+		for _, it := range g.Items {
+			if it.Line == "artisan" || it.Line == "cobra" {
+				t.Errorf("oil search found %s in %s", it.Name, it.Line)
+			}
+		}
+	}
+	r = c.Search("PB29", "rembrandt")
+	if !strings.HasPrefix(r.Intro, "Paints in Gamblin, W&N Artists' Oil and Rembrandt containing PB29.") {
+		t.Errorf("pigment intro %q", r.Intro)
+	}
+	r = c.Search("zzz", "wn-oil")
+	if !strings.HasPrefix(r.Intro, "No color in Gamblin, W&N Artists' Oil or Rembrandt matches") {
+		t.Errorf("none intro %q", r.Intro)
 	}
 }
