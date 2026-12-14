@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
+	import { savedStudies } from '#lib/saved-studies.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 
 	type Mode = 'signin' | 'signup' | 'reset';
@@ -46,6 +47,7 @@
 			return;
 		}
 		await palettes.forget();
+		await savedStudies.forget();
 		await account.signOut();
 	}
 

@@ -43,6 +43,10 @@ export interface Fake {
 	>;
 	/** palette id → palette */
 	palettes: Map<string, Record<string, unknown> & { owner: string }>;
+	/** `${user id} ${study id}` → study, as the API holds it */
+	studies: Map<string, Record<string, unknown> & { owner: string }>;
+	/** Bodies sent to PUT /v1/studies/{id}, in order. */
+	studyPuts: Record<string, unknown>[];
 	/** user id → saved settings */
 	settings: Map<string, Record<string, unknown>>;
 	patches: Record<string, unknown>[];
@@ -57,8 +61,9 @@ export interface Fake {
 	offline: boolean;
 }
 
-export async function fakeApi(page: Page): Promise<Fake> {
-	const fake: Fake = {
+/** Pass the fake of another page to share its accounts, as a second device would. */
+export async function fakeApi(page: Page, shared?: Fake): Promise<Fake> {
+	const fake: Fake = shared ?? {
 		users: new Map(),
 		refresh: new Map(),
 		access: new Map(),
@@ -66,6 +71,8 @@ export async function fakeApi(page: Page): Promise<Fake> {
 		resetTokens: new Map(),
 		settings: new Map(),
 		palettes: new Map(),
+		studies: new Map(),
+		studyPuts: [],
 		patches: [],
 		n: 0,
 		offline: false
@@ -74,7 +81,7 @@ export async function fakeApi(page: Page): Promise<Fake> {
 	const cors = {
 		'Access-Control-Allow-Origin': '*',
 		'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-		'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS'
+		'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS'
 	};
 	const json = (status: number, body?: unknown) => ({
 		status,
@@ -181,6 +188,14 @@ export async function fakeApi(page: Page): Promise<Fake> {
 				fake.palettes.set(saved.id as string, saved);
 				return route.fulfill(json(201, shown(saved)));
 			}
+			case 'GET /v1/studies': {
+				const id = fake.access.get(bearer);
+				if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
+				const mine = [...fake.studies.values()]
+					.filter((st) => st.owner === id)
+					.sort((a, b) => Date.parse(b.savedAt as string) - Date.parse(a.savedAt as string));
+				return route.fulfill(json(200, { studies: mine.map(shown) }));
+			}
 			case 'GET /v1/palettes/public': {
 				const query = new URL(req.url()).searchParams;
 				const q = (query.get('q') ?? '').toLowerCase();
@@ -237,6 +252,42 @@ export async function fakeApi(page: Page): Promise<Fake> {
 			});
 			fake.palettes.set(saved.id as string, saved);
 			return route.fulfill(json(201, shown(saved)));
+		}
+		const study = path.match(/^\/v1\/studies\/([^/]+)$/);
+		if (study) {
+			const id = fake.access.get(bearer);
+			if (!id) return route.fulfill(json(401, { code: 'unauthorized', message: 'No.' }));
+			const k = `${id} ${study[1]}`;
+			const held = fake.studies.get(k);
+			if (req.method() === 'PUT') {
+				fake.studyPuts.push(body);
+				if (held && Date.parse(held.savedAt as string) > Date.parse(body.savedAt)) {
+					return route.fulfill(json(200, shown(held)));
+				}
+				const now = new Date().toISOString();
+				const saved = {
+					id: study[1],
+					owner: id,
+					name: body.name,
+					title: body.title ?? '',
+					medium: body.medium,
+					line: body.line,
+					settings: body.settings,
+					mixes: body.mixes,
+					// As Go writes times: trailing zeros of the fraction left off.
+					savedAt: (body.savedAt as string).replace(/\.?0+Z$/, 'Z'),
+					createdAt: (held?.createdAt as string) ?? now,
+					updatedAt: now
+				};
+				fake.studies.set(k, saved);
+				return route.fulfill(json(200, shown(saved)));
+			}
+			if (!held) return route.fulfill(json(404, { code: 'not_found', message: 'No study.' }));
+			if (req.method() === 'DELETE') {
+				fake.studies.delete(k);
+				return route.fulfill(json(204));
+			}
+			return route.fulfill(json(200, shown(held)));
 		}
 		const one = path.match(/^\/v1\/palettes\/([^/]+)$/);
 		if (one) {

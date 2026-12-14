@@ -8,6 +8,7 @@
 import { untrack } from 'svelte';
 import { account } from '#lib/account.svelte.ts';
 import { palettes } from '#lib/palettes.svelte.ts';
+import { savedStudies } from '#lib/saved-studies.svelte.ts';
 import { isOffered } from '#lib/engine/index.ts';
 import { studio, type SyncedPrefs } from '#lib/studio.svelte.ts';
 
@@ -34,13 +35,17 @@ export function startSync() {
 					void reconcile();
 					// Fetches the palettes too, so they're on the device for painting offline.
 					void palettes.load();
+					// And sends studies saved here, and lists those saved on other devices.
+					void savedStudies.sync();
 				});
 			}
 		});
 	});
-	// Palette changes made offline go as soon as the connection is back.
+	// Palette changes and studies saved offline go as soon as the connection is back.
 	window.addEventListener('online', () => {
-		if (account.signedIn) void palettes.sync();
+		if (!account.signedIn) return;
+		void palettes.sync();
+		void savedStudies.sync();
 	});
 }
 
