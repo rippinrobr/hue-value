@@ -1,3 +1,7 @@
+<script module lang="ts">
+	let openedInApp = false;
+</script>
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
@@ -8,11 +12,14 @@
 	import Overlay from '#lib/components/Overlay.svelte';
 	import PaletteTubes from '#lib/components/PaletteTubes.svelte';
 
-	let cameFromApp = $state(false);
-	afterNavigate(({ type }) => {
-		cameFromApp = type !== 'enter';
+	// Close goes back to where My palettes was opened from: the account, a study, or the start
+	// screen when it was opened from its address. Coming back from a palette or the shared ones
+	// keeps what that was.
+	afterNavigate(({ from, type }) => {
+		if (type === 'enter') openedInApp = false;
+		else if (!from?.route.id?.startsWith('/palettes')) openedInApp = true;
 	});
-	const close = () => (cameFromApp ? history.back() : goto(resolve('/')));
+	const close = () => (openedInApp ? history.back() : goto(resolve('/')));
 
 	onMount(() => {
 		palettes.load();

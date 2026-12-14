@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import {
@@ -22,6 +22,15 @@
 	import Choice from '#lib/components/Choice.svelte';
 	import Toggle from '#lib/components/Toggle.svelte';
 	import ColorPicker from '#lib/panels/ColorPicker.svelte';
+
+	// Opened from My palettes, leaving steps back to it, so My palettes' own Close then goes
+	// back to wherever it was opened from. Opened from its address, it goes to My palettes.
+	let fromList = $state(false);
+	afterNavigate(({ from, type }) => {
+		if (type !== 'enter') fromList = from?.route.id === '/palettes';
+	});
+	const leave = () =>
+		fromList ? history.back() : goto(resolve('/palettes'), { replaceState: true });
 
 	const id = $derived(page.params.id ?? 'new');
 	const isNew = $derived(id === 'new');
@@ -131,7 +140,7 @@
 			message = result.message ?? 'That didn’t save. Try again.';
 			return;
 		}
-		goto(resolve('/palettes'), { replaceState: true });
+		leave();
 	}
 
 	async function del() {
@@ -140,7 +149,7 @@
 		const result = await palettes.remove(id);
 		busy = false;
 		if (!result.ok) message = result.message ?? 'That didn’t delete. Try again.';
-		else goto(resolve('/palettes'), { replaceState: true });
+		else leave();
 	}
 </script>
 
@@ -149,11 +158,7 @@
 </svelte:head>
 
 <div inert={picking}>
-	<Overlay
-		title={isNew ? 'New palette' : 'Edit palette'}
-		close="Close"
-		onclose={() => goto(resolve('/palettes'))}
-	>
+	<Overlay title={isNew ? 'New palette' : 'Edit palette'} close="Close" onclose={leave}>
 		{#if !account.signedIn}
 			<p class="muted small">Sign in to save your own palettes.</p>
 			<div class="end"><a class="button" href={resolve('/account')}>Sign in</a></div>
