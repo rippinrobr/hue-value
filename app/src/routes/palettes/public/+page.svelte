@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { account } from '#lib/account.svelte.ts';
@@ -75,13 +75,19 @@
 		fetchPage();
 	}
 
+	const openLinks: Record<string, HTMLAnchorElement | undefined> = $state({});
+
 	async function copy(p: PublicPalette) {
 		copying = p.id;
 		copyMessage = null;
 		const result = await palettes.copy(p.id);
 		copying = '';
-		if (result.ok && result.palette) copies[p.id] = result.palette.id;
-		else copyMessage = { id: p.id, text: result.message ?? 'That didn’t copy. Try again.' };
+		if (result.ok && result.palette) {
+			copies[p.id] = result.palette.id;
+			// The Copy button is gone; keep focus on this palette, at the link to the copy.
+			await tick();
+			openLinks[p.id]?.focus();
+		} else copyMessage = { id: p.id, text: result.message ?? 'That didn’t copy. Try again.' };
 	}
 
 	const LINES: Record<string, string> = { artisan: 'Artisan', cobra: 'Cobra' };
@@ -140,6 +146,7 @@
 							<span class="copied">
 								<span class="muted small" role="status">Copied</span>
 								<a
+									bind:this={openLinks[p.id]}
 									class="hand-link"
 									href={resolve('/palettes/[id]', { id: copies[p.id] })}
 									aria-label="Open your copy">Open</a
@@ -171,11 +178,20 @@
 		</div>
 	{/if}
 
-	{#if loading}
-		<p class="muted small" role="status">Looking…</p>
-	{:else if next}
-		<button type="button" class="hand-link more" onclick={() => fetchPage(next)}>Show more</button>
+	<!-- Show more stays put while the next page loads, so focus isn't lost. -->
+	{#if next}
+		<button
+			type="button"
+			class="hand-link more"
+			aria-disabled={loading}
+			onclick={() => !loading && fetchPage(next)}
+		>
+			{loading ? 'Looking…' : 'Show more'}
+		</button>
 	{/if}
+	<p class="muted small" class:visually-hidden={!loading || next} role="status">
+		{loading ? 'Looking…' : ''}
+	</p>
 
 	{#if !account.signedIn}
 		<div class="end">

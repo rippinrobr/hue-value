@@ -100,6 +100,8 @@ test('browse and search public palettes signed out, then sign in and copy one', 
 	const card = page.getByRole('article', { name: 'Ochre glaze' });
 	await card.getByRole('button', { name: 'Copy to my palettes' }).click();
 	await expect(card.getByRole('status')).toHaveText('Copied');
+	// The Copy button is gone, so focus moves to the link to the copy.
+	await expect(card.getByRole('link', { name: 'Open your copy' })).toBeFocused();
 	const copy = [...fake.palettes.values()].find((p) => p.copiedFrom === 'shared1')!;
 	expect(copy).toMatchObject({ name: 'Ochre glaze', isPublic: false, copiedFrom: 'shared1' });
 

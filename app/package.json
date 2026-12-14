@@ -30,6 +30,7 @@
 		"test:all": "npm run check && npm run lint && npm test && npm run build && npm run golden:sheet && npm run test:worker && npm run test:offline && npm run test:e2e"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.64.1",
 		"@sveltejs/adapter-static": "^4.0.0",
