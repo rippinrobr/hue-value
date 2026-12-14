@@ -92,23 +92,42 @@ describe('catalog', () => {
 
 describe('lines by medium', () => {
 	it('gives oil and acrylic their own lines and lends the water-mixable oils to media without any', () => {
-		expect(linesFor('oil')).toEqual(['gamblin', 'wn-oil', 'rembrandt']);
+		expect(linesFor('oil')).toEqual([
+			'gamblin',
+			'wn-oil',
+			'rembrandt',
+			'winton',
+			'gamblin-1980',
+			'van-gogh-oil'
+		]);
 		expect(linesFor('water-mixable-oil')).toEqual(['artisan', 'cobra']);
-		expect(linesFor('acrylic')).toEqual(['wn-acrylic', 'rembrandt-acrylic']);
+		expect(linesFor('acrylic')).toEqual([
+			'wn-acrylic',
+			'rembrandt-acrylic',
+			'galeria',
+			'van-gogh-acrylic'
+		]);
 		expect(linesFor('charcoal')).toEqual(['artisan', 'cobra']);
 		expect(lineOptions('acrylic').map((o) => o.label)).toEqual([
 			'W&N Professional Acrylic',
-			'Rembrandt Acrylic'
+			'Rembrandt Acrylic',
+			'W&N Galeria',
+			'Van Gogh Acrylic'
 		]);
 		expect(lineOptions('oil').map((o) => o.label)).toEqual([
 			'Gamblin',
 			"W&N Artists' Oil",
-			'Rembrandt'
+			'Rembrandt',
+			'W&N Winton',
+			'Gamblin 1980',
+			'Van Gogh Oil'
 		]);
 	});
 
 	it('fits a line to a medium, keeping the maker where it can', () => {
 		expect(fitLine('cobra', 'acrylic')).toBe('rembrandt-acrylic');
+		expect(fitLine('van-gogh-acrylic', 'oil')).toBe('rembrandt');
+		expect(fitLine('galeria', 'water-mixable-oil')).toBe('artisan');
 		expect(fitLine('artisan', 'acrylic')).toBe('wn-acrylic');
 		expect(fitLine('gamblin', 'acrylic')).toBe('wn-acrylic');
 		expect(fitLine('rembrandt', 'oil')).toBe('rembrandt');
@@ -133,12 +152,14 @@ describe('lines by medium', () => {
 
 	it('searches only the lines of the current medium', () => {
 		const found = searchPaints('phthalo', 'gamblin');
-		expect(found.intro).toBe("12 matches in Gamblin, W&N Artists' Oil and Rembrandt.");
+		expect(found.intro).toBe(
+			"21 matches in Gamblin, W&N Artists' Oil, Rembrandt, W&N Winton, Gamblin 1980 and Van Gogh Oil."
+		);
 		const lines = new Set(found.groups.flatMap((g) => g.items.map((i) => i.brand)));
 		expect([...lines].every((l) => linesFor('oil').includes(l))).toBe(true);
 		expect(searchPaints('phthalo', 'artisan').intro).toBe('7 matches in W&N Artisan and Cobra.');
 		expect(searchPaints('phthalo', 'rembrandt-acrylic').intro).toBe(
-			'10 matches in W&N Professional Acrylic and Rembrandt Acrylic.'
+			'15 matches in W&N Professional Acrylic, Rembrandt Acrylic, W&N Galeria and Van Gogh Acrylic.'
 		);
 	});
 });
