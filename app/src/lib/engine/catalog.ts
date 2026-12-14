@@ -25,7 +25,17 @@ export interface Line {
 	paints: Paint[];
 }
 
-export const LINE_IDS = Object.keys(brands) as BrandId[];
+/** Lines the data has that the app doesn't offer yet: the student lines wait for the API
+ * release that accepts them. */
+const NOT_YET = new Set<string>([
+	'winton',
+	'gamblin-1980',
+	'van-gogh-oil',
+	'galeria',
+	'van-gogh-acrylic'
+]);
+
+export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {
@@ -106,7 +116,15 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'wn-oil': ['yellow-ochre', 'cadmium-scarlet', 'ivory-black'],
 			rembrandt: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
 			'wn-acrylic': ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
-			'rembrandt-acrylic': ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701']
+			'rembrandt-acrylic': ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
+			winton: ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
+			'gamblin-1980': ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
+			'van-gogh-oil': ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
+			galeria: ['yellow-ochre', 'cadmium-red-hue', 'ivory-black'],
+			'van-gogh-acrylic': ['yellow-ochre-227', 'naphthol-red-light-398', 'oxide-black-735']
+		},
+		note: {
+			'van-gogh-acrylic': 'Van Gogh Acrylic has no ivory black, so this uses Oxide Black (PBk11).'
 		},
 		roles: [
 			"The palette's yellow. With black it makes muted olive greens.",
@@ -126,7 +144,12 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'wn-oil': ['winsor-yellow', 'permanent-rose', 'winsor-blue-green-shade'],
 			rembrandt: ['permanent-yellow-light-283', 'quinacridone-rose-366', 'phthalo-blue-green-576'],
 			'wn-acrylic': ['azo-yellow-medium', 'permanent-rose', 'phthalo-blue-green-shade'],
-			'rembrandt-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570']
+			'rembrandt-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570'],
+			winton: ['cadmium-yellow-pale-hue', 'permanent-rose', 'phthalo-blue'],
+			'gamblin-1980': ['hansa-yellow-medium', 'quinacridone-magenta', 'phthalo-blue'],
+			'van-gogh-oil': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570'],
+			galeria: ['cadmium-yellow-pale-hue', 'permanent-rose', 'phthalo-blue'],
+			'van-gogh-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570']
 		},
 		roles: [
 			'Primary yellow. With the blue it makes greens; with the red, oranges.',
@@ -146,7 +169,12 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'wn-oil': ['transparent-brown-oxide', 'ivory-black'],
 			rembrandt: ['transparent-oxide-red-378', 'ivory-black-701'],
 			'wn-acrylic': ['burnt-sienna', 'ivory-black'],
-			'rembrandt-acrylic': ['transparent-oxide-red-378', 'ivory-black-701']
+			'rembrandt-acrylic': ['transparent-oxide-red-378', 'ivory-black-701'],
+			winton: ['burnt-sienna', 'ivory-black'],
+			'gamblin-1980': ['transparent-red-oxide', 'ivory-black'],
+			'van-gogh-oil': ['transparent-oxide-red-378', 'ivory-black-701'],
+			galeria: ['burnt-sienna', 'ivory-black'],
+			'van-gogh-acrylic': ['burnt-sienna-411', 'oxide-black-735']
 		},
 		roles: [
 			'The warm string. Makes the red-oranges and, mixed with the grays, the skin tones.',
@@ -158,7 +186,13 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'wn-oil':
 				"Winsor & Newton's transparent red oxide is called Transparent Brown Oxide (PR101).",
 			'wn-acrylic':
-				'Professional Acrylic has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).'
+				'Professional Acrylic has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
+			winton:
+				'Winton has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
+			galeria:
+				'Galeria has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
+			'van-gogh-acrylic':
+				'Van Gogh Acrylic has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Oxide Black (PBk11).'
 		},
 		link: 'https://static1.squarespace.com/static/58b31bad8419c27c671d830e/t/621bc4370dbe0161563501be/1645986887818/Mixing_the_warm_cool_palette_Anna_Wakitsch.pdf'
 	}

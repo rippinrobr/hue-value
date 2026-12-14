@@ -47,5 +47,40 @@
 		"medium": "acrylic",
 		"label": "Rembrandt Acrylic",
 		"white": "Titanium White 105"
+	},
+	"winton": {
+		"brand": "Winsor & Newton",
+		"line": "Winton Oil Colour",
+		"medium": "oil",
+		"label": "Winsor & Newton Winton",
+		"white": "Titanium White"
+	},
+	"gamblin-1980": {
+		"brand": "Gamblin",
+		"line": "1980 Oil Colors",
+		"medium": "oil",
+		"label": "Gamblin 1980",
+		"white": "Titanium White"
+	},
+	"van-gogh-oil": {
+		"brand": "Royal Talens",
+		"line": "Van Gogh Oil Colour",
+		"medium": "oil",
+		"label": "Van Gogh Oil",
+		"white": "Titanium White 105"
+	},
+	"galeria": {
+		"brand": "Winsor & Newton",
+		"line": "Galeria Acrylic",
+		"medium": "acrylic",
+		"label": "Winsor & Newton Galeria",
+		"white": "Titanium White"
+	},
+	"van-gogh-acrylic": {
+		"brand": "Royal Talens",
+		"line": "Van Gogh Acrylic",
+		"medium": "acrylic",
+		"label": "Van Gogh Acrylic",
+		"white": "Titanium White 105"
 	}
 }

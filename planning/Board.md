@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data
 - [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 - [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 - [ ] Gouache: drying shift by value, from a default #phase5
@@ -28,6 +27,7 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data
 
 ## Done
 - [x] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data (#62, #63)
