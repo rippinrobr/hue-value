@@ -11,6 +11,7 @@
 		type SearchItem
 	} from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
+	import { studio } from '#lib/studio.svelte.ts';
 	import {
 		palettes,
 		type PaletteKind,
@@ -170,7 +171,9 @@
 			<div class="pair">
 				<Choice
 					label="Line"
-					options={LINE_IDS.map((id) => ({ id, label: BRANDS[id].short }))}
+					options={LINE_IDS.filter((id) => id === line || !studio.hiddenLines.includes(id)).map(
+						(id) => ({ id, label: BRANDS[id].short })
+					)}
 					value={line}
 					onchange={setLine}
 				/>

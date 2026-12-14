@@ -33,11 +33,21 @@
 	const settings = $derived(studio.settings);
 	// In a study the list browses any of the medium's lines, starting with the study's own. A
 	// study on another medium's line, as a saved palette can put it, starts on the medium's.
-	let browse = $state<BrandId>(untrack(() => fitLine(studio.settings.brand, studio.settings.med)));
+	// Lines the painter hid stay out, but for the study's own.
+	let browse = $state<BrandId>(
+		untrack(() =>
+			fitLine(
+				studio.settings.brand,
+				studio.settings.med,
+				studio.hiddenLines.filter((id) => id !== studio.settings.brand)
+			)
+		)
+	);
 	const shownBrand = $derived(brand ?? browse);
-	const brandOptions = $derived(lineOptions(settings.med));
+	const hidden = $derived(studio.hiddenLines.filter((id) => id !== settings.brand));
+	const brandOptions = $derived(lineOptions(settings.med, hidden));
 	const result = $derived.by(() => {
-		const found = searchPaints(query, shownBrand);
+		const found = searchPaints(query, shownBrand, hidden);
 		if (!brand) return found;
 		const groups = found.groups
 			.map((g) => ({

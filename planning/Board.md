@@ -26,9 +26,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 
 ## Done
+- [x] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api (#74, v0.10.0, #75)
+- [x] Start screen: on wide windows, saved studies in a column at the right #ui (#73)
 - [x] Saved studies: name a study when saving it, rename it on any device #studies (#72)
 - [x] Saved studies: sync with the account; without the photo, a study opens to its mixes #studies (#70, #71, v0.9.1)
 - [x] Saved studies: API for the study record (name, settings, palette, mixes; no photo) #studies #api (#69, v0.9.0)

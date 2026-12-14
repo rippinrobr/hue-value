@@ -167,6 +167,7 @@ export async function fakeApi(page: Page, shared?: Fake): Promise<Fake> {
 					remember: false,
 					palette: 'mono',
 					paint: '',
+					hiddenLines: [],
 					updatedAt: userById(id).createdAt
 				};
 				if (req.method() === 'PATCH') {

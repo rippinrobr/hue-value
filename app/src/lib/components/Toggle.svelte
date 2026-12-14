@@ -5,11 +5,16 @@
 		label,
 		note,
 		checked,
+		compact = false,
+		disabled = false,
 		onchange
 	}: {
 		label: string;
 		note?: string;
 		checked: boolean;
+		/** A shorter row, for a list of them. */
+		compact?: boolean;
+		disabled?: boolean;
 		onchange: (checked: boolean) => void;
 	} = $props();
 </script>
@@ -18,7 +23,9 @@
 	type="button"
 	role="switch"
 	class="toggle"
+	class:compact
 	aria-checked={checked}
+	{disabled}
 	onclick={() => onchange(!checked)}
 >
 	<span class="words">
@@ -40,6 +47,19 @@
 		background: transparent;
 		color: var(--text);
 		text-align: left;
+	}
+
+	.compact {
+		width: 100%;
+		min-height: 48px;
+	}
+
+	.compact .name {
+		font-weight: 400;
+	}
+
+	.toggle:disabled {
+		opacity: 0.5;
 	}
 
 	.words {

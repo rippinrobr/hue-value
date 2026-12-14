@@ -81,7 +81,8 @@ export async function reconcile() {
 				medium: isOffered(remote.medium) ? remote.medium : studio.defaultMedium,
 				remember: remote.remember,
 				palette: remote.palette,
-				paint: remote.paint
+				paint: remote.paint,
+				hiddenLines: remote.hiddenLines as SyncedPrefs['hiddenLines']
 			},
 			remote.updatedAt
 		);
