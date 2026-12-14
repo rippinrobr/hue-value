@@ -11,6 +11,7 @@
 	import { studySteps } from '#lib/study-steps.ts';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { wide } from '#lib/layout.svelte.ts';
 
 	let library = $state<HTMLInputElement>();
 	let camera = $state<HTMLInputElement>();
@@ -119,78 +120,86 @@
 		</span>
 	</div>
 
-	<!-- A live region that's always there, so the confirmation is read out when it appears. -->
-	<div class="welcome-slot" role="status">
-		{#if account.welcome && account.user}
-			<p class="welcome">
-				<svg
-					width="18"
-					height="18"
-					viewBox="0 0 16 16"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.4"
-					stroke-linecap="round"
-					aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
-				>
-				{#if account.welcome === 'signup'}
-					Account created. Welcome{firstName ? `, ${firstName}` : ''}.
-				{:else}
-					Signed in. Welcome back{firstName ? `, ${firstName}` : ''}.
-				{/if}
-			</p>
+	<!-- What to start with. On a wide window it takes the left, and saved studies the right. -->
+	<div class="begin">
+		<!-- A live region that's always there, so the confirmation is read out when it appears. -->
+		<div class="welcome-slot" role="status">
+			{#if account.welcome && account.user}
+				<p class="welcome">
+					<svg
+						width="18"
+						height="18"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.4"
+						stroke-linecap="round"
+						aria-hidden="true"><path d="M2 9l4 4 8-10"></path></svg
+					>
+					{#if account.welcome === 'signup'}
+						Account created. Welcome{firstName ? `, ${firstName}` : ''}.
+					{:else}
+						Signed in. Welcome back{firstName ? `, ${firstName}` : ''}.
+					{/if}
+				</p>
+			{/if}
+		</div>
+
+		<h1>What are we <span class="line">creating today?</span></h1>
+
+		<!-- The medium comes first: it decides the paints, the steps and the mixes. -->
+		<Choice
+			label="Working in"
+			look="rows"
+			options={MEDIUM_OPTIONS}
+			value={studio.defaultMedium}
+			onchange={(medium) => studio.setMedium(medium)}
+			disabled={studio.opening}
+		/>
+		<p class="medium-note">{note}</p>
+
+		{#if studio.message}
+			<p class="message" role="alert">{studio.message}</p>
 		{/if}
-	</div>
 
-	<h1>What are we <span class="line">creating today?</span></h1>
-
-	<!-- The medium comes first: it decides the paints, the steps and the mixes. -->
-	<Choice
-		label="Working in"
-		look="rows"
-		options={MEDIUM_OPTIONS}
-		value={studio.defaultMedium}
-		onchange={(medium) => studio.setMedium(medium)}
-		disabled={studio.opening}
-	/>
-	<p class="medium-note">{note}</p>
-
-	{#if studio.message}
-		<p class="message" role="alert">{studio.message}</p>
-	{/if}
-
-	<div class="buttons">
-		<!-- Always there, so it's read out when it appears. -->
-		<div class="opening" aria-live="polite">
-			{#if studio.opening}<p class="hand-note">opening the photo…</p>{/if}
-		</div>
-		<!-- One black button; the camera and the example are links under it. -->
-		<button
-			type="button"
-			class="button"
-			aria-disabled={studio.opening}
-			onclick={unlessOpening(() => library?.click())}>Choose a photo</button
-		>
-		<div class="others">
+		<div class="buttons">
+			<!-- Always there, so it's read out when it appears. -->
+			<div class="opening" aria-live="polite">
+				{#if studio.opening}<p class="hand-note">opening the photo…</p>{/if}
+			</div>
+			<!-- One black button; the camera and the example are links under it. -->
 			<button
 				type="button"
-				class="hand-link"
+				class="button"
 				aria-disabled={studio.opening}
-				onclick={unlessOpening(() => camera?.click())}>Take a photo</button
+				onclick={unlessOpening(() => library?.click())}>Choose a photo</button
 			>
-			<button
-				type="button"
-				class="hand-link"
-				aria-disabled={studio.opening}
-				onclick={unlessOpening(example)}>Try the example</button
-			>
+			<div class="others">
+				<button
+					type="button"
+					class="hand-link"
+					aria-disabled={studio.opening}
+					onclick={unlessOpening(() => camera?.click())}>Take a photo</button
+				>
+				<button
+					type="button"
+					class="hand-link"
+					aria-disabled={studio.opening}
+					onclick={unlessOpening(example)}>Try the example</button
+				>
+			</div>
+			<p class="privacy">Photos stay on this device.</p>
 		</div>
-		<p class="privacy">Photos stay on this device.</p>
 	</div>
 
-	{#if savedStudies.all.length}
+	{#if savedStudies.all.length || wide.current}
 		<section class="saved" aria-labelledby="saved-heading">
 			<h2 id="saved-heading">Saved studies</h2>
+			{#if !savedStudies.all.length}
+				<p class="empty">
+					Studies you save show here. Save one from its last step, with Save study.
+				</p>
+			{/if}
 			<ul>
 				{#each savedStudies.all as saved (saved.id)}
 					<li>
@@ -290,10 +299,18 @@
 </main>
 
 <style>
-	.start {
+	.start,
+	.begin {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
+	}
+
+	.begin {
+		flex: 1;
+	}
+
+	.start {
 		width: 100%;
 		max-width: 520px;
 		min-height: 100dvh;
@@ -506,5 +523,67 @@
 		text-align: center;
 		font-size: 13px;
 		color: var(--text-secondary);
+	}
+
+	.empty {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.45;
+		color: var(--text-secondary);
+	}
+
+	/* Wide windows, as in a study: what to start with at the left, saved studies in a column at
+	 * the right that scrolls on its own. */
+	@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
+		.start {
+			display: grid;
+			grid-template-columns: 1fr clamp(360px, 32vw, 480px);
+			grid-template-rows: auto 1fr;
+			gap: 0;
+			max-width: none;
+			padding: 0;
+		}
+
+		.top {
+			grid-column: 1;
+			grid-row: 1;
+			padding: max(16px, env(safe-area-inset-top)) 24px 0 max(24px, env(safe-area-inset-left));
+		}
+
+		.begin {
+			grid-column: 1;
+			grid-row: 2;
+			justify-content: center;
+			width: 100%;
+			max-width: 520px;
+			margin: 0 auto;
+			padding: 24px 48px 64px;
+		}
+
+		.begin h1 {
+			margin-top: 0;
+		}
+
+		.buttons {
+			margin-top: 12px;
+		}
+
+		.saved {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			position: sticky;
+			top: 0;
+			height: 100dvh;
+			overflow-y: auto;
+			padding: max(24px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 24px 28px;
+			border-left: 1px solid var(--line);
+		}
+
+		.saved h2 {
+			margin-bottom: 16px;
+			font-size: 22px;
+			font-weight: 600;
+			color: var(--text);
+		}
 	}
 </style>
