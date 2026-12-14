@@ -12,5 +12,26 @@
 		"medium": "water-mixable-oil",
 		"label": "Cobra",
 		"white": "Titanium White 105"
+	},
+	"gamblin": {
+		"brand": "Gamblin",
+		"line": "Artist's Oil",
+		"medium": "oil",
+		"label": "Gamblin",
+		"white": "Titanium White"
+	},
+	"wn-oil": {
+		"brand": "Winsor & Newton",
+		"line": "Artists' Oil Colour",
+		"medium": "oil",
+		"label": "Winsor & Newton Artists' Oil",
+		"white": "Titanium White"
+	},
+	"rembrandt": {
+		"brand": "Royal Talens",
+		"line": "Rembrandt",
+		"medium": "oil",
+		"label": "Rembrandt",
+		"white": "Titanium White 105"
 	}
 }
