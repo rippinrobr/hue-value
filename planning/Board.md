@@ -6,6 +6,8 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Saved studies: API for the study record (name, settings, palette, mixes; no photo) #studies #api
+- [ ] Saved studies: sync with the account; without the photo, a study opens to its mixes #studies
 - [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 - [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 - [ ] Gouache: drying shift by value, from a default #phase5
@@ -27,9 +29,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data
+- [ ] Saved studies: save a study on the device with its photo, reopen it as saved #studies
 
 ## Done
+- [x] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data (#65, #66)
 - [x] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data (#62, #63)
 - [x] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data (#60, #61)
 - [x] Picker: browse Artisan or Cobra without a search #design (#59)

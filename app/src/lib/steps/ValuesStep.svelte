@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveStudy from '#lib/components/SaveStudy.svelte';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { goToStep, openPanel } from '#lib/nav.ts';
 	import { stepAfter } from '#lib/study-steps.ts';
@@ -59,6 +60,7 @@
 		<button type="button" class="hand-link set-out" onclick={() => openPanel('paints')}>
 			What to set out, and tips
 		</button>
+		<span class="set-out"><SaveStudy /></span>
 	</div>
 {/if}
 
