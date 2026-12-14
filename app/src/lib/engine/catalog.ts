@@ -25,7 +25,11 @@ export interface Line {
 	paints: Paint[];
 }
 
-export const LINE_IDS = Object.keys(brands) as BrandId[];
+/** Lines the data has that the app doesn't offer yet: the acrylic lines wait for the API
+ * release that accepts them. */
+const NOT_YET = new Set<string>(['wn-acrylic', 'rembrandt-acrylic']);
+
+export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {
@@ -96,7 +100,9 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			cobra: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
 			gamblin: ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
 			'wn-oil': ['yellow-ochre', 'cadmium-scarlet', 'ivory-black'],
-			rembrandt: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701']
+			rembrandt: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
+			'wn-acrylic': ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
+			'rembrandt-acrylic': ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701']
 		},
 		roles: [
 			"The palette's yellow. With black it makes muted olive greens.",
@@ -114,7 +120,9 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			cobra: ['primary-yellow-275', 'primary-magenta-369', 'primary-cyan-572'],
 			gamblin: ['hansa-yellow-medium', 'quinacridone-magenta', 'phthalo-blue'],
 			'wn-oil': ['winsor-yellow', 'permanent-rose', 'winsor-blue-green-shade'],
-			rembrandt: ['permanent-yellow-light-283', 'quinacridone-rose-366', 'phthalo-blue-green-576']
+			rembrandt: ['permanent-yellow-light-283', 'quinacridone-rose-366', 'phthalo-blue-green-576'],
+			'wn-acrylic': ['azo-yellow-medium', 'permanent-rose', 'phthalo-blue-green-shade'],
+			'rembrandt-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570']
 		},
 		roles: [
 			'Primary yellow. With the blue it makes greens; with the red, oranges.',
@@ -132,7 +140,9 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			cobra: ['transparent-oxide-red-378', 'ivory-black-701'],
 			gamblin: ['transparent-earth-red', 'ivory-black'],
 			'wn-oil': ['transparent-brown-oxide', 'ivory-black'],
-			rembrandt: ['transparent-oxide-red-378', 'ivory-black-701']
+			rembrandt: ['transparent-oxide-red-378', 'ivory-black-701'],
+			'wn-acrylic': ['burnt-sienna', 'ivory-black'],
+			'rembrandt-acrylic': ['transparent-oxide-red-378', 'ivory-black-701']
 		},
 		roles: [
 			'The warm string. Makes the red-oranges and, mixed with the grays, the skin tones.',
@@ -141,7 +151,10 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 		note: {
 			artisan:
 				'Artisan has no transparent red oxide, so this uses Burnt Sienna (PR101), the substitute Wakitsch suggests.',
-			'wn-oil': "Winsor & Newton's transparent red oxide is called Transparent Brown Oxide (PR101)."
+			'wn-oil':
+				"Winsor & Newton's transparent red oxide is called Transparent Brown Oxide (PR101).",
+			'wn-acrylic':
+				'Professional Acrylic has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).'
 		},
 		link: 'https://static1.squarespace.com/static/58b31bad8419c27c671d830e/t/621bc4370dbe0161563501be/1645986887818/Mixing_the_warm_cool_palette_Anna_Wakitsch.pdf'
 	}

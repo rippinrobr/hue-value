@@ -102,7 +102,8 @@ func TestBrandsAndLines(t *testing.T) {
 	}
 	get(t, h, http.MethodGet, "/v1/brands", &brands)
 	if len(brands.Brands) != 3 || brands.Brands[0].Name != "Winsor & Newton" ||
-		len(brands.Brands[0].Lines) != 2 || brands.Brands[0].Lines[1].Medium != "oil" || brands.Brands[0].Lines[0].ItemCount != 36 ||
+		len(brands.Brands[0].Lines) != 3 || brands.Brands[0].Lines[1].Medium != "oil" ||
+		brands.Brands[0].Lines[2].Medium != "acrylic" || brands.Brands[0].Lines[2].ItemCount != 72 || brands.Brands[0].Lines[0].ItemCount != 36 ||
 		brands.Brands[0].Lines[0].Medium != "water-mixable-oil" {
 		t.Errorf("brands %+v", brands)
 	}
@@ -111,7 +112,8 @@ func TestBrandsAndLines(t *testing.T) {
 		Lines []struct{ ID string } `json:"lines"`
 	}
 	get(t, h, http.MethodGet, "/v1/lines?brand=royal-talens", &lines)
-	if len(lines.Lines) != 2 || lines.Lines[0].ID != "cobra" || lines.Lines[1].ID != "rembrandt" {
+	if len(lines.Lines) != 3 || lines.Lines[0].ID != "cobra" || lines.Lines[1].ID != "rembrandt" ||
+		lines.Lines[2].ID != "rembrandt-acrylic" {
 		t.Errorf("royal-talens lines %+v", lines)
 	}
 	get(t, h, http.MethodGet, "/v1/lines?medium=water-mixable-oil", &lines)
@@ -123,7 +125,7 @@ func TestBrandsAndLines(t *testing.T) {
 		t.Errorf("oil lines %+v", lines)
 	}
 	get(t, h, http.MethodGet, "/v1/lines?medium=acrylic", &lines)
-	if len(lines.Lines) != 0 {
+	if len(lines.Lines) != 2 || lines.Lines[0].ID != "wn-acrylic" {
 		t.Errorf("acrylic lines %+v", lines)
 	}
 	var bad errorBody
@@ -244,7 +246,7 @@ func TestPigments(t *testing.T) {
 		} `json:"pigments"`
 	}
 	get(t, h, http.MethodGet, "/v1/pigments", &list)
-	if len(list.Pigments) != 85 || list.Pigments[0].Code != "PW6" {
+	if len(list.Pigments) != 92 || list.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(list.Pigments), list.Pigments[0])
 	}
 	var pb29 struct {

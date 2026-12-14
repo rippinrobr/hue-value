@@ -30,9 +30,10 @@ func TestLoad(t *testing.T) {
 		c.Brands[1].ID != "royal-talens" || c.Brands[2].ID != "gamblin" {
 		t.Errorf("brands %+v", c.Brands)
 	}
-	if len(c.Lines) != 5 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
+	if len(c.Lines) != 7 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
 		c.Lines[1].Brand != "royal-talens" || c.Lines[0].White != "Titanium White" ||
-		c.Lines[2].ID != "gamblin" || c.Lines[3].Brand != "winsor-newton" || c.Lines[4].Medium != "oil" {
+		c.Lines[2].ID != "gamblin" || c.Lines[3].Brand != "winsor-newton" || c.Lines[4].Medium != "oil" ||
+		c.Lines[5].ID != "wn-acrylic" || c.Lines[6].Medium != "acrylic" {
 		t.Errorf("lines %+v", c.Lines)
 	}
 	if n := len(c.LineItems("artisan")); n != 36 {
@@ -41,12 +42,12 @@ func TestLoad(t *testing.T) {
 	if n := len(c.LineItems("cobra")); n != 93 {
 		t.Errorf("cobra has %d paints, want 93", n)
 	}
-	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106} {
+	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106, "wn-acrylic": 72, "rembrandt-acrylic": 62} {
 		if n := len(c.LineItems(line)); n != want {
 			t.Errorf("%s has %d paints, want %d", line, n, want)
 		}
 	}
-	if len(c.Pigments) != 85 || c.Pigments[0].Code != "PW6" {
+	if len(c.Pigments) != 92 || c.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(c.Pigments), c.Pigments[0])
 	}
 	first := c.Items[0]
@@ -169,5 +170,16 @@ func TestSearchStaysInTheMedium(t *testing.T) {
 	r = c.Search("zzz", "wn-oil")
 	if !strings.HasPrefix(r.Intro, "No color in Gamblin, W&N Artists' Oil or Rembrandt matches") {
 		t.Errorf("none intro %q", r.Intro)
+	}
+	r = c.Search("phthalo", "wn-acrylic")
+	for _, g := range r.Groups {
+		for _, it := range g.Items {
+			if it.Line != "wn-acrylic" && it.Line != "rembrandt-acrylic" {
+				t.Errorf("acrylic search found %s in %s", it.Name, it.Line)
+			}
+		}
+	}
+	if r.Intro != "10 matches in W&N Professional Acrylic and Rembrandt Acrylic." {
+		t.Errorf("acrylic intro %q", r.Intro)
 	}
 }
