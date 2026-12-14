@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data
 - [ ] Student lines: Winton, Gamblin 1980, Galeria, Van Gogh oil and acrylic #phase4 #data
 - [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 - [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
@@ -29,9 +28,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data
+- [ ] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data
 
 ## Done
+- [x] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data (#60, #61)
 - [x] Picker: browse Artisan or Cobra without a search #design (#59)
 - [x] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design (#57)
 - [x] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design (#56)

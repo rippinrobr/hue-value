@@ -33,5 +33,19 @@
 		"medium": "oil",
 		"label": "Rembrandt",
 		"white": "Titanium White 105"
+	},
+	"wn-acrylic": {
+		"brand": "Winsor & Newton",
+		"line": "Professional Acrylic",
+		"medium": "acrylic",
+		"label": "Winsor & Newton Professional Acrylic",
+		"white": "Titanium White"
+	},
+	"rembrandt-acrylic": {
+		"brand": "Royal Talens",
+		"line": "Rembrandt Acrylic",
+		"medium": "acrylic",
+		"label": "Rembrandt Acrylic",
+		"white": "Titanium White 105"
 	}
 }

@@ -1,5 +1,5 @@
 // Writes data/paints.json and data/pigments.json from today's paints.js, keeping the
-// computed values exactly, plus the oil lines in data/src/oil-lines.js. Run from app/ with: npm run data:paints
+// computed values exactly, plus the oil and acrylic lines in data/src/. Run from app/ with: npm run data:paints
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -27,22 +27,27 @@ vm.runInContext(
 
 const { P, ARTISAN, COBRA, build } = window.SOURCE;
 
-// The traditional oil lines, built and partnered the same way, after the legacy lines so
-// their numbers stay exactly as they were.
-vm.runInContext(await readFile(path.join(repo, 'data/src/oil-lines.js'), 'utf8'), context);
-for (const [code, pigment] of Object.entries(window.OIL_PIGMENTS)) {
-	if (P[code]) throw new Error(`Pigment ${code} is already in paints.js`);
-	P[code] = pigment;
-}
-const oilLines = Object.fromEntries(
-	Object.entries(window.OIL_LINES).map(([line, rows]) => {
+// The traditional oil and acrylic lines, built and partnered the same way, after the legacy
+// lines so their numbers stay exactly as they were.
+const extraLines = {};
+for (const [file, prefix] of [
+	['oil-lines.js', 'OIL'],
+	['acrylic-lines.js', 'ACRYLIC']
+]) {
+	vm.runInContext(await readFile(path.join(repo, 'data/src', file), 'utf8'), context);
+	for (const [code, pigment] of Object.entries(window[`${prefix}_PIGMENTS`])) {
+		if (P[code]) throw new Error(`Pigment ${code} from ${file} is already in the library`);
+		P[code] = pigment;
+	}
+	for (const [line, rows] of Object.entries(window[`${prefix}_LINES`])) {
+		if (extraLines[line]) throw new Error(`Line ${line} is defined twice`);
 		const paints = build(rows);
 		window.ASSIGN(paints);
 		const ids = new Set(paints.map((t) => t.id));
 		if (ids.size !== paints.length) throw new Error(`Duplicate paint id in ${line}`);
-		return [line, withRecipes(paints, rows)];
-	})
-);
+		extraLines[line] = withRecipes(paints, rows);
+	}
+}
 function withRecipes(paints, rows) {
 	return paints.map((paint, i) => {
 		const [name, , , recipe] = rows[i];
@@ -53,7 +58,7 @@ function withRecipes(paints, rows) {
 const paints = {
 	artisan: withRecipes(window.PAINT_DATA.artisan, ARTISAN),
 	cobra: withRecipes(window.PAINT_DATA.cobra, COBRA),
-	...oilLines
+	...extraLines
 };
 const json = (value) => `${JSON.stringify(value, null, '\t')}\n`;
 await writeFile(path.join(repo, 'data/paints.json'), json(paints));
