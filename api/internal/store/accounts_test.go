@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"reflect"
 	"testing"
 	"time"
 
@@ -150,15 +151,15 @@ func TestSettingsStore(t *testing.T) {
 	if _, err := s.SettingsFor(ctx, "u1"); !errors.Is(err, ErrNotFound) {
 		t.Errorf("settings before any were saved: %v", err)
 	}
-	st := Settings{UserID: "u1", Line: "cobra", Medium: "acrylic", Remember: true, Palette: "zorn", Paint: "p", UpdatedAt: now}
+	st := Settings{UserID: "u1", Line: "cobra", Medium: "acrylic", Remember: true, Palette: "zorn", Paint: "p", HiddenLines: []string{"winton"}, UpdatedAt: now}
 	if err := s.SaveSettings(ctx, st); err != nil {
 		t.Fatal(err)
 	}
-	st.Remember, st.Paint, st.UpdatedAt = false, "", now.Add(time.Minute)
+	st.Remember, st.Paint, st.HiddenLines, st.UpdatedAt = false, "", []string{"winton", "galeria"}, now.Add(time.Minute)
 	if err := s.SaveSettings(ctx, st); err != nil {
 		t.Fatal(err)
 	}
-	if got, err := s.SettingsFor(ctx, "u1"); err != nil || got != st {
+	if got, err := s.SettingsFor(ctx, "u1"); err != nil || !reflect.DeepEqual(got, st) {
 		t.Errorf("SettingsFor = %+v, %v; want %+v", got, err, st)
 	}
 	if err := s.SetDisplayName(ctx, "u1", "Rob"); err != nil {

@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 - [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 - [ ] Gouache: drying shift by value, from a default #phase5
 - [ ] Gouache tips #phase5
@@ -27,9 +26,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Saved studies: name a study when saving it, rename it on any device #studies
+- [ ] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api
 
 ## Done
+- [x] Saved studies: name a study when saving it, rename it on any device #studies (#72)
 - [x] Saved studies: sync with the account; without the photo, a study opens to its mixes #studies (#70, #71, v0.9.1)
 - [x] Saved studies: API for the study record (name, settings, palette, mixes; no photo) #studies #api (#69, v0.9.0)
 - [x] Saved studies: save a study on the device with its photo, reopen it as saved #studies (#68)

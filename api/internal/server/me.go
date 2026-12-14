@@ -83,13 +83,45 @@ func (h *handlers) settingsFor(ctx context.Context, u store.User) (store.Setting
 
 func apiSettings(st store.Settings) apigen.Settings {
 	return apigen.Settings{
-		Line:      st.Line,
-		Medium:    apigen.PaintingMedium(st.Medium),
-		Remember:  st.Remember,
-		Palette:   apigen.PaletteId(st.Palette),
-		Paint:     st.Paint,
-		UpdatedAt: st.UpdatedAt.UTC(),
+		Line:        st.Line,
+		Medium:      apigen.PaintingMedium(st.Medium),
+		Remember:    st.Remember,
+		Palette:     apigen.PaletteId(st.Palette),
+		Paint:       st.Paint,
+		HiddenLines: append([]string{}, st.HiddenLines...),
+		UpdatedAt:   st.UpdatedAt.UTC(),
 	}
+}
+
+// hiddenLines checks the lines a painter chose to hide and puts them in catalog order, once each.
+// Every medium the catalog has lines in keeps at least one shown, so a study can always be made.
+func (h *handlers) hiddenLines(ids []string) ([]string, error) {
+	hide := map[string]bool{}
+	for _, id := range ids {
+		if !h.cat.HasLine(id) {
+			return nil, fmt.Errorf("No product line has the id %q.", id)
+		}
+		hide[id] = true
+	}
+	out := []string{}
+	shown := map[string]bool{}
+	media := []string{}
+	for _, l := range h.cat.Lines {
+		if !slices.Contains(media, l.Medium) {
+			media = append(media, l.Medium)
+		}
+		if hide[l.ID] {
+			out = append(out, l.ID)
+		} else {
+			shown[l.Medium] = true
+		}
+	}
+	for _, m := range media {
+		if !shown[m] {
+			return nil, fmt.Errorf("Keep at least one %s line shown.", m)
+		}
+	}
+	return out, nil
 }
 
 func (h *handlers) GetSettings(ctx context.Context, _ apigen.GetSettingsRequestObject) (apigen.GetSettingsResponseObject, error) {
@@ -151,6 +183,13 @@ func (h *handlers) UpdateSettings(ctx context.Context, req apigen.UpdateSettings
 	}
 	if b.Remember != nil {
 		st.Remember = *b.Remember
+	}
+	if b.HiddenLines != nil {
+		hidden, err := h.hiddenLines(*b.HiddenLines)
+		if err != nil {
+			return apigen.UpdateSettings400JSONResponse{BadRequestJSONResponse: badRequest(err)}, nil
+		}
+		st.HiddenLines = hidden
 	}
 	inLine := func(paint string) bool {
 		return slices.ContainsFunc(h.cat.LineItems(st.Line), func(it catalog.Item) bool { return it.ID == paint })
