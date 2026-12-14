@@ -119,6 +119,50 @@ test('My palettes is reached from the account and from the palette step', async 
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 });
 
+test('Close leaves the editor and My palettes, back to where they were opened from', async ({
+	page
+}) => {
+	await fakeApi(page);
+	await signUp(page);
+	await page.getByRole('link', { name: 'your account' }).click();
+	await page.getByRole('link', { name: /^My palettes/ }).click();
+	const mine = page.getByRole('heading', { name: 'My palettes' });
+	await expect(mine).toBeVisible();
+
+	// Closing a new palette goes back to My palettes, and closing that to the account.
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await expect(page.getByRole('heading', { name: 'New palette' })).toBeVisible();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(mine).toBeVisible();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(page.getByRole('link', { name: /^My palettes/ })).toBeVisible();
+
+	// After a save, one Close is enough too.
+	await page.getByRole('link', { name: /^My palettes/ }).click();
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await page.getByLabel('name').fill('Blue study');
+	await addTube(page, 'PB29', 'French Ultramarine');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect(page.getByRole('link', { name: /Blue study/ })).toBeVisible();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(page.getByRole('link', { name: /^My palettes/ })).toBeVisible();
+
+	// From a study's Palette step, the two Closes go back to the study.
+	await paletteStep(page);
+	await page.getByRole('link', { name: 'All your palettes' }).click();
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(page.getByRole('heading', { name: 'Pick a palette' })).toBeVisible();
+
+	// Opened straight from its address, Close goes to My palettes, then the start screen.
+	await page.goto('/palettes/new');
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(mine).toBeVisible();
+	await page.getByRole('button', { name: 'Close' }).click();
+	await expect(page.getByRole('heading', { name: 'What are we creating today?' })).toBeVisible();
+});
+
 /** Opens the example photo and goes to the Palette step. */
 async function paletteStep(page: Page) {
 	await page.goto('/');
