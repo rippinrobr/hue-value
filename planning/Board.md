@@ -28,9 +28,9 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data
 
 ## Done
+- [x] Acrylic catalogs: W&N Professional, Rembrandt Acrylic #phase4 #data (#62, #63)
 - [x] Oil catalogs: Gamblin Artist's Oil, W&N Artists' Oil, Rembrandt Oil #phase4 #data (#60, #61)
 - [x] Picker: browse Artisan or Cobra without a search #design (#59)
 - [x] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design (#57)

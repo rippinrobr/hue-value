@@ -180,6 +180,56 @@ test('paint a study from a saved limited palette, and it is still chosen after a
 	);
 });
 
+test('a new acrylic study puts aside a saved palette from a water-mixable line', async ({
+	page
+}) => {
+	await fakeApi(page);
+	await signUp(page);
+	await page.goto('/palettes/new');
+	await page.getByLabel('name').fill('Earthy pair');
+	await page.getByRole('button', { name: 'Limited' }).click();
+	await addTube(page, 'PY42', 'Yellow Ochre');
+	await addTube(page, 'PB29', 'French Ultramarine');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect(page.getByRole('link', { name: /Earthy pair/ })).toBeVisible();
+	await paletteStep(page);
+	await page.getByRole('button', { name: /^Earthy pair/ }).click();
+	await expect(page.getByRole('button', { name: /^Earthy pair/ })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+
+	// The next study is acrylic: it starts on an acrylic line, with a built-in palette.
+	await page.goto('/');
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Acrylic' })
+		.click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'Back to Palette' })
+		.click();
+	await expect(page.getByText('Winsor & Newton Professional Acrylic, plus white')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Earthy pair/ })).toHaveAttribute(
+		'aria-pressed',
+		'false'
+	);
+
+	// The picker browses the acrylic lines.
+	await page.getByRole('button', { name: /Change$/ }).click();
+	const lines = page.getByRole('group', { name: 'Brand to browse' });
+	await expect(lines.getByRole('button')).toHaveText([
+		'W&N Professional Acrylic',
+		'Rembrandt Acrylic'
+	]);
+	await expect(lines.getByRole('button', { name: 'W&N Professional Acrylic' })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await expect(page.getByText('French Ultramarine')).toHaveCount(0);
+});
+
 test('a saved one-color palette deepens the darks with its own darkener', async ({ page }) => {
 	await fakeApi(page);
 	await signUp(page);
