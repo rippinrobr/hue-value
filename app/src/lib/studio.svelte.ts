@@ -6,7 +6,9 @@ import {
 	exampleCanvas,
 	hasBrightenedArea,
 	fitLine,
+	LINE_IDS,
 	linesFor,
+	shownLines,
 	matchingPaint,
 	startingPaint,
 	paintById,
@@ -45,6 +47,8 @@ interface Prefs {
 	saved?: Palette;
 	/** Read before the first paint by the script in app.html, so keep the key and values. */
 	appearance?: Appearance;
+	/** The lines the painter chose not to see. */
+	hidden?: BrandId[];
 	/** When the settings an account keeps (all but appearance) last changed, for sync. */
 	changedAt?: string;
 }
@@ -57,7 +61,13 @@ export interface SyncedPrefs {
 	palette: BuiltinPaletteId;
 	/** The default paint, or '' when the last one picked isn't in the default line. */
 	paint: string;
+	/** The lines the painter chose not to see. */
+	hiddenLines: BrandId[];
 }
+
+/** Line ids this version knows, in catalog order, once each. */
+const knownLines = (ids: readonly string[] | undefined) =>
+	LINE_IDS.filter((id) => ids?.includes(id));
 
 function readPrefs(): Prefs {
 	let prefs: Prefs;
@@ -129,6 +139,8 @@ class Studio {
 	/** The medium the next study is made with: the last one chosen, on the start screen or in
 	 * Settings. A study keeps its own in `settings.med`. */
 	defaultMedium = $state<Medium>(DEFAULT_SETTINGS.med);
+	/** The lines the painter chose not to see, in catalog order. */
+	hiddenLines = $state<BrandId[]>([]);
 	/** When the synced settings last changed on this device; empty if never. */
 	changedAt = '';
 	/** Told when a synced setting changes, so a signed-in account can be updated. */
@@ -136,6 +148,7 @@ class Studio {
 
 	constructor() {
 		const prefs = readPrefs();
+		this.hiddenLines = knownLines(prefs.hidden);
 		if (prefs.brand && BRANDS[prefs.brand]) {
 			this.settings.brand = prefs.brand;
 			this.defaultBrand = prefs.brand;
@@ -154,7 +167,7 @@ class Studio {
 			this.settings.pig = startingPaint(this.settings.brand);
 		}
 		// Saved before the medium had lines of its own, as Cobra for acrylic once was.
-		const fit = fitLine(this.defaultBrand, this.defaultMedium);
+		const fit = fitLine(this.defaultBrand, this.defaultMedium, this.hiddenLines);
 		if (fit !== this.defaultBrand) {
 			this.defaultBrand = fit;
 			this.#switchLine(fit);
@@ -196,7 +209,8 @@ class Studio {
 			medium: this.defaultMedium,
 			remember: this.remember,
 			palette: this.builtin,
-			paint: paintById(this.defaultBrand, this.settings.pig) ? this.settings.pig : ''
+			paint: paintById(this.defaultBrand, this.settings.pig) ? this.settings.pig : '',
+			hiddenLines: [...this.hiddenLines]
 		};
 	}
 
@@ -211,10 +225,11 @@ class Studio {
 			medium: before.med,
 			remember: before.remember === true,
 			palette: before.palette,
-			paint: before.brand && before.pig && paintById(before.brand, before.pig) ? before.pig : ''
+			paint: before.brand && before.pig && paintById(before.brand, before.pig) ? before.pig : '',
+			hiddenLines: knownLines(before.hidden)
 		};
 		const changed = (Object.keys(synced) as (keyof SyncedPrefs)[]).some(
-			(k) => synced[k] !== was[k]
+			(k) => String(synced[k]) !== String(was[k])
 		);
 		if (at) this.changedAt = at;
 		else if (changed) this.changedAt = new Date().toISOString();
@@ -227,6 +242,7 @@ class Studio {
 			palette: this.builtin,
 			pig: this.settings.pig,
 			saved: this.saved ?? undefined,
+			hidden: this.hiddenLines.length ? [...this.hiddenLines] : undefined,
 			changedAt: this.changedAt || undefined
 		};
 		try {
@@ -240,7 +256,8 @@ class Studio {
 	/** Takes settings from the account, as of `at`. They become the defaults; a study under
 	 * way keeps its own paint and palette, and the next one starts from these. */
 	applySynced(synced: SyncedPrefs, at: string) {
-		const line = fitLine(synced.line, synced.medium);
+		this.hiddenLines = knownLines(synced.hiddenLines);
+		const line = fitLine(synced.line, synced.medium, this.hiddenLines);
 		const paint =
 			line === synced.line ? synced.paint : matchingPaint(synced.paint, synced.line, line);
 		const remote = { ...synced, line, paint: paint ?? '' };
@@ -297,9 +314,9 @@ class Studio {
 		// A new study is made with the medium chosen for it, from one of that medium's lines.
 		// A saved palette from another medium's line is put aside, as a built-in one would move.
 		this.settings.med = this.defaultMedium;
-		if (!linesFor(this.settings.med).includes(this.settings.brand)) {
+		if (!shownLines(this.settings.med, this.hiddenLines).includes(this.settings.brand)) {
 			this.#dropSaved();
-			this.#switchLine(fitLine(this.defaultBrand, this.settings.med));
+			this.#switchLine(fitLine(this.defaultBrand, this.settings.med, this.hiddenLines));
 		}
 		this.selected = -1;
 		this.thumbnail = thumbnail;
@@ -543,10 +560,27 @@ class Studio {
 	 * already open keeps its own. The brand follows when the medium has lines of its own. */
 	setMedium(med: Medium) {
 		this.defaultMedium = med;
-		const line = fitLine(this.defaultBrand, med);
+		const line = fitLine(this.defaultBrand, med, this.hiddenLines);
 		if (line !== this.defaultBrand) {
 			this.defaultBrand = line;
 			if (!this.photo && !this.saved) this.#switchLine(line);
+		}
+		this.savePrefs();
+	}
+
+	/** Shows or hides a line. The default line moves to a shown one, and the next study with it;
+	 * a study open keeps its own. */
+	setLineShown(line: BrandId, shown: boolean) {
+		const hidden = shown
+			? this.hiddenLines.filter((id) => id !== line)
+			: knownLines([...this.hiddenLines, line]);
+		// Each medium keeps a line to show.
+		if (shownLines(BRANDS[line].medium, hidden).every((id) => hidden.includes(id))) return;
+		this.hiddenLines = hidden;
+		const fit = fitLine(this.defaultBrand, this.defaultMedium, hidden);
+		if (fit !== this.defaultBrand) {
+			this.defaultBrand = fit;
+			if (!this.photo && !this.saved) this.#switchLine(fit);
 		}
 		this.savePrefs();
 	}

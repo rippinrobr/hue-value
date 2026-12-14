@@ -52,9 +52,10 @@ test('a saved photo study keeps its photo; a change after opening is mixed and s
 	await page.getByRole('button', { name: /^Zorn/ }).click();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await toMixes(page);
-	const before = await shownRecipes(page).allTextContents();
 	await saveStudy(page);
 	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeVisible();
+	// Read once saved: the mixes shown are then the ones saved.
+	const before = await shownRecipes(page).allTextContents();
 
 	await page.reload();
 	await start(page);

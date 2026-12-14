@@ -50,17 +50,33 @@ export function linesFor(medium: Medium): BrandId[] {
 	return own.length ? own : LINE_IDS.filter((id) => BRANDS[id].medium === 'water-mixable-oil');
 }
 
-/** The line to use in a medium: this one if it is the medium's, else the same maker's line
- * in that medium (Cobra in acrylic is Rembrandt Acrylic), else the medium's first. */
-export function fitLine(line: BrandId, medium: Medium): BrandId {
-	const lines = linesFor(medium);
+/** A medium's lines less the ones the painter chose to hide. Should they hide them all, as an
+ * old setting could, the medium shows every line. */
+export function shownLines(medium: Medium, hidden: readonly string[] = []): BrandId[] {
+	const all = linesFor(medium);
+	const shown = all.filter((id) => !hidden.includes(id));
+	return shown.length ? shown : all;
+}
+
+/** The line to use in a medium: this one if it is the medium's and shown, else the same
+ * maker's shown line in that medium (Cobra in acrylic is Rembrandt Acrylic), else the medium's
+ * first shown line. */
+export function fitLine(line: BrandId, medium: Medium, hidden: readonly string[] = []): BrandId {
+	const lines = shownLines(medium, hidden);
 	if (lines.includes(line)) return line;
 	return lines.find((id) => brands[id].brand === brands[line].brand) ?? lines[0];
 }
 
-/** A medium's lines as choices, for the switches that pick one. */
-export const lineOptions = (medium: Medium) =>
-	linesFor(medium).map((id) => ({ id, label: BRANDS[id].short }));
+/** A medium's shown lines as choices, for the switches that pick one. `keep` stays listed even
+ * when hidden, as the line a study or palette already uses. */
+export const lineOptions = (medium: Medium, hidden: readonly string[] = [], keep?: BrandId) =>
+	shownLines(
+		medium,
+		hidden.filter((id) => id !== keep)
+	).map((id) => ({
+		id,
+		label: BRANDS[id].short
+	}));
 
 /** A paint to start from in a line: its ultramarine, or its phthalo green. */
 export function startingPaint(line: BrandId, kind: 'blue' | 'green' = 'blue'): string {

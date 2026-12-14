@@ -1,5 +1,5 @@
 // Paint search across a medium's lines, by name and pigment code.
-import { BRANDS, FAMILIES, linesFor } from './catalog';
+import { BRANDS, FAMILIES, shownLines } from './catalog';
 import type { BrandId, Paint } from './types';
 
 // Pigment codes like PB29, PBk9, PBr7 or PR101, separated by spaces, commas, plus signs or nothing at all.
@@ -20,8 +20,13 @@ export interface SearchResult {
 	groups: { title: string; items: SearchItem[] }[];
 }
 
-/** The lines a search spans: every line in this line's medium. */
-const sameMedium = (line: BrandId) => linesFor(BRANDS[line].medium);
+/** The lines a search spans: every line in this line's medium the painter hasn't hidden, and
+ * this line itself either way. */
+const sameMedium = (line: BrandId, hidden: readonly string[]) =>
+	shownLines(
+		BRANDS[line].medium,
+		hidden.filter((id) => id !== line)
+	);
 
 /** The lines in a sentence: "W&N Artisan and Cobra". */
 function lineNames(lines: BrandId[], conj: 'and' | 'or') {
@@ -82,7 +87,11 @@ function byPigment(want: string[], words: string[], lines: BrandId[]): SearchRes
 
 /** With text, searches every line in the current line's medium. With an empty box, browses
  * the current line by family. */
-export function searchPaints(query: string, currentBrand: BrandId): SearchResult {
+export function searchPaints(
+	query: string,
+	currentBrand: BrandId,
+	hidden: readonly string[] = []
+): SearchResult {
 	const raw = query.trim();
 	const want = [...new Set((raw.match(CODE_RE) ?? []).map(normCode))];
 	// Words left over once the codes are taken out narrow the results by name, e.g. "phthalo PB15".
@@ -91,7 +100,7 @@ export function searchPaints(query: string, currentBrand: BrandId): SearchResult
 		.toLowerCase()
 		.split(/[\s,;+&/]+/)
 		.filter((w) => w && w !== 'and');
-	const lines = sameMedium(currentBrand);
+	const lines = sameMedium(currentBrand, hidden);
 	if (want.length) return byPigment(want, words, lines);
 
 	const q = raw.toLowerCase();

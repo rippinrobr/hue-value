@@ -163,7 +163,7 @@ test('Settings stick, and Remember my palette skips the step', async ({ page }) 
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.goto('/settings');
-	await page.getByRole('switch').click();
+	await page.getByRole('switch', { name: /^Remember my palette/ }).click();
 	await page.getByRole('button', { name: 'Acrylic', exact: true }).click();
 	await page.reload();
 	await expect(page.getByRole('button', { name: 'Acrylic', exact: true })).toHaveAttribute(
