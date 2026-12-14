@@ -9,7 +9,9 @@
 	} from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { closePanel } from '#lib/nav.ts';
+	import { untrack } from 'svelte';
 	import Overlay from '#lib/components/Overlay.svelte';
+	import Choice from '#lib/components/Choice.svelte';
 
 	// In a study it picks the study's paint, from either brand. The palette editor gives it a
 	// brand to stay within, what's already chosen, and its own action.
@@ -27,8 +29,15 @@
 
 	let query = $state('');
 	const settings = $derived(studio.settings);
+	// In a study the list browses either brand, starting with the one in Settings.
+	let browse = $state<BrandId>(untrack(() => studio.settings.brand));
+	const shownBrand = $derived(brand ?? browse);
+	const brandOptions = (Object.keys(BRANDS) as BrandId[]).map((id) => ({
+		id,
+		label: BRANDS[id].brand.replace(/^Winsor & Newton /, '')
+	}));
 	const result = $derived.by(() => {
-		const found = searchPaints(query, brand ?? settings.brand);
+		const found = searchPaints(query, shownBrand);
 		if (!brand) return found;
 		const groups = found.groups
 			.map((g) => ({
@@ -42,7 +51,7 @@
 	const metaLine = (item: SearchItem) =>
 		[
 			item.meta,
-			item.showBrand || item.brand !== (brand ?? settings.brand) ? BRANDS[item.brand].brand : '',
+			item.showBrand || item.brand !== shownBrand ? BRANDS[item.brand].brand : '',
 			isCurrent(item) ? (chosen ? 'in the palette' : 'in use') : ''
 		]
 			.filter(Boolean)
@@ -78,6 +87,15 @@
 		placeholder="Search: Phthalo, or PB29"
 		autocomplete="off"
 	/>
+	{#if !brand && !query.trim()}
+		<Choice
+			label="Brand to browse"
+			hideLabel
+			options={brandOptions}
+			value={browse}
+			onchange={(id) => (browse = id)}
+		/>
+	{/if}
 	{#if result.intro}<p class="hand-note">{result.intro}</p>{/if}
 	{#each result.groups as group (group.title)}
 		<section>

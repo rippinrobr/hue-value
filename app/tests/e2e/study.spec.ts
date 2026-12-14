@@ -137,6 +137,26 @@ test('search finds a paint in the other brand and switches to it', async ({ page
 	await expect(page.getByText('Phthalo Blue 570 and Titanium White 105')).toBeVisible();
 });
 
+test('the picker browses either brand without a search', async ({ page }) => {
+	await choosePhoto(page);
+	await page.getByRole('button', { name: /French Ultramarine/ }).click();
+	const brands = page.getByRole('group', { name: 'Brand to browse' });
+	await expect(brands.getByRole('button', { name: 'Artisan' })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await expect(page.getByRole('button', { name: /^Titanium Buff 291/ })).toBeHidden();
+	await brands.getByRole('button', { name: 'Cobra' }).click();
+	await page.getByRole('button', { name: /^Titanium Buff 291/ }).click();
+	await page.getByRole('button', { name: 'Use Titanium Buff 291' }).click();
+	await expect(page.getByRole('button', { name: /^Titanium Buff 291/ })).toBeVisible();
+	// A search spans both brands, so the switch steps aside.
+	await page.getByRole('button', { name: /Titanium Buff 291/ }).click();
+	await expect(page.getByRole('group', { name: 'Brand to browse' })).toBeVisible();
+	await page.getByRole('searchbox').fill('ultramarine');
+	await expect(page.getByRole('group', { name: 'Brand to browse' })).toBeHidden();
+});
+
 test('Settings stick, and Remember my palette skips the step', async ({ page }) => {
 	await choosePhoto(page);
 	await page.getByRole('button', { name: /^Zorn/ }).click();
