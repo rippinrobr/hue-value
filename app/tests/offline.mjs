@@ -208,9 +208,10 @@ async function nestedAddresses(page, when) {
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await page.waitForSelector('text=Remember my palette');
 	const pressed = await page.locator('[aria-pressed="true"]').allTextContents();
-	// The old install saved no appearance, so it gets the default, Match device.
+	// The old install saved no appearance, so it gets the default, Match device. Cobra was
+	// its acrylic line; acrylic now has its own, so it moves to Royal Talens's, Rembrandt Acrylic.
 	check(
-		pressed.join() === 'Acrylic,Cobra,Match device',
+		pressed.join() === 'Acrylic,Rembrandt Acrylic,Match device',
 		`saved settings carry over: ${pressed.join(', ')}`
 	);
 	await page.goto(origin);

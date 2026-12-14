@@ -135,17 +135,19 @@ test('signing up keeps the settings on the device and sends them to the account'
 }) => {
 	const fake = await fakeApi(page);
 	await page.goto('/settings');
-	await page.getByRole('button', { name: 'Acrylic' }).click();
-	await page.getByRole('button', { name: 'Cobra' }).click();
+	await page.getByRole('button', { name: 'Acrylic', exact: true }).click();
+	await page.getByRole('button', { name: 'Rembrandt Acrylic' }).click();
 	await page.goto('/account');
 	await page.getByRole('button', { name: 'Create an account' }).click();
 	await page.getByLabel('email').fill('d@example.com');
 	await page.getByLabel('Password', { exact: true }).fill('correct horse');
 	await page.getByRole('button', { name: 'Create my account' }).click();
 	await expect.poll(() => fake.patches.length).toBe(1);
-	expect(fake.patches[0]).toMatchObject({ line: 'cobra', medium: 'acrylic' });
+	expect(fake.patches[0]).toMatchObject({ line: 'rembrandt-acrylic', medium: 'acrylic' });
 	await page.goto('/settings');
-	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
+	await expect
+		.poll(() => pressed(page))
+		.toEqual(expect.arrayContaining(['Acrylic', 'Rembrandt Acrylic']));
 
 	// A change while signed in reaches the account a moment later.
 	await page.getByRole('button', { name: 'Water-mixable oil' }).click();
@@ -209,7 +211,11 @@ test('signing in on another device brings the account settings with it', async (
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
 	await page.goto('/settings');
-	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
+	// Saved when acrylic borrowed Cobra; acrylic has lines of its own now, so it gets Royal
+	// Talens's, Rembrandt Acrylic.
+	await expect
+		.poll(() => pressed(page))
+		.toEqual(expect.arrayContaining(['Acrylic', 'Rembrandt Acrylic']));
 	await expect(page.getByRole('switch', { name: /Remember my palette/ })).toHaveAttribute(
 		'aria-checked',
 		'true'
@@ -260,7 +266,7 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 		createdAt: '2026-11-01T00:00:00Z'
 	});
 	fake.settings.set('u1', {
-		line: 'cobra',
+		line: 'rembrandt-acrylic',
 		medium: 'acrylic',
 		remember: false,
 		palette: 'zorn',
@@ -283,5 +289,7 @@ test("signing in mid-study leaves the study's paint alone; the next study uses t
 	await expect(page.getByText('French Ultramarine and Titanium White')).toBeVisible();
 	// The account's settings are the defaults now.
 	await page.goto('/settings');
-	await expect.poll(() => pressed(page)).toEqual(expect.arrayContaining(['Acrylic', 'Cobra']));
+	await expect
+		.poll(() => pressed(page))
+		.toEqual(expect.arrayContaining(['Acrylic', 'Rembrandt Acrylic']));
 });

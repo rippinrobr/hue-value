@@ -164,9 +164,9 @@ test('Settings stick, and Remember my palette skips the step', async ({ page }) 
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.goto('/settings');
 	await page.getByRole('switch').click();
-	await page.getByRole('button', { name: 'Acrylic' }).click();
+	await page.getByRole('button', { name: 'Acrylic', exact: true }).click();
 	await page.reload();
-	await expect(page.getByRole('button', { name: 'Acrylic' })).toHaveAttribute(
+	await expect(page.getByRole('button', { name: 'Acrylic', exact: true })).toHaveAttribute(
 		'aria-pressed',
 		'true'
 	);
@@ -374,7 +374,7 @@ test('the medium is chosen first, and the study is mixed for it', async ({ page 
 	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await toMixes(page);
-	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
+	await expect(shownRecipes(page)).toHaveText(acrylicRecipes());
 
 	// The last choice is ready for the next study.
 	await page.reload();
@@ -390,7 +390,8 @@ test('an oil study mixes from the oil lines', async ({ page }) => {
 	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await page.getByRole('button', { name: 'Back to Palette' }).first().click();
-	await expect(page.getByText('Gamblin, plus white')).toBeVisible();
+	// Artisan's maker, Winsor & Newton, has an oil line, so the study moves to it.
+	await expect(page.getByText("Winsor & Newton Artists' Oil, plus white")).toBeVisible();
 
 	// The picker browses the three oil lines, and a search stays within them.
 	await page.getByRole('button', { name: /Change$/ }).click();
@@ -407,6 +408,13 @@ test('an oil study mixes from the oil lines', async ({ page }) => {
 	await expect(page.getByText('Linseed oil or painting medium')).toBeVisible();
 	await expect(page.getByText('Titanium White 105', { exact: true })).toBeVisible();
 });
+
+/** The example's acrylic recipes. The golden case mixes Artisan's French Ultramarine; an
+ * acrylic study mixes W&N Professional Acrylic's Ultramarine Blue, the same PB29. */
+const acrylicRecipes = () =>
+	recipes('app-sample', 'mono-acrylic').map((r) =>
+		r.replace('French Ultramarine', 'Ultramarine Blue')
+	);
 
 /** Checks the open study still works in water-mixable oil, not acrylic, from its paint list. */
 async function stillWaterMixable(page: Page) {
@@ -443,7 +451,7 @@ test('the medium in Settings is for new studies; an open study keeps its own', a
 	await page.getByRole('button', { name: 'Try the example' }).click();
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 	await toMixes(page);
-	await expect(shownRecipes(page)).toHaveText(recipes('app-sample', 'mono-acrylic'));
+	await expect(shownRecipes(page)).toHaveText(acrylicRecipes());
 });
 
 test('choosing the medium for the next study leaves the open one alone', async ({ page }) => {
