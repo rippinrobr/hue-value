@@ -30,6 +30,7 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Picker: browse Artisan or Cobra without a search #design
 
 ## Done
 - [x] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design (#57)
