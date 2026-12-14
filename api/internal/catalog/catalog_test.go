@@ -30,10 +30,11 @@ func TestLoad(t *testing.T) {
 		c.Brands[1].ID != "royal-talens" || c.Brands[2].ID != "gamblin" {
 		t.Errorf("brands %+v", c.Brands)
 	}
-	if len(c.Lines) != 7 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
+	if len(c.Lines) != 12 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
 		c.Lines[1].Brand != "royal-talens" || c.Lines[0].White != "Titanium White" ||
 		c.Lines[2].ID != "gamblin" || c.Lines[3].Brand != "winsor-newton" || c.Lines[4].Medium != "oil" ||
-		c.Lines[5].ID != "wn-acrylic" || c.Lines[6].Medium != "acrylic" {
+		c.Lines[5].ID != "wn-acrylic" || c.Lines[6].Medium != "acrylic" ||
+		c.Lines[7].ID != "winton" || c.Lines[8].Brand != "gamblin" || c.Lines[11].Medium != "acrylic" {
 		t.Errorf("lines %+v", c.Lines)
 	}
 	if n := len(c.LineItems("artisan")); n != 36 {
@@ -42,12 +43,13 @@ func TestLoad(t *testing.T) {
 	if n := len(c.LineItems("cobra")); n != 93 {
 		t.Errorf("cobra has %d paints, want 93", n)
 	}
-	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106, "wn-acrylic": 72, "rembrandt-acrylic": 62} {
+	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106, "wn-acrylic": 72, "rembrandt-acrylic": 62,
+		"winton": 52, "gamblin-1980": 46, "van-gogh-oil": 63, "galeria": 51, "van-gogh-acrylic": 39} {
 		if n := len(c.LineItems(line)); n != want {
 			t.Errorf("%s has %d paints, want %d", line, n, want)
 		}
 	}
-	if len(c.Pigments) != 92 || c.Pigments[0].Code != "PW6" {
+	if len(c.Pigments) != 98 || c.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(c.Pigments), c.Pigments[0])
 	}
 	first := c.Items[0]
@@ -153,7 +155,7 @@ func TestSearchMatchesTheApp(t *testing.T) {
 func TestSearchStaysInTheMedium(t *testing.T) {
 	c := load(t)
 	r := c.Search("phthalo", "gamblin")
-	if r.Intro != "12 matches in Gamblin, W&N Artists' Oil and Rembrandt." {
+	if r.Intro != "21 matches in Gamblin, W&N Artists' Oil, Rembrandt, W&N Winton, Gamblin 1980 and Van Gogh Oil." {
 		t.Errorf("intro %q", r.Intro)
 	}
 	for _, g := range r.Groups {
@@ -164,22 +166,26 @@ func TestSearchStaysInTheMedium(t *testing.T) {
 		}
 	}
 	r = c.Search("PB29", "rembrandt")
-	if !strings.HasPrefix(r.Intro, "Paints in Gamblin, W&N Artists' Oil and Rembrandt containing PB29.") {
+	if !strings.HasPrefix(r.Intro, "Paints in Gamblin, W&N Artists' Oil, Rembrandt, W&N Winton, Gamblin 1980 and Van Gogh Oil containing PB29.") {
 		t.Errorf("pigment intro %q", r.Intro)
 	}
 	r = c.Search("zzz", "wn-oil")
-	if !strings.HasPrefix(r.Intro, "No color in Gamblin, W&N Artists' Oil or Rembrandt matches") {
+	if !strings.HasPrefix(r.Intro, "No color in Gamblin, W&N Artists' Oil, Rembrandt, W&N Winton, Gamblin 1980 or Van Gogh Oil matches") {
 		t.Errorf("none intro %q", r.Intro)
 	}
 	r = c.Search("phthalo", "wn-acrylic")
+	medium := map[string]string{}
+	for _, l := range c.Lines {
+		medium[l.ID] = l.Medium
+	}
 	for _, g := range r.Groups {
 		for _, it := range g.Items {
-			if it.Line != "wn-acrylic" && it.Line != "rembrandt-acrylic" {
+			if medium[it.Line] != "acrylic" {
 				t.Errorf("acrylic search found %s in %s", it.Name, it.Line)
 			}
 		}
 	}
-	if r.Intro != "10 matches in W&N Professional Acrylic and Rembrandt Acrylic." {
+	if r.Intro != "15 matches in W&N Professional Acrylic, Rembrandt Acrylic, W&N Galeria and Van Gogh Acrylic." {
 		t.Errorf("acrylic intro %q", r.Intro)
 	}
 }
