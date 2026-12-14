@@ -3,7 +3,11 @@ package server
 import (
 	"net/http"
 	"net/http/httptest"
+	"slices"
+	"strings"
 	"testing"
+
+	"github.com/rippinrobr/hue-value/api/internal/apigen"
 )
 
 func TestOriginMatcher(t *testing.T) {
@@ -62,5 +66,21 @@ func TestCORS(t *testing.T) {
 	}
 	if rec.Header().Get("Access-Control-Allow-Credentials") != "" {
 		t.Error("credentials allowed")
+	}
+}
+
+// Every method the API answers is one the web app may send.
+func TestCORSAllowsEveryMethodInTheSpec(t *testing.T) {
+	spec, err := apigen.GetSwagger()
+	if err != nil {
+		t.Fatal(err)
+	}
+	allowed := strings.Split(corsMethods, ", ")
+	for path, item := range spec.Paths.Map() {
+		for method := range item.Operations() {
+			if !slices.Contains(allowed, method) {
+				t.Errorf("%s %s isn't in the CORS methods %q", method, path, corsMethods)
+			}
+		}
 	}
 }
