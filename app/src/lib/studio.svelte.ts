@@ -13,6 +13,7 @@ import {
 	photoPixels,
 	sharpPixels,
 	sharpSize,
+	studyTitle,
 	type AnalysisClient,
 	type BrandId,
 	isOffered,
@@ -26,6 +27,7 @@ import {
 } from '#lib/engine/index.ts';
 import { applyAppearance, isAppearance, type Appearance } from '#lib/theme.ts';
 import type { Palette } from '#lib/palettes.svelte.ts';
+import { savedStudies } from '#lib/saved-studies.svelte.ts';
 
 const PREFS_KEY = 'valuemix.prefs';
 
@@ -110,6 +112,12 @@ class Studio {
 	builtin = $state<BuiltinPaletteId>('mono');
 	/** The saved palette in use, as it was when picked, or null. */
 	saved = $state.raw<Palette | null>(null);
+	/** The saved study this one is, once saved on the device, and the results it was saved
+	 * with: when those are still on screen, the study is saved as it stands. */
+	savedStudyId = $state<string | null>(null);
+	savedResults = $state.raw<Study | null>(null);
+	/** The photo as chosen, kept so the study can be saved with it. */
+	#photoFile: Blob | 'example' | null = null;
 	appearance = $state<Appearance>('system');
 	message = $state('');
 	/** A photo is opening, from the pick until its sharper results are in. The start screen
@@ -266,7 +274,13 @@ class Studio {
 		}
 	}
 
-	async #setPhoto(image: CanvasImageSource, width: number, height: number, label: string) {
+	async #setPhoto(
+		image: CanvasImageSource,
+		width: number,
+		height: number,
+		label: string,
+		file: Blob | 'example'
+	) {
 		const client = (this.#client ??= createAnalysisClient());
 		const reduced = photoPixels(image, width, height);
 		const size = { width: reduced.width, height: reduced.height };
@@ -278,6 +292,9 @@ class Studio {
 		this.display = sharpSize(width, height);
 		this.mask = new Float32Array(size.width * size.height);
 		this.settings.label = label;
+		this.#photoFile = file;
+		this.savedStudyId = null;
+		this.savedResults = null;
 		// A new study is made with the medium chosen for it, from one of that medium's lines.
 		// A saved palette from another medium's line is put aside, as a built-in one would move.
 		this.settings.med = this.defaultMedium;
@@ -319,23 +336,13 @@ class Studio {
 				this.message = 'That file is not an image. Choose a JPG, PNG or HEIC photo.';
 				return false;
 			}
-			const url = URL.createObjectURL(file);
-			try {
-				const image = new Image();
-				const loaded = await new Promise<boolean>((resolve) => {
-					image.onload = () => resolve(true);
-					image.onerror = () => resolve(false);
-					image.src = url;
-				});
-				if (!loaded) {
-					this.message = 'This browser could not open that photo. Try saving it as JPG first.';
-					return false;
-				}
-				await this.#setPhoto(image, image.width, image.height, file.name);
-				return true;
-			} finally {
-				URL.revokeObjectURL(url);
+			const image = await imageFrom(file);
+			if (!image) {
+				this.message = 'This browser could not open that photo. Try saving it as JPG first.';
+				return false;
 			}
+			await this.#setPhoto(image, image.width, image.height, file.name, file);
+			return true;
 		});
 	}
 
@@ -343,7 +350,86 @@ class Studio {
 	openExample() {
 		return this.#open(async () => {
 			const canvas = exampleCanvas();
-			await this.#setPhoto(canvas, canvas.width, canvas.height, 'Example still life');
+			await this.#setPhoto(canvas, canvas.width, canvas.height, 'Example still life', 'example');
+			return true;
+		});
+	}
+
+	/** True when the study on screen is saved on the device as it stands. */
+	get studySaved() {
+		return !!this.savedStudyId && this.savedResults === this.study;
+	}
+
+	/** Saves the study on this device, with its photo, settings and results; saving again
+	 * updates it. False when there's nothing to save or the device refused. */
+	async saveStudy() {
+		if (!this.photo || !this.study || !this.#photoFile) return false;
+		const id = this.savedStudyId ?? crypto.randomUUID();
+		const study = this.study;
+		const studied = $state.snapshot(this.studied);
+		const saved = await savedStudies.save({
+			id,
+			name: this.settings.label,
+			title: studyTitle(studied),
+			med: studied.med,
+			savedAt: new Date().toISOString(),
+			thumbnail: this.thumbnail,
+			settings: $state.snapshot(this.settings),
+			studied,
+			study,
+			palette: this.saved ? $state.snapshot(this.saved) : null,
+			mask: this.mask,
+			size: { ...this.size },
+			display: { ...this.display },
+			photo: this.#photoFile
+		});
+		if (saved) {
+			this.savedStudyId = id;
+			this.savedResults = study;
+		}
+		return saved;
+	}
+
+	/** Opens a study saved on this device as it was saved, without analysing the photo again.
+	 * The photo still goes to the worker, for any change made after. */
+	openSaved(id: string) {
+		return this.#open(async () => {
+			const saved = await savedStudies.get(id);
+			if (!saved) {
+				this.message = 'That study is no longer on this device.';
+				return false;
+			}
+			const photo = saved.photo === 'example' ? exampleCanvas() : await imageFrom(saved.photo);
+			if (!photo) {
+				this.message = 'This browser could not open the photo saved with that study.';
+				return false;
+			}
+			const { width, height } = photo;
+			const client = (this.#client ??= createAnalysisClient());
+			const reduced = photoPixels(photo, width, height);
+			// The worker takes these in order, so a change made straight away waits for them.
+			const ready = [client.load(reduced.pixels, reduced.width, reduced.height)];
+			if (saved.display.width > saved.size.width) {
+				const sharp = sharpPixels(photo, width, height);
+				ready.push(client.loadSharp(sharp.pixels, sharp.width, sharp.height));
+			}
+			ready.push(client.setMask(saved.mask));
+			Promise.all(ready).catch(() => {
+				this.message = 'Something went wrong reading this photo. Try choosing it again.';
+			});
+			this.photo = { image: photo, width, height };
+			this.size = saved.size;
+			this.display = saved.display;
+			this.mask = saved.mask;
+			this.thumbnail = saved.thumbnail;
+			this.saved = saved.palette;
+			Object.assign(this.settings, saved.settings);
+			this.studied = saved.studied;
+			this.study = saved.study;
+			this.selected = -1;
+			this.#photoFile = saved.photo;
+			this.savedStudyId = id;
+			this.savedResults = saved.study;
 			return true;
 		});
 	}
@@ -502,6 +588,22 @@ class Studio {
 
 	select(i: number) {
 		this.selected = this.selected === i ? -1 : i;
+	}
+}
+
+/** Decodes a saved photo, or null when this browser can't. */
+async function imageFrom(blob: Blob) {
+	const url = URL.createObjectURL(blob);
+	try {
+		const image = new Image();
+		const loaded = await new Promise<boolean>((resolve) => {
+			image.onload = () => resolve(true);
+			image.onerror = () => resolve(false);
+			image.src = url;
+		});
+		return loaded ? image : null;
+	} finally {
+		URL.revokeObjectURL(url);
 	}
 }
 

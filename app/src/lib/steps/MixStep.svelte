@@ -14,6 +14,7 @@
 	import { openPanel, startOver } from '#lib/nav.ts';
 	import { saveSheet, saving } from '#lib/sheet-view.svelte.ts';
 	import Choice from '#lib/components/Choice.svelte';
+	import SaveStudy from '#lib/components/SaveStudy.svelte';
 
 	// Results and their settings always stay a matching pair.
 	const settings = $derived(studio.studied);
@@ -89,6 +90,7 @@
 		<button type="button" class="hand-link" onclick={() => openPanel('paints')}>
 			Paints to set out
 		</button>
+		<SaveStudy />
 		<button type="button" class="hand-link" onclick={startOver}>New study</button>
 	</div>
 </div>
@@ -174,7 +176,8 @@
 
 	.links {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
-		gap: 28px;
+		gap: 4px 28px;
 	}
 </style>

@@ -6,6 +6,9 @@
 	import { MEDIUM_OPTIONS, type Medium } from '#lib/engine/index.ts';
 	import { firstStep } from '#lib/study-steps.ts';
 	import Choice from '#lib/components/Choice.svelte';
+	import { savedStudies } from '#lib/saved-studies.svelte.ts';
+	import { studySteps } from '#lib/study-steps.ts';
+	import { onMount } from 'svelte';
 
 	let library = $state<HTMLInputElement>();
 	let camera = $state<HTMLInputElement>();
@@ -38,6 +41,25 @@
 		// The example brings its own palette, so the Palette step is skipped.
 		if (await studio.openExample()) goToStep(firstStep(studio.settings.med, true));
 	}
+
+	// Studies saved on this device, newest first. One opens as it was saved, on its last step.
+	onMount(() => {
+		if (!savedStudies.loaded) savedStudies.load();
+	});
+	async function reopen(id: string) {
+		if (await studio.openSaved(id)) goToStep(studySteps(studio.studied.med).at(-1) ?? 'values');
+	}
+	async function remove(id: string, name: string) {
+		if (confirm(`Delete “${name}” from this device? Its photo stays wherever you keep it.`)) {
+			await savedStudies.remove(id);
+		}
+	}
+	const when = (iso: string) =>
+		new Date(iso).toLocaleDateString(undefined, {
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric'
+		});
 
 	// While a photo opens the buttons stay focusable but do nothing, so focus stays put.
 	function unlessOpening(action: () => void) {
@@ -140,6 +162,47 @@
 		</div>
 		<p class="privacy">Photos stay on this device.</p>
 	</div>
+
+	{#if savedStudies.list.length}
+		<section class="saved" aria-labelledby="saved-heading">
+			<h2 id="saved-heading">Saved studies</h2>
+			<ul>
+				{#each savedStudies.list as saved (saved.id)}
+					<li>
+						<button
+							type="button"
+							class="open"
+							aria-disabled={studio.opening}
+							onclick={unlessOpening(() => reopen(saved.id))}
+						>
+							<img src={saved.thumbnail} alt="" />
+							<span class="words">
+								<span class="name">{saved.name}</span>
+								<span class="meta">{saved.title} · {when(saved.savedAt)}</span>
+							</span>
+						</button>
+						<button
+							type="button"
+							class="delete"
+							aria-label="Delete {saved.name}"
+							onclick={() => remove(saved.id, saved.name)}
+						>
+							<svg
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg
+							>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 	<input bind:this={library} type="file" accept="image/*" hidden onchange={picked} />
 	<input
 		bind:this={camera}
@@ -269,6 +332,81 @@
 	/* Empty, it takes no room but stays a live region. */
 	.opening:empty {
 		margin-bottom: -4px;
+	}
+
+	.saved h2 {
+		margin-bottom: 8px;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--text-secondary);
+	}
+
+	.saved ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.saved li {
+		display: flex;
+		align-items: center;
+		border-top: 1px solid var(--line);
+	}
+
+	.open {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 14px;
+		min-width: 0;
+		min-height: 64px;
+		padding: 8px 0;
+		border: 0;
+		background: none;
+		color: var(--text);
+		text-align: left;
+	}
+
+	.open[aria-disabled='true'] {
+		pointer-events: none;
+	}
+
+	.open img {
+		flex: none;
+		width: 48px;
+		height: 48px;
+		border-radius: 8px;
+		object-fit: cover;
+	}
+
+	.words {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.name,
+	.meta {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	.meta {
+		font-size: 13px;
+		color: var(--text-secondary);
+	}
+
+	.delete {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-right: -12px;
+		border: 0;
+		background: none;
+		color: var(--text-secondary);
 	}
 
 	.privacy {
