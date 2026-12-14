@@ -3,6 +3,7 @@ import pigments from '../../../../data/pigments.json';
 import {
 	BRANDS,
 	FAMILIES,
+	fitLine,
 	LIMITED_PALETTES,
 	lineOptions,
 	linesFor,
@@ -90,15 +91,28 @@ describe('catalog', () => {
 });
 
 describe('lines by medium', () => {
-	it('gives oil its own lines and lends the water-mixable oils to media without any', () => {
+	it('gives oil and acrylic their own lines and lends the water-mixable oils to media without any', () => {
 		expect(linesFor('oil')).toEqual(['gamblin', 'wn-oil', 'rembrandt']);
 		expect(linesFor('water-mixable-oil')).toEqual(['artisan', 'cobra']);
-		expect(linesFor('acrylic')).toEqual(['artisan', 'cobra']);
+		expect(linesFor('acrylic')).toEqual(['wn-acrylic', 'rembrandt-acrylic']);
+		expect(linesFor('charcoal')).toEqual(['artisan', 'cobra']);
+		expect(lineOptions('acrylic').map((o) => o.label)).toEqual([
+			'W&N Professional Acrylic',
+			'Rembrandt Acrylic'
+		]);
 		expect(lineOptions('oil').map((o) => o.label)).toEqual([
 			'Gamblin',
 			"W&N Artists' Oil",
 			'Rembrandt'
 		]);
+	});
+
+	it('fits a line to a medium, keeping the maker where it can', () => {
+		expect(fitLine('cobra', 'acrylic')).toBe('rembrandt-acrylic');
+		expect(fitLine('artisan', 'acrylic')).toBe('wn-acrylic');
+		expect(fitLine('gamblin', 'acrylic')).toBe('wn-acrylic');
+		expect(fitLine('rembrandt', 'oil')).toBe('rembrandt');
+		expect(fitLine('wn-acrylic', 'charcoal')).toBe('artisan');
 	});
 
 	it('starts every line on an ultramarine, or a phthalo green when asked', () => {
@@ -123,5 +137,8 @@ describe('lines by medium', () => {
 		const lines = new Set(found.groups.flatMap((g) => g.items.map((i) => i.brand)));
 		expect([...lines].every((l) => linesFor('oil').includes(l))).toBe(true);
 		expect(searchPaints('phthalo', 'artisan').intro).toBe('7 matches in W&N Artisan and Cobra.');
+		expect(searchPaints('phthalo', 'rembrandt-acrylic').intro).toBe(
+			'10 matches in W&N Professional Acrylic and Rembrandt Acrylic.'
+		);
 	});
 });

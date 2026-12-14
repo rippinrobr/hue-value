@@ -25,11 +25,7 @@ export interface Line {
 	paints: Paint[];
 }
 
-/** Lines the data has that the app doesn't offer yet: the acrylic lines wait for the API
- * release that accepts them. */
-const NOT_YET = new Set<string>(['wn-acrylic', 'rembrandt-acrylic']);
-
-export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
+export const LINE_IDS = Object.keys(brands) as BrandId[];
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {
@@ -48,10 +44,18 @@ export const BRANDS = Object.fromEntries(
 ) as Record<BrandId, Line>;
 
 /** The lines a study in this medium picks from: its own, or the water-mixable oils that
- * media without a catalog yet borrow. */
+ * media without a catalog yet (charcoal, graphite) borrow. */
 export function linesFor(medium: Medium): BrandId[] {
 	const own = LINE_IDS.filter((id) => BRANDS[id].medium === medium);
 	return own.length ? own : LINE_IDS.filter((id) => BRANDS[id].medium === 'water-mixable-oil');
+}
+
+/** The line to use in a medium: this one if it is the medium's, else the same maker's line
+ * in that medium (Cobra in acrylic is Rembrandt Acrylic), else the medium's first. */
+export function fitLine(line: BrandId, medium: Medium): BrandId {
+	const lines = linesFor(medium);
+	if (lines.includes(line)) return line;
+	return lines.find((id) => brands[id].brand === brands[line].brand) ?? lines[0];
 }
 
 /** A medium's lines as choices, for the switches that pick one. */

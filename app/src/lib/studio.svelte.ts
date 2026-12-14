@@ -5,6 +5,7 @@ import {
 	createAnalysisClient,
 	exampleCanvas,
 	hasBrightenedArea,
+	fitLine,
 	linesFor,
 	matchingPaint,
 	startingPaint,
@@ -145,6 +146,12 @@ class Studio {
 		else if (!paintById(this.settings.brand, this.settings.pig)) {
 			this.settings.pig = startingPaint(this.settings.brand);
 		}
+		// Saved before the medium had lines of its own, as Cobra for acrylic once was.
+		const fit = fitLine(this.defaultBrand, this.defaultMedium);
+		if (fit !== this.defaultBrand) {
+			this.defaultBrand = fit;
+			this.#switchLine(fit);
+		}
 		if (prefs.saved) this.#useSaved(prefs.saved);
 		this.changedAt = prefs.changedAt ?? '';
 	}
@@ -225,7 +232,11 @@ class Studio {
 
 	/** Takes settings from the account, as of `at`. They become the defaults; a study under
 	 * way keeps its own paint and palette, and the next one starts from these. */
-	applySynced(remote: SyncedPrefs, at: string) {
+	applySynced(synced: SyncedPrefs, at: string) {
+		const line = fitLine(synced.line, synced.medium);
+		const paint =
+			line === synced.line ? synced.paint : matchingPaint(synced.paint, synced.line, line);
+		const remote = { ...synced, line, paint: paint ?? '' };
 		this.defaultBrand = remote.line;
 		this.defaultMedium = remote.medium;
 		this.remember = remote.remember;
@@ -439,10 +450,10 @@ class Studio {
 	 * already open keeps its own. The brand follows when the medium has lines of its own. */
 	setMedium(med: Medium) {
 		this.defaultMedium = med;
-		const lines = linesFor(med);
-		if (!lines.includes(this.defaultBrand)) {
-			this.defaultBrand = lines[0];
-			if (!this.photo && !this.saved) this.#switchLine(lines[0]);
+		const line = fitLine(this.defaultBrand, med);
+		if (line !== this.defaultBrand) {
+			this.defaultBrand = line;
+			if (!this.photo && !this.saved) this.#switchLine(line);
 		}
 		this.savePrefs();
 	}

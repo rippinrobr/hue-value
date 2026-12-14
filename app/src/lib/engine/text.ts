@@ -332,7 +332,7 @@ export function studyTitle(settings: StudySettings) {
 }
 
 export function studyMeta(zones: Zone[], settings: StudySettings) {
-	// A line borrowed from another medium, as acrylic borrows the water-mixable oils, is
+	// A line from another medium, as a palette saved in an oil line used in acrylic, is
 	// followed by the study's medium.
 	const medium = studyMedium(settings);
 	const line = BRANDS[settings.brand];
