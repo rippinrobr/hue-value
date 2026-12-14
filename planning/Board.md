@@ -30,9 +30,9 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design
 
 ## Done
+- [x] Tests and checks: e2e labels, screenshots, accessibility [[Minimal design plan#19. Tests and checks|plan]] #design (#57)
 - [x] Dark mode pass on every screen (HD, HWD) [[Minimal design plan#18. Dark mode pass (HD, HWD)|plan]] #design (#56)
 - [x] Wide windows: picture left, step column right (HW1, HW2) [[Minimal design plan#17. Wide windows (HW1, HW2)|plan]] #design (#55)
 - [x] Cobra: add Titanium Buff 291, the last missing color (Artisan and Cobra now complete) #data (#54)
