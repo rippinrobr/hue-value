@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import pigments from '../../../../data/pigments.json';
-import { BRANDS, FAMILIES, LIMITED_PALETTES } from './catalog';
+import {
+	BRANDS,
+	FAMILIES,
+	LIMITED_PALETTES,
+	lineOptions,
+	linesFor,
+	matchingPaint,
+	startingPaint
+} from './catalog';
+import { searchPaints } from './search';
 import { ks, rFromKs } from './color';
 import type { BrandId, Paint } from './types';
 
@@ -26,6 +35,9 @@ describe('catalog', () => {
 	it('has both full ranges', () => {
 		expect(BRANDS.artisan.paints).toHaveLength(36);
 		expect(BRANDS.cobra.paints).toHaveLength(93);
+		expect(BRANDS.gamblin.paints).toHaveLength(85);
+		expect(BRANDS['wn-oil'].paints).toHaveLength(101);
+		expect(BRANDS.rembrandt.paints).toHaveLength(106);
 	});
 
 	it('keeps paint ids unique within a brand', () => {
@@ -74,5 +86,42 @@ describe('catalog', () => {
 			expect(p.fav).toBe(1);
 			expect(p.rgb).toHaveLength(3);
 		}
+	});
+});
+
+describe('lines by medium', () => {
+	it('gives oil its own lines and lends the water-mixable oils to media without any', () => {
+		expect(linesFor('oil')).toEqual(['gamblin', 'wn-oil', 'rembrandt']);
+		expect(linesFor('water-mixable-oil')).toEqual(['artisan', 'cobra']);
+		expect(linesFor('acrylic')).toEqual(['artisan', 'cobra']);
+		expect(lineOptions('oil').map((o) => o.label)).toEqual([
+			'Gamblin',
+			"W&N Artists' Oil",
+			'Rembrandt'
+		]);
+	});
+
+	it('starts every line on an ultramarine, or a phthalo green when asked', () => {
+		for (const brand of brandIds) {
+			expect(BRANDS[brand].paints.find((p) => p.id === startingPaint(brand))?.code).toBe('PB29');
+			expect(BRANDS[brand].paints.find((p) => p.id === startingPaint(brand, 'green'))?.code).toBe(
+				'PG7'
+			);
+		}
+	});
+
+	it('finds the same tube across oil lines by name', () => {
+		expect(matchingPaint('yellow-ochre', 'gamblin', 'rembrandt')).toBe('yellow-ochre-227');
+		expect(matchingPaint('cadmium-red-light-303', 'rembrandt', 'gamblin')).toBe(
+			'cadmium-red-light'
+		);
+	});
+
+	it('searches only the lines of the current medium', () => {
+		const found = searchPaints('phthalo', 'gamblin');
+		expect(found.intro).toBe("12 matches in Gamblin, W&N Artists' Oil and Rembrandt.");
+		const lines = new Set(found.groups.flatMap((g) => g.items.map((i) => i.brand)));
+		expect([...lines].every((l) => linesFor('oil').includes(l))).toBe(true);
+		expect(searchPaints('phthalo', 'artisan').intro).toBe('7 matches in W&N Artisan and Cobra.');
 	});
 });

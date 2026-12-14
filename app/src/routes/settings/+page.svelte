@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { MEDIUM_OPTIONS } from '#lib/engine/index.ts';
+	import { MEDIUM_OPTIONS, lineOptions } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
 	import Choice from '#lib/components/Choice.svelte';
@@ -36,10 +36,7 @@
 		/>
 		<Choice
 			label="Brand"
-			options={[
-				{ id: 'artisan', label: 'W&N Artisan' },
-				{ id: 'cobra', label: 'Cobra' }
-			]}
+			options={lineOptions(studio.defaultMedium)}
 			value={studio.defaultBrand}
 			onchange={(brand) => studio.setBrand(brand)}
 		/>

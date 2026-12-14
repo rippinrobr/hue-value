@@ -1,5 +1,5 @@
-// Paint search across both brands, by name and pigment code.
-import { BRANDS, FAMILIES } from './catalog';
+// Paint search across a medium's lines, by name and pigment code.
+import { BRANDS, FAMILIES, linesFor } from './catalog';
 import type { BrandId, Paint } from './types';
 
 // Pigment codes like PB29, PBk9, PBr7 or PR101, separated by spaces, commas, plus signs or nothing at all.
@@ -11,7 +11,7 @@ export interface SearchItem {
 	paint: Paint;
 	brand: BrandId;
 	meta: string;
-	/** Show the brand beside the name, because the results span both brands. */
+	/** Show the line beside the name, because the results span several lines. */
 	showBrand: boolean;
 }
 
@@ -20,13 +20,23 @@ export interface SearchResult {
 	groups: { title: string; items: SearchItem[] }[];
 }
 
-const brandIds = Object.keys(BRANDS) as BrandId[];
+/** The lines a search spans: every line in this line's medium. */
+const sameMedium = (line: BrandId) => linesFor(BRANDS[line].medium);
+
+/** The lines in a sentence: "W&N Artisan and Cobra". */
+function lineNames(lines: BrandId[], conj: 'and' | 'or') {
+	const names = lines.map((id) => BRANDS[id].short);
+	return names.length < 2
+		? names.join('')
+		: `${names.slice(0, -1).join(', ')} ${conj} ${names[names.length - 1]}`;
+}
+const either = (lines: BrandId[]) => (lines.length === 2 ? 'either brand' : lineNames(lines, 'or'));
 const value = (p: Paint) => (p.pureL / 10).toFixed(1);
 
-function byPigment(want: string[], words: string[]): SearchResult {
+function byPigment(want: string[], words: string[], lines: BrandId[]): SearchResult {
 	const named = (p: Paint) => words.every((w) => p.name.toLowerCase().includes(w));
 	const tiers: { p: Paint; brand: BrandId; hit: number; extra: number }[][] = [[], [], []];
-	for (const brand of brandIds) {
+	for (const brand of lines) {
 		for (const p of BRANDS[brand].paints) {
 			const have = tubeCodes(p);
 			const hit = want.filter((c) => have.includes(c)).length;
@@ -64,13 +74,14 @@ function byPigment(want: string[], words: string[]): SearchResult {
 	});
 	return {
 		intro: groups.length
-			? `Paints in both brands containing ${want.join(' + ')}${nameBit}. Paints with the same pigments mix and tint very similarly.`
-			: `No paint in either brand contains ${want.join(' + ')}${nameBit}. Check the spelling and codes, or try fewer of them.`,
+			? `Paints in ${lines.length === 2 ? 'both brands' : lineNames(lines, 'and')} containing ${want.join(' + ')}${nameBit}. Paints with the same pigments mix and tint very similarly.`
+			: `No paint in ${either(lines)} contains ${want.join(' + ')}${nameBit}. Check the spelling and codes, or try fewer of them.`,
 		groups
 	};
 }
 
-/** With text, searches both brands. With an empty box, browses the current brand by family. */
+/** With text, searches every line in the current line's medium. With an empty box, browses
+ * the current line by family. */
 export function searchPaints(query: string, currentBrand: BrandId): SearchResult {
 	const raw = query.trim();
 	const want = [...new Set((raw.match(CODE_RE) ?? []).map(normCode))];
@@ -80,20 +91,20 @@ export function searchPaints(query: string, currentBrand: BrandId): SearchResult
 		.toLowerCase()
 		.split(/[\s,;+&/]+/)
 		.filter((w) => w && w !== 'and');
-	if (want.length) return byPigment(want, words);
+	const lines = sameMedium(currentBrand);
+	if (want.length) return byPigment(want, words, lines);
 
 	const q = raw.toLowerCase();
 	const flat = (v: string) => v.toLowerCase().replace(/[\s,]/g, '');
 	const pool = q
-		? brandIds.flatMap((brand) => BRANDS[brand].paints.map((p) => ({ p, brand })))
+		? lines.flatMap((brand) => BRANDS[brand].paints.map((p) => ({ p, brand })))
 		: BRANDS[currentBrand].paints.map((p) => ({ p, brand: currentBrand }));
 	const list = pool.filter(
 		({ p }) => !q || p.name.toLowerCase().includes(q) || flat(p.code).includes(flat(q))
 	);
 	if (!list.length) {
 		return {
-			intro:
-				'No color in either brand matches that. Try part of the name, or pigment codes like PB29 PG7.',
+			intro: `No color in ${either(lines)} matches that. Try part of the name, or pigment codes like PB29 PG7.`,
 			groups: []
 		};
 	}
@@ -116,7 +127,7 @@ export function searchPaints(query: string, currentBrand: BrandId): SearchResult
 	});
 	return {
 		intro: q
-			? `${list.length} match${list.length === 1 ? '' : 'es'} in W&N Artisan and Cobra.`
+			? `${list.length} match${list.length === 1 ? '' : 'es'} in ${lineNames(lines, 'and')}.`
 			: '',
 		groups
 	};

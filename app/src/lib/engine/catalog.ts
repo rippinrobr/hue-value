@@ -2,6 +2,7 @@
 import brands from '../../../../data/brands.json';
 import paints from '../../../../data/paints.json';
 import { WHITE } from './mixing';
+import type { Medium } from './media';
 import type {
 	BrandId,
 	Darks,
@@ -14,10 +15,51 @@ import type {
 
 const catalog = paints as unknown as Record<BrandId, Paint[]>;
 
-export const BRANDS: Record<BrandId, { brand: string; white: string; paints: Paint[] }> = {
-	artisan: { brand: brands.artisan.label, white: brands.artisan.white, paints: catalog.artisan },
-	cobra: { brand: brands.cobra.label, white: brands.cobra.white, paints: catalog.cobra }
-};
+export interface Line {
+	/** "Winsor & Newton Artisan": the line as the paint list and sheet name it. */
+	brand: string;
+	/** "W&N Artisan": short enough for a switch. */
+	short: string;
+	white: string;
+	medium: Medium;
+	paints: Paint[];
+}
+
+export const LINE_IDS = Object.keys(brands) as BrandId[];
+
+export const BRANDS = Object.fromEntries(
+	LINE_IDS.map((id) => {
+		const line = brands[id];
+		return [
+			id,
+			{
+				brand: line.label,
+				short: line.label.replace(/^Winsor & Newton /, 'W&N '),
+				white: line.white,
+				medium: line.medium as Medium,
+				paints: catalog[id]
+			}
+		];
+	})
+) as Record<BrandId, Line>;
+
+/** The lines a study in this medium picks from: its own, or the water-mixable oils that
+ * media without a catalog yet borrow. */
+export function linesFor(medium: Medium): BrandId[] {
+	const own = LINE_IDS.filter((id) => BRANDS[id].medium === medium);
+	return own.length ? own : LINE_IDS.filter((id) => BRANDS[id].medium === 'water-mixable-oil');
+}
+
+/** A medium's lines as choices, for the switches that pick one. */
+export const lineOptions = (medium: Medium) =>
+	linesFor(medium).map((id) => ({ id, label: BRANDS[id].short }));
+
+/** A paint to start from in a line: its ultramarine, or its phthalo green. */
+export function startingPaint(line: BrandId, kind: 'blue' | 'green' = 'blue'): string {
+	const [id, code] = kind === 'blue' ? ['blue', 'PB29'] : ['green', 'PG7'];
+	const paints = BRANDS[line].paints;
+	return (paints.find((p) => p.id === id) ?? paints.find((p) => p.code === code) ?? paints[0]).id;
+}
 
 export const FAMILIES = [
 	['blue', 'Blues'],
@@ -51,7 +93,10 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			"Anders Zorn's four-paint palette: an earth yellow, a warm red, black and white. Black stands in for blue, so the color stays warm and harmonious.",
 		tubes: {
 			artisan: ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
-			cobra: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701']
+			cobra: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
+			gamblin: ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
+			'wn-oil': ['yellow-ochre', 'cadmium-scarlet', 'ivory-black'],
+			rembrandt: ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701']
 		},
 		roles: [
 			"The palette's yellow. With black it makes muted olive greens.",
@@ -66,7 +111,10 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'A yellow, a magenta-leaning red and a cyan-leaning blue, plus white. The widest range of the four: greens, violets and oranges all mix from these.',
 		tubes: {
 			artisan: ['cadmium-yellow-light', 'permanent-rose', 'pblue'],
-			cobra: ['primary-yellow-275', 'primary-magenta-369', 'primary-cyan-572']
+			cobra: ['primary-yellow-275', 'primary-magenta-369', 'primary-cyan-572'],
+			gamblin: ['hansa-yellow-medium', 'quinacridone-magenta', 'phthalo-blue'],
+			'wn-oil': ['winsor-yellow', 'permanent-rose', 'winsor-blue-green-shade'],
+			rembrandt: ['permanent-yellow-light-283', 'quinacridone-rose-366', 'phthalo-blue-green-576']
 		},
 		roles: [
 			'Primary yellow. With the blue it makes greens; with the red, oranges.',
@@ -81,7 +129,10 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			"Anna Wakitsch's warm & cool palette: transparent red oxide, ivory black and white. A warm string of red-oranges and a cool string of grays combine into skin tones.",
 		tubes: {
 			artisan: ['burnt-sienna', 'ivory-black'],
-			cobra: ['transparent-oxide-red-378', 'ivory-black-701']
+			cobra: ['transparent-oxide-red-378', 'ivory-black-701'],
+			gamblin: ['transparent-earth-red', 'ivory-black'],
+			'wn-oil': ['transparent-brown-oxide', 'ivory-black'],
+			rembrandt: ['transparent-oxide-red-378', 'ivory-black-701']
 		},
 		roles: [
 			'The warm string. Makes the red-oranges and, mixed with the grays, the skin tones.',
@@ -89,7 +140,8 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 		],
 		note: {
 			artisan:
-				'Artisan has no transparent red oxide, so this uses Burnt Sienna (PR101), the substitute Wakitsch suggests.'
+				'Artisan has no transparent red oxide, so this uses Burnt Sienna (PR101), the substitute Wakitsch suggests.',
+			'wn-oil': "Winsor & Newton's transparent red oxide is called Transparent Brown Oxide (PR101)."
 		},
 		link: 'https://static1.squarespace.com/static/58b31bad8419c27c671d830e/t/621bc4370dbe0161563501be/1645986887818/Mixing_the_warm_cool_palette_Anna_Wakitsch.pdf'
 	}
@@ -139,7 +191,7 @@ export function darkPartner(settings: StudySettings, key: Darks = settings.darks
 	return paintById(settings.brand, id);
 }
 
-/** The same tube in the other brand, so switching brands keeps the color when it can. */
+/** The same tube in another line, so switching lines keeps the color when it can. */
 export function matchingPaint(id: string, from: BrandId, to: BrandId) {
 	const tube = paintById(from, id);
 	if (!tube) return null;

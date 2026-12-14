@@ -132,7 +132,13 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 };
 
 /** The media a study can be made with so far. */
-export const OFFERED_MEDIA: Medium[] = ['water-mixable-oil', 'acrylic', 'charcoal', 'graphite'];
+export const OFFERED_MEDIA: Medium[] = [
+	'water-mixable-oil',
+	'oil',
+	'acrylic',
+	'charcoal',
+	'graphite'
+];
 
 /** The offered media as choices, for the start screen and Settings. */
 export const MEDIUM_OPTIONS = OFFERED_MEDIA.map((id) => ({ id, label: MEDIA[id].label }));

@@ -2,6 +2,7 @@
 	import {
 		BRANDS,
 		hex,
+		lineOptions,
 		mix,
 		searchPaints,
 		type BrandId,
@@ -29,13 +30,10 @@
 
 	let query = $state('');
 	const settings = $derived(studio.settings);
-	// In a study the list browses either brand, starting with the one in Settings.
+	// In a study the list browses any of the medium's lines, starting with the study's own.
 	let browse = $state<BrandId>(untrack(() => studio.settings.brand));
 	const shownBrand = $derived(brand ?? browse);
-	const brandOptions = (Object.keys(BRANDS) as BrandId[]).map((id) => ({
-		id,
-		label: BRANDS[id].brand.replace(/^Winsor & Newton /, '')
-	}));
+	const brandOptions = $derived(lineOptions(settings.med));
 	const result = $derived.by(() => {
 		const found = searchPaints(query, shownBrand);
 		if (!brand) return found;
@@ -51,7 +49,7 @@
 	const metaLine = (item: SearchItem) =>
 		[
 			item.meta,
-			item.showBrand || item.brand !== shownBrand ? BRANDS[item.brand].brand : '',
+			item.showBrand || item.brand !== shownBrand ? BRANDS[item.brand].short : '',
 			isCurrent(item) ? (chosen ? 'in the palette' : 'in use') : ''
 		]
 			.filter(Boolean)

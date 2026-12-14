@@ -3,7 +3,13 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { matchingPaint, type BrandId, type SearchItem } from '#lib/engine/index.ts';
+	import {
+		BRANDS,
+		LINE_IDS,
+		matchingPaint,
+		type BrandId,
+		type SearchItem
+	} from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import {
 		palettes,
@@ -94,7 +100,7 @@
 		kind = next;
 	}
 
-	/** Swaps each tube for the same paint in the other brand, where it has one. */
+	/** Swaps each tube for the same paint in the new line, where it has one. */
 	function setLine(next: BrandId) {
 		note = '';
 		const moved: PaletteTubeInput[] = [];
@@ -107,7 +113,8 @@
 		if (kind === 'monochrome' && moved.length && !moved.some((t) => t.role === 'main')) {
 			moved[0].role = 'main';
 		}
-		if (dropped.length) note = `No match in the other brand, so removed: ${dropped.join(', ')}.`;
+		if (dropped.length)
+			note = `No match in ${BRANDS[next].short}, so removed: ${dropped.join(', ')}.`;
 		tubes = moved;
 		line = next;
 	}
@@ -158,10 +165,7 @@
 			<div class="pair">
 				<Choice
 					label="Line"
-					options={[
-						{ id: 'artisan', label: 'Artisan' },
-						{ id: 'cobra', label: 'Cobra' }
-					]}
+					options={LINE_IDS.map((id) => ({ id, label: BRANDS[id].short }))}
 					value={line}
 					onchange={setLine}
 				/>
