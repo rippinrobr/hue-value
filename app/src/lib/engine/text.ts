@@ -122,6 +122,16 @@ export function zoneRecipe(z: Zone, settings: StudySettings): Recipe {
 		: recipeText(z);
 }
 
+/** The paints a study's mixes use, as its Mixes step lists them: "Yellow Ochre, Cadmium Red
+ * Light, Ivory Black and Titanium White". Empty for charcoal and graphite. */
+export function paintsUsed(settings: StudySettings) {
+	if (drawn(settings)) return '';
+	const tubes = isToneStudy(settings)
+		? [requirePaint(settings.brand, settings.pig).name]
+		: studyTubes(settings).map((t) => t.name);
+	return `${tubes.join(', ')} and ${BRANDS[settings.brand].white}`;
+}
+
 export function paintNote(p: Paint) {
 	if (p.note) return p.note;
 	const v = (p.pureL / 10).toFixed(1);

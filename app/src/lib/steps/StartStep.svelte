@@ -6,9 +6,10 @@
 	import { MEDIUM_OPTIONS, type Medium } from '#lib/engine/index.ts';
 	import { firstStep } from '#lib/study-steps.ts';
 	import Choice from '#lib/components/Choice.svelte';
-	import { savedStudies } from '#lib/saved-studies.svelte.ts';
+	import { savedStudies, type StudyListItem } from '#lib/saved-studies.svelte.ts';
 	import { studySteps } from '#lib/study-steps.ts';
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 
 	let library = $state<HTMLInputElement>();
 	let camera = $state<HTMLInputElement>();
@@ -42,17 +43,28 @@
 		if (await studio.openExample()) goToStep(firstStep(studio.settings.med, true));
 	}
 
-	// Studies saved on this device, newest first. One opens as it was saved, on its last step.
+	// Saved studies, newest first. One saved here opens as it was saved, on its last step; one
+	// saved on another device, whose photo isn't here, opens to its mixes.
 	onMount(() => {
 		if (!savedStudies.loaded) savedStudies.load();
 	});
-	async function reopen(id: string) {
-		if (await studio.openSaved(id)) goToStep(studySteps(studio.studied.med).at(-1) ?? 'values');
-	}
-	async function remove(id: string, name: string) {
-		if (confirm(`Delete “${name}” from this device? Its photo stays wherever you keep it.`)) {
-			await savedStudies.remove(id);
+	async function reopen(saved: StudyListItem) {
+		if (!saved.onDevice) {
+			goto(resolve('/studies/[id]', { id: saved.id }));
+			return;
 		}
+		if (await studio.openSaved(saved.id)) {
+			goToStep(studySteps(studio.studied.med).at(-1) ?? 'values');
+		}
+	}
+	async function remove(saved: StudyListItem) {
+		const inAccount = !saved.onDevice || (account.signedIn && !!saved.sent);
+		const question = !saved.onDevice
+			? `Delete “${saved.name}” from your account? Its mixes go from every device.`
+			: inAccount
+				? `Delete “${saved.name}” from this device and your account? Its photo stays wherever you keep it.`
+				: `Delete “${saved.name}” from this device? Its photo stays wherever you keep it.`;
+		if (confirm(question)) await savedStudies.remove(saved.id);
 	}
 	const when = (iso: string) =>
 		new Date(iso).toLocaleDateString(undefined, {
@@ -163,29 +175,52 @@
 		<p class="privacy">Photos stay on this device.</p>
 	</div>
 
-	{#if savedStudies.list.length}
+	{#if savedStudies.all.length}
 		<section class="saved" aria-labelledby="saved-heading">
 			<h2 id="saved-heading">Saved studies</h2>
 			<ul>
-				{#each savedStudies.list as saved (saved.id)}
+				{#each savedStudies.all as saved (saved.id)}
 					<li>
 						<button
 							type="button"
 							class="open"
 							aria-disabled={studio.opening}
-							onclick={unlessOpening(() => reopen(saved.id))}
+							onclick={unlessOpening(() => reopen(saved))}
 						>
-							<img src={saved.thumbnail} alt="" />
+							{#if saved.onDevice}
+								<img src={saved.thumbnail} alt="" />
+							{:else}
+								<!-- Saved on another device: the photo stays there. -->
+								<span class="no-photo" aria-hidden="true">
+									<svg
+										width="22"
+										height="22"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle
+											cx="9"
+											cy="11"
+											r="2"
+										></circle><path d="M21 16l-5-5-9 8"></path></svg
+									>
+								</span>
+							{/if}
 							<span class="words">
 								<span class="name">{saved.name}</span>
-								<span class="meta">{saved.title} · {when(saved.savedAt)}</span>
+								<span class="meta">
+									{saved.onDevice ? saved.title : 'Photo on another device'} · {when(saved.savedAt)}
+								</span>
 							</span>
 						</button>
 						<button
 							type="button"
 							class="delete"
 							aria-label="Delete {saved.name}"
-							onclick={() => remove(saved.id, saved.name)}
+							onclick={() => remove(saved)}
 						>
 							<svg
 								width="18"
@@ -377,6 +412,17 @@
 		height: 48px;
 		border-radius: 8px;
 		object-fit: cover;
+	}
+
+	.no-photo {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: 8px;
+		background: var(--control);
+		color: var(--text-secondary);
 	}
 
 	.words {
