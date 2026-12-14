@@ -255,3 +255,36 @@ test('a saved study can be renamed from the list, and keeps its name when saved 
 	await expect(list.getByRole('listitem')).toHaveCount(1);
 	await expect(list.getByRole('button', { name: /^Blue jug, morning/ })).toBeVisible();
 });
+
+test('on a wide window saved studies sit in a column at the right; on a phone, below', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await start(page);
+	const saved = page.getByRole('region', { name: 'Saved studies' });
+	// Shown before there are any, saying how to save one.
+	await expect(saved).toContainText('Studies you save show here.');
+	await openExample(page);
+	await toMixes(page);
+	await saveStudy(page);
+	await expect(page.getByRole('button', { name: 'Saved on this device' })).toBeVisible();
+	await start(page);
+	const choose = page.getByRole('button', { name: 'Choose a photo' });
+	const left = (await choose.boundingBox())!;
+	const right = (await saved.boundingBox())!;
+	expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+	expect(right.y).toBe(0);
+	expect(right.height).toBe(800);
+	await expect(saved).not.toContainText('Studies you save show here.');
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	const below = (await saved.boundingBox())!;
+	const button = (await choose.boundingBox())!;
+	expect(below.y).toBeGreaterThan(button.y + button.height);
+});
+
+test('on a phone there is no empty saved studies list', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await start(page);
+	await expect(page.getByRole('region', { name: 'Saved studies' })).toBeHidden();
+});
