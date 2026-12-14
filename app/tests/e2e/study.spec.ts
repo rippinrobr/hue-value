@@ -383,6 +383,31 @@ test('the medium is chosen first, and the study is mixed for it', async ({ page 
 	).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('an oil study mixes from the oil lines', async ({ page }) => {
+	await start(page);
+	const working = page.getByRole('group', { name: 'Working in' });
+	await working.getByRole('button', { name: 'Oil', exact: true }).click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await page.getByRole('button', { name: 'Back to Palette' }).first().click();
+	await expect(page.getByText('Gamblin, plus white')).toBeVisible();
+
+	// The picker browses the three oil lines, and a search stays within them.
+	await page.getByRole('button', { name: /Change$/ }).click();
+	const lines = page.getByRole('group', { name: 'Brand to browse' });
+	await expect(lines.getByRole('button')).toHaveText(['Gamblin', "W&N Artists' Oil", 'Rembrandt']);
+	await lines.getByRole('button', { name: 'Rembrandt' }).click();
+	await page.getByRole('button', { name: /^Ultramarine Deep 506/ }).click();
+	await page.getByRole('button', { name: 'Use Ultramarine Deep 506' }).click();
+	await expect(page.getByText('Rembrandt, plus white')).toBeVisible();
+
+	await page.getByRole('button', { name: 'Continue' }).click();
+	await toMixes(page);
+	await page.getByRole('button', { name: 'Paints to set out' }).click();
+	await expect(page.getByText('Linseed oil or painting medium')).toBeVisible();
+	await expect(page.getByText('Titanium White 105', { exact: true })).toBeVisible();
+});
+
 /** Checks the open study still works in water-mixable oil, not acrylic, from its paint list. */
 async function stillWaterMixable(page: Page) {
 	await page.getByRole('button', { name: 'Paints to set out' }).click();

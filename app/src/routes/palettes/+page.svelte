@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { BRANDS, LINE_IDS } from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
@@ -17,7 +18,9 @@
 		palettes.load();
 	});
 
-	const LINES: Record<string, string> = { artisan: 'Artisan', cobra: 'Cobra' };
+	const LINES: Record<string, string> = Object.fromEntries(
+		LINE_IDS.map((id) => [id, BRANDS[id].short])
+	);
 
 	/** "One color · Artisan · shared", or "3 tubes · Cobra · not sent yet". */
 	function meta(p: (typeof palettes.list)[number]) {

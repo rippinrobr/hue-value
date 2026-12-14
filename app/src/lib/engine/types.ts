@@ -1,5 +1,8 @@
 export type RGB = [number, number, number];
-export type BrandId = 'artisan' | 'cobra';
+import type brands from '../../../../data/brands.json';
+
+/** A product line's id, such as artisan or gamblin. */
+export type BrandId = keyof typeof brands;
 /** 'custom' is a limited palette the painter saved; its tubes are in `StudySettings.saved`. */
 export type PaletteId = 'mono' | 'zorn' | 'primary' | 'warmcool' | 'custom';
 /** The palettes every study offers, as the account's settings name them. */

@@ -5,7 +5,9 @@ import {
 	createAnalysisClient,
 	exampleCanvas,
 	hasBrightenedArea,
+	linesFor,
 	matchingPaint,
+	startingPaint,
 	paintById,
 	photoPixels,
 	sharpPixels,
@@ -140,6 +142,9 @@ class Studio {
 			this.builtin = prefs.palette;
 		}
 		if (prefs.pig && paintById(this.settings.brand, prefs.pig)) this.settings.pig = prefs.pig;
+		else if (!paintById(this.settings.brand, this.settings.pig)) {
+			this.settings.pig = startingPaint(this.settings.brand);
+		}
 		if (prefs.saved) this.#useSaved(prefs.saved);
 		this.changedAt = prefs.changedAt ?? '';
 	}
@@ -230,7 +235,9 @@ class Studio {
 			this.settings.brand = remote.line;
 			this.settings.palette = remote.palette;
 			if (remote.paint && paintById(remote.line, remote.paint)) this.settings.pig = remote.paint;
-			else if (!paintById(remote.line, this.settings.pig)) this.settings.pig = 'blue';
+			else if (!paintById(remote.line, this.settings.pig)) {
+				this.settings.pig = startingPaint(remote.line);
+			}
 		}
 		this.savePrefs(at);
 		if (this.photo) {
@@ -260,8 +267,12 @@ class Studio {
 		this.display = sharpSize(width, height);
 		this.mask = new Float32Array(size.width * size.height);
 		this.settings.label = label;
-		// A new study is made with the medium chosen for it.
+		// A new study is made with the medium chosen for it, from one of that medium's lines.
 		this.settings.med = this.defaultMedium;
+		const lines = linesFor(this.settings.med);
+		if (!this.saved && !lines.includes(this.settings.brand)) {
+			this.#switchLine(lines.includes(this.defaultBrand) ? this.defaultBrand : lines[0]);
+		}
 		this.selected = -1;
 		this.thumbnail = thumbnail;
 		await this.refresh();
@@ -402,25 +413,37 @@ class Studio {
 		queueMicrotask(() => this.savePrefs());
 	}
 
-	/** Switching brand keeps the same tube when the other range has it. */
-	setBrand(brand: BrandId) {
-		this.#dropSaved();
+	/** Moves the study to another line, keeping the same tube when that line has it. */
+	#switchLine(to: BrandId) {
 		const from = this.settings.brand;
+		if (from === to) return;
+		const same = matchingPaint(this.settings.pig, from, to);
+		this.settings.pig =
+			same ?? startingPaint(to, this.settings.pig === 'lgreen' ? 'green' : 'blue');
+		this.settings.brand = to;
+	}
+
+	/** Switching brand keeps the same tube when the other range has it. A study open in
+	 * another medium keeps its own line. */
+	setBrand(brand: BrandId) {
 		this.defaultBrand = brand;
-		if (from !== brand) {
-			const same = matchingPaint(this.settings.pig, from, brand);
-			const fallback = this.settings.pig === 'lgreen' ? 'green' : 'blue';
-			this.settings.pig = same ?? fallback;
-			this.settings.brand = brand;
+		if (linesFor(this.settings.med).includes(brand)) {
+			this.#dropSaved();
+			this.#switchLine(brand);
 		}
 		this.savePrefs();
 		return this.refresh();
 	}
 
 	/** Chooses the medium for the next study, as the start screen and Settings do. A study
-	 * already open keeps its own. */
+	 * already open keeps its own. The brand follows when the medium has lines of its own. */
 	setMedium(med: Medium) {
 		this.defaultMedium = med;
+		const lines = linesFor(med);
+		if (!lines.includes(this.defaultBrand)) {
+			this.defaultBrand = lines[0];
+			if (!this.photo && !this.saved) this.#switchLine(lines[0]);
+		}
 		this.savePrefs();
 	}
 

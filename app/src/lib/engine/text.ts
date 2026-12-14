@@ -332,11 +332,13 @@ export function studyTitle(settings: StudySettings) {
 }
 
 export function studyMeta(zones: Zone[], settings: StudySettings) {
-	// The catalog's lines are water-mixable oils, so only another medium is named.
+	// A line borrowed from another medium, as acrylic borrows the water-mixable oils, is
+	// followed by the study's medium.
 	const medium = studyMedium(settings);
+	const line = BRANDS[settings.brand];
 	const brand = drawn(settings)
 		? medium.label
-		: BRANDS[settings.brand].brand + (medium.id === 'water-mixable-oil' ? '' : ` ${medium.noun}`);
+		: line.brand + (line.medium === medium.id ? '' : ` ${medium.noun}`);
 	if (!isMono(settings)) return `${zones.length} colors · ${brand}`;
 	const vmin = (zones[0].L / 10).toFixed(1);
 	const vmax = (zones[zones.length - 1].L / 10).toFixed(1);

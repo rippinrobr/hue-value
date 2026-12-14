@@ -2,6 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { BRANDS, LINE_IDS } from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import type { components } from '#lib/api/schema.ts';
 	import { palettes, type PaletteKind } from '#lib/palettes.svelte.ts';
@@ -90,7 +91,9 @@
 		} else copyMessage = { id: p.id, text: result.message ?? 'That didn’t copy. Try again.' };
 	}
 
-	const LINES: Record<string, string> = { artisan: 'Artisan', cobra: 'Cobra' };
+	const LINES: Record<string, string> = Object.fromEntries(
+		LINE_IDS.map((id) => [id, BRANDS[id].short])
+	);
 
 	onMount(() => {
 		fetchPage();

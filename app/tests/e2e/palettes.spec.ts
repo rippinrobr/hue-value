@@ -66,7 +66,7 @@ test('make a one-color palette with a partner, then find it in My palettes', asy
 
 	await expect(page.getByRole('heading', { name: 'My palettes' })).toBeVisible();
 	const card = page.getByRole('link', { name: /Blue study/ });
-	await expect(card).toContainText('One color · Artisan');
+	await expect(card).toContainText('One color · W&N Artisan');
 	await expect(card).toContainText('PB29');
 	const saved = [...fake.palettes.values()][0];
 	expect(saved).toMatchObject({ name: 'Blue study', line: 'artisan', kind: 'monochrome' });
