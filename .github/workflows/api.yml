@@ -72,6 +72,8 @@ jobs:
           TOKEN=$(curl -sf -XPOST localhost:8080/v1/auth/login -d '{"email":"ci@example.com","password":"correct horse"}' | jq -r .accessToken)
           curl -sf -XPOST localhost:8080/v1/palettes -H "Authorization: Bearer $TOKEN" -d '{"name":"CI","line":"artisan","kind":"monochrome","isPublic":true,"tubes":[{"item":"blue","role":"main"}]}' | grep -q '"code":"PB29"'
           curl -sf localhost:8080/v1/palettes/public | jq -e '.palettes[0].name == "CI"'
+          curl -sf -XPUT localhost:8080/v1/studies/ci-study-0001 -H "Authorization: Bearer $TOKEN" -d '{"name":"ci.jpg","medium":"oil","line":"gamblin","settings":{"palette":"zorn"},"mixes":[{"tone":1}],"savedAt":"2026-01-01T00:00:00Z"}' | jq -e '.settings.palette == "zorn"'
+          curl -sf localhost:8080/v1/studies -H "Authorization: Bearer $TOKEN" | jq -e '.studies[0].id == "ci-study-0001"'
 
   image:
     # The image Fly.io runs: it builds, seeds the catalog and answers.

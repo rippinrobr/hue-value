@@ -17,6 +17,7 @@ tags:
   - name: auth
   - name: account
   - name: palettes
+  - name: studies
 
 paths:
   /v1/health:
@@ -562,6 +563,86 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /v1/studies:
+    get:
+      tags: [studies]
+      operationId: listStudies
+      summary: The signed-in account's saved studies, newest save first
+      description: |
+        A saved study is its record only: the photo's name, the settings and palette, and the
+        mixes. The photo, and the value map drawn from it, stay on the device that saved it.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The studies.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [studies]
+                properties:
+                  studies:
+                    type: array
+                    items: { $ref: '#/components/schemas/Study' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/studies/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Chosen by the device that first saved the study, 8 to 64 letters, digits or hyphens.
+        schema: { type: string }
+    get:
+      tags: [studies]
+      operationId: getStudy
+      summary: One of the account's saved studies
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The study.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Study' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [studies]
+      operationId: saveStudy
+      summary: Save a study, new or changed
+      description: |
+        Saves the study under this id, replacing what was saved before. When the account
+        already holds a later save of it (a newer `savedAt`), that one is kept and returned
+        instead, so the newest save wins on every device.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudyInput' }
+      responses:
+        '200':
+          description: The study as the account now holds it.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Study' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    delete:
+      tags: [studies]
+      operationId: deleteStudy
+      summary: Delete a saved study
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Deleted.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -951,3 +1032,53 @@ components:
           description: Replaces the tubes.
           items: { $ref: '#/components/schemas/PaletteTubeInput' }
         isPublic: { type: boolean }
+
+    StudyInput:
+      type: object
+      required: [name, medium, line, settings, mixes, savedAt]
+      properties:
+        name:
+          type: string
+          description: The photo's file name, 1 to 200 characters.
+          example: still-life.jpg
+        title:
+          type: string
+          description: What the study is, as the app names it, up to 120 characters.
+          example: Zorn palette study
+        medium: { $ref: '#/components/schemas/PaintingMedium' }
+        line: { type: string, description: The product line its paints are from., example: artisan }
+        settings:
+          type: object
+          additionalProperties: true
+          description: The app's study settings, palette included, kept as sent.
+        mixes:
+          type: array
+          description: The study's results, a group per tone or color, kept as sent.
+          items:
+            type: object
+            additionalProperties: true
+        savedAt:
+          type: string
+          format: date-time
+          description: When the device saved it. The newest save of a study wins.
+
+    Study:
+      type: object
+      required: [id, name, title, medium, line, settings, mixes, savedAt, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string, example: still-life.jpg }
+        title: { type: string, example: Zorn palette study }
+        medium: { $ref: '#/components/schemas/PaintingMedium' }
+        line: { type: string, example: artisan }
+        settings:
+          type: object
+          additionalProperties: true
+        mixes:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        savedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
