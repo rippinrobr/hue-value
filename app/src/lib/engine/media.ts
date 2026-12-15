@@ -136,6 +136,7 @@ export const OFFERED_MEDIA: Medium[] = [
 	'water-mixable-oil',
 	'oil',
 	'acrylic',
+	'gouache',
 	'charcoal',
 	'graphite'
 ];
