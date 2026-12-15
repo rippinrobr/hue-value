@@ -82,5 +82,19 @@
 		"medium": "acrylic",
 		"label": "Van Gogh Acrylic",
 		"white": "Titanium White 105"
+	},
+	"wn-gouache": {
+		"brand": "Winsor & Newton",
+		"line": "Designers Gouache",
+		"medium": "gouache",
+		"label": "Winsor & Newton Designers Gouache",
+		"white": "Permanent White"
+	},
+	"talens-gouache": {
+		"brand": "Royal Talens",
+		"line": "Talens Gouache Extra Fine",
+		"medium": "gouache",
+		"label": "Talens Gouache",
+		"white": "White 100"
 	}
 }
