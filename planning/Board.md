@@ -6,8 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Gouache: drying shift by value, from a default #phase5
-- [ ] Gouache tips #phase5
 - [ ] Watercolor: wash model over paper #phase6
 - [ ] Watercolor: recipes (paper white, wash strength) and tips #phase6
 - [ ] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data
@@ -25,9 +23,11 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 
 ## Done
+- [x] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data (#76, v0.11.0)
+- [x] Gouache: drying shift by value, from a default #phase5 (#29; offered with the catalogs)
+- [x] Gouache tips #phase5 (#29; offered with the catalogs)
 - [x] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api (#74, v0.10.0, #75)
 - [x] Start screen: on wide windows, saved studies in a column at the right #ui (#73)
 - [x] Saved studies: name a study when saving it, rename it on any device #studies (#72)

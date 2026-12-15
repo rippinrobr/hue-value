@@ -25,11 +25,7 @@ export interface Line {
 	paints: Paint[];
 }
 
-/** Lines the data has that the app doesn't offer yet: the gouache lines wait for the API release
- * that accepts them. */
-const NOT_YET = new Set<string>(['wn-gouache', 'talens-gouache']);
-
-export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
+export const LINE_IDS = Object.keys(brands) as BrandId[];
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {

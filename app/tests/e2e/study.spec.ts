@@ -416,6 +416,21 @@ test('an oil study mixes from the oil lines', async ({ page }) => {
 	await expect(page.getByText('Titanium White 105', { exact: true })).toBeVisible();
 });
 
+test('a gouache study mixes with gouache tubes and says how gouache dries', async ({ page }) => {
+	await start(page);
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Gouache' })
+		.click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await toMixes(page);
+	await expect(shownRecipes(page).first()).toBeVisible();
+	await page.getByRole('button', { name: 'Paints to set out' }).click();
+	await expect(page.getByText('Water, and a spray bottle')).toBeVisible();
+	await expect(page.getByText('Permanent White', { exact: true })).toBeVisible();
+});
+
 /** The example's acrylic recipes. The golden case mixes Artisan's French Ultramarine; an
  * acrylic study mixes W&N Professional Acrylic's Ultramarine Blue, the same PB29. */
 const acrylicRecipes = () =>
