@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 - [ ] Gouache: drying shift by value, from a default #phase5
 - [ ] Gouache tips #phase5
 - [ ] Watercolor: wash model over paper #phase6
@@ -26,6 +25,7 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data
 
 ## Done
 - [x] Choose your lines: setting to pick which lines you see, saved with the account #phase4 #api (#74, v0.10.0, #75)

@@ -25,7 +25,11 @@ export interface Line {
 	paints: Paint[];
 }
 
-export const LINE_IDS = Object.keys(brands) as BrandId[];
+/** Lines the data has that the app doesn't offer yet: the gouache lines wait for the API release
+ * that accepts them. */
+const NOT_YET = new Set<string>(['wn-gouache', 'talens-gouache']);
+
+export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {
@@ -127,10 +131,13 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'gamblin-1980': ['yellow-ochre', 'cadmium-red-light', 'ivory-black'],
 			'van-gogh-oil': ['yellow-ochre-227', 'cadmium-red-light-303', 'ivory-black-701'],
 			galeria: ['yellow-ochre', 'cadmium-red-hue', 'ivory-black'],
-			'van-gogh-acrylic': ['yellow-ochre-227', 'naphthol-red-light-398', 'oxide-black-735']
+			'van-gogh-acrylic': ['yellow-ochre-227', 'naphthol-red-light-398', 'oxide-black-735'],
+			'wn-gouache': ['yellow-ochre', 'cadmium-scarlet', 'ivory-black'],
+			'talens-gouache': ['yellow-ochre-227', 'vermilion-311', 'black-intenso-703']
 		},
 		note: {
-			'van-gogh-acrylic': 'Van Gogh Acrylic has no ivory black, so this uses Oxide Black (PBk11).'
+			'van-gogh-acrylic': 'Van Gogh Acrylic has no ivory black, so this uses Oxide Black (PBk11).',
+			'talens-gouache': "Talens Gouache's ivory black is Black Intenso (PBk9)."
 		},
 		roles: [
 			"The palette's yellow. With black it makes muted olive greens.",
@@ -155,7 +162,13 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'gamblin-1980': ['hansa-yellow-medium', 'quinacridone-magenta', 'phthalo-blue'],
 			'van-gogh-oil': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570'],
 			galeria: ['cadmium-yellow-pale-hue', 'permanent-rose', 'phthalo-blue'],
-			'van-gogh-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570']
+			'van-gogh-acrylic': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570'],
+			'wn-gouache': ['spectrum-yellow', 'permanent-rose', 'winsor-blue'],
+			'talens-gouache': [
+				'lemon-yellow-205',
+				'permanent-rose-magenta-397',
+				'prussian-blue-phthalo-566'
+			]
 		},
 		roles: [
 			'Primary yellow. With the blue it makes greens; with the red, oranges.',
@@ -180,7 +193,9 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'gamblin-1980': ['transparent-red-oxide', 'ivory-black'],
 			'van-gogh-oil': ['transparent-oxide-red-378', 'ivory-black-701'],
 			galeria: ['burnt-sienna', 'ivory-black'],
-			'van-gogh-acrylic': ['burnt-sienna-411', 'oxide-black-735']
+			'van-gogh-acrylic': ['burnt-sienna-411', 'oxide-black-735'],
+			'wn-gouache': ['burnt-sienna', 'ivory-black'],
+			'talens-gouache': ['burnt-sienna-411', 'black-intenso-703']
 		},
 		roles: [
 			'The warm string. Makes the red-oranges and, mixed with the grays, the skin tones.',
@@ -198,7 +213,11 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			galeria:
 				'Galeria has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
 			'van-gogh-acrylic':
-				'Van Gogh Acrylic has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Oxide Black (PBk11).'
+				'Van Gogh Acrylic has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Oxide Black (PBk11).',
+			'wn-gouache':
+				'Designers Gouache has no transparent red oxide, so this uses Burnt Sienna (PR101).',
+			'talens-gouache':
+				'Talens Gouache has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Black Intenso (PBk9).'
 		},
 		link: 'https://static1.squarespace.com/static/58b31bad8419c27c671d830e/t/621bc4370dbe0161563501be/1645986887818/Mixing_the_warm_cool_palette_Anna_Wakitsch.pdf'
 	}
