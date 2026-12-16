@@ -20,7 +20,7 @@ test('hidden lines leave the brand lists and searches, and stay hidden', async (
 	await expect(brand.getByRole('button')).toHaveCount(6);
 
 	// Every line starts ticked.
-	await expect(lines(page).getByRole('switch')).toHaveCount(14);
+	await expect(lines(page).getByRole('switch')).toHaveCount(18);
 	for (const name of ['Winsor & Newton Winton', 'Gamblin 1980', 'Van Gogh Oil', 'Gamblin']) {
 		await box(page, name).click();
 	}
@@ -75,7 +75,8 @@ test('signed in, the lines shown follow the account to another device', async ({
 	await second.getByLabel('email').fill('painter@example.com');
 	await second.getByLabel('password').fill('correct horse');
 	await second.getByRole('button', { name: 'Sign in' }).click();
-	await expect(second.getByRole('button', { name: 'Sign out' })).toBeVisible();
+	// Signing in goes on to the start, which says so.
+	await expect(second.getByRole('status')).toHaveText('Signed in. Welcome back.');
 	await settings(second);
 	await expect(box(second, 'Winsor & Newton Galeria')).toHaveAttribute('aria-checked', 'false');
 	await expect(box(second, 'Van Gogh Acrylic')).toHaveAttribute('aria-checked', 'true');

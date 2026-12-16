@@ -235,7 +235,7 @@ test('a medium this version does not offer yet leaves the device its own', async
 	});
 	fake.settings.set('u1', {
 		line: 'cobra',
-		medium: 'watercolor',
+		medium: 'pastel',
 		remember: false,
 		palette: 'mono',
 		paint: '',

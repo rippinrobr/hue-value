@@ -20,9 +20,9 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data
 
 ## Done
+- [x] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data (#80, v0.12.0)
 - [x] Watercolor: recipes (paper white, wash strength) and tips #phase6 (#79)
 - [x] Watercolor: wash model over paper #phase6 (#78)
 - [x] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data (#76, v0.11.0)
