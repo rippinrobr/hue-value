@@ -106,8 +106,11 @@ export interface Zone {
 	area: number;
 	mix: RGB;
 	// monochrome
+	/** How much paint: its share by volume against white, or for watercolor the wash strength,
+	 * 0 to 1. Watercolor limited palettes set it too. */
 	c?: number;
-	lim?: 'white' | 'dark' | null;
+	/** 'white' or 'paper': the lightest tone, no paint. 'dark': the paint can't reach it. */
+	lim?: 'white' | 'paper' | 'dark' | null;
 	deep?: number;
 	partner?: string | null;
 	short?: boolean;
