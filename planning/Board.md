@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data
 - [ ] Palettes: Palette step and My palettes show the study's medium #phase7
 - [ ] Palettes: editor picks a line within the medium #phase7
 - [ ] Palettes: built-in palettes for every line #phase7
@@ -21,9 +20,10 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Watercolor: recipes (paper white, wash strength) and tips #phase6
+- [ ] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data
 
 ## Done
+- [x] Watercolor: recipes (paper white, wash strength) and tips #phase6 (#79)
 - [x] Watercolor: wash model over paper #phase6 (#78)
 - [x] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data (#76, v0.11.0)
 - [x] Gouache: drying shift by value, from a default #phase5 (#29; offered with the catalogs)

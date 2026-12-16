@@ -30,12 +30,13 @@ func TestLoad(t *testing.T) {
 		c.Brands[1].ID != "royal-talens" || c.Brands[2].ID != "gamblin" {
 		t.Errorf("brands %+v", c.Brands)
 	}
-	if len(c.Lines) != 14 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
+	if len(c.Lines) != 18 || c.Lines[0].ID != "artisan" || c.Lines[1].ID != "cobra" ||
 		c.Lines[1].Brand != "royal-talens" || c.Lines[0].White != "Titanium White" ||
 		c.Lines[2].ID != "gamblin" || c.Lines[3].Brand != "winsor-newton" || c.Lines[4].Medium != "oil" ||
 		c.Lines[5].ID != "wn-acrylic" || c.Lines[6].Medium != "acrylic" ||
 		c.Lines[7].ID != "winton" || c.Lines[8].Brand != "gamblin" || c.Lines[11].Medium != "acrylic" ||
-		c.Lines[12].ID != "wn-gouache" || c.Lines[13].Medium != "gouache" || c.Lines[13].White != "White 100" {
+		c.Lines[12].ID != "wn-gouache" || c.Lines[13].Medium != "gouache" || c.Lines[13].White != "White 100" ||
+		c.Lines[14].ID != "wn-watercolor" || c.Lines[17].Medium != "watercolor" {
 		t.Errorf("lines %+v", c.Lines)
 	}
 	if n := len(c.LineItems("artisan")); n != 36 {
@@ -46,12 +47,13 @@ func TestLoad(t *testing.T) {
 	}
 	for line, want := range map[string]int{"gamblin": 85, "wn-oil": 101, "rembrandt": 106, "wn-acrylic": 72, "rembrandt-acrylic": 62,
 		"winton": 52, "gamblin-1980": 46, "van-gogh-oil": 63, "galeria": 51, "van-gogh-acrylic": 39,
-		"wn-gouache": 76, "talens-gouache": 53} {
+		"wn-gouache": 76, "talens-gouache": 53,
+		"wn-watercolor": 103, "cotman": 39, "rembrandt-watercolor": 100, "van-gogh-watercolor": 39} {
 		if n := len(c.LineItems(line)); n != want {
 			t.Errorf("%s has %d paints, want %d", line, n, want)
 		}
 	}
-	if len(c.Pigments) != 107 || c.Pigments[0].Code != "PW6" {
+	if len(c.Pigments) != 119 || c.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(c.Pigments), c.Pigments[0])
 	}
 	first := c.Items[0]

@@ -102,7 +102,7 @@ func TestBrandsAndLines(t *testing.T) {
 	}
 	get(t, h, http.MethodGet, "/v1/brands", &brands)
 	if len(brands.Brands) != 3 || brands.Brands[0].Name != "Winsor & Newton" ||
-		len(brands.Brands[0].Lines) != 6 || brands.Brands[0].Lines[1].Medium != "oil" ||
+		len(brands.Brands[0].Lines) != 8 || brands.Brands[0].Lines[1].Medium != "oil" ||
 		brands.Brands[0].Lines[2].Medium != "acrylic" || brands.Brands[0].Lines[2].ItemCount != 72 || brands.Brands[0].Lines[0].ItemCount != 36 ||
 		brands.Brands[0].Lines[0].Medium != "water-mixable-oil" ||
 		brands.Brands[0].Lines[3].ID != "winton" || brands.Brands[2].Lines[1].ItemCount != 46 ||
@@ -114,7 +114,7 @@ func TestBrandsAndLines(t *testing.T) {
 		Lines []struct{ ID string } `json:"lines"`
 	}
 	get(t, h, http.MethodGet, "/v1/lines?brand=royal-talens", &lines)
-	if len(lines.Lines) != 6 || lines.Lines[0].ID != "cobra" || lines.Lines[1].ID != "rembrandt" ||
+	if len(lines.Lines) != 8 || lines.Lines[0].ID != "cobra" || lines.Lines[1].ID != "rembrandt" ||
 		lines.Lines[2].ID != "rembrandt-acrylic" || lines.Lines[4].ID != "van-gogh-acrylic" || lines.Lines[5].ID != "talens-gouache" {
 		t.Errorf("royal-talens lines %+v", lines)
 	}
@@ -129,6 +129,11 @@ func TestBrandsAndLines(t *testing.T) {
 	get(t, h, http.MethodGet, "/v1/lines?medium=gouache", &lines)
 	if len(lines.Lines) != 2 || lines.Lines[0].ID != "wn-gouache" || lines.Lines[1].ID != "talens-gouache" {
 		t.Errorf("gouache lines %+v", lines)
+	}
+	get(t, h, http.MethodGet, "/v1/lines?medium=watercolor", &lines)
+	if len(lines.Lines) != 4 || lines.Lines[0].ID != "wn-watercolor" || lines.Lines[1].ID != "cotman" ||
+		lines.Lines[3].ID != "van-gogh-watercolor" {
+		t.Errorf("watercolor lines %+v", lines)
 	}
 	get(t, h, http.MethodGet, "/v1/lines?medium=acrylic", &lines)
 	if len(lines.Lines) != 4 || lines.Lines[0].ID != "wn-acrylic" || lines.Lines[2].ID != "galeria" {
@@ -252,7 +257,7 @@ func TestPigments(t *testing.T) {
 		} `json:"pigments"`
 	}
 	get(t, h, http.MethodGet, "/v1/pigments", &list)
-	if len(list.Pigments) != 107 || list.Pigments[0].Code != "PW6" {
+	if len(list.Pigments) != 119 || list.Pigments[0].Code != "PW6" {
 		t.Errorf("%d pigments, first %+v", len(list.Pigments), list.Pigments[0])
 	}
 	var pb29 struct {

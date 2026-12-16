@@ -25,7 +25,16 @@ export interface Line {
 	paints: Paint[];
 }
 
-export const LINE_IDS = Object.keys(brands) as BrandId[];
+/** Lines the data has that the app doesn't offer yet: the watercolor lines wait for the API
+ * release that accepts them. */
+const NOT_YET = new Set<string>([
+	'wn-watercolor',
+	'cotman',
+	'rembrandt-watercolor',
+	'van-gogh-watercolor'
+]);
+
+export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {
@@ -129,7 +138,11 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			galeria: ['yellow-ochre', 'cadmium-red-hue', 'ivory-black'],
 			'van-gogh-acrylic': ['yellow-ochre-227', 'naphthol-red-light-398', 'oxide-black-735'],
 			'wn-gouache': ['yellow-ochre', 'cadmium-scarlet', 'ivory-black'],
-			'talens-gouache': ['yellow-ochre-227', 'vermilion-311', 'black-intenso-703']
+			'talens-gouache': ['yellow-ochre-227', 'vermilion-311', 'black-intenso-703'],
+			'wn-watercolor': ['yellow-ochre', 'cadmium-red', 'ivory-black'],
+			cotman: ['yellow-ochre', 'cadmium-red-hue', 'ivory-black'],
+			'rembrandt-watercolor': ['yellow-ochre-227', 'cadmium-red-305', 'ivory-black-701'],
+			'van-gogh-watercolor': ['yellow-ochre-227', 'permanent-red-light-370', 'ivory-black-701']
 		},
 		note: {
 			'van-gogh-acrylic': 'Van Gogh Acrylic has no ivory black, so this uses Oxide Black (PBk11).',
@@ -164,7 +177,15 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 				'lemon-yellow-205',
 				'permanent-rose-magenta-397',
 				'prussian-blue-phthalo-566'
-			]
+			],
+			'wn-watercolor': ['winsor-yellow', 'permanent-rose', 'winsor-blue-green-shade'],
+			cotman: ['lemon-yellow-hue', 'permanent-rose', 'intense-blue-phthalo-blue'],
+			'rembrandt-watercolor': [
+				'azo-yellow-medium-247',
+				'quinacridone-rose-366',
+				'phthalo-blue-greenish-576'
+			],
+			'van-gogh-watercolor': ['azo-yellow-medium-269', 'quinacridone-rose-366', 'phthalo-blue-570']
 		},
 		roles: [
 			'Primary yellow. With the blue it makes greens; with the red, oranges.',
@@ -191,7 +212,11 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			galeria: ['burnt-sienna', 'ivory-black'],
 			'van-gogh-acrylic': ['burnt-sienna-411', 'oxide-black-735'],
 			'wn-gouache': ['burnt-sienna', 'ivory-black'],
-			'talens-gouache': ['burnt-sienna-411', 'black-intenso-703']
+			'talens-gouache': ['burnt-sienna-411', 'black-intenso-703'],
+			'wn-watercolor': ['burnt-sienna', 'ivory-black'],
+			cotman: ['burnt-sienna', 'ivory-black'],
+			'rembrandt-watercolor': ['transparent-oxide-red-378', 'ivory-black-701'],
+			'van-gogh-watercolor': ['burnt-sienna-411', 'ivory-black-701']
 		},
 		roles: [
 			'The warm string. Makes the red-oranges and, mixed with the grays, the skin tones.',
@@ -213,7 +238,13 @@ export const LIMITED_PALETTES: Record<LimitedPaletteId, LimitedPalette> = {
 			'wn-gouache':
 				'Designers Gouache has no transparent red oxide, so this uses Burnt Sienna (PR101).',
 			'talens-gouache':
-				'Talens Gouache has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Black Intenso (PBk9).'
+				'Talens Gouache has no transparent red oxide or ivory black, so this uses Burnt Sienna (PR101) and Black Intenso (PBk9).',
+			'wn-watercolor':
+				'Professional Watercolour has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
+			cotman:
+				'Cotman has no transparent red oxide, so this uses its transparent Burnt Sienna (PR101).',
+			'van-gogh-watercolor':
+				'Van Gogh Watercolour has no transparent red oxide, so this uses Burnt Sienna (PR101).'
 		},
 		link: 'https://static1.squarespace.com/static/58b31bad8419c27c671d830e/t/621bc4370dbe0161563501be/1645986887818/Mixing_the_warm_cool_palette_Anna_Wakitsch.pdf'
 	}
