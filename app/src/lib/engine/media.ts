@@ -2,7 +2,7 @@
 // reached, how the paint shifts as it dries, and what the paint list and tips say.
 import type { StudySettings } from './types';
 
-/** Everything a study can be made with. Only some are offered so far: see `studyMedium`. */
+/** Everything a study can be made with. `OFFERED_MEDIA` lists the ones a study can choose. */
 export type Medium =
 	'oil' | 'water-mixable-oil' | 'acrylic' | 'gouache' | 'watercolor' | 'charcoal' | 'graphite';
 
@@ -145,6 +145,7 @@ export const OFFERED_MEDIA: Medium[] = [
 	'oil',
 	'acrylic',
 	'gouache',
+	'watercolor',
 	'charcoal',
 	'graphite'
 ];

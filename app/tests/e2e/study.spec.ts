@@ -431,6 +431,27 @@ test('a gouache study mixes with gouache tubes and says how gouache dries', asyn
 	await expect(page.getByText('Permanent White', { exact: true })).toBeVisible();
 });
 
+test('a watercolor study mixes washes, with the paper as its white', async ({ page }) => {
+	await start(page);
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Watercolor' })
+		.click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await page.getByRole('heading', { name: 'Value study' }).waitFor();
+	await toMixes(page);
+	await expect(shownRecipes(page).filter({ hasText: /wash|full strength|paper/ })).not.toHaveCount(
+		0
+	);
+	await expect(
+		page.getByText(/white/i).filter({ hasText: /parts? white|Titanium White/ })
+	).toHaveCount(0);
+	await page.getByRole('button', { name: 'Paints to set out' }).click();
+	await expect(page.getByText('Watercolor paper', { exact: true })).toBeVisible();
+	await expect(page.getByText('Two jars of water')).toBeVisible();
+	await expect(page.getByText(/^Work from light to dark/)).toBeVisible();
+});
+
 /** The example's acrylic recipes. The golden case mixes Artisan's French Ultramarine; an
  * acrylic study mixes W&N Professional Acrylic's Ultramarine Blue, the same PB29. */
 const acrylicRecipes = () =>

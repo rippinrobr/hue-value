@@ -25,16 +25,7 @@ export interface Line {
 	paints: Paint[];
 }
 
-/** Lines the data has that the app doesn't offer yet: the watercolor lines wait for the API
- * release that accepts them. */
-const NOT_YET = new Set<string>([
-	'wn-watercolor',
-	'cotman',
-	'rembrandt-watercolor',
-	'van-gogh-watercolor'
-]);
-
-export const LINE_IDS = (Object.keys(brands) as BrandId[]).filter((id) => !NOT_YET.has(id));
+export const LINE_IDS = Object.keys(brands) as BrandId[];
 
 export const BRANDS = Object.fromEntries(
 	LINE_IDS.map((id) => {

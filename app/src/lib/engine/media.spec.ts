@@ -58,7 +58,7 @@ describe('MEDIA', () => {
 });
 
 describe('studyMedium', () => {
-	it('is the settings medium, and water-mixable oil, oil, acrylic, gouache, charcoal and graphite are offered', () => {
+	it('is the settings medium, and every medium is offered', () => {
 		expect(studyMedium({ med: 'oil' }).id).toBe('oil');
 		expect(studyMedium({ med: 'water-mixable-oil' }).id).toBe('water-mixable-oil');
 		expect(OFFERED_MEDIA).toEqual([
@@ -66,6 +66,7 @@ describe('studyMedium', () => {
 			'oil',
 			'acrylic',
 			'gouache',
+			'watercolor',
 			'charcoal',
 			'graphite'
 		]);
@@ -73,7 +74,8 @@ describe('studyMedium', () => {
 		expect(isOffered('acrylic')).toBe(true);
 		expect(isOffered('oil')).toBe(true);
 		expect(isOffered('gouache')).toBe(true);
-		expect(isOffered('watercolor')).toBe(false);
+		expect(isOffered('watercolor')).toBe(true);
+		expect(isOffered('pastel')).toBe(false);
 	});
 });
 

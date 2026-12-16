@@ -21,7 +21,8 @@ import {
 } from './text';
 import { DEFAULT_SETTINGS, type StudySettings, type Zone } from './types';
 
-// No watercolor line yet, so the tests borrow W&N oil tubes for their pigments.
+// The model tests mix W&N oil tubes: a wash depends only on the pigments, and these are the ones
+// the published value scales name.
 const tube = (id: string) => requirePaint('wn-oil', id);
 const value = (rgb: ArrayLike<number>) => LfromY(lumY(rgb)) / 10;
 const paperL = LfromY(lumY(PAPER.rgb));

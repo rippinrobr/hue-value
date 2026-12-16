@@ -20,7 +20,7 @@ test('hidden lines leave the brand lists and searches, and stay hidden', async (
 	await expect(brand.getByRole('button')).toHaveCount(6);
 
 	// Every line starts ticked.
-	await expect(lines(page).getByRole('switch')).toHaveCount(14);
+	await expect(lines(page).getByRole('switch')).toHaveCount(18);
 	for (const name of ['Winsor & Newton Winton', 'Gamblin 1980', 'Van Gogh Oil', 'Gamblin']) {
 		await box(page, name).click();
 	}
