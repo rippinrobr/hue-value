@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		withLightener,
 		BRANDS,
 		LIMITED_PALETTES,
 		darksChoice,
@@ -150,9 +151,10 @@
 	<p class="hand-note">{darks.note}</p>
 {:else if saved}
 	<p class="muted small">
-		Uses {studyTubes(studio.settings)
-			.map((t) => t.name)
-			.join(', ')} and {BRANDS[brand].white}.
+		Uses {withLightener(
+			studyTubes(studio.settings).map((t) => t.name),
+			studio.settings
+		)}.
 		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>Edit</a>
 	</p>
 {:else if selected === 'mono'}
@@ -182,9 +184,10 @@
 			{/if}
 		</p>
 		<p class="muted small">
-			Uses {paletteTubes(selected, brand)
-				.map((t) => t.name)
-				.join(', ')} and {BRANDS[brand].white}.
+			Uses {withLightener(
+				paletteTubes(selected, brand).map((t) => t.name),
+				studio.settings
+			)}.
 		</p>
 	</div>
 {/if}

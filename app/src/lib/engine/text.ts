@@ -3,7 +3,7 @@ import { grayHex, hex, labOf } from './color';
 import { BRANDS, darkPartner, paintById, requirePaint, studyPalette, studyTubes } from './catalog';
 import { isToneStudy, studyMedium, type StudyKind } from './media';
 import { drawingMedium, toneTool, toneToolText, type DrawingMedium } from './drawing';
-import { WHITE, mix } from './mixing';
+import { PAPER, WHITE, mix, wash } from './mixing';
 import { fmt, nice, parts } from './parts';
 import type {
 	Contrast,
@@ -24,7 +24,66 @@ const drawn = drawingMedium;
 // A paint's name inside a sentence: favorites read as 'the blue', others keep their proper name.
 const short = (t: Paint) => (t.fav ? t.label.toLowerCase() : t.label);
 
+/** Watercolor: paint thinned with water over the paper, and no white paint. */
+const washes = (settings: StudySettings) => studyMedium(settings).group === 'transparent';
+
+/** How strong a wash is, in the words painters use for it, from the palest to paint with
+ * barely any water. The bounds are wash strengths from the model. */
+const STRENGTHS: [number, string, string][] = [
+	[0.06, 'very pale wash', 'Like weak tea: a touch of paint in a lot of water.'],
+	[0.15, 'pale wash', 'Like tea: a little paint in plenty of water.'],
+	[0.35, 'medium wash', 'Like milk: paint and water in about equal measure.'],
+	[0.7, 'strong wash', 'Like cream: more paint than water.'],
+	[Infinity, 'full strength', 'Like butter: paint with barely any water.']
+];
+
+export function washStrength(c: number) {
+	const [, name, like] = STRENGTHS.find(([upTo]) => c < upTo) as [number, string, string];
+	return { name, like };
+}
+
+const PAPER_RECIPE: Recipe = {
+	main: 'Leave the paper white',
+	sub: 'Lightest tone. No paint: the paper is your white.'
+};
+
+const and = (a: string[]) =>
+	a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+
+/** A study's paints with what lightens them: "Yellow Ochre, Cadmium Red Light, Ivory Black and
+ * Titanium White", or for watercolor "Yellow Ochre, Cadmium Red Light and Ivory Black, thinned
+ * with water". */
+export function withLightener(names: string[], settings: StudySettings) {
+	return washes(settings)
+		? `${and(names)}, thinned with water`
+		: and([...names, BRANDS[settings.brand].white]);
+}
+
+/** A one-color watercolor tone: a wash of the paint, or the bare paper. */
+function washText(z: Zone, p: Paint, settings: StudySettings): Recipe {
+	const deep = z.deep as number;
+	if (deep > 0) {
+		const b = paintById(settings.brand, z.partner) as Paint;
+		const n = nice((1 - deep) / deep);
+		const mixed =
+			n >= 40
+				? `${p.name} with a touch of ${b.name}`
+				: n < 1
+					? `1 part ${p.name} : ${parts(nice(deep / (1 - deep)))} ${b.name}`
+					: `${parts(n)} ${p.name} : 1 part ${b.name}`;
+		const why =
+			settings.darks === 'comp'
+				? `The ${short(b)} is the complement: it darkens and slightly grays the ${short(p)}.`
+				: `The ${short(b)} darkens the ${short(p)} and keeps it in the same color family.`;
+		return { main: `${mixed}, full strength`, sub: `Barely any water. ${why}` };
+	}
+	if (z.lim === 'paper' || (z.c as number) < 0.002) return PAPER_RECIPE;
+	const strength = washStrength(z.c as number);
+	return { main: `${p.name}, ${strength.name}`, sub: strength.like };
+}
+
 export function ratioText(z: Zone, p: Paint, settings: StudySettings): Recipe {
+	if (washes(settings)) return washText(z, p, settings);
 	const c = z.c as number;
 	const deep = z.deep as number;
 	if (deep > 0) {
@@ -75,11 +134,15 @@ export function ratioText(z: Zone, p: Paint, settings: StudySettings): Recipe {
 	};
 }
 
-export function recipeText(z: Zone): Recipe {
+export function recipeText(z: Zone, settings?: StudySettings): Recipe {
+	const watercolor = settings ? washes(settings) : false;
+	if (watercolor && (z.lim === 'paper' || !z.c)) return PAPER_RECIPE;
 	const weights = z.w as number[];
 	const items = (z.comps ?? []).map((c, j) => ({ c, w: weights[j] })).filter((x) => x.w > 0.001);
 	const nm = (x: { c: { id: string; name: string } }) => (x.c.id === 'white' ? 'white' : x.c.name);
+	const strength = watercolor ? washStrength(z.c as number) : null;
 	if (items.length === 1) {
+		if (strength) return { main: `${items[0].c.name}, ${strength.name}`, sub: strength.like };
 		return {
 			main: items[0].c.id === 'white' ? 'Titanium White only' : `${items[0].c.name} only`,
 			sub: 'Straight from the tube.'
@@ -94,14 +157,12 @@ export function recipeText(z: Zone): Recipe {
 		main.length === 1
 			? nm(main[0]).replace(/^white$/, 'Titanium White')
 			: main.map((x) => `${parts(nice(x.w / base))} ${nm(x)}`).join(' : ');
-	const and = (a: string[]) =>
-		a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 	if (touch.length) text += ` + a touch of ${and(touch.map(nm))}`;
 	const pc = (v: number) => (v < 0.01 ? 'under 1%' : `${Math.round(v * 100)}%`);
-	return {
-		main: text,
-		sub: `${items.map((x) => `${x.c.id === 'white' ? 'White' : x.c.name} ${pc(x.w)}`).join(', ')} by volume`
-	};
+	const shares = `${items.map((x) => `${x.c.id === 'white' ? 'White' : x.c.name} ${pc(x.w)}`).join(', ')} by volume`;
+	if (strength)
+		return { main: `${text}, ${strength.name}`, sub: `${strength.like} Paints ${shares}.` };
+	return { main: text, sub: shares };
 }
 
 export function gamutNote(z: Zone) {
@@ -119,7 +180,7 @@ export function zoneRecipe(z: Zone, settings: StudySettings): Recipe {
 	if (d) return toneToolText(toneTool(d, z.L));
 	return isMono(settings)
 		? ratioText(z, requirePaint(settings.brand, settings.pig), settings)
-		: recipeText(z);
+		: recipeText(z, settings);
 }
 
 /** The paints a study's mixes use, as its Mixes step lists them: "Yellow Ochre, Cadmium Red
@@ -129,13 +190,23 @@ export function paintsUsed(settings: StudySettings) {
 	const tubes = isToneStudy(settings)
 		? [requirePaint(settings.brand, settings.pig).name]
 		: studyTubes(settings).map((t) => t.name);
-	return `${tubes.join(', ')} and ${BRANDS[settings.brand].white}`;
+	return withLightener(tubes, settings);
 }
 
 export function paintNote(p: Paint) {
 	if (p.note) return p.note;
 	const v = (p.pureL / 10).toFixed(1);
 	return `Pigments ${p.code}. Straight from the tube it reaches about value ${v}${p.pureL > 45 ? ', so the darker tones lean on the partner paint.' : '.'}`;
+}
+
+/** Under a one-color tone its paint can't reach. Watercolor can't go darker than its paint
+ * at full strength, so it says which paint falls short. */
+function shortNote(z: Zone, settings: StudySettings) {
+	const judge = 'The real tone is a bit darker, so judge it against its neighbors.';
+	if (!washes(settings)) return `As dark as these two paints go. ${judge}`;
+	if ((z.deep as number) > 0) return `As dark as these two paints go at full strength. ${judge}`;
+	const p = requirePaint(settings.brand, settings.pig);
+	return `${p.name} can't get this dark, even at full strength. ${judge}`;
 }
 
 /** The sentence under a mix when it can't reach its target. */
@@ -146,7 +217,7 @@ export const mixWarning = (z: Zone, settings: StudySettings) =>
 			: ''
 		: isMono(settings)
 			? z.short
-				? 'As dark as these two paints go. The real tone is a bit darker, so judge it against its neighbors.'
+				? shortNote(z, settings)
 				: ''
 			: gamutNote(z);
 
@@ -185,28 +256,48 @@ function dryTip(settings: StudySettings, kind: StudyKind): string[] {
 	return tip ? [tip(kind)] : [];
 }
 
+/** Watercolor's white is the paper: it says how many tones or colors leave it bare. */
+function paperItem(zones: Zone[], unit: 'tone' | 'color'): PaintListItem {
+	const bare = zones.filter((z) => z.lim === 'paper').length;
+	const of = zones.length;
+	const which =
+		bare === 0
+			? `No ${unit} is the bare paper.`
+			: `${bare === of ? `Every ${unit} is` : bare === 1 ? `One ${unit} is` : `${bare} of ${of} ${unit}s are`} the bare paper, so plan where to leave it.`;
+	return {
+		chip: hex(PAPER.rgb),
+		name: 'Watercolor paper',
+		desc: `Your white: watercolor has no white paint, so lighter means more water. ${which}`
+	};
+}
+
 function monoPaints(zones: Zone[], settings: StudySettings): PaintListItem[] {
 	const p = requirePaint(settings.brand, settings.pig);
 	const b = darkPartner(settings);
 	const pal = BRANDS[settings.brand];
 	const deepCount = zones.filter((z) => (z.deep as number) > 0).length;
+	const watercolor = washes(settings);
 	const paints: PaintListItem[] = [
 		{
-			chip: hex(mix(1, p)),
+			chip: hex(watercolor ? wash(1, p) : mix(1, p)),
 			name: `${pal.brand} ${p.name} (${p.code})`,
 			label: p.name,
-			desc: 'Your main color. The light and middle tones are this plus white.'
+			desc: watercolor
+				? 'Your main color. Every tone is this, thinned with water to a different strength.'
+				: 'Your main color. The light and middle tones are this plus white.'
 		},
-		{
-			chip: hex(WHITE.rgb),
-			name: `${pal.brand} ${pal.white}`,
-			label: pal.white,
-			desc: 'Opaque, strong white. The light tones are mostly white, so have plenty.'
-		}
+		watercolor
+			? paperItem(zones, 'tone')
+			: {
+					chip: hex(WHITE.rgb),
+					name: `${pal.brand} ${pal.white}`,
+					label: pal.white,
+					desc: 'Opaque, strong white. The light tones are mostly white, so have plenty.'
+				}
 	];
 	if (deepCount && b) {
 		paints.push({
-			chip: hex(mix(1, b)),
+			chip: hex(watercolor ? wash(1, b) : mix(1, b)),
 			name: `${pal.brand} ${b.name} (${b.fav ? `${b.label.toLowerCase()}, ` : ''}small amount)`,
 			label: b.name,
 			desc: `${deepCount} dark tone${deepCount > 1 ? 's are' : ' is'} darker than ${p.name} can reach. ${
@@ -230,14 +321,19 @@ function limitedPaints(zones: Zone[], settings: StudySettings): PaintListItem[] 
 		chip: hex(t.rgb),
 		name: `${pal.brand} ${t.name} (${t.code})`,
 		label: t.name,
-		desc: `${def.roles[j]} Used in ${used(j)} of ${n} mixes.`
+		// Watercolor thins with water where the roles say white.
+		desc: `${washes(settings) ? def.roles[j].replace('With white', 'Thinned with water') : def.roles[j]} Used in ${used(j)} of ${n} mixes.`
 	}));
-	list.push({
-		chip: hex(WHITE.rgb),
-		name: `${pal.brand} ${pal.white}`,
-		label: pal.white,
-		desc: `Lightens every mix. Used in ${used(tubes.length)} of ${n} mixes, so have plenty.`
-	});
+	list.push(
+		washes(settings)
+			? paperItem(zones, 'color')
+			: {
+					chip: hex(WHITE.rgb),
+					name: `${pal.brand} ${pal.white}`,
+					label: pal.white,
+					desc: `Lightens every mix. Used in ${used(tubes.length)} of ${n} mixes, so have plenty.`
+				}
+	);
 	list.push(...extra(settings, 'limited'));
 	return list;
 }
@@ -275,7 +371,30 @@ export function paintList(zones: Zone[], settings: StudySettings) {
 
 const PUNCHY: Contrast[] = ['punchy', 'bold'];
 
+/** One color in watercolor: washes from the palest up, with the paper saved for the lightest. */
+function monoWashTips(settings: StudySettings, brightened: boolean) {
+	const p = requirePaint(settings.brand, settings.pig);
+	const b = darkPartner(settings);
+	const tips = [
+		'Mix a puddle for each tone before you start, in separate wells, from the palest wash to the strongest. Make more of the tones with the largest share of the picture.',
+		`For the pale washes, start with clean water and add the ${short(p)} a little at a time. It is easier to strengthen a wash than to thin one.`,
+		b
+			? `For the darkest tones, mix the ${short(b)} into the ${short(p)} with barely any water. Too much shifts the hue.`
+			: `The darkest tone is ${p.name} with as little water as you can brush.`,
+		'Check each wash by brushing a stripe on a scrap of the same paper, next to the same area of a grayscale print of your photo. Squint to compare.',
+		...dryTip(settings, 'mono'),
+		'Work from light to dark: leave the paper for the lightest tone, lay the pale washes first, then build up to the darks. You can always darken a passage, but you can hardly lighten it.'
+	];
+	if (PUNCHY.includes(settings.contrast) || settings.key === 'brighter' || brightened) {
+		tips.push(
+			'For extra color punch, lay your focal area in one strong wash rather than many pale layers, which can turn muddy.'
+		);
+	}
+	return tips;
+}
+
 function monoTips(settings: StudySettings, brightened: boolean) {
+	if (washes(settings)) return monoWashTips(settings, brightened);
 	const p = requirePaint(settings.brand, settings.pig);
 	const b = darkPartner(settings);
 	const tips = [
@@ -298,14 +417,22 @@ function monoTips(settings: StudySettings, brightened: boolean) {
 
 function limitedTips(settings: StudySettings) {
 	const t = studyTubes(settings);
+	const watercolor = washes(settings);
+	// What makes a paint lighter: white, or for watercolor more water.
+	const lighter = watercolor ? 'thinned with water' : 'with white';
+	const strings = watercolor ? 'thinned with water' : 'and white';
 	const tips = [
 		'Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.',
-		'Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.'
+		watercolor
+			? 'Match value first, then hue. Brush each wash on a scrap of the same paper, let it dry, and hold it next to the same area of your photo. A mix with the right value but slightly off hue still reads correctly.'
+			: 'Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.'
 	];
 	if (settings.palette === 'zorn') {
 		tips.push(
-			`Zorn has no real blue. ${t[2].name} with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.`,
-			`For skin, start from ${t[0].name}, ${t[1].name} and white, then cool the shadow side with a little of the black-and-white gray.`
+			`Zorn has no real blue. ${t[2].name} ${lighter} looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.`,
+			watercolor
+				? `For skin, start from a pale wash of ${t[0].name} and ${t[1].name}, then cool the shadow side with a little of a pale ${t[2].name} wash.`
+				: `For skin, start from ${t[0].name}, ${t[1].name} and white, then cool the shadow side with a little of the black-and-white gray.`
 		);
 	}
 	if (settings.palette === 'primary') {
@@ -316,14 +443,16 @@ function limitedTips(settings: StudySettings) {
 	}
 	if (settings.palette === 'warmcool') {
 		tips.push(
-			`Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from ${t[1].name} and white, and warm red-oranges from ${t[0].name} and white.`,
+			`Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from ${t[1].name} ${strings}, and warm red-oranges from ${t[0].name} ${strings}.`,
 			'For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.',
 			'Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.'
 		);
 	}
 	tips.push(
 		...dryTip(settings, 'limited'),
-		'Paint from dark to light: block in the darkest shapes first, then work up to the lights.'
+		watercolor
+			? 'Work from light to dark: leave the paper for the lightest colors, lay the pale washes first, then build up to the darks.'
+			: 'Paint from dark to light: block in the darkest shapes first, then work up to the lights.'
 	);
 	return tips;
 }
@@ -400,7 +529,9 @@ export function sheetText(study: Study, channels: PhotoMask, settings: StudySett
 		'',
 		drawn(settings)
 			? 'Tools and pressures are a starting point. Papers and brands vary, so test a patch of each tone against your reference.'
-			: 'Ratios are model estimates by volume. Test each mix on a card against your reference.'
+			: washes(settings)
+				? 'Wash strengths and ratios are model estimates. Test each wash on a scrap of the same paper and let it dry before judging it.'
+				: 'Ratios are model estimates by volume. Test each mix on a card against your reference.'
 	);
 	return out.join('\n');
 }

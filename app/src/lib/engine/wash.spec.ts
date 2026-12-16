@@ -8,7 +8,18 @@ import { requirePaint } from './catalog';
 import { LfromY, labOf, lumY } from './color';
 import { MEDIA } from './media';
 import { PAPER, solveWash, solveWashRecipe, wash, washN } from './mixing';
-import { DEFAULT_SETTINGS, type StudySettings } from './types';
+import {
+	mixWarning,
+	paintList,
+	paintsUsed,
+	ratioText,
+	recipeText,
+	sheetText,
+	washStrength,
+	withLightener,
+	workingTips
+} from './text';
+import { DEFAULT_SETTINGS, type StudySettings, type Zone } from './types';
 
 // No watercolor line yet, so the tests borrow W&N oil tubes for their pigments.
 const tube = (id: string) => requirePaint('wn-oil', id);
@@ -137,3 +148,104 @@ describe('watercolor studies', () => {
 		}
 	});
 });
+
+describe('watercolor wording', () => {
+	const settings: StudySettings = {
+		...DEFAULT_SETTINGS,
+		brand: 'wn-oil',
+		pig: 'french-ultramarine',
+		med: 'watercolor'
+	};
+	const oil: StudySettings = { ...settings, med: 'oil' };
+	const blue = tube('french-ultramarine');
+	const tone = (z: Partial<Zone>): Zone => ({ L: 50, area: 0.2, mix: [0, 0, 0], deep: 0, ...z });
+
+	it('names wash strengths the way painters do, from weak tea to butter', () => {
+		expect(washStrength(0.03).name).toBe('very pale wash');
+		expect(washStrength(0.1).name).toBe('pale wash');
+		expect(washStrength(0.3).name).toBe('medium wash');
+		expect(washStrength(0.5).name).toBe('strong wash');
+		expect(washStrength(1).name).toBe('full strength');
+		expect(washStrength(0.1).like).toMatch(/^Like tea/);
+	});
+
+	it('gives a one-color tone a wash, and the lightest the bare paper', () => {
+		expect(ratioText(tone({ c: 0.1, lim: null }), blue, settings)).toEqual({
+			main: 'French Ultramarine, pale wash',
+			sub: 'Like tea: a little paint in plenty of water.'
+		});
+		expect(ratioText(tone({ c: 0, lim: 'paper' }), blue, settings).main).toBe(
+			'Leave the paper white'
+		);
+		const deep = ratioText(
+			tone({ c: 1, lim: 'dark', deep: 0.2, partner: 'indanthrene-blue' }),
+			blue,
+			settings
+		);
+		expect(deep.main).toBe('4 parts French Ultramarine : 1 part Indanthrene Blue, full strength');
+		expect(deep.sub).toMatch(/^Barely any water\./);
+		// Oil is unchanged: parts of white.
+		expect(ratioText(tone({ c: 0.25, lim: null }), blue, oil).main).toBe(
+			'1 part French Ultramarine : 3 parts white'
+		);
+	});
+
+	it('gives a palette color its paints and a wash strength, with no white', () => {
+		const comps = [blue, tube('burnt-sienna')];
+		const r = recipeText(tone({ comps, w: [0.5, 0.5], c: 0.5 }), settings);
+		expect(r.main).toBe('1 part French Ultramarine : 1 part Burnt Sienna, strong wash');
+		expect(r.sub).toBe(
+			'Like cream: more paint than water. Paints French Ultramarine 50%, Burnt Sienna 50% by volume.'
+		);
+		expect(recipeText(tone({ comps, w: [0, 0], c: 0, lim: 'paper' }), settings).main).toBe(
+			'Leave the paper white'
+		);
+	});
+
+	it('says which paint falls short when even full strength is too light', () => {
+		expect(mixWarning(tone({ short: true, deep: 0 }), settings)).toBe(
+			"French Ultramarine can't get this dark, even at full strength. The real tone is a bit darker, so judge it against its neighbors."
+		);
+		expect(mixWarning(tone({ short: true, deep: 0 }), oil)).toMatch(/^As dark as these two/);
+	});
+
+	it('sets out paper and water instead of white', () => {
+		const zones = [tone({ c: 0.5, lim: null }), tone({ L: 95, c: 0, lim: 'paper' })];
+		const names = paintList(zones, settings).map((p) => p.name);
+		expect(names).toEqual([
+			"Winsor & Newton Artists' Oil French Ultramarine (PB29)",
+			'Watercolor paper',
+			'Two jars of water'
+		]);
+		expect(paintList(zones, settings)[1].desc).toMatch(/One tone is the bare paper/);
+		expect(paintList(zones, oil).map((p) => p.name)).toContain(
+			"Winsor & Newton Artists' Oil Titanium White"
+		);
+		expect(paintsUsed(settings)).toBe('French Ultramarine, thinned with water');
+		expect(withLightener(['Yellow Ochre', 'Ivory Black'], oil)).toBe(
+			'Yellow Ochre, Ivory Black and Titanium White'
+		);
+	});
+
+	it('works from light to dark in watercolor, and dark to light in oil', () => {
+		expect(workingTips(settings, false).at(-1)).toMatch(/^Work from light to dark/);
+		expect(workingTips(oil, false).at(-1)).toMatch(/^Paint in tone order/);
+		const zorn = { ...settings, palette: 'zorn' as const };
+		expect(workingTips(zorn, false).join(' ')).not.toMatch(/white/i);
+	});
+
+	it('never mentions white paint on a watercolor sheet', () => {
+		const channels = imageChannels(png().data, png().width, png().height);
+		for (const palette of ['mono', 'zorn', 'warmcool', 'primary'] as const) {
+			const s = { ...settings, palette };
+			const text = sheetText(analyze(channels, s), channels, s);
+			// The paper line says it is the white; nothing else should mention white.
+			expect(text.replace(/Your white|no white paint|paper white/g, '')).not.toMatch(/white/i);
+		}
+	});
+});
+
+function png() {
+	const root = path.resolve(import.meta.dirname, '../../../tests/golden');
+	return PNG.sync.read(readFileSync(path.join(root, 'images', 'still-life.png')));
+}
