@@ -5,7 +5,7 @@ import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './c
 import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
 import { isToneStudy, studyMedium } from './media';
 import { drawingMedium } from './drawing';
-import { gamutNote, paintList, studyTitle, workingTips, zoneRecipe } from './text';
+import { gamutNote, paintList, studyTitle, withLightener, workingTips, zoneRecipe } from './text';
 import type { PhotoMask, Study, StudySettings } from './types';
 
 export interface SheetInput {
@@ -279,7 +279,10 @@ export async function drawSheet(input: SheetInput) {
 	const caption = drawn
 		? `Drawn in ${studyMedium(settings).noun}, with the paper as the lightest value.`
 		: !mono
-			? `Mixed from ${tubes.map((t) => t.name).join(', ')} and ${pal.white}.`
+			? `Mixed from ${withLightener(
+					tubes.map((t) => t.name),
+					settings
+				)}.`
 			: settings.darks === 'comp'
 				? `Darks deepened with the complement${partner ? `, ${partner.name}` : ''}.`
 				: `Darks kept in the same color family${partner ? `, deepened with ${partner.name}` : ''}.`;
@@ -387,7 +390,13 @@ export async function drawSheet(input: SheetInput) {
 					['Brand', pal.brand],
 					['Paint', paintType],
 					['Palette', studyPalette(settings).name],
-					['Paints', `${tubes.map((t) => t.name).join(', ')}, ${pal.white}`],
+					[
+						'Paints',
+						withLightener(
+							tubes.map((t) => t.name),
+							settings
+						)
+					],
 					['Number of colors', String(n)],
 					['Contrast', cap(settings.contrast)],
 					['Key', cap(settings.key)],

@@ -114,8 +114,12 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		noun: 'watercolor',
 		wetShift: watercolorShift,
 		drying: 'dries a little lighter; the paper is your white',
+		extra: {
+			name: 'Two jars of water',
+			desc: () => 'One to rinse the brush, and one kept clean for mixing the washes.'
+		},
 		dryTip: () =>
-			'Leave the paper bare for the lightest tone, and judge each wash once it has dried.'
+			'Watercolor dries lighter, so judge each wash once it has dried. The washes here are set a little darker to allow for it.'
 	},
 	charcoal: {
 		id: 'charcoal',
