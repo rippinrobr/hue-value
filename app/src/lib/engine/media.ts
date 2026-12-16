@@ -35,6 +35,10 @@ export interface MediumInfo {
 
 const none = () => 0;
 
+/** Watercolor dries lighter, so a wash is mixed up to 3 L* darker. Nothing near the paper, so the
+ * lightest tone stays bare paper. A starting guess, to be tuned. */
+const watercolorShift = (L: number) => -Math.min(3, Math.max(0, (92 - L) / 3)) || 0;
+
 /** Gouache dries lighter in the darks and darker in the lights, most at the ends. A starting
  * guess, up to 3 L*, to be tuned. */
 const gouacheShift = (L: number) => Math.max(-3, Math.min(3, ((L - 50) / 50) * 3));
@@ -108,7 +112,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'transparent',
 		label: 'Watercolor',
 		noun: 'watercolor',
-		wetShift: none,
+		wetShift: watercolorShift,
 		drying: 'dries a little lighter; the paper is your white',
 		dryTip: () =>
 			'Leave the paper bare for the lightest tone, and judge each wash once it has dried.'

@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Watercolor: wash model over paper #phase6
 - [ ] Watercolor: recipes (paper white, wash strength) and tips #phase6
 - [ ] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data
 - [ ] Palettes: Palette step and My palettes show the study's medium #phase7
@@ -23,6 +22,7 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Watercolor: wash model over paper #phase6
 
 ## Done
 - [x] Gouache catalogs: W&N Designers Gouache, Talens Gouache #phase5 #data (#76, v0.11.0)

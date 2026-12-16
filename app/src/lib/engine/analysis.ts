@@ -3,7 +3,17 @@ import { LIN, LfromY, YfromL, labOf, linOfLab, lumY } from './color';
 import { WHITE_TUBE, darkPartner, requirePaint, studyTubes } from './catalog';
 import { isToneStudy, isValueOnly, studyMedium } from './media';
 import { drawingMedium, toneTool } from './drawing';
-import { mix, mix2, solve, solveDeep, solveRecipe } from './mixing';
+import {
+	mix,
+	mix2,
+	solve,
+	solveDeep,
+	solveRecipe,
+	solveWash,
+	solveWashRecipe,
+	wash,
+	wash2
+} from './mixing';
 import type {
 	Contrast,
 	Darks,
@@ -264,37 +274,44 @@ function groupColors(channels: ImageChannels, Lpix: Float32Array, settings: Stud
 }
 
 function mixLimited(zones: Zone[], settings: StudySettings) {
-	const comps = [...studyTubes(settings), WHITE_TUBE];
-	const { wetShift } = studyMedium(settings);
+	const { wetShift, group } = studyMedium(settings);
+	const washes = group === 'transparent';
+	// Watercolor has no white paint: the paper is the white.
+	const comps = washes ? studyTubes(settings) : [...studyTubes(settings), WHITE_TUBE];
 	for (const z of zones) {
-		const r = solveRecipe(
-			[Math.min(100, z.L + wetShift(z.L)), z.a as number, z.b as number],
-			comps
-		);
+		const target = [Math.min(100, z.L + wetShift(z.L)), z.a as number, z.b as number];
+		if (washes) {
+			const r = solveWashRecipe(target, comps);
+			Object.assign(z, { w: r.w, err: r.err, mix: r.mix, c: r.c, lim: r.c === 0 ? 'paper' : null });
+		} else {
+			const r = solveRecipe(target, comps);
+			Object.assign(z, { w: r.w, err: r.err, mix: r.mix });
+		}
 		z.comps = comps;
-		z.w = r.w;
-		z.err = r.err;
-		z.mix = r.mix;
 	}
 }
 
 function mixMono(zones: Zone[], settings: StudySettings) {
 	const p = requirePaint(settings.brand, settings.pig);
 	const partners = { near: darkPartner(settings, 'near'), comp: darkPartner(settings, 'comp') };
-	const { wetShift } = studyMedium(settings);
-	const pureL = LfromY(lumY(mix(1, p)));
+	const { wetShift, group } = studyMedium(settings);
+	// Watercolor thins the paint with water over the paper; the others mix it with white.
+	const washes = group === 'transparent';
+	const one = washes ? wash : mix;
+	const two = washes ? wash2 : mix2;
+	const pureL = LfromY(lumY(one(1, p)));
 	for (const z of zones) {
 		const tL = Math.min(100, z.L + wetShift(z.L));
-		const r = solve(YfromL(tL), p);
+		const r = washes ? solveWash(YfromL(tL), p) : solve(YfromL(tL), p);
 		z.c = r.c;
 		z.lim = r.lim;
 		const variant = (key: Darks) => {
 			const b = partners[key];
 			let d = 0;
-			let m = mix(r.c, p);
+			let m = one(r.c, p);
 			if (b && r.lim === 'dark' && tL < pureL - 2) {
-				d = solveDeep(YfromL(tL), p, b);
-				if (d > 0) m = mix2(d, p, b);
+				d = solveDeep(YfromL(tL), p, b, two);
+				if (d > 0) m = two(d, p, b);
 			}
 			return {
 				deep: d,
