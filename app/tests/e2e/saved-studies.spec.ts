@@ -107,7 +107,8 @@ async function signIn(page: Page) {
 	await page.getByLabel('email').fill('painter@example.com');
 	await page.getByLabel('password').fill('correct horse');
 	await page.getByRole('button', { name: 'Sign in' }).click();
-	await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+	// Signing in goes on to the start, which says so.
+	await expect(page.getByRole('status')).toHaveText('Signed in. Welcome back.');
 }
 
 test('signed in, a saved study goes to the account without its photo, and opens to its mixes on another device', async ({
