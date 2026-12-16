@@ -25317,5 +25317,7281 @@
 				]
 			]
 		}
+	],
+	"wn-watercolor": [
+		{
+			"name": "Lemon Yellow (Nickel Titanate)",
+			"family": "yellow",
+			"code": "PY53",
+			"id": "lemon-yellow-nickel-titanate",
+			"rgb": [
+				0.82,
+				0.7999999999999999,
+				0.21999999999999975
+			],
+			"s": 0.25,
+			"label": "Lemon Yellow",
+			"pureL": 89.96954295530476,
+			"hue": 108.11405399213072,
+			"chroma": 20.154001684420958,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY53",
+					1
+				]
+			]
+		},
+		{
+			"name": "Bismuth Yellow",
+			"family": "yellow",
+			"code": "PY184",
+			"id": "bismuth-yellow",
+			"rgb": [
+				0.82,
+				0.7999999999999999,
+				0.05000000000000071
+			],
+			"s": 0.6,
+			"label": "Bismuth Yellow",
+			"pureL": 89.39777198343157,
+			"hue": 105.0138470062875,
+			"chroma": 60.372276765034094,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY184",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Lemon",
+			"family": "yellow",
+			"code": "PY35",
+			"id": "cadmium-lemon",
+			"rgb": [
+				0.7999999999999999,
+				0.62,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Cadmium Lemon",
+			"pureL": 82.68261587881783,
+			"hue": 100.33565443192998,
+			"chroma": 67.70932956760925,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Lemon",
+			"family": "yellow",
+			"code": "PY175",
+			"id": "winsor-lemon",
+			"rgb": [
+				0.7999999999999999,
+				0.76,
+				0.05000000000000071
+			],
+			"s": 0.6,
+			"label": "Winsor Lemon",
+			"pureL": 87.83566776639265,
+			"hue": 104.63374834241137,
+			"chroma": 59.57878796433566,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY175",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Yellow",
+			"family": "yellow",
+			"code": "PY154",
+			"id": "winsor-yellow",
+			"rgb": [
+				0.7999999999999999,
+				0.6400000000000001,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Winsor Yellow",
+			"pureL": 83.44101102561662,
+			"hue": 100.9003993230503,
+			"chroma": 68.26544970738605,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Lemon Yellow Deep",
+			"family": "yellow",
+			"code": "PY159",
+			"id": "lemon-yellow-deep",
+			"rgb": [
+				0.78,
+				0.72,
+				0.13999999999999968
+			],
+			"s": 0.4,
+			"label": "Lemon Yellow Deep",
+			"pureL": 86.547606788092,
+			"hue": 105.90210603261335,
+			"chroma": 32.49352107451738,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY159",
+					1
+				]
+			]
+		},
+		{
+			"name": "Aureolin Hue",
+			"family": "yellow",
+			"code": "PBr7, PY151",
+			"id": "aureolin-hue",
+			"rgb": [
+				0.6916226558385237,
+				0.5597942952390729,
+				0.039545282695938155
+			],
+			"s": 0.6904761904761905,
+			"label": "Aureolin Hue",
+			"pureL": 79.05618514443275,
+			"hue": 101.27239019170531,
+			"chroma": 59.90455693772116,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY151",
+					1
+				],
+				[
+					"PBr7S",
+					0.05
+				]
+			]
+		},
+		{
+			"name": "Transparent Yellow",
+			"family": "yellow",
+			"code": "PY150",
+			"id": "transparent-yellow",
+			"rgb": [
+				0.5500000000000002,
+				0.40000000000000013,
+				0.019999999999999574
+			],
+			"s": 0.6,
+			"label": "Transparent Yellow",
+			"pureL": 69.78559493876361,
+			"hue": 99.11927165932627,
+			"chroma": 63.86880354980354,
+			"near": "ostwald-grey",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PY150",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow Pale",
+			"family": "yellow",
+			"code": "PY35",
+			"id": "cadmium-yellow-pale",
+			"rgb": [
+				0.7999999999999999,
+				0.62,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Cadmium Yellow Pale",
+			"pureL": 82.68261587881783,
+			"hue": 100.33565443192998,
+			"chroma": 67.70932956760925,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Turner's Yellow",
+			"family": "yellow",
+			"code": "PY216",
+			"id": "turners-yellow",
+			"rgb": [
+				0.78,
+				0.5500000000000002,
+				0.08000000000000007
+			],
+			"s": 0.5,
+			"label": "Turner's Yellow",
+			"pureL": 79.89550434441978,
+			"hue": 99.34729931887352,
+			"chroma": 42.50840989310985,
+			"near": "ostwald-grey",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PY216",
+					1
+				]
+			]
+		},
+		{
+			"name": "New Gamboge",
+			"family": "yellow",
+			"code": "PR209, PY150",
+			"id": "new-gamboge",
+			"rgb": [
+				0.49440988298924493,
+				0.12014341280397911,
+				0.021518055989968587
+			],
+			"s": 0.6296296296296295,
+			"label": "New Gamboge",
+			"pureL": 50.98905556709681,
+			"hue": 70.11768938404953,
+			"chroma": 49.22792880039976,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PR209",
+					0.08
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow",
+			"family": "yellow",
+			"code": "PO20, PY35",
+			"id": "cadmium-yellow",
+			"rgb": [
+				0.7702995278365262,
+				0.4893280894716654,
+				0.027243978175160777
+			],
+			"s": 0.8090909090909091,
+			"label": "Cadmium Yellow",
+			"pureL": 77.02301402323118,
+			"hue": 96.3409454780147,
+			"chroma": 65.15755961306152,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY35",
+					1
+				],
+				[
+					"PO20",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Winsor Yellow Deep",
+			"family": "yellow",
+			"code": "PY65",
+			"id": "winsor-yellow-deep",
+			"rgb": [
+				0.7999999999999999,
+				0.5500000000000002,
+				0.019999999999999574
+			],
+			"s": 0.7,
+			"label": "Winsor Yellow Deep",
+			"pureL": 79.89097780085096,
+			"hue": 98.47994901224695,
+			"chroma": 70.5313917784337,
+			"near": "ostwald-grey",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PY65",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indian Yellow",
+			"family": "yellow",
+			"code": "PO62, PY139",
+			"id": "indian-yellow",
+			"rgb": [
+				0.7,
+				0.3257111061634228,
+				0.019999999999999574
+			],
+			"s": 0.8285714285714287,
+			"label": "Indian Yellow",
+			"pureL": 68.25672536094554,
+			"hue": 89.36502367804161,
+			"chroma": 63.353929704515856,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY139",
+					1
+				],
+				[
+					"PO62",
+					0.4
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow Deep",
+			"family": "yellow",
+			"code": "PR108, PY35",
+			"id": "cadmium-yellow-deep",
+			"rgb": [
+				0.7282823855206049,
+				0.2769996054193691,
+				0.030000000000001137
+			],
+			"s": 0.8074074074074075,
+			"label": "Cadmium Yellow Deep",
+			"pureL": 66.14450744335578,
+			"hue": 83.5142166137066,
+			"chroma": 55.59108171938063,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY35",
+					1
+				],
+				[
+					"PR108",
+					0.08
+				]
+			]
+		},
+		{
+			"name": "Cadmium Orange",
+			"family": "orange",
+			"code": "PR108, PY35",
+			"id": "cadmium-orange",
+			"rgb": [
+				0.6244976161895999,
+				0.12879919387221506,
+				0.030000000000001137
+			],
+			"s": 0.8259259259259258,
+			"label": "Cadmium Orange",
+			"pureL": 54.76731241502651,
+			"hue": 62.668929837371195,
+			"chroma": 49.625756953966544,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PY35",
+					1
+				],
+				[
+					"PR108",
+					0.35
+				]
+			]
+		},
+		{
+			"name": "Winsor Orange",
+			"family": "orange",
+			"code": "PO62",
+			"id": "winsor-orange",
+			"rgb": [
+				0.7,
+				0.25,
+				0.019999999999999574
+			],
+			"s": 0.9,
+			"label": "Winsor Orange",
+			"pureL": 64.08504920420287,
+			"hue": 82.38025403161777,
+			"chroma": 60.80658010436802,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PO62",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Orange (Red Shade)",
+			"family": "orange",
+			"code": "PO73",
+			"id": "winsor-orange-red-shade",
+			"rgb": [
+				0.5500000000000002,
+				0.09999999999999964,
+				0.019999999999999574
+			],
+			"s": 1,
+			"label": "Winsor Orange",
+			"pureL": 50.674802328369154,
+			"hue": 60.075725028474494,
+			"chroma": 54.59180732552869,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PO73",
+					1
+				]
+			]
+		},
+		{
+			"name": "Field's Orange",
+			"family": "orange",
+			"code": "PO67",
+			"id": "fields-orange",
+			"rgb": [
+				0.6799999999999999,
+				0.21999999999999975,
+				0.019999999999999574
+			],
+			"s": 0.9,
+			"label": "Field's Orange",
+			"pureL": 61.942713084866995,
+			"hue": 79.55737273363582,
+			"chroma": 59.43304781943891,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PO67",
+					1
+				]
+			]
+		},
+		{
+			"name": "Transparent Orange",
+			"family": "orange",
+			"code": "PO71",
+			"id": "transparent-orange",
+			"rgb": [
+				0.45000000000000007,
+				0.08000000000000007,
+				0.019999999999999574
+			],
+			"s": 1,
+			"label": "Transparent Orange",
+			"pureL": 46.22163820865305,
+			"hue": 56.541663496495346,
+			"chroma": 51.339237540793015,
+			"near": "caput-mortuum-violet",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PO71",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Scarlet",
+			"family": "red",
+			"code": "PR108",
+			"id": "cadmium-scarlet",
+			"rgb": [
+				0.45000000000000007,
+				0.04499999999999993,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Cadmium Scarlet",
+			"pureL": 42.76625876681022,
+			"hue": 34.981108056383334,
+			"chroma": 50.403483730635465,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR108",
+					1
+				]
+			]
+		},
+		{
+			"name": "Scarlet Lake",
+			"family": "red",
+			"code": "PR188",
+			"id": "scarlet-lake",
+			"rgb": [
+				0.48,
+				0.0699999999999994,
+				0.029999999999997584
+			],
+			"s": 1,
+			"label": "Scarlet Lake",
+			"pureL": 46.214649097337706,
+			"hue": 45.88089142731684,
+			"chroma": 48.444529757968326,
+			"near": "caput-mortuum-violet",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR188",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red",
+			"family": "red",
+			"code": "PR108",
+			"id": "cadmium-red",
+			"rgb": [
+				0.45000000000000007,
+				0.04499999999999993,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Cadmium Red",
+			"pureL": 42.76625876681022,
+			"hue": 34.981108056383334,
+			"chroma": 50.403483730635465,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR108",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red Deep",
+			"family": "red",
+			"code": "PR108",
+			"id": "cadmium-red-deep",
+			"rgb": [
+				0.45000000000000007,
+				0.04499999999999993,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Cadmium Red Deep",
+			"pureL": 42.76625876681022,
+			"hue": 34.981108056383334,
+			"chroma": 50.403483730635465,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR108",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Red",
+			"family": "red",
+			"code": "PR254",
+			"id": "winsor-red",
+			"rgb": [
+				0.43999999999999995,
+				0.040000000000000924,
+				0.032999999999999474
+			],
+			"s": 1.1,
+			"label": "Winsor Red",
+			"pureL": 41.92792861379517,
+			"hue": 30.58587189719043,
+			"chroma": 51.767467924673156,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR254",
+					1
+				]
+			]
+		},
+		{
+			"name": "Rose Dore",
+			"family": "pink",
+			"code": "PV19, PY97",
+			"id": "rose-dore",
+			"rgb": [
+				0.33252730559136645,
+				0.03299244689852365,
+				0.06176652950207995
+			],
+			"s": 0.85,
+			"label": "Rose Dore",
+			"pureL": 37.617335122342695,
+			"hue": 7.610759812292713,
+			"chroma": 44.64263266515992,
+			"near": "alizarin-crimson",
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PV19",
+					1
+				],
+				[
+					"PY97",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Red",
+			"family": "red",
+			"code": "PR209",
+			"id": "quinacridone-red",
+			"rgb": [
+				0.30000000000000004,
+				0.019999999999999574,
+				0.05000000000000071
+			],
+			"s": 1,
+			"label": "Quinacridone Red",
+			"pureL": 34.33321940653223,
+			"hue": 6.725000129270995,
+			"chroma": 50.54078546573814,
+			"near": "alizarin-crimson",
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR209",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Red Deep",
+			"family": "red",
+			"code": "PR264",
+			"id": "winsor-red-deep",
+			"rgb": [
+				0.15000000000000036,
+				0.012000000000000455,
+				0.019999999999999574
+			],
+			"s": 1.2,
+			"label": "Winsor Red Deep",
+			"pureL": 24.295138043787922,
+			"hue": 17.63495284458952,
+			"chroma": 43.93820660571845,
+			"near": "permanent-alizarin-crimson",
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR264",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Alizarin Crimson",
+			"family": "red",
+			"code": "PR179",
+			"id": "permanent-alizarin-crimson",
+			"rgb": [
+				0.08000000000000007,
+				0.010000000000005116,
+				0.012000000000000455
+			],
+			"s": 1.2,
+			"label": "Permanent Alizarin Crimson",
+			"pureL": 17.930540912312487,
+			"hue": 22.392865723996806,
+			"chroma": 34.63323480102745,
+			"near": null,
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR179",
+					1
+				]
+			]
+		},
+		{
+			"name": "Alizarin Crimson",
+			"family": "red",
+			"code": "PR83",
+			"id": "alizarin-crimson",
+			"rgb": [
+				0.18000000000000016,
+				0.012000000000000455,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Alizarin Crimson",
+			"pureL": 26.45268139726931,
+			"hue": 8.190617616757038,
+			"chroma": 47.223731020393316,
+			"near": "permanent-alizarin-crimson",
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR83",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Carmine",
+			"family": "pink",
+			"code": "PV19",
+			"id": "permanent-carmine",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Carmine",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "perylene-violet",
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Rose",
+			"family": "pink",
+			"code": "PV19",
+			"id": "permanent-rose",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Rose",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "perylene-violet",
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Opera Rose",
+			"family": "pink",
+			"code": "PR122",
+			"id": "opera-rose",
+			"rgb": [
+				0.3500000000000001,
+				0.029999999999997584,
+				0.20000000000000018
+			],
+			"s": 1,
+			"label": "Opera Rose",
+			"pureL": 39.63196087994803,
+			"hue": 336.72938428883486,
+			"chroma": 59.33559426287439,
+			"near": "tyrian-purple",
+			"comp": "winsor-green-yellow-shade",
+			"recipe": [
+				[
+					"PR122",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Magenta",
+			"family": "pink",
+			"code": "PR122",
+			"id": "quinacridone-magenta",
+			"rgb": [
+				0.3500000000000001,
+				0.029999999999997584,
+				0.20000000000000018
+			],
+			"s": 1,
+			"label": "Quinacridone Magenta",
+			"pureL": 39.63196087994803,
+			"hue": 336.72938428883486,
+			"chroma": 59.33559426287439,
+			"near": "tyrian-purple",
+			"comp": "winsor-green-yellow-shade",
+			"recipe": [
+				[
+					"PR122",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Magenta",
+			"family": "pink",
+			"code": "PV19",
+			"id": "permanent-magenta",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Magenta",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "perylene-violet",
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Violet",
+			"family": "violet",
+			"code": "PV14",
+			"id": "cobalt-violet",
+			"rgb": [
+				0.25,
+				0.08000000000000007,
+				0.30000000000000004
+			],
+			"s": 0.3,
+			"label": "Cobalt Violet",
+			"pureL": 43.06694071134932,
+			"hue": 322.17947201239684,
+			"chroma": 31.583372910141147,
+			"near": "winsor-violet-dioxazine",
+			"comp": "hookers-green",
+			"recipe": [
+				[
+					"PV14",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Mauve",
+			"family": "violet",
+			"code": "PV16",
+			"id": "permanent-mauve",
+			"rgb": [
+				0.20000000000000018,
+				0.05000000000000071,
+				0.25
+			],
+			"s": 0.4,
+			"label": "Permanent Mauve",
+			"pureL": 37.17553189175872,
+			"hue": 322.40380608930155,
+			"chroma": 42.40032366871713,
+			"near": "winsor-violet-dioxazine",
+			"comp": "hookers-green",
+			"recipe": [
+				[
+					"PV16",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Violet",
+			"family": "violet",
+			"code": "PV55",
+			"id": "quinacridone-violet",
+			"rgb": [
+				0.1200000000000001,
+				0.029999999999997584,
+				0.15000000000000036
+			],
+			"s": 1,
+			"label": "Quinacridone Violet",
+			"pureL": 28.84998059230371,
+			"hue": 322.1642610224295,
+			"chroma": 45.57576791966361,
+			"near": "winsor-violet-dioxazine",
+			"comp": "hookers-green",
+			"recipe": [
+				[
+					"PV55",
+					1
+				]
+			]
+		},
+		{
+			"name": "Tyrian Purple",
+			"family": "violet",
+			"code": "PR202, PV37",
+			"id": "tyrian-purple",
+			"rgb": [
+				0.09361952960994646,
+				0.01941085762853234,
+				0.0863072915648706
+			],
+			"s": 1.1,
+			"label": "Tyrian Purple",
+			"pureL": 23.67724102113219,
+			"hue": 328.68516092672905,
+			"chroma": 41.17993731615261,
+			"near": "winsor-violet-dioxazine",
+			"comp": "cinnabar-green",
+			"recipe": [
+				[
+					"PR202",
+					1
+				],
+				[
+					"PV37",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ultramarine Violet",
+			"family": "violet",
+			"code": "PV15",
+			"id": "ultramarine-violet",
+			"rgb": [
+				0.09999999999999964,
+				0.0600000000000005,
+				0.25
+			],
+			"s": 0.5,
+			"label": "Ultramarine Violet",
+			"pureL": 34.441423557985125,
+			"hue": 305.9545808230025,
+			"chroma": 35.86988884587454,
+			"near": "winsor-violet-dioxazine",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PV15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Violet (Dioxazine)",
+			"family": "violet",
+			"code": "PV23",
+			"id": "winsor-violet-dioxazine",
+			"rgb": [
+				0.029999999999997584,
+				0.015000000000000568,
+				0.0600000000000005
+			],
+			"s": 1.6,
+			"label": "Winsor Violet",
+			"pureL": 16.224491881608095,
+			"hue": 309.5804876136947,
+			"chroma": 31.62775220947419,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PV23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indanthrene Blue",
+			"family": "blue",
+			"code": "PB60",
+			"id": "indanthrene-blue",
+			"rgb": [
+				0.019999999999999574,
+				0.019999999999999574,
+				0.08000000000000007
+			],
+			"s": 1.2,
+			"label": "Indanthrene Blue",
+			"pureL": 17.61377266068468,
+			"hue": 295.98413492484667,
+			"chroma": 33.720656620693546,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB60",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue Deep",
+			"family": "blue",
+			"code": "PB74",
+			"id": "cobalt-blue-deep",
+			"rgb": [
+				0.019999999999999574,
+				0.040000000000000924,
+				0.25
+			],
+			"s": 0.4,
+			"label": "Cobalt Blue Deep",
+			"pureL": 26.992465844228704,
+			"hue": 285.53512489695856,
+			"chroma": 44.36837043254114,
+			"near": "winsor-blue-red-shade",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB74",
+					1
+				]
+			]
+		},
+		{
+			"name": "French Ultramarine",
+			"family": "blue",
+			"code": "PB29",
+			"id": "french-ultramarine",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "French Ultramarine",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "indanthrene-blue",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Smalt (Dumont's Blue)",
+			"family": "violet",
+			"code": "PV15",
+			"id": "smalt-dumonts-blue",
+			"rgb": [
+				0.09999999999999964,
+				0.0600000000000005,
+				0.25
+			],
+			"s": 0.5,
+			"label": "Smalt",
+			"pureL": 34.441423557985125,
+			"hue": 305.9545808230025,
+			"chroma": 35.86988884587454,
+			"near": "winsor-violet-dioxazine",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PV15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ultramarine (Green Shade)",
+			"family": "blue",
+			"code": "PB29",
+			"id": "ultramarine-green-shade",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "Ultramarine",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "indanthrene-blue",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue",
+			"family": "blue",
+			"code": "PB28",
+			"id": "cobalt-blue",
+			"rgb": [
+				0.029999999999997584,
+				0.08000000000000007,
+				0.3500000000000001
+			],
+			"s": 0.4,
+			"label": "Cobalt Blue",
+			"pureL": 35.764649203710334,
+			"hue": 273.8902682209339,
+			"chroma": 35.187130641845236,
+			"near": "antwerp-blue",
+			"comp": "burnt-umber",
+			"recipe": [
+				[
+					"PB28",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Blue (Red Shade)",
+			"family": "blue",
+			"code": "PB15",
+			"id": "winsor-blue-red-shade",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Winsor Blue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Antwerp Blue",
+			"family": "blue",
+			"code": "PB27",
+			"id": "antwerp-blue",
+			"rgb": [
+				0.012000000000000455,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 1.6,
+			"label": "Antwerp Blue",
+			"pureL": 15.351898000702601,
+			"hue": 274.53855691383865,
+			"chroma": 15.73103694088921,
+			"near": null,
+			"comp": "burnt-umber",
+			"recipe": [
+				[
+					"PB27",
+					1
+				]
+			]
+		},
+		{
+			"name": "Prussian Blue",
+			"family": "blue",
+			"code": "PB27",
+			"id": "prussian-blue",
+			"rgb": [
+				0.012000000000000455,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 1.6,
+			"label": "Prussian Blue",
+			"pureL": 15.351898000702601,
+			"hue": 274.53855691383865,
+			"chroma": 15.73103694088921,
+			"near": null,
+			"comp": "burnt-umber",
+			"recipe": [
+				[
+					"PB27",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue (Red Shade)",
+			"family": "blue",
+			"code": "PB35",
+			"id": "cerulean-blue-red-shade",
+			"rgb": [
+				0.0600000000000005,
+				0.25,
+				0.40000000000000013
+			],
+			"s": 0.4,
+			"label": "Cerulean Blue",
+			"pureL": 54.07323428425467,
+			"hue": 225.921578408783,
+			"chroma": 20.978930465584195,
+			"near": "phthalo-turquoise",
+			"comp": "caput-mortuum-violet",
+			"recipe": [
+				[
+					"PB35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Blue (Green Shade)",
+			"family": "blue",
+			"code": "PB15",
+			"id": "winsor-blue-green-shade",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Winsor Blue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue",
+			"family": "blue",
+			"code": "PB35",
+			"id": "cerulean-blue",
+			"rgb": [
+				0.0600000000000005,
+				0.25,
+				0.40000000000000013
+			],
+			"s": 0.4,
+			"label": "Cerulean Blue",
+			"pureL": 54.07323428425467,
+			"hue": 225.921578408783,
+			"chroma": 20.978930465584195,
+			"near": "phthalo-turquoise",
+			"comp": "caput-mortuum-violet",
+			"recipe": [
+				[
+					"PB35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Turquoise",
+			"family": "blue",
+			"code": "PB16",
+			"id": "phthalo-turquoise",
+			"rgb": [
+				0.010000000000005116,
+				0.05000000000000071,
+				0.0699999999999994
+			],
+			"s": 1.4,
+			"label": "Phthalo Turquoise",
+			"pureL": 24.620506647360187,
+			"hue": 226.23688170349976,
+			"chroma": 18.160095287683085,
+			"near": "antwerp-blue",
+			"comp": "caput-mortuum-violet",
+			"recipe": [
+				[
+					"PB16",
+					1
+				]
+			]
+		},
+		{
+			"name": "Manganese Blue Hue",
+			"family": "blue",
+			"code": "PB15",
+			"id": "manganese-blue-hue",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Manganese Blue Hue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Turquoise Light",
+			"family": "blue",
+			"code": "PG50",
+			"id": "cobalt-turquoise-light",
+			"rgb": [
+				0.09999999999999964,
+				0.40000000000000013,
+				0.31999999999999984
+			],
+			"s": 0.3,
+			"label": "Cobalt Turquoise Light",
+			"pureL": 64.19684431005017,
+			"hue": 184.47454419715334,
+			"chroma": 18.30312722824501,
+			"near": "cobalt-green-deep",
+			"comp": "alizarin-crimson",
+			"recipe": [
+				[
+					"PG50",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Turquoise",
+			"family": "blue",
+			"code": "PB28, PB36",
+			"id": "cobalt-turquoise",
+			"rgb": [
+				0.03483783858049172,
+				0.12780504637285617,
+				0.3500000000000001
+			],
+			"s": 0.45,
+			"label": "Cobalt Turquoise",
+			"pureL": 41.85777481060856,
+			"hue": 255.63466729503756,
+			"chroma": 27.726696229159952,
+			"near": "antwerp-blue",
+			"comp": "burnt-umber",
+			"recipe": [
+				[
+					"PB28",
+					1
+				],
+				[
+					"PB36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Green Deep",
+			"family": "green",
+			"code": "PG26",
+			"id": "cobalt-green-deep",
+			"rgb": [
+				0.019999999999999574,
+				0.0699999999999994,
+				0.0600000000000005
+			],
+			"s": 0.5,
+			"label": "Cobalt Green Deep",
+			"pureL": 29.068771981678786,
+			"hue": 185.56091071483644,
+			"chroma": 18.645785595085748,
+			"near": "phthalo-turquoise",
+			"comp": "alizarin-crimson",
+			"recipe": [
+				[
+					"PG26",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Green (Blue Shade)",
+			"family": "green",
+			"code": "PG7",
+			"id": "winsor-green-blue-shade",
+			"rgb": [
+				0.012000000000000455,
+				0.0600000000000005,
+				0.04499999999999993
+			],
+			"s": 1.5,
+			"label": "Winsor Green",
+			"pureL": 26.36467742632321,
+			"hue": 176.98059152964083,
+			"chroma": 20.909206544020186,
+			"near": "perylene-green",
+			"comp": "perylene-violet",
+			"recipe": [
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Green",
+			"family": "green",
+			"code": "PG50",
+			"id": "cobalt-green",
+			"rgb": [
+				0.09999999999999964,
+				0.40000000000000013,
+				0.31999999999999984
+			],
+			"s": 0.3,
+			"label": "Cobalt Green",
+			"pureL": 64.19684431005017,
+			"hue": 184.47454419715334,
+			"chroma": 18.30312722824501,
+			"near": "cobalt-green-deep",
+			"comp": "alizarin-crimson",
+			"recipe": [
+				[
+					"PG50",
+					1
+				]
+			]
+		},
+		{
+			"name": "Winsor Green (Yellow Shade)",
+			"family": "green",
+			"code": "PG36",
+			"id": "winsor-green-yellow-shade",
+			"rgb": [
+				0.019999999999999574,
+				0.09999999999999964,
+				0.05000000000000071
+			],
+			"s": 1.4,
+			"label": "Winsor Green",
+			"pureL": 33.8538460328902,
+			"hue": 159.58370348403378,
+			"chroma": 29.507263342055907,
+			"near": "viridian-hue",
+			"comp": "tyrian-purple",
+			"recipe": [
+				[
+					"PG36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Viridian Hue",
+			"family": "green",
+			"code": "PG7, PY42, PY43",
+			"id": "viridian-hue",
+			"rgb": [
+				0.013535164612662243,
+				0.06564819238682151,
+				0.04493378701744177
+			],
+			"s": 1.2142857142857144,
+			"label": "Viridian Hue",
+			"pureL": 27.59301550247084,
+			"hue": 172.17474789909932,
+			"chroma": 22.723456973944522,
+			"near": "perylene-green",
+			"comp": "perylene-violet",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY42",
+					0.2
+				],
+				[
+					"PY43",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Cinnabar Green",
+			"family": "green",
+			"code": "PG36, PY138",
+			"id": "cinnabar-green",
+			"rgb": [
+				0.030726084207060467,
+				0.14148637356672644,
+				0.040239874322226754
+			],
+			"s": 1.1,
+			"label": "Cinnabar Green",
+			"pureL": 39.686164973044384,
+			"hue": 145.39399587265046,
+			"chroma": 40.430278444115544,
+			"near": "winsor-green-yellow-shade",
+			"comp": "tyrian-purple",
+			"recipe": [
+				[
+					"PG36",
+					1
+				],
+				[
+					"PY138",
+					1
+				]
+			]
+		},
+		{
+			"name": "Terre Verte",
+			"family": "green",
+			"code": "PB28, PG23",
+			"id": "terre-verte",
+			"rgb": [
+				0.06977562208172028,
+				0.13948784219795352,
+				0.15757678717210188
+			],
+			"s": 0.23333333333333336,
+			"label": "Terre Verte",
+			"pureL": 42.150108955766086,
+			"hue": 212.4600387969516,
+			"chroma": 9.470429615175927,
+			"near": "phthalo-turquoise",
+			"comp": "permanent-alizarin-crimson",
+			"recipe": [
+				[
+					"PG23",
+					1
+				],
+				[
+					"PB28",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Perylene Green",
+			"family": "green",
+			"code": "PBk31",
+			"id": "perylene-green",
+			"rgb": [
+				0.02499999999999858,
+				0.03500000000000014,
+				0.027999999999998693
+			],
+			"s": 1.2,
+			"label": "Perylene Green",
+			"pureL": 20.96856796485733,
+			"hue": 154.39180681546338,
+			"chroma": 7.155256903175164,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk31",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker's Green",
+			"family": "green",
+			"code": "PG36, PY110",
+			"id": "hookers-green",
+			"rgb": [
+				0.0292327787394413,
+				0.12195322796506503,
+				0.02431662513047428
+			],
+			"s": 1.0499999999999998,
+			"label": "Hooker's Green",
+			"pureL": 36.965211304195144,
+			"hue": 138.7438264253201,
+			"chroma": 44.63078227698313,
+			"near": "olive-green",
+			"comp": "winsor-violet-dioxazine",
+			"recipe": [
+				[
+					"PG36",
+					1
+				],
+				[
+					"PY110",
+					1
+				]
+			]
+		},
+		{
+			"name": "Oxide of Chromium",
+			"family": "green",
+			"code": "PG17",
+			"id": "oxide-of-chromium",
+			"rgb": [
+				0.09999999999999964,
+				0.18000000000000016,
+				0.0699999999999994
+			],
+			"s": 0.5,
+			"label": "Oxide of Chromium",
+			"pureL": 46.318249563720386,
+			"hue": 132.19264864141667,
+			"chroma": 24.495366440806674,
+			"near": "olive-green",
+			"comp": "winsor-violet-dioxazine",
+			"recipe": [
+				[
+					"PG17",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Sap Green",
+			"family": "green",
+			"code": "PG36, PY110",
+			"id": "permanent-sap-green",
+			"rgb": [
+				0.0292327787394413,
+				0.12195322796506503,
+				0.02431662513047428
+			],
+			"s": 1.0499999999999998,
+			"label": "Permanent Sap Green",
+			"pureL": 36.965211304195144,
+			"hue": 138.7438264253201,
+			"chroma": 44.63078227698313,
+			"near": "olive-green",
+			"comp": "winsor-violet-dioxazine",
+			"recipe": [
+				[
+					"PG36",
+					1
+				],
+				[
+					"PY110",
+					1
+				]
+			]
+		},
+		{
+			"name": "Olive Green",
+			"family": "green",
+			"code": "PB15, PR101, PY65",
+			"id": "olive-green",
+			"rgb": [
+				0.047713724535027424,
+				0.06761383761107265,
+				0.024091482458231894
+			],
+			"s": 0.7827586206896551,
+			"label": "Olive Green",
+			"pureL": 29.473125148674683,
+			"hue": 122.35106870151208,
+			"chroma": 24.536139720486865,
+			"near": "vandyke-brown",
+			"comp": "winsor-violet-dioxazine",
+			"recipe": [
+				[
+					"PY65",
+					1
+				],
+				[
+					"PR101",
+					0.3
+				],
+				[
+					"PB15",
+					0.15
+				]
+			]
+		},
+		{
+			"name": "Terre Verte (Yellow Shade)",
+			"family": "green",
+			"code": "PG23",
+			"id": "terre-verte-yellow-shade",
+			"rgb": [
+				0.15000000000000036,
+				0.20000000000000018,
+				0.1299999999999999
+			],
+			"s": 0.2,
+			"label": "Terre Verte",
+			"pureL": 50.015462182020755,
+			"hue": 133.85183996189494,
+			"chroma": 8.603104228678347,
+			"near": "paynes-gray",
+			"comp": null,
+			"recipe": [
+				[
+					"PG23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Green Gold",
+			"family": "yellow",
+			"code": "PY129",
+			"id": "green-gold",
+			"rgb": [
+				0.15000000000000036,
+				0.18000000000000016,
+				0.019999999999999574
+			],
+			"s": 0.7,
+			"label": "Green Gold",
+			"pureL": 47.244903355567914,
+			"hue": 109.49489961119144,
+			"chroma": 48.665497176737546,
+			"near": "ostwald-grey",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY129",
+					1
+				]
+			]
+		},
+		{
+			"name": "Naples Yellow Deep",
+			"family": "yellow",
+			"code": "PBr24",
+			"id": "naples-yellow-deep",
+			"rgb": [
+				0.62,
+				0.45000000000000007,
+				0.1200000000000001
+			],
+			"s": 0.45,
+			"label": "Naples Yellow Deep",
+			"pureL": 73.69556375996036,
+			"hue": 97.89098135353908,
+			"chroma": 28.924231003348385,
+			"near": "raw-umber",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PBr24",
+					1
+				]
+			]
+		},
+		{
+			"name": "Naples Yellow",
+			"family": "yellow",
+			"code": "PBr24, PW6",
+			"id": "naples-yellow",
+			"rgb": [
+				0.6855911744874935,
+				0.5335543031855079,
+				0.17535801213198532
+			],
+			"s": 0.5769230769230769,
+			"label": "Naples Yellow",
+			"pureL": 78.462640919925,
+			"hue": 98.80130735813123,
+			"chroma": 25.83785678553686,
+			"near": "ostwald-grey",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PBr24",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Yellow Ochre Light",
+			"family": "earth",
+			"code": "PY43",
+			"id": "yellow-ochre-light",
+			"rgb": [
+				0.3600000000000001,
+				0.21999999999999975,
+				0.05000000000000071
+			],
+			"s": 0.5,
+			"label": "Yellow Ochre Light",
+			"pureL": 55.83560687120428,
+			"hue": 92.47022929636461,
+			"chroma": 35.16783337046455,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Sienna",
+			"family": "earth",
+			"code": "PR101, PY42",
+			"id": "raw-sienna",
+			"rgb": [
+				0.3054452052627865,
+				0.13703561567335365,
+				0.03452927654061
+			],
+			"s": 0.5166666666666667,
+			"label": "Raw Sienna",
+			"pureL": 47.68007251714227,
+			"hue": 81.83068133936138,
+			"chroma": 35.57663012477114,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PR101",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Yellow Ochre",
+			"family": "earth",
+			"code": "PY43",
+			"id": "yellow-ochre",
+			"rgb": [
+				0.3600000000000001,
+				0.21999999999999975,
+				0.05000000000000071
+			],
+			"s": 0.5,
+			"label": "Yellow Ochre",
+			"pureL": 55.83560687120428,
+			"hue": 92.47022929636461,
+			"chroma": 35.16783337046455,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Gold Ochre",
+			"family": "earth",
+			"code": "PY42",
+			"id": "gold-ochre",
+			"rgb": [
+				0.40000000000000013,
+				0.23999999999999977,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Gold Ochre",
+			"pureL": 57.996782188786014,
+			"hue": 93.62092913305293,
+			"chroma": 41.59427338508828,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Gold",
+			"family": "yellow",
+			"code": "PR179, PV19, PY150",
+			"id": "quinacridone-gold",
+			"rgb": [
+				0.26177643481336177,
+				0.04751439866038076,
+				0.019010561095232248
+			],
+			"s": 0.6695652173913043,
+			"label": "Quinacridone Gold",
+			"pureL": 36.17775106977474,
+			"hue": 50.11384906681599,
+			"chroma": 41.83586555027318,
+			"near": "caput-mortuum-violet",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PR179",
+					0.1
+				],
+				[
+					"PV19",
+					0.05
+				]
+			]
+		},
+		{
+			"name": "Brown Ochre",
+			"family": "earth",
+			"code": "PBr7",
+			"id": "brown-ochre",
+			"rgb": [
+				0.25,
+				0.1299999999999999,
+				0.029999999999997584
+			],
+			"s": 0.5,
+			"label": "Brown Ochre",
+			"pureL": 45.39936741665607,
+			"hue": 86.7080542544274,
+			"chroma": 36.00821347342347,
+			"near": "raw-umber",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PBr7S",
+					1
+				]
+			]
+		},
+		{
+			"name": "Magnesium Brown",
+			"family": "earth",
+			"code": "PY119",
+			"id": "magnesium-brown",
+			"rgb": [
+				0.3500000000000001,
+				0.16999999999999993,
+				0.05999999999999872
+			],
+			"s": 0.6,
+			"label": "Magnesium Brown",
+			"pureL": 51.87404973661788,
+			"hue": 79.23911660286126,
+			"chroma": 28.69442018319368,
+			"near": "vandyke-brown",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PY119",
+					1
+				]
+			]
+		},
+		{
+			"name": "Light Red",
+			"family": "earth",
+			"code": "PR102",
+			"id": "light-red",
+			"rgb": [
+				0.25,
+				0.08000000000000007,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Light Red",
+			"pureL": 40.12321038894317,
+			"hue": 57.100786803108804,
+			"chroma": 27.335324414313153,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR102",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Sienna",
+			"family": "earth",
+			"code": "PR101",
+			"id": "burnt-sienna",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Burnt Sienna",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Venetian Red",
+			"family": "earth",
+			"code": "PR101",
+			"id": "venetian-red",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Venetian Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indian Red",
+			"family": "earth",
+			"code": "PR101",
+			"id": "indian-red",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Indian Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Potter's Pink",
+			"family": "earth",
+			"code": "PR233",
+			"id": "potters-pink",
+			"rgb": [
+				0.5,
+				0.20000000000000018,
+				0.18999999999999995
+			],
+			"s": 0.2,
+			"label": "Potter's Pink",
+			"pureL": 58.32618246733459,
+			"hue": 25.883428993028133,
+			"chroma": 10.309342293330168,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR233",
+					1
+				]
+			]
+		},
+		{
+			"name": "Brown Madder",
+			"family": "earth",
+			"code": "PR179",
+			"id": "brown-madder",
+			"rgb": [
+				0.08000000000000007,
+				0.010000000000005116,
+				0.012000000000000455
+			],
+			"s": 1.2,
+			"label": "Brown Madder",
+			"pureL": 17.930540912312487,
+			"hue": 22.392865723996806,
+			"chroma": 34.63323480102745,
+			"near": null,
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR179",
+					1
+				]
+			]
+		},
+		{
+			"name": "Perylene Maroon",
+			"family": "red",
+			"code": "PR179",
+			"id": "perylene-maroon",
+			"rgb": [
+				0.08000000000000007,
+				0.010000000000005116,
+				0.012000000000000455
+			],
+			"s": 1.2,
+			"label": "Perylene Maroon",
+			"pureL": 17.930540912312487,
+			"hue": 22.392865723996806,
+			"chroma": 34.63323480102745,
+			"near": null,
+			"comp": "cobalt-green-deep",
+			"recipe": [
+				[
+					"PR179",
+					1
+				]
+			]
+		},
+		{
+			"name": "Caput Mortuum Violet",
+			"family": "earth",
+			"code": "PR101",
+			"id": "caput-mortuum-violet",
+			"rgb": [
+				0.08627043294227921,
+				0.038254655840079366,
+				0.02567189174638429
+			],
+			"s": 0.704,
+			"label": "Caput Mortuum Violet",
+			"pureL": 26.02631957265455,
+			"hue": 50.22270676147315,
+			"chroma": 18.275527609234956,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk11",
+					0.15
+				],
+				[
+					"PV19",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Perylene Violet",
+			"family": "violet",
+			"code": "PV29",
+			"id": "perylene-violet",
+			"rgb": [
+				0.09999999999999964,
+				0.029999999999997584,
+				0.05000000000000071
+			],
+			"s": 1,
+			"label": "Perylene Violet",
+			"pureL": 25.661310163627768,
+			"hue": 353.73674533806286,
+			"chroma": 23.92987987441832,
+			"near": "permanent-alizarin-crimson",
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PV29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Umber",
+			"family": "earth",
+			"code": "PBr7",
+			"id": "raw-umber",
+			"rgb": [
+				0.05799999999999983,
+				0.045999999999999375,
+				0.0259999999999998
+			],
+			"s": 0.75,
+			"label": "Raw Umber",
+			"pureL": 25.894185649033,
+			"hue": 90.08866183515681,
+			"chroma": 13.809537110587641,
+			"near": "mars-black",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PBr7R",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Umber",
+			"family": "earth",
+			"code": "PBr7, PR101, PY42",
+			"id": "burnt-umber",
+			"rgb": [
+				0.07824034704894522,
+				0.038889176450359386,
+				0.020729583259644357
+			],
+			"s": 0.7846153846153846,
+			"label": "Burnt Umber",
+			"pureL": 25.546516134069755,
+			"hue": 64.30880982711096,
+			"chroma": 19.68705635242298,
+			"near": "permanent-alizarin-crimson",
+			"comp": "phthalo-turquoise",
+			"recipe": [
+				[
+					"PBr7B",
+					1
+				],
+				[
+					"PR101",
+					0.2
+				],
+				[
+					"PY42",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Vandyke Brown",
+			"family": "earth",
+			"code": "PBk6, PR101",
+			"id": "vandyke-brown",
+			"rgb": [
+				0.049731983152190296,
+				0.03582177609002102,
+				0.023896410993078376
+			],
+			"s": 0.8076923076923075,
+			"label": "Vandyke Brown",
+			"pureL": 22.970868275044758,
+			"hue": 75.70868208999389,
+			"chroma": 10.863852685957204,
+			"near": "permanent-alizarin-crimson",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Sepia",
+			"family": "earth",
+			"code": "PBk6, PR101",
+			"id": "sepia",
+			"rgb": [
+				0.049731983152190296,
+				0.03582177609002102,
+				0.023896410993078376
+			],
+			"s": 0.8076923076923075,
+			"label": "Sepia",
+			"pureL": 22.970868275044758,
+			"hue": 75.70868208999389,
+			"chroma": 10.863852685957204,
+			"near": "permanent-alizarin-crimson",
+			"comp": "antwerp-blue",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Indigo",
+			"family": "blue",
+			"code": "PB15, PBk6, PV19",
+			"id": "indigo",
+			"rgb": [
+				0.014917542775222614,
+				0.02294831636902117,
+				0.04640240532182105
+			],
+			"s": 1.59375,
+			"label": "Indigo",
+			"pureL": 16.957444202580696,
+			"hue": 277.1624145775643,
+			"chroma": 16.345743227653582,
+			"near": null,
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PBk6",
+					0.5
+				],
+				[
+					"PV19",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Payne's Gray",
+			"family": "gray",
+			"code": "PB15, PBk6, PV19",
+			"id": "paynes-gray",
+			"rgb": [
+				0.018999127047315767,
+				0.024178633637859548,
+				0.035174843966359504
+			],
+			"s": 1.53125,
+			"label": "Payne's Gray",
+			"pureL": 17.400317915218167,
+			"hue": 271.6199744248179,
+			"chroma": 8.605572810678218,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				],
+				[
+					"PB15",
+					0.5
+				],
+				[
+					"PV19",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Neutral Tint",
+			"family": "gray",
+			"code": "PB15, PBk6, PV19",
+			"id": "neutral-tint",
+			"rgb": [
+				0.02348314552362396,
+				0.024534776675359637,
+				0.0324827005335635
+			],
+			"s": 1.4571428571428573,
+			"label": "Neutral Tint",
+			"pureL": 17.86653542696088,
+			"hue": 285.80266622166226,
+			"chroma": 6.084159018295297,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				],
+				[
+					"PB15",
+					0.2
+				],
+				[
+					"PV19",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Lamp Black",
+			"family": "gray",
+			"code": "PBk6",
+			"id": "lamp-black",
+			"rgb": [
+				0.0259999999999998,
+				0.0259999999999998,
+				0.02699999999999747
+			],
+			"s": 1.5,
+			"label": "Lamp Black",
+			"pureL": 18.39673460621553,
+			"hue": 290.328126267596,
+			"chroma": 0.7904680572786863,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ivory Black",
+			"family": "gray",
+			"code": "PBk9",
+			"id": "ivory-black",
+			"rgb": [
+				0.03200000000000003,
+				0.030999999999998806,
+				0.032999999999999474
+			],
+			"s": 1,
+			"label": "Ivory Black",
+			"pureL": 20.579364648590833,
+			"hue": 309.4580033254954,
+			"chroma": 1.5103630198585125,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk9",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ostwald Grey",
+			"family": "gray",
+			"code": "PBk6, PW5, PY42",
+			"id": "ostwald-grey",
+			"rgb": [
+				0.05504335134009786,
+				0.05292692835439006,
+				0.03544124678361804
+			],
+			"s": 0.65,
+			"label": "Ostwald Grey",
+			"pureL": 27.328861180481233,
+			"hue": 104.7025574421117,
+			"chroma": 9.629272696252487,
+			"near": "vandyke-brown",
+			"comp": "winsor-blue-red-shade",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				],
+				[
+					"PW5",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Mars Black",
+			"family": "gray",
+			"code": "PBk11",
+			"id": "mars-black",
+			"rgb": [
+				0.030000000000001137,
+				0.030000000000001137,
+				0.030000000000001137
+			],
+			"s": 1.2,
+			"label": "Mars Black",
+			"pureL": 20.043897069065217,
+			"hue": 110.1789508182178,
+			"chroma": 0.004949708889297729,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk11",
+					1
+				]
+			]
+		},
+		{
+			"name": "Davy's Gray",
+			"family": "gray",
+			"code": "PBk19, PBk6, PG17, PW5",
+			"id": "davys-gray",
+			"rgb": [
+				0.09308028494050369,
+				0.09652084681893225,
+				0.09148834914522386
+			],
+			"s": 0.34848484848484845,
+			"label": "Davy's Gray",
+			"pureL": 37.00867539231017,
+			"hue": 134.03814196853887,
+			"chroma": 1.4037114060613733,
+			"near": "paynes-gray",
+			"comp": null,
+			"recipe": [
+				[
+					"PBk19",
+					1
+				],
+				[
+					"PW5",
+					0.5
+				],
+				[
+					"PG17",
+					0.1
+				],
+				[
+					"PBk6",
+					0.05
+				]
+			]
+		},
+		{
+			"name": "Mineral Grey",
+			"family": "gray",
+			"code": "PB29, PBk19, PW5",
+			"id": "mineral-grey",
+			"rgb": [
+				0.09847814875330485,
+				0.08388267309870745,
+				0.15980340721889297
+			],
+			"s": 0.3352941176470588,
+			"label": "Mineral Grey",
+			"pureL": 36.45503049232865,
+			"hue": 301.01986736140964,
+			"chroma": 14.576708816238845,
+			"near": "indanthrene-blue",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PBk19",
+					1
+				],
+				[
+					"PW5",
+					0.5
+				],
+				[
+					"PB29",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Ultramarine Ash",
+			"family": "blue",
+			"code": "PB29, PG23",
+			"id": "ultramarine-ash",
+			"rgb": [
+				0.04893509508307048,
+				0.03804530135645656,
+				0.14443260721953566
+			],
+			"s": 0.4,
+			"label": "Ultramarine Ash",
+			"pureL": 26.169383219652758,
+			"hue": 300.20537410036394,
+			"chroma": 32.6585188894079,
+			"near": "indanthrene-blue",
+			"comp": "olive-green",
+			"recipe": [
+				[
+					"PB29",
+					1
+				],
+				[
+					"PG23",
+					1
+				]
+			]
+		}
+	],
+	"cotman": [
+		{
+			"name": "Lemon Yellow Hue",
+			"family": "yellow",
+			"code": "PY175",
+			"id": "lemon-yellow-hue",
+			"rgb": [
+				0.7999999999999999,
+				0.76,
+				0.05000000000000071
+			],
+			"s": 0.6,
+			"label": "Lemon Yellow Hue",
+			"pureL": 87.83566776639265,
+			"hue": 104.63374834241137,
+			"chroma": 59.57878796433566,
+			"near": "raw-umber",
+			"comp": "cerulean-blue-hue",
+			"recipe": [
+				[
+					"PY175",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow Pale Hue",
+			"family": "yellow",
+			"code": "PY175, PY65",
+			"id": "cadmium-yellow-pale-hue",
+			"rgb": [
+				0.7999999999999999,
+				0.6197951219502322,
+				0.027654838600618348
+			],
+			"s": 0.6499999999999999,
+			"label": "Cadmium Yellow Pale Hue",
+			"pureL": 82.66573769192807,
+			"hue": 100.77639117003281,
+			"chroma": 67.27779833234135,
+			"near": "raw-umber",
+			"comp": "cerulean-blue-hue",
+			"recipe": [
+				[
+					"PY175",
+					1
+				],
+				[
+					"PY65",
+					1
+				]
+			]
+		},
+		{
+			"name": "Gamboge Hue",
+			"family": "yellow",
+			"code": "PR209, PY150",
+			"id": "gamboge-hue",
+			"rgb": [
+				0.49440988298924493,
+				0.12014341280397911,
+				0.021518055989968587
+			],
+			"s": 0.6296296296296295,
+			"label": "Gamboge Hue",
+			"pureL": 50.98905556709681,
+			"hue": 70.11768938404953,
+			"chroma": 49.22792880039976,
+			"near": "sepia",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PR209",
+					0.08
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow Hue",
+			"family": "yellow",
+			"code": "PY65, PY97",
+			"id": "cadmium-yellow-hue",
+			"rgb": [
+				0.8096414167017659,
+				0.581831313530509,
+				0.026664294820630374
+			],
+			"s": 0.7,
+			"label": "Cadmium Yellow Hue",
+			"pureL": 81.30152628138029,
+			"hue": 99.33802042004783,
+			"chroma": 67.41515312323226,
+			"near": "raw-umber",
+			"comp": "indigo",
+			"recipe": [
+				[
+					"PY65",
+					1
+				],
+				[
+					"PY97",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Orange Hue",
+			"family": "orange",
+			"code": "PO43, PY83",
+			"id": "cadmium-orange-hue",
+			"rgb": [
+				0.484393804611871,
+				0.14626475511932924,
+				0.016363599840037324
+			],
+			"s": 1,
+			"label": "Cadmium Orange Hue",
+			"pureL": 52.81484906088244,
+			"hue": 74.98963561470202,
+			"chroma": 55.557547282512964,
+			"near": "sepia",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PO43",
+					1
+				],
+				[
+					"PY83",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red Pale Hue",
+			"family": "red",
+			"code": "PR255, PY65",
+			"id": "cadmium-red-pale-hue",
+			"rgb": [
+				0.574715978351568,
+				0.1073850123482325,
+				0.02487742682987104
+			],
+			"s": 0.85,
+			"label": "Cadmium Red Pale Hue",
+			"pureL": 51.925570588450086,
+			"hue": 60.2965467283434,
+			"chroma": 51.289723535438156,
+			"near": "vandyke-brown",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR255",
+					1
+				],
+				[
+					"PY65",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red Hue",
+			"family": "red",
+			"code": "PR149, PR255",
+			"id": "cadmium-red-hue",
+			"rgb": [
+				0.44308214263914747,
+				0.04198586782764657,
+				0.029999999999997584
+			],
+			"s": 1,
+			"label": "Cadmium Red Hue",
+			"pureL": 42.21474064919439,
+			"hue": 33.47309373063763,
+			"chroma": 51.56945600549943,
+			"near": "alizarin-crimson-hue",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR149",
+					1
+				],
+				[
+					"PR255",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red Deep Hue",
+			"family": "red",
+			"code": "PR188, PR254",
+			"id": "cadmium-red-deep-hue",
+			"rgb": [
+				0.4579519109729462,
+				0.05024620972320193,
+				0.03149992905476395
+			],
+			"s": 1.05,
+			"label": "Cadmium Red Deep Hue",
+			"pureL": 43.59093687898677,
+			"hue": 36.38740879701169,
+			"chroma": 50.28052017102477,
+			"near": "alizarin-crimson-hue",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR188",
+					1
+				],
+				[
+					"PR254",
+					1
+				]
+			]
+		},
+		{
+			"name": "Alizarin Crimson Hue",
+			"family": "red",
+			"code": "PR179",
+			"id": "alizarin-crimson-hue",
+			"rgb": [
+				0.08000000000000007,
+				0.010000000000005116,
+				0.012000000000000455
+			],
+			"s": 1.2,
+			"label": "Alizarin Crimson Hue",
+			"pureL": 17.930540912312487,
+			"hue": 22.392865723996806,
+			"chroma": 34.63323480102745,
+			"near": null,
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PR179",
+					1
+				]
+			]
+		},
+		{
+			"name": "Rose Madder Hue",
+			"family": "pink",
+			"code": "PR179",
+			"id": "rose-madder-hue",
+			"rgb": [
+				0.08000000000000007,
+				0.010000000000005116,
+				0.012000000000000455
+			],
+			"s": 1.2,
+			"label": "Rose Madder Hue",
+			"pureL": 17.930540912312487,
+			"hue": 22.392865723996806,
+			"chroma": 34.63323480102745,
+			"near": null,
+			"comp": "viridian-hue",
+			"recipe": [
+				[
+					"PR179",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Rose",
+			"family": "pink",
+			"code": "PV19",
+			"id": "permanent-rose",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Rose",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "dioxazine-purple",
+			"comp": "hookers-green-dark",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Purple Lake",
+			"family": "violet",
+			"code": "PV19",
+			"id": "purple-lake",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Purple Lake",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "dioxazine-purple",
+			"comp": "hookers-green-dark",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Mauve",
+			"family": "violet",
+			"code": "PR122, PV23",
+			"id": "mauve",
+			"rgb": [
+				0.04604315406060877,
+				0.01857067032337767,
+				0.08189040441996198
+			],
+			"s": 1.3,
+			"label": "Mauve",
+			"pureL": 19.631912016338873,
+			"hue": 313.3791484633952,
+			"chroma": 36.83484217785173,
+			"near": "prussian-blue",
+			"comp": "sap-green",
+			"recipe": [
+				[
+					"PR122",
+					1
+				],
+				[
+					"PV23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Dioxazine Purple",
+			"family": "violet",
+			"code": "PV23",
+			"id": "dioxazine-purple",
+			"rgb": [
+				0.029999999999997584,
+				0.015000000000000568,
+				0.0600000000000005
+			],
+			"s": 1.6,
+			"label": "Dioxazine Purple",
+			"pureL": 16.224491881608095,
+			"hue": 309.5804876136947,
+			"chroma": 31.62775220947419,
+			"near": null,
+			"comp": "sap-green",
+			"recipe": [
+				[
+					"PV23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Turquoise",
+			"family": "blue",
+			"code": "PB15, PG7",
+			"id": "turquoise",
+			"rgb": [
+				0.012000000000000455,
+				0.03128053837402156,
+				0.05378778763592962
+			],
+			"s": 1.6,
+			"label": "Turquoise",
+			"pureL": 19.559440395965446,
+			"hue": 254.13684062671808,
+			"chroma": 15.725445702810951,
+			"near": "prussian-blue",
+			"comp": "burnt-umber",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ultramarine",
+			"family": "blue",
+			"code": "PB29",
+			"id": "ultramarine",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "Ultramarine",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "dioxazine-purple",
+			"comp": "sap-green",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue Hue",
+			"family": "blue",
+			"code": "PB15",
+			"id": "cerulean-blue-hue",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Cerulean Blue Hue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "raw-umber",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue Hue",
+			"family": "blue",
+			"code": "PB29, PW5",
+			"id": "cobalt-blue-hue",
+			"rgb": [
+				0.04547049150765048,
+				0.03419827825064381,
+				0.16595008316189297
+			],
+			"s": 0.5307692307692307,
+			"label": "Cobalt Blue Hue",
+			"pureL": 25.595626505058043,
+			"hue": 300.5036810307987,
+			"chroma": 40.13141177430066,
+			"near": "dioxazine-purple",
+			"comp": "sap-green",
+			"recipe": [
+				[
+					"PB29",
+					1
+				],
+				[
+					"PW5",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Intense Blue (Phthalo Blue)",
+			"family": "blue",
+			"code": "PB15",
+			"id": "intense-blue-phthalo-blue",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Intense Blue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "raw-umber",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Intense Green (Phthalo Green)",
+			"family": "green",
+			"code": "PG36",
+			"id": "intense-green-phthalo-green",
+			"rgb": [
+				0.019999999999999574,
+				0.09999999999999964,
+				0.05000000000000071
+			],
+			"s": 1.4,
+			"label": "Intense Green",
+			"pureL": 33.8538460328902,
+			"hue": 159.58370348403378,
+			"chroma": 29.507263342055907,
+			"near": "hookers-green-dark",
+			"comp": "permanent-rose",
+			"recipe": [
+				[
+					"PG36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Prussian Blue",
+			"family": "blue",
+			"code": "PB27",
+			"id": "prussian-blue",
+			"rgb": [
+				0.012000000000000455,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 1.6,
+			"label": "Prussian Blue",
+			"pureL": 15.351898000702601,
+			"hue": 274.53855691383865,
+			"chroma": 15.73103694088921,
+			"near": null,
+			"comp": "raw-umber",
+			"recipe": [
+				[
+					"PB27",
+					1
+				]
+			]
+		},
+		{
+			"name": "Viridian Hue",
+			"family": "green",
+			"code": "PG7",
+			"id": "viridian-hue",
+			"rgb": [
+				0.012000000000000455,
+				0.0600000000000005,
+				0.04499999999999993
+			],
+			"s": 1.5,
+			"label": "Viridian Hue",
+			"pureL": 26.36467742632321,
+			"hue": 176.98059152964083,
+			"chroma": 20.909206544020186,
+			"near": null,
+			"comp": "alizarin-crimson-hue",
+			"recipe": [
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Emerald",
+			"family": "green",
+			"code": "PG7, PY175",
+			"id": "emerald",
+			"rgb": [
+				0.01663853182273556,
+				0.080253937474283,
+				0.046323303521688786
+			],
+			"s": 1.05,
+			"label": "Emerald",
+			"pureL": 30.467450263601613,
+			"hue": 164.82600924457756,
+			"chroma": 26.291041978354777,
+			"near": "hookers-green-dark",
+			"comp": "permanent-rose",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY175",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker's Green Dark",
+			"family": "green",
+			"code": "PB15, PG7, PY139",
+			"id": "hookers-green-dark",
+			"rgb": [
+				0.01660949842298365,
+				0.05560386597486655,
+				0.03460638301538488
+			],
+			"s": 1.2217391304347824,
+			"label": "Hooker's Green Dark",
+			"pureL": 25.502319732019615,
+			"hue": 163.39882365559583,
+			"chroma": 20.439389735891933,
+			"near": null,
+			"comp": "permanent-rose",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY139",
+					1
+				],
+				[
+					"PB15",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Hooker's Green Light",
+			"family": "green",
+			"code": "PB15, PG7, PY139",
+			"id": "hookers-green-light",
+			"rgb": [
+				0.021954793109674853,
+				0.07626105568981956,
+				0.029008504501266685
+			],
+			"s": 1.075,
+			"label": "Hooker's Green Light",
+			"pureL": 29.73907537920673,
+			"hue": 147.2709703493333,
+			"chroma": 30.172814461364144,
+			"near": "hookers-green-dark",
+			"comp": "dioxazine-purple",
+			"recipe": [
+				[
+					"PY139",
+					2
+				],
+				[
+					"PG7",
+					1
+				],
+				[
+					"PB15",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Sap Green",
+			"family": "green",
+			"code": "PG36, PR101, PY139",
+			"id": "sap-green",
+			"rgb": [
+				0.03709937040510347,
+				0.09893205177511977,
+				0.02938409309672707
+			],
+			"s": 0.9333333333333332,
+			"label": "Sap Green",
+			"pureL": 34.14171274511297,
+			"hue": 137.55781883587792,
+			"chroma": 33.62737991026979,
+			"near": "hookers-green-light",
+			"comp": "dioxazine-purple",
+			"recipe": [
+				[
+					"PG36",
+					1
+				],
+				[
+					"PR101",
+					1
+				],
+				[
+					"PY139",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Sienna",
+			"family": "earth",
+			"code": "PR101, PY42",
+			"id": "raw-sienna",
+			"rgb": [
+				0.3054452052627865,
+				0.13703561567335365,
+				0.03452927654061
+			],
+			"s": 0.5166666666666667,
+			"label": "Raw Sienna",
+			"pureL": 47.68007251714227,
+			"hue": 81.83068133936138,
+			"chroma": 35.57663012477114,
+			"near": "sepia",
+			"comp": "prussian-blue",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PR101",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Yellow Ochre",
+			"family": "earth",
+			"code": "PY42",
+			"id": "yellow-ochre",
+			"rgb": [
+				0.40000000000000013,
+				0.23999999999999977,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Yellow Ochre",
+			"pureL": 57.996782188786014,
+			"hue": 93.62092913305293,
+			"chroma": 41.59427338508828,
+			"near": "raw-umber",
+			"comp": "prussian-blue",
+			"recipe": [
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Umber",
+			"family": "earth",
+			"code": "PBr7, PY42",
+			"id": "raw-umber",
+			"rgb": [
+				0.06434597040937629,
+				0.05078767206624768,
+				0.027116174058946285
+			],
+			"s": 0.7083333333333334,
+			"label": "Raw Umber",
+			"pureL": 27.286325793301415,
+			"hue": 91.15578619716831,
+			"chroma": 15.239684687649968,
+			"near": "sepia",
+			"comp": "prussian-blue",
+			"recipe": [
+				[
+					"PBr7R",
+					1
+				],
+				[
+					"PY42",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Burnt Sienna",
+			"family": "earth",
+			"code": "PR101",
+			"id": "burnt-sienna",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Burnt Sienna",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "vandyke-brown",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indian Red",
+			"family": "earth",
+			"code": "PR101",
+			"id": "indian-red",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Indian Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "vandyke-brown",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Vandyke Brown",
+			"family": "earth",
+			"code": "PBr7, PR101",
+			"id": "vandyke-brown",
+			"rgb": [
+				0.0775821630958955,
+				0.0378513316883442,
+				0.020322858945885258
+			],
+			"s": 0.7923076923076923,
+			"label": "Vandyke Brown",
+			"pureL": 25.269908387767494,
+			"hue": 63.18564065998817,
+			"chroma": 19.787325917685543,
+			"near": "sepia",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PBr7B",
+					1
+				],
+				[
+					"PR101",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Light Red",
+			"family": "earth",
+			"code": "PR101",
+			"id": "light-red",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Light Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "vandyke-brown",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Sepia",
+			"family": "earth",
+			"code": "PBk7, PBr7",
+			"id": "sepia",
+			"rgb": [
+				0.04135717184627552,
+				0.030495723952714826,
+				0.021555800156363603
+			],
+			"s": 1.023076923076923,
+			"label": "Sepia",
+			"pureL": 20.888754504126013,
+			"hue": 73.68692993340574,
+			"chroma": 9.118449738831067,
+			"near": null,
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PBr7B",
+					1
+				],
+				[
+					"PBk7",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Payne's Gray",
+			"family": "gray",
+			"code": "PB15, PB29, PBk7",
+			"id": "paynes-gray",
+			"rgb": [
+				0.02185247947359059,
+				0.024315680493860015,
+				0.03143089248983344
+			],
+			"s": 1.3176470588235296,
+			"label": "Payne's Gray",
+			"pureL": 17.601667722848667,
+			"hue": 276.81810182493814,
+			"chroma": 5.726263174406588,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk7",
+					1
+				],
+				[
+					"PB29",
+					0.5
+				],
+				[
+					"PB15",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Burnt Umber",
+			"family": "earth",
+			"code": "PBr7, PY42",
+			"id": "burnt-umber",
+			"rgb": [
+				0.07328152521018261,
+				0.037770609267381516,
+				0.02057120009243718
+			],
+			"s": 0.8181818181818181,
+			"label": "Burnt Umber",
+			"pureL": 24.97635940665627,
+			"hue": 64.88211879615665,
+			"chroma": 18.706487361512714,
+			"near": "sepia",
+			"comp": "turquoise",
+			"recipe": [
+				[
+					"PBr7B",
+					1
+				],
+				[
+					"PY42",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Lamp Black",
+			"family": "gray",
+			"code": "PBk6",
+			"id": "lamp-black",
+			"rgb": [
+				0.0259999999999998,
+				0.0259999999999998,
+				0.02699999999999747
+			],
+			"s": 1.5,
+			"label": "Lamp Black",
+			"pureL": 18.39673460621553,
+			"hue": 290.328126267596,
+			"chroma": 0.7904680572786863,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indigo",
+			"family": "blue",
+			"code": "PB15, PB29, PBk7",
+			"id": "indigo",
+			"rgb": [
+				0.015013524316707105,
+				0.023170092592465608,
+				0.04907447259851949
+			],
+			"s": 1.3894736842105264,
+			"label": "Indigo",
+			"pureL": 17.1346546418914,
+			"hue": 278.3230574178682,
+			"chroma": 17.713385566242273,
+			"near": null,
+			"comp": "raw-umber",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PB29",
+					0.5
+				],
+				[
+					"PBk7",
+					0.4
+				]
+			]
+		},
+		{
+			"name": "Ivory Black",
+			"family": "gray",
+			"code": "PBk9",
+			"id": "ivory-black",
+			"rgb": [
+				0.03200000000000003,
+				0.030999999999998806,
+				0.032999999999999474
+			],
+			"s": 1,
+			"label": "Ivory Black",
+			"pureL": 20.579364648590833,
+			"hue": 309.4580033254954,
+			"chroma": 1.5103630198585125,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk9",
+					1
+				]
+			]
+		}
+	],
+	"rembrandt-watercolor": [
+		{
+			"name": "Cadmium Yellow Lemon 207",
+			"family": "yellow",
+			"code": "PY35",
+			"id": "cadmium-yellow-lemon-207",
+			"rgb": [
+				0.7999999999999999,
+				0.62,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Cadmium Yellow Lemon",
+			"pureL": 82.68261587881783,
+			"hue": 100.33565443192998,
+			"chroma": 67.70932956760925,
+			"near": "greenish-umber-410",
+			"comp": "indigo-533",
+			"recipe": [
+				[
+					"PY35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Lemon Yellow 254",
+			"family": "yellow",
+			"code": "PY184",
+			"id": "permanent-lemon-yellow-254",
+			"rgb": [
+				0.82,
+				0.7999999999999999,
+				0.05000000000000071
+			],
+			"s": 0.6,
+			"label": "Permanent Lemon Yellow",
+			"pureL": 89.39777198343157,
+			"hue": 105.0138470062875,
+			"chroma": 60.372276765034094,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PY184",
+					1
+				]
+			]
+		},
+		{
+			"name": "Transparent Yellow Medium 272",
+			"family": "yellow",
+			"code": "PY128",
+			"id": "transparent-yellow-medium-272",
+			"rgb": [
+				0.6200000000000001,
+				0.52,
+				0.019999999999999574
+			],
+			"s": 0.6,
+			"label": "Transparent Yellow Medium",
+			"pureL": 76.38489596511229,
+			"hue": 101.6579347159506,
+			"chroma": 68.26858966730614,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PY128",
+					1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Light 246",
+			"family": "yellow",
+			"code": "PY154",
+			"id": "azo-yellow-light-246",
+			"rgb": [
+				0.7999999999999999,
+				0.6400000000000001,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Azo Yellow Light",
+			"pureL": 83.44101102561662,
+			"hue": 100.9003993230503,
+			"chroma": 68.26544970738605,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Yellow 209",
+			"family": "yellow",
+			"code": "PY35",
+			"id": "cadmium-yellow-209",
+			"rgb": [
+				0.7999999999999999,
+				0.62,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Cadmium Yellow",
+			"pureL": 82.68261587881783,
+			"hue": 100.33565443192998,
+			"chroma": 67.70932956760925,
+			"near": "greenish-umber-410",
+			"comp": "indigo-533",
+			"recipe": [
+				[
+					"PY35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Medium 247",
+			"family": "yellow",
+			"code": "PY83",
+			"id": "azo-yellow-medium-247",
+			"rgb": [
+				0.5,
+				0.21999999999999975,
+				0.015000000000000568
+			],
+			"s": 1,
+			"label": "Azo Yellow Medium",
+			"pureL": 58.48304137167261,
+			"hue": 85.98345308467026,
+			"chroma": 60.26168486105313,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY83",
+					1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Deep 248",
+			"family": "yellow",
+			"code": "PY110",
+			"id": "azo-yellow-deep-248",
+			"rgb": [
+				0.45000000000000007,
+				0.21999999999999975,
+				0.012000000000000455
+			],
+			"s": 0.7,
+			"label": "Azo Yellow Deep",
+			"pureL": 57.45156392535671,
+			"hue": 90.26733827790946,
+			"chroma": 61.71958104572218,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY110",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indian Yellow 244",
+			"family": "yellow",
+			"code": "PY154, PO48",
+			"id": "indian-yellow-244",
+			"rgb": [
+				0.5085238344088334,
+				0.1948139467621246,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Indian Yellow",
+			"pureL": 57.037314303602045,
+			"hue": 80.68494323400427,
+			"chroma": 48.567924820930784,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PO48",
+					1
+				]
+			]
+		},
+		{
+			"name": "Aureoline 242",
+			"family": "yellow",
+			"code": "PY150",
+			"id": "aureoline-242",
+			"rgb": [
+				0.5500000000000002,
+				0.40000000000000013,
+				0.019999999999999574
+			],
+			"s": 0.6,
+			"label": "Aureoline",
+			"pureL": 69.78559493876361,
+			"hue": 99.11927165932627,
+			"chroma": 63.86880354980354,
+			"near": "greenish-umber-410",
+			"comp": "indigo-533",
+			"recipe": [
+				[
+					"PY150",
+					1
+				]
+			]
+		},
+		{
+			"name": "Gamboge 238",
+			"family": "yellow",
+			"code": "PY150, PO48",
+			"id": "gamboge-238",
+			"rgb": [
+				0.5149745146317007,
+				0.2822199507871208,
+				0.02117625066694373
+			],
+			"s": 0.6260869565217392,
+			"label": "Gamboge",
+			"pureL": 62.74800954360951,
+			"hue": 93.04945721042213,
+			"chroma": 57.76946486599975,
+			"near": "greenish-umber-410",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PO48",
+					0.15
+				]
+			]
+		},
+		{
+			"name": "Naples Yellow Deep 223",
+			"family": "yellow",
+			"code": "PBr24, PY53, PW6",
+			"id": "naples-yellow-deep-223",
+			"rgb": [
+				0.7104405792362743,
+				0.5729351756060864,
+				0.18466604649933993
+			],
+			"s": 0.4347826086956522,
+			"label": "Naples Yellow Deep",
+			"pureL": 80.41165326363853,
+			"hue": 100.93684721222434,
+			"chroma": 23.736620890663794,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PBr24",
+					1
+				],
+				[
+					"PY53",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Naples Yellow Red 224",
+			"family": "yellow",
+			"code": "PY42, PO43, PW6",
+			"id": "naples-yellow-red-224",
+			"rgb": [
+				0.4739477573335411,
+				0.15343445459243155,
+				0.026219634230237432
+			],
+			"s": 0.782608695652174,
+			"label": "Naples Yellow Red",
+			"pureL": 53.21015194969003,
+			"hue": 75.55209546656397,
+			"chroma": 47.95664695536283,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PO43",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Benzimidazolone Orange 297",
+			"family": "orange",
+			"code": "PO72",
+			"id": "benzimidazolone-orange-297",
+			"rgb": [
+				0.7,
+				0.25,
+				0.019999999999999574
+			],
+			"s": 0.9,
+			"label": "Benzimidazolone Orange",
+			"pureL": 64.08504920420287,
+			"hue": 82.38025403161777,
+			"chroma": 60.80658010436802,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PO72",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Orange 211",
+			"family": "orange",
+			"code": "PO20",
+			"id": "cadmium-orange-211",
+			"rgb": [
+				0.62,
+				0.20000000000000018,
+				0.015000000000000568
+			],
+			"s": 0.9,
+			"label": "Cadmium Orange",
+			"pureL": 59.51969941991709,
+			"hue": 79.84908530862435,
+			"chroma": 61.3222936608917,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PO20",
+					1
+				]
+			]
+		},
+		{
+			"name": "Pyrrole Orange 278",
+			"family": "orange",
+			"code": "PO71",
+			"id": "pyrrole-orange-278",
+			"rgb": [
+				0.45000000000000007,
+				0.08000000000000007,
+				0.019999999999999574
+			],
+			"s": 1,
+			"label": "Pyrrole Orange",
+			"pureL": 46.22163820865305,
+			"hue": 56.541663496495346,
+			"chroma": 51.339237540793015,
+			"near": "burnt-umber-409",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PO71",
+					1
+				]
+			]
+		},
+		{
+			"name": "Brilliant Orange 264",
+			"family": "orange",
+			"code": "PO64",
+			"id": "brilliant-orange-264",
+			"rgb": [
+				0.5500000000000002,
+				0.13999999999999968,
+				0.019999999999999574
+			],
+			"s": 0.9,
+			"label": "Brilliant Orange",
+			"pureL": 53.867702350152996,
+			"hue": 70.74709001355524,
+			"chroma": 54.19051414603022,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PO64",
+					1
+				]
+			]
+		},
+		{
+			"name": "Vermilion 311",
+			"family": "red",
+			"code": "PR255, PY154",
+			"id": "vermilion-311",
+			"rgb": [
+				0.5821091654199726,
+				0.11310709156241217,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Vermilion",
+			"pureL": 52.59931634817893,
+			"hue": 58.97629832993067,
+			"chroma": 49.18784719599225,
+			"near": "burnt-umber-409",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR255",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Medium 377",
+			"family": "red",
+			"code": "PR255",
+			"id": "permanent-red-medium-377",
+			"rgb": [
+				0.5,
+				0.0699999999999994,
+				0.029999999999997584
+			],
+			"s": 1,
+			"label": "Permanent Red Medium",
+			"pureL": 46.78103566824346,
+			"hue": 45.51768821503896,
+			"chroma": 49.34348716303043,
+			"near": "indian-red-347",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR255",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red 305",
+			"family": "red",
+			"code": "PR108",
+			"id": "cadmium-red-305",
+			"rgb": [
+				0.45000000000000007,
+				0.04499999999999993,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Cadmium Red",
+			"pureL": 42.76625876681022,
+			"hue": 34.981108056383334,
+			"chroma": 50.403483730635465,
+			"near": "indian-red-347",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR108",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Deep 371",
+			"family": "red",
+			"code": "PR254",
+			"id": "permanent-red-deep-371",
+			"rgb": [
+				0.43999999999999995,
+				0.040000000000000924,
+				0.032999999999999474
+			],
+			"s": 1.1,
+			"label": "Permanent Red Deep",
+			"pureL": 41.92792861379517,
+			"hue": 30.58587189719043,
+			"chroma": 51.767467924673156,
+			"near": "indian-red-347",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR254",
+					1
+				]
+			]
+		},
+		{
+			"name": "Perylene Red Deep 354",
+			"family": "red",
+			"code": "PR178",
+			"id": "perylene-red-deep-354",
+			"rgb": [
+				0.3799999999999999,
+				0.029999999999997584,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Perylene Red Deep",
+			"pureL": 38.62255632137671,
+			"hue": 26.732267272378294,
+			"chroma": 51.33092920605841,
+			"near": "permanent-madder-brownish-324",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR178",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cadmium Red Deep 306",
+			"family": "red",
+			"code": "PR108",
+			"id": "cadmium-red-deep-306",
+			"rgb": [
+				0.45000000000000007,
+				0.04499999999999993,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Cadmium Red Deep",
+			"pureL": 42.76625876681022,
+			"hue": 34.981108056383334,
+			"chroma": 50.403483730635465,
+			"near": "indian-red-347",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR108",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Red 364",
+			"family": "red",
+			"code": "PR207",
+			"id": "quinacridone-red-364",
+			"rgb": [
+				0.21999999999999975,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 0.9,
+			"label": "Quinacridone Red",
+			"pureL": 30.391298368239973,
+			"hue": 8.610295290291333,
+			"chroma": 44.52419648129358,
+			"near": "carmine-318",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR207",
+					1
+				]
+			]
+		},
+		{
+			"name": "Perylene Red 379",
+			"family": "red",
+			"code": "PR149",
+			"id": "perylene-red-379",
+			"rgb": [
+				0.40000000000000013,
+				0.029999999999997584,
+				0.029999999999997584
+			],
+			"s": 1,
+			"label": "Perylene Red",
+			"pureL": 39.354196867397874,
+			"hue": 27.107013144611017,
+			"chroma": 53.03568135322814,
+			"near": "permanent-madder-brownish-324",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR149",
+					1
+				]
+			]
+		},
+		{
+			"name": "Naphtol Red Bluish 355",
+			"family": "red",
+			"code": "PR170",
+			"id": "naphtol-red-bluish-355",
+			"rgb": [
+				0.42000000000000004,
+				0.040000000000000924,
+				0.03500000000000014
+			],
+			"s": 1,
+			"label": "Naphtol Red Bluish",
+			"pureL": 41.28390446398556,
+			"hue": 29.146401162606765,
+			"chroma": 49.63684107962506,
+			"near": "indian-red-347",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR170",
+					1
+				]
+			]
+		},
+		{
+			"name": "Alizarin Crimson 326",
+			"family": "red",
+			"code": "PR83",
+			"id": "alizarin-crimson-326",
+			"rgb": [
+				0.18000000000000016,
+				0.012000000000000455,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Alizarin Crimson",
+			"pureL": 26.45268139726931,
+			"hue": 8.190617616757038,
+			"chroma": 47.223731020393316,
+			"near": "neutral-tint-715",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR83",
+					1
+				]
+			]
+		},
+		{
+			"name": "Madder Lake Deep 331",
+			"family": "red",
+			"code": "PR83",
+			"id": "madder-lake-deep-331",
+			"rgb": [
+				0.18000000000000016,
+				0.012000000000000455,
+				0.029999999999997584
+			],
+			"s": 0.9,
+			"label": "Madder Lake Deep",
+			"pureL": 26.45268139726931,
+			"hue": 8.190617616757038,
+			"chroma": 47.223731020393316,
+			"near": "neutral-tint-715",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR83",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Madder Lake 336",
+			"family": "red",
+			"code": "PR187",
+			"id": "permanent-madder-lake-336",
+			"rgb": [
+				0.28000000000000025,
+				0.019999999999999574,
+				0.05000000000000071
+			],
+			"s": 0.8,
+			"label": "Permanent Madder Lake",
+			"pureL": 33.44436943609241,
+			"hue": 4.633200555830001,
+			"chroma": 48.9935808458436,
+			"near": "alizarin-crimson-326",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR187",
+					1
+				]
+			]
+		},
+		{
+			"name": "Carmine 318",
+			"family": "pink",
+			"code": "PR264",
+			"id": "carmine-318",
+			"rgb": [
+				0.15000000000000036,
+				0.012000000000000455,
+				0.019999999999999574
+			],
+			"s": 1.2,
+			"label": "Carmine",
+			"pureL": 24.295138043787922,
+			"hue": 17.63495284458952,
+			"chroma": 43.93820660571845,
+			"near": null,
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR264",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Madder Brownish 324",
+			"family": "earth",
+			"code": "PR264, PR101",
+			"id": "permanent-madder-brownish-324",
+			"rgb": [
+				0.15318808070219525,
+				0.01606920823366309,
+				0.02062498226786147
+			],
+			"s": 0.8999999999999999,
+			"label": "Permanent Madder Brownish",
+			"pureL": 25.42725923051188,
+			"hue": 20.5153090351904,
+			"chroma": 41.45400408326812,
+			"near": null,
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR264",
+					1
+				],
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Madder Purple 325",
+			"family": "violet",
+			"code": "PR264, PV19",
+			"id": "permanent-madder-purple-325",
+			"rgb": [
+				0.18291275692871967,
+				0.014666458032159824,
+				0.03140393668253516
+			],
+			"s": 1.1,
+			"label": "Permanent Madder Purple",
+			"pureL": 27.198115525740775,
+			"hue": 10.159119239165818,
+			"chroma": 45.011831379237584,
+			"near": "neutral-tint-715",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR264",
+					1
+				],
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Venetian Red 349",
+			"family": "earth",
+			"code": "PR101",
+			"id": "venetian-red-349",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Venetian Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber-409",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indian Red 347",
+			"family": "earth",
+			"code": "PR101, PR264",
+			"id": "indian-red-347",
+			"rgb": [
+				0.1575727899929027,
+				0.028878583828706894,
+				0.021503743344410964
+			],
+			"s": 0.6782608695652175,
+			"label": "Indian Red",
+			"pureL": 28.30233694351091,
+			"hue": 33.98480581047835,
+			"chroma": 34.478558538806794,
+			"near": "carmine-318",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PR264",
+					0.15
+				]
+			]
+		},
+		{
+			"name": "Permanent Madder Light 321",
+			"family": "red",
+			"code": "PR254, PV19",
+			"id": "permanent-madder-light-321",
+			"rgb": [
+				0.32002716494900896,
+				0.02709429131176222,
+				0.048422861269509454
+			],
+			"s": 1.05,
+			"label": "Permanent Madder Light",
+			"pureL": 36.15924751428314,
+			"hue": 12.356422381020366,
+			"chroma": 47.68482124734189,
+			"near": "carmine-318",
+			"comp": "dusk-green-630",
+			"recipe": [
+				[
+					"PR254",
+					1
+				],
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Rose 366",
+			"family": "pink",
+			"code": "PV19",
+			"id": "quinacridone-rose-366",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Quinacridone Rose",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "neutral-tint-715",
+			"comp": "phthalo-green-675",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Rose Reddish 367",
+			"family": "pink",
+			"code": "PV19",
+			"id": "quinacridone-rose-reddish-367",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Quinacridone Rose Reddish",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "neutral-tint-715",
+			"comp": "phthalo-green-675",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Rose Magenta 368",
+			"family": "pink",
+			"code": "PR122",
+			"id": "quinacridone-rose-magenta-368",
+			"rgb": [
+				0.3500000000000001,
+				0.029999999999997584,
+				0.20000000000000018
+			],
+			"s": 1,
+			"label": "Quinacridone Rose Magenta",
+			"pureL": 39.63196087994803,
+			"hue": 336.72938428883486,
+			"chroma": 59.33559426287439,
+			"near": "neutral-tint-715",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PR122",
+					1
+				]
+			]
+		},
+		{
+			"name": "Rose 357",
+			"family": "pink",
+			"code": "PR122, PW6",
+			"id": "rose-357",
+			"rgb": [
+				0.39417200513593853,
+				0.03832904367809675,
+				0.2364906897312815
+			],
+			"s": 1,
+			"label": "Rose",
+			"pureL": 42.50422940688726,
+			"hue": 335.8850655499303,
+			"chroma": 58.42178126168058,
+			"near": "neutral-tint-715",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PR122",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Violet 567",
+			"family": "violet",
+			"code": "PV19",
+			"id": "permanent-red-violet-567",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Red Violet",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "neutral-tint-715",
+			"comp": "phthalo-green-675",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Red Violet 365",
+			"family": "violet",
+			"code": "PR202",
+			"id": "quinacridone-red-violet-365",
+			"rgb": [
+				0.30000000000000004,
+				0.029999999999997584,
+				0.1200000000000001
+			],
+			"s": 1,
+			"label": "Quinacridone Red Violet",
+			"pureL": 36.7245870147179,
+			"hue": 345.8883246119208,
+			"chroma": 49.96205912387129,
+			"near": "benzimidazolone-violet-595",
+			"comp": "phthalo-green-675",
+			"recipe": [
+				[
+					"PR202",
+					1
+				]
+			]
+		},
+		{
+			"name": "Benzimidazolone Violet 595",
+			"family": "violet",
+			"code": "PV32",
+			"id": "benzimidazolone-violet-595",
+			"rgb": [
+				0.18000000000000016,
+				0.019999999999999574,
+				0.08000000000000007
+			],
+			"s": 0.8,
+			"label": "Benzimidazolone Violet",
+			"pureL": 28.991794356980108,
+			"hue": 344.1309674626803,
+			"chroma": 46.24374302933389,
+			"near": "neutral-tint-715",
+			"comp": "phthalo-green-675",
+			"recipe": [
+				[
+					"PV32",
+					1
+				]
+			]
+		},
+		{
+			"name": "Mauve 532",
+			"family": "violet",
+			"code": "PV19, PB15",
+			"id": "mauve-532",
+			"rgb": [
+				0.041189935658328736,
+				0.020472207446342594,
+				0.08795531333428475
+			],
+			"s": 1.1166666666666667,
+			"label": "Mauve",
+			"pureL": 19.943123882418263,
+			"hue": 309.22221487641616,
+			"chroma": 36.615607433647156,
+			"near": "prussian-blue-508",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV19",
+					1
+				],
+				[
+					"PB15",
+					0.2
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Purple Bluish 593",
+			"family": "violet",
+			"code": "PV55",
+			"id": "quinacridone-purple-bluish-593",
+			"rgb": [
+				0.1200000000000001,
+				0.029999999999997584,
+				0.15000000000000036
+			],
+			"s": 1,
+			"label": "Quinacridone Purple Bluish",
+			"pureL": 28.84998059230371,
+			"hue": 322.1642610224295,
+			"chroma": 45.57576791966361,
+			"near": "blue-violet-548",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV55",
+					1
+				]
+			]
+		},
+		{
+			"name": "Manganese Violet 596",
+			"family": "violet",
+			"code": "PV16",
+			"id": "manganese-violet-596",
+			"rgb": [
+				0.20000000000000018,
+				0.05000000000000071,
+				0.25
+			],
+			"s": 0.4,
+			"label": "Manganese Violet",
+			"pureL": 37.17553189175872,
+			"hue": 322.40380608930155,
+			"chroma": 42.40032366871713,
+			"near": "blue-violet-548",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV16",
+					1
+				]
+			]
+		},
+		{
+			"name": "Blue Violet 548",
+			"family": "violet",
+			"code": "PV23",
+			"id": "blue-violet-548",
+			"rgb": [
+				0.029999999999997584,
+				0.015000000000000568,
+				0.0600000000000005
+			],
+			"s": 1.6,
+			"label": "Blue Violet",
+			"pureL": 16.224491881608095,
+			"hue": 309.5804876136947,
+			"chroma": 31.62775220947419,
+			"near": null,
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ultramarine Violet 507",
+			"family": "violet",
+			"code": "PV15",
+			"id": "ultramarine-violet-507",
+			"rgb": [
+				0.09999999999999964,
+				0.0600000000000005,
+				0.25
+			],
+			"s": 0.5,
+			"label": "Ultramarine Violet",
+			"pureL": 34.441423557985125,
+			"hue": 305.9545808230025,
+			"chroma": 35.86988884587454,
+			"near": "blue-violet-548",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Violet 539",
+			"family": "violet",
+			"code": "PV14",
+			"id": "cobalt-violet-539",
+			"rgb": [
+				0.25,
+				0.08000000000000007,
+				0.30000000000000004
+			],
+			"s": 0.3,
+			"label": "Cobalt Violet",
+			"pureL": 43.06694071134932,
+			"hue": 322.17947201239684,
+			"chroma": 31.583372910141147,
+			"near": "blue-violet-548",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PV14",
+					1
+				]
+			]
+		},
+		{
+			"name": "Lavender 525",
+			"family": "violet",
+			"code": "PB29, PV15, PW6",
+			"id": "lavender-525",
+			"rgb": [
+				0.06802025358802499,
+				0.048414618027955214,
+				0.2147629623983538
+			],
+			"s": 0.6086956521739132,
+			"label": "Lavender",
+			"pureL": 30.542898394199142,
+			"hue": 301.7633359383643,
+			"chroma": 38.54214073510769,
+			"near": "indanthrene-blue-585",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PB29",
+					1
+				],
+				[
+					"PV15",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Ultramarine Deep 506",
+			"family": "blue",
+			"code": "PB29",
+			"id": "ultramarine-deep-506",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "Ultramarine Deep",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "indanthrene-blue-585",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "French Ultramarine 503",
+			"family": "blue",
+			"code": "PB29",
+			"id": "french-ultramarine-503",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "French Ultramarine",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "indanthrene-blue-585",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue (Ultramarine) 512",
+			"family": "blue",
+			"code": "PB29, PB15, PW6",
+			"id": "cobalt-blue-ultramarine-512",
+			"rgb": [
+				0.04345162636576383,
+				0.04029099000224612,
+				0.16861784678396807
+			],
+			"s": 0.7296296296296295,
+			"label": "Cobalt Blue",
+			"pureL": 26.799663607729222,
+			"hue": 296.5368283209688,
+			"chroma": 37.51532210153423,
+			"near": "indanthrene-blue-585",
+			"comp": "olive-green-620",
+			"recipe": [
+				[
+					"PB29",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				],
+				[
+					"PB15",
+					0.05
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue 511",
+			"family": "blue",
+			"code": "PB28",
+			"id": "cobalt-blue-511",
+			"rgb": [
+				0.029999999999997584,
+				0.08000000000000007,
+				0.3500000000000001
+			],
+			"s": 0.4,
+			"label": "Cobalt Blue",
+			"pureL": 35.764649203710334,
+			"hue": 273.8902682209339,
+			"chroma": 35.187130641845236,
+			"near": "prussian-blue-508",
+			"comp": "transparent-oxide-umber-417",
+			"recipe": [
+				[
+					"PB28",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Blue Reddish 583",
+			"family": "blue",
+			"code": "PB15",
+			"id": "phthalo-blue-reddish-583",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Phthalo Blue Reddish",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "dusk-yellow-230",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Blue Greenish 576",
+			"family": "blue",
+			"code": "PB15",
+			"id": "phthalo-blue-greenish-576",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Phthalo Blue Greenish",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "dusk-yellow-230",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Prussian Blue 508",
+			"family": "blue",
+			"code": "PB27",
+			"id": "prussian-blue-508",
+			"rgb": [
+				0.012000000000000455,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 1.6,
+			"label": "Prussian Blue",
+			"pureL": 15.351898000702601,
+			"hue": 274.53855691383865,
+			"chroma": 15.73103694088921,
+			"near": null,
+			"comp": "transparent-oxide-umber-417",
+			"recipe": [
+				[
+					"PB27",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indanthrene Blue 585",
+			"family": "blue",
+			"code": "PB60",
+			"id": "indanthrene-blue-585",
+			"rgb": [
+				0.019999999999999574,
+				0.019999999999999574,
+				0.08000000000000007
+			],
+			"s": 1.2,
+			"label": "Indanthrene Blue",
+			"pureL": 17.61377266068468,
+			"hue": 295.98413492484667,
+			"chroma": 33.720656620693546,
+			"near": null,
+			"comp": "dusk-yellow-230",
+			"recipe": [
+				[
+					"PB60",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indigo 533",
+			"family": "blue",
+			"code": "PB15, PBk6",
+			"id": "indigo-533",
+			"rgb": [
+				0.01352393633634108,
+				0.02273192341325725,
+				0.05019230732012403
+			],
+			"s": 1.6538461538461537,
+			"label": "Indigo",
+			"pureL": 16.872240805713446,
+			"hue": 277.55232248234495,
+			"chroma": 18.519559373491177,
+			"near": null,
+			"comp": "transparent-oxide-umber-417",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue Greenish 598",
+			"family": "blue",
+			"code": "PB36",
+			"id": "cerulean-blue-greenish-598",
+			"rgb": [
+				0.040000000000000924,
+				0.25,
+				0.3500000000000001
+			],
+			"s": 0.5,
+			"label": "Cerulean Blue Greenish",
+			"pureL": 53.230059383348134,
+			"hue": 215.31073254216227,
+			"chroma": 25.22495545971418,
+			"near": "turquoise-blue-522",
+			"comp": "indian-red-347",
+			"recipe": [
+				[
+					"PB36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue 534",
+			"family": "blue",
+			"code": "PB35",
+			"id": "cerulean-blue-534",
+			"rgb": [
+				0.0600000000000005,
+				0.25,
+				0.40000000000000013
+			],
+			"s": 0.4,
+			"label": "Cerulean Blue",
+			"pureL": 54.07323428425467,
+			"hue": 225.921578408783,
+			"chroma": 20.978930465584195,
+			"near": "turquoise-blue-522",
+			"comp": "indian-red-347",
+			"recipe": [
+				[
+					"PB35",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue (Phthalo) 535",
+			"family": "blue",
+			"code": "PB15, PW6",
+			"id": "cerulean-blue-phthalo-535",
+			"rgb": [
+				0.014058540035705391,
+				0.025686441996509046,
+				0.07485275425728144
+			],
+			"s": 1.5384615384615383,
+			"label": "Cerulean Blue",
+			"pureL": 18.698378735850326,
+			"hue": 282.5671729499962,
+			"chroma": 26.427191753364887,
+			"near": null,
+			"comp": "dusk-yellow-230",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Cobalt Turquoise Blue 586",
+			"family": "blue",
+			"code": "PB28",
+			"id": "cobalt-turquoise-blue-586",
+			"rgb": [
+				0.029999999999997584,
+				0.08000000000000007,
+				0.3500000000000001
+			],
+			"s": 0.4,
+			"label": "Cobalt Turquoise Blue",
+			"pureL": 35.764649203710334,
+			"hue": 273.8902682209339,
+			"chroma": 35.187130641845236,
+			"near": "prussian-blue-508",
+			"comp": "transparent-oxide-umber-417",
+			"recipe": [
+				[
+					"PB28",
+					1
+				]
+			]
+		},
+		{
+			"name": "Turquoise Blue 522",
+			"family": "blue",
+			"code": "PB15, PG7",
+			"id": "turquoise-blue-522",
+			"rgb": [
+				0.012000000000000455,
+				0.03128053837402156,
+				0.05378778763592962
+			],
+			"s": 1.6,
+			"label": "Turquoise Blue",
+			"pureL": 19.559440395965446,
+			"hue": 254.13684062671808,
+			"chroma": 15.725445702810951,
+			"near": "prussian-blue-508",
+			"comp": "burnt-umber-409",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue Deep 550",
+			"family": "blue",
+			"code": "PB36",
+			"id": "cerulean-blue-deep-550",
+			"rgb": [
+				0.040000000000000924,
+				0.25,
+				0.3500000000000001
+			],
+			"s": 0.5,
+			"label": "Cerulean Blue Deep",
+			"pureL": 53.230059383348134,
+			"hue": 215.31073254216227,
+			"chroma": 25.22495545971418,
+			"near": "turquoise-blue-522",
+			"comp": "indian-red-347",
+			"recipe": [
+				[
+					"PB36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Turquoise Green 682",
+			"family": "green",
+			"code": "PG26",
+			"id": "cobalt-turquoise-green-682",
+			"rgb": [
+				0.019999999999999574,
+				0.0699999999999994,
+				0.0600000000000005
+			],
+			"s": 0.5,
+			"label": "Cobalt Turquoise Green",
+			"pureL": 29.068771981678786,
+			"hue": 185.56091071483644,
+			"chroma": 18.645785595085748,
+			"near": "dusk-green-630",
+			"comp": "alizarin-crimson-326",
+			"recipe": [
+				[
+					"PG26",
+					1
+				]
+			]
+		},
+		{
+			"name": "Bluish Green 640",
+			"family": "green",
+			"code": "PG7, PB15",
+			"id": "bluish-green-640",
+			"rgb": [
+				0.012000000000000455,
+				0.03128053837402156,
+				0.05378778763592962
+			],
+			"s": 1.6,
+			"label": "Bluish Green",
+			"pureL": 19.559440395965446,
+			"hue": 254.13684062671808,
+			"chroma": 15.725445702810951,
+			"near": "prussian-blue-508",
+			"comp": "burnt-umber-409",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Viridian 616",
+			"family": "green",
+			"code": "PG18",
+			"id": "viridian-616",
+			"rgb": [
+				0.019999999999999574,
+				0.09999999999999964,
+				0.08000000000000007
+			],
+			"s": 0.5,
+			"label": "Viridian",
+			"pureL": 34.30321707214876,
+			"hue": 183.55017497660253,
+			"chroma": 23.55966755635441,
+			"near": "dusk-green-630",
+			"comp": "alizarin-crimson-326",
+			"recipe": [
+				[
+					"PG18",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Green 675",
+			"family": "green",
+			"code": "PG7",
+			"id": "phthalo-green-675",
+			"rgb": [
+				0.012000000000000455,
+				0.0600000000000005,
+				0.04499999999999993
+			],
+			"s": 1.5,
+			"label": "Phthalo Green",
+			"pureL": 26.36467742632321,
+			"hue": 176.98059152964083,
+			"chroma": 20.909206544020186,
+			"near": null,
+			"comp": "alizarin-crimson-326",
+			"recipe": [
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Emerald Green 615",
+			"family": "green",
+			"code": "PG36",
+			"id": "emerald-green-615",
+			"rgb": [
+				0.019999999999999574,
+				0.09999999999999964,
+				0.05000000000000071
+			],
+			"s": 1.4,
+			"label": "Emerald Green",
+			"pureL": 33.8538460328902,
+			"hue": 159.58370348403378,
+			"chroma": 29.507263342055907,
+			"near": "phthalo-green-675",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PG36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Green Yellow 681",
+			"family": "green",
+			"code": "PG36",
+			"id": "phthalo-green-yellow-681",
+			"rgb": [
+				0.019999999999999574,
+				0.09999999999999964,
+				0.05000000000000071
+			],
+			"s": 1.4,
+			"label": "Phthalo Green Yellow",
+			"pureL": 33.8538460328902,
+			"hue": 159.58370348403378,
+			"chroma": 29.507263342055907,
+			"near": "phthalo-green-675",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PG36",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Green 662",
+			"family": "green",
+			"code": "PG7, PY154",
+			"id": "permanent-green-662",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Permanent Green",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "phthalo-green-675",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Yellowish Green 633",
+			"family": "green",
+			"code": "PY154, PG7",
+			"id": "permanent-yellowish-green-633",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Permanent Yellowish Green",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "phthalo-green-675",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Sap Green 623",
+			"family": "green",
+			"code": "PY150, PG7",
+			"id": "sap-green-623",
+			"rgb": [
+				0.016613395555356902,
+				0.078756067391617,
+				0.033152723288329966
+			],
+			"s": 1.05,
+			"label": "Sap Green",
+			"pureL": 29.973654901292413,
+			"hue": 153.92433923300177,
+			"chroma": 31.035821155861925,
+			"near": "dusk-green-630",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker Green Light 644",
+			"family": "green",
+			"code": "PG7, PY150",
+			"id": "hooker-green-light-644",
+			"rgb": [
+				0.016613395555356902,
+				0.078756067391617,
+				0.033152723288329966
+			],
+			"s": 1.05,
+			"label": "Hooker Green Light",
+			"pureL": 29.973654901292413,
+			"hue": 153.92433923300177,
+			"chroma": 31.035821155861925,
+			"near": "dusk-green-630",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY150",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker Green Deep 645",
+			"family": "green",
+			"code": "PG7, PY150",
+			"id": "hooker-green-deep-645",
+			"rgb": [
+				0.016613395555356902,
+				0.078756067391617,
+				0.033152723288329966
+			],
+			"s": 1.05,
+			"label": "Hooker Green Deep",
+			"pureL": 29.973654901292413,
+			"hue": 153.92433923300177,
+			"chroma": 31.035821155861925,
+			"near": "dusk-green-630",
+			"comp": "neutral-tint-715",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY150",
+					1
+				]
+			]
+		},
+		{
+			"name": "Chromium Oxide Green 668",
+			"family": "green",
+			"code": "PG17",
+			"id": "chromium-oxide-green-668",
+			"rgb": [
+				0.09999999999999964,
+				0.18000000000000016,
+				0.0699999999999994
+			],
+			"s": 0.5,
+			"label": "Chromium Oxide Green",
+			"pureL": 46.318249563720386,
+			"hue": 132.19264864141667,
+			"chroma": 24.495366440806674,
+			"near": "olive-green-620",
+			"comp": "blue-violet-548",
+			"recipe": [
+				[
+					"PG17",
+					1
+				]
+			]
+		},
+		{
+			"name": "Green Earth 629",
+			"family": "green",
+			"code": "PG23",
+			"id": "green-earth-629",
+			"rgb": [
+				0.15000000000000036,
+				0.20000000000000018,
+				0.1299999999999999
+			],
+			"s": 0.2,
+			"label": "Green Earth",
+			"pureL": 50.015462182020755,
+			"hue": 133.85183996189494,
+			"chroma": 8.603104228678347,
+			"near": "lamp-black-702",
+			"comp": null,
+			"recipe": [
+				[
+					"PG23",
+					1
+				]
+			]
+		},
+		{
+			"name": "Olive Green 620",
+			"family": "green",
+			"code": "PG7, PY150, PV19",
+			"id": "olive-green-620",
+			"rgb": [
+				0.02924893356082947,
+				0.08112470391925797,
+				0.028041939780216296
+			],
+			"s": 0.8214285714285713,
+			"label": "Olive Green",
+			"pureL": 30.94064964892182,
+			"hue": 141.3009907706894,
+			"chroma": 30.55074857454983,
+			"near": "phthalo-green-675",
+			"comp": "blue-violet-548",
+			"recipe": [
+				[
+					"PY150",
+					1
+				],
+				[
+					"PG7",
+					0.3
+				],
+				[
+					"PV19",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Azomethine Green Yellow 296",
+			"family": "yellow",
+			"code": "PY129",
+			"id": "azomethine-green-yellow-296",
+			"rgb": [
+				0.15000000000000036,
+				0.18000000000000016,
+				0.019999999999999574
+			],
+			"s": 0.7,
+			"label": "Azomethine Green Yellow",
+			"pureL": 47.244903355567914,
+			"hue": 109.49489961119144,
+			"chroma": 48.665497176737546,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PY129",
+					1
+				]
+			]
+		},
+		{
+			"name": "Yellow Ochre 227",
+			"family": "earth",
+			"code": "PY43, PY42",
+			"id": "yellow-ochre-227",
+			"rgb": [
+				0.3787709589216799,
+				0.22954103225246758,
+				0.04444334490603019
+			],
+			"s": 0.5,
+			"label": "Yellow Ochre",
+			"pureL": 56.8705537001355,
+			"hue": 93.16498993710195,
+			"chroma": 38.51962404022485,
+			"near": "greenish-umber-410",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY43",
+					1
+				],
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Gold Ochre 231",
+			"family": "earth",
+			"code": "PY43",
+			"id": "gold-ochre-231",
+			"rgb": [
+				0.3600000000000001,
+				0.21999999999999975,
+				0.05000000000000071
+			],
+			"s": 0.5,
+			"label": "Gold Ochre",
+			"pureL": 55.83560687120428,
+			"hue": 92.47022929636461,
+			"chroma": 35.16783337046455,
+			"near": "greenish-umber-410",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Transparent Oxide Yellow 265",
+			"family": "earth",
+			"code": "PY42",
+			"id": "transparent-oxide-yellow-265",
+			"rgb": [
+				0.40000000000000013,
+				0.23999999999999977,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Transparent Oxide Yellow",
+			"pureL": 57.996782188786014,
+			"hue": 93.62092913305293,
+			"chroma": 41.59427338508828,
+			"near": "greenish-umber-410",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Sienna 234",
+			"family": "earth",
+			"code": "PY43",
+			"id": "raw-sienna-234",
+			"rgb": [
+				0.3600000000000001,
+				0.21999999999999975,
+				0.05000000000000071
+			],
+			"s": 0.5,
+			"label": "Raw Sienna",
+			"pureL": 55.83560687120428,
+			"hue": 92.47022929636461,
+			"chroma": 35.16783337046455,
+			"near": "greenish-umber-410",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Orange 229",
+			"family": "orange",
+			"code": "PO48",
+			"id": "quinacridone-orange-229",
+			"rgb": [
+				0.40000000000000013,
+				0.1200000000000001,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Quinacridone Orange",
+			"pureL": 48.6395699637273,
+			"hue": 68.9088873622544,
+			"chroma": 42.25039861084387,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PO48",
+					1
+				]
+			]
+		},
+		{
+			"name": "Transparent Oxide Red 378",
+			"family": "earth",
+			"code": "PR101",
+			"id": "transparent-oxide-red-378",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Transparent Oxide Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber-409",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Sienna 411",
+			"family": "earth",
+			"code": "PBr7",
+			"id": "burnt-sienna-411",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Burnt Sienna",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-umber-409",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Umber 409",
+			"family": "earth",
+			"code": "PBr7",
+			"id": "burnt-umber-409",
+			"rgb": [
+				0.0699999999999994,
+				0.03599999999999959,
+				0.019999999999999574
+			],
+			"s": 0.85,
+			"label": "Burnt Umber",
+			"pureL": 24.34532059405629,
+			"hue": 63.812728590228744,
+			"chroma": 18.279779539334406,
+			"near": "oxide-black-735",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PBr7B",
+					1
+				]
+			]
+		},
+		{
+			"name": "Greenish Umber 410",
+			"family": "earth",
+			"code": "PBr8",
+			"id": "greenish-umber-410",
+			"rgb": [
+				0.0699999999999994,
+				0.0600000000000005,
+				0.03500000000000014
+			],
+			"s": 0.8,
+			"label": "Greenish Umber",
+			"pureL": 29.49330620297966,
+			"hue": 95.73988515375714,
+			"chroma": 13.179106508737103,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PBr8",
+					1
+				]
+			]
+		},
+		{
+			"name": "Transparent Oxide Umber 417",
+			"family": "earth",
+			"code": "PY42, PR101, PBk11",
+			"id": "transparent-oxide-umber-417",
+			"rgb": [
+				0.0849689600205572,
+				0.0558047265633963,
+				0.028198634202560413
+			],
+			"s": 0.6347826086956522,
+			"label": "Transparent Oxide Umber",
+			"pureL": 29.415462350574188,
+			"hue": 81.34411995824075,
+			"chroma": 17.971968708110843,
+			"near": "sepia-416",
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk11",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Sepia 416",
+			"family": "earth",
+			"code": "PBk7, PR101",
+			"id": "sepia-416",
+			"rgb": [
+				0.04536189501847865,
+				0.033744647486532386,
+				0.023239385881495878
+			],
+			"s": 0.8307692307692308,
+			"label": "Sepia",
+			"pureL": 22.1084436643169,
+			"hue": 76.55069538864257,
+			"chroma": 9.828048416554992,
+			"near": null,
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk7",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Vandyke Brown 403",
+			"family": "earth",
+			"code": "PR101, PBk7",
+			"id": "vandyke-brown-403",
+			"rgb": [
+				0.04536189501847865,
+				0.033744647486532386,
+				0.023239385881495878
+			],
+			"s": 0.8307692307692308,
+			"label": "Vandyke Brown",
+			"pureL": 22.1084436643169,
+			"hue": 76.55069538864257,
+			"chroma": 9.828048416554992,
+			"near": null,
+			"comp": "turquoise-blue-522",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk7",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Spinel Grey 749",
+			"family": "gray",
+			"code": "PBk26",
+			"id": "spinel-grey-749",
+			"rgb": [
+				0.05000000000000071,
+				0.05000000000000071,
+				0.05000000000000071
+			],
+			"s": 0.8,
+			"label": "Spinel Grey",
+			"pureL": 26.734765384228687,
+			"hue": 110.17789545177675,
+			"chroma": 0.013809474955203732,
+			"near": "lamp-black-702",
+			"comp": null,
+			"recipe": [
+				[
+					"PBk26",
+					1
+				]
+			]
+		},
+		{
+			"name": "Neutral Tint 715",
+			"family": "gray",
+			"code": "PBk6, PV19",
+			"id": "neutral-tint-715",
+			"rgb": [
+				0.06753146787790865,
+				0.021542708930578414,
+				0.054306970555350276
+			],
+			"s": 1.1153846153846154,
+			"label": "Neutral Tint",
+			"pureL": 21.463267210647373,
+			"hue": 333.40563962482923,
+			"chroma": 27.196336630372155,
+			"near": "blue-violet-548",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PV19",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Payne's Grey 708",
+			"family": "gray",
+			"code": "PBk6, PB15",
+			"id": "paynes-grey-708",
+			"rgb": [
+				0.01352393633634108,
+				0.02273192341325725,
+				0.05019230732012403
+			],
+			"s": 1.6538461538461537,
+			"label": "Payne's Grey",
+			"pureL": 16.872240805713446,
+			"hue": 277.55232248234495,
+			"chroma": 18.519559373491177,
+			"near": null,
+			"comp": "transparent-oxide-umber-417",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Davy's Grey 748",
+			"family": "gray",
+			"code": "PBk11, PBr7",
+			"id": "davys-grey-748",
+			"rgb": [
+				0.04451409168066256,
+				0.03921413442154531,
+				0.027175050965752234
+			],
+			"s": 0.8538461538461537,
+			"label": "Davy's Grey",
+			"pureL": 23.496008335187533,
+			"hue": 93.94695066418461,
+			"chroma": 8.647029130374838,
+			"near": "lamp-black-702",
+			"comp": null,
+			"recipe": [
+				[
+					"PBr7R",
+					1
+				],
+				[
+					"PBk11",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Oxide Black 735",
+			"family": "gray",
+			"code": "PBk11",
+			"id": "oxide-black-735",
+			"rgb": [
+				0.030000000000001137,
+				0.030000000000001137,
+				0.030000000000001137
+			],
+			"s": 1.2,
+			"label": "Oxide Black",
+			"pureL": 20.043897069065217,
+			"hue": 110.1789508182178,
+			"chroma": 0.004949708889297729,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk11",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ivory Black 701",
+			"family": "gray",
+			"code": "PBk9",
+			"id": "ivory-black-701",
+			"rgb": [
+				0.03200000000000003,
+				0.030999999999998806,
+				0.032999999999999474
+			],
+			"s": 1,
+			"label": "Ivory Black",
+			"pureL": 20.579364648590833,
+			"hue": 309.4580033254954,
+			"chroma": 1.5103630198585125,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk9",
+					1
+				]
+			]
+		},
+		{
+			"name": "Lamp Black 702",
+			"family": "gray",
+			"code": "PBk6",
+			"id": "lamp-black-702",
+			"rgb": [
+				0.0259999999999998,
+				0.0259999999999998,
+				0.02699999999999747
+			],
+			"s": 1.5,
+			"label": "Lamp Black",
+			"pureL": 18.39673460621553,
+			"hue": 290.328126267596,
+			"chroma": 0.7904680572786863,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				]
+			]
+		},
+		{
+			"name": "Dusk Yellow 230",
+			"family": "yellow",
+			"code": "PBk11, PY128",
+			"id": "dusk-yellow-230",
+			"rgb": [
+				0.13728680067992727,
+				0.13400427091005085,
+				0.02117625066694373
+			],
+			"s": 0.6545454545454544,
+			"label": "Dusk Yellow",
+			"pureL": 42.23966249252418,
+			"hue": 105.00305871647356,
+			"chroma": 41.343146640122065,
+			"near": "greenish-umber-410",
+			"comp": "phthalo-blue-reddish-583",
+			"recipe": [
+				[
+					"PY128",
+					1
+				],
+				[
+					"PBk11",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Dusk Pink 373",
+			"family": "pink",
+			"code": "PR122, PBk11",
+			"id": "dusk-pink-373",
+			"rgb": [
+				0.09009357786670336,
+				0.030000000000001137,
+				0.07951982637588717
+			],
+			"s": 1.046153846153846,
+			"label": "Dusk Pink",
+			"pureL": 25.668870802413522,
+			"hue": 330.08931708574033,
+			"chroma": 29.46594939422962,
+			"near": "neutral-tint-715",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PR122",
+					1
+				],
+				[
+					"PBk11",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Dusk Green 630",
+			"family": "green",
+			"code": "PBk11, PG7",
+			"id": "dusk-green-630",
+			"rgb": [
+				0.013576290729730545,
+				0.05026033260529417,
+				0.04102761200252125
+			],
+			"s": 1.4307692307692306,
+			"label": "Dusk Green",
+			"pureL": 24.256103553669483,
+			"hue": 180.5817371322969,
+			"chroma": 17.158826125713166,
+			"near": null,
+			"comp": "alizarin-crimson-326",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PBk11",
+					0.3
+				]
+			]
+		}
+	],
+	"van-gogh-watercolor": [
+		{
+			"name": "Permanent Lemon Yellow 254",
+			"family": "yellow",
+			"code": "PY184",
+			"id": "permanent-lemon-yellow-254",
+			"rgb": [
+				0.82,
+				0.7999999999999999,
+				0.05000000000000071
+			],
+			"s": 0.6,
+			"label": "Permanent Lemon Yellow",
+			"pureL": 89.39777198343157,
+			"hue": 105.0138470062875,
+			"chroma": 60.372276765034094,
+			"near": "sepia-416",
+			"comp": "phthalo-blue-570",
+			"recipe": [
+				[
+					"PY184",
+					1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Light 268",
+			"family": "yellow",
+			"code": "PY154",
+			"id": "azo-yellow-light-268",
+			"rgb": [
+				0.7999999999999999,
+				0.6400000000000001,
+				0.029999999999997584
+			],
+			"s": 0.8,
+			"label": "Azo Yellow Light",
+			"pureL": 83.44101102561662,
+			"hue": 100.9003993230503,
+			"chroma": 68.26544970738605,
+			"near": "sepia-416",
+			"comp": "phthalo-blue-570",
+			"recipe": [
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Medium 269",
+			"family": "yellow",
+			"code": "PY154, PO62",
+			"id": "azo-yellow-medium-269",
+			"rgb": [
+				0.7397033590479072,
+				0.3393095938440809,
+				0.023720375718152553
+			],
+			"s": 0.8500000000000001,
+			"label": "Azo Yellow Medium",
+			"pureL": 69.58673152696949,
+			"hue": 88.86455553998366,
+			"chroma": 61.968223444484536,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PO62",
+					1
+				]
+			]
+		},
+		{
+			"name": "Gamboge 238",
+			"family": "yellow",
+			"code": "PY154, PR101",
+			"id": "gamboge-238",
+			"rgb": [
+				0.5561679187564773,
+				0.3196952206931858,
+				0.029257574207836257
+			],
+			"s": 0.7818181818181819,
+			"label": "Gamboge",
+			"pureL": 65.67071317416155,
+			"hue": 93.04839493556926,
+			"chroma": 55.81589402995042,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PR101",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Azo Yellow Deep 270",
+			"family": "yellow",
+			"code": "PY154, PO43",
+			"id": "azo-yellow-deep-270",
+			"rgb": [
+				0.5561368972154256,
+				0.16887234479013014,
+				0.021891200764567742
+			],
+			"s": 0.9,
+			"label": "Azo Yellow Deep",
+			"pureL": 56.14709262803993,
+			"hue": 75.54607989923443,
+			"chroma": 53.95682165348569,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PO43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Naples Yellow Red 224",
+			"family": "yellow",
+			"code": "PY42, PO43",
+			"id": "naples-yellow-red-224",
+			"rgb": [
+				0.4434636958018475,
+				0.1338877986943765,
+				0.022039216168547426
+			],
+			"s": 0.75,
+			"label": "Naples Yellow Red",
+			"pureL": 50.87715210708248,
+			"hue": 74.17507790462133,
+			"chroma": 48.829637155792135,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PO43",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Orange 266",
+			"family": "orange",
+			"code": "PY154, PO73",
+			"id": "permanent-orange-266",
+			"rgb": [
+				0.6238702312447426,
+				0.15541005862230461,
+				0.023477727999775766
+			],
+			"s": 0.9,
+			"label": "Permanent Orange",
+			"pureL": 56.63225738976428,
+			"hue": 70.34360328307184,
+			"chroma": 54.151735488157165,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PO73",
+					1
+				]
+			]
+		},
+		{
+			"name": "Vermilion 311",
+			"family": "red",
+			"code": "PR254, PY154",
+			"id": "vermilion-311",
+			"rgb": [
+				0.5235133887503668,
+				0.06510797075431363,
+				0.03166659622581669
+			],
+			"s": 0.9500000000000001,
+			"label": "Vermilion",
+			"pureL": 46.99422703762207,
+			"hue": 42.34571724981561,
+			"chroma": 49.93080028986741,
+			"near": "madder-lake-deep-331",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR254",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Light 370",
+			"family": "red",
+			"code": "PR254",
+			"id": "permanent-red-light-370",
+			"rgb": [
+				0.43999999999999995,
+				0.040000000000000924,
+				0.032999999999999474
+			],
+			"s": 1.1,
+			"label": "Permanent Red Light",
+			"pureL": 41.92792861379517,
+			"hue": 30.58587189719043,
+			"chroma": 51.767467924673156,
+			"near": "madder-lake-deep-331",
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PR254",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Deep 371",
+			"family": "red",
+			"code": "PR254, PV19",
+			"id": "permanent-red-deep-371",
+			"rgb": [
+				0.32002716494900896,
+				0.02709429131176222,
+				0.048422861269509454
+			],
+			"s": 1.05,
+			"label": "Permanent Red Deep",
+			"pureL": 36.15924751428314,
+			"hue": 12.356422381020366,
+			"chroma": 47.68482124734189,
+			"near": "madder-lake-deep-331",
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PR254",
+					1
+				],
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Madder Lake Light 327",
+			"family": "red",
+			"code": "PR264, PR254",
+			"id": "madder-lake-light-327",
+			"rgb": [
+				0.21559541183145692,
+				0.0180368227576011,
+				0.024641900431014108
+			],
+			"s": 1.15,
+			"label": "Madder Lake Light",
+			"pureL": 29.54194082625802,
+			"hue": 20.95329449467397,
+			"chroma": 46.65024378869175,
+			"near": "madder-lake-deep-331",
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PR264",
+					1
+				],
+				[
+					"PR254",
+					1
+				]
+			]
+		},
+		{
+			"name": "Madder Lake Deep 331",
+			"family": "red",
+			"code": "PR264",
+			"id": "madder-lake-deep-331",
+			"rgb": [
+				0.15000000000000036,
+				0.012000000000000455,
+				0.019999999999999574
+			],
+			"s": 1.2,
+			"label": "Madder Lake Deep",
+			"pureL": 24.295138043787922,
+			"hue": 17.63495284458952,
+			"chroma": 43.93820660571845,
+			"near": null,
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PR264",
+					1
+				]
+			]
+		},
+		{
+			"name": "Quinacridone Rose 366",
+			"family": "pink",
+			"code": "PV19",
+			"id": "quinacridone-rose-366",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Quinacridone Rose",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "permanent-blue-violet-568",
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Red Violet 567",
+			"family": "violet",
+			"code": "PV19",
+			"id": "permanent-red-violet-567",
+			"rgb": [
+				0.25,
+				0.019999999999999574,
+				0.09999999999999964
+			],
+			"s": 1,
+			"label": "Permanent Red Violet",
+			"pureL": 32.84811331136057,
+			"hue": 345.15335686359055,
+			"chroma": 52.642078258470114,
+			"near": "permanent-blue-violet-568",
+			"comp": "viridian-616",
+			"recipe": [
+				[
+					"PV19",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Blue Violet 568",
+			"family": "violet",
+			"code": "PV19, PB29",
+			"id": "permanent-blue-violet-568",
+			"rgb": [
+				0.08359347254558269,
+				0.0228566761505391,
+				0.11422666451139118
+			],
+			"s": 0.8,
+			"label": "Permanent Blue Violet",
+			"pureL": 24.438769928251112,
+			"hue": 320.31889749330037,
+			"chroma": 43.642784051013805,
+			"near": "phthalo-blue-570",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PV19",
+					1
+				],
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Ultramarine Deep 506",
+			"family": "blue",
+			"code": "PB29",
+			"id": "ultramarine-deep-506",
+			"rgb": [
+				0.040000000000000924,
+				0.030000000000001137,
+				0.15000000000000036
+			],
+			"s": 0.6,
+			"label": "Ultramarine Deep",
+			"pureL": 23.93091153831483,
+			"hue": 300.5971049293788,
+			"chroma": 41.320028105430886,
+			"near": "phthalo-blue-570",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PB29",
+					1
+				]
+			]
+		},
+		{
+			"name": "Cobalt Blue (Ultramarine) 512",
+			"family": "blue",
+			"code": "PB29, PW6",
+			"id": "cobalt-blue-ultramarine-512",
+			"rgb": [
+				0.057783694798393626,
+				0.04372757455217524,
+				0.1993318215069091
+			],
+			"s": 0.6923076923076922,
+			"label": "Cobalt Blue",
+			"pureL": 28.889399854770183,
+			"hue": 300.48297262641523,
+			"chroma": 39.815339331890534,
+			"near": "ultramarine-deep-506",
+			"comp": "sap-green-623",
+			"recipe": [
+				[
+					"PB29",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Cerulean Blue (Phthalo) 535",
+			"family": "blue",
+			"code": "PB15, PW6",
+			"id": "cerulean-blue-phthalo-535",
+			"rgb": [
+				0.014058540035705391,
+				0.025686441996509046,
+				0.07485275425728144
+			],
+			"s": 1.5384615384615383,
+			"label": "Cerulean Blue",
+			"pureL": 18.698378735850326,
+			"hue": 282.5671729499962,
+			"chroma": 26.427191753364887,
+			"near": null,
+			"comp": "burnt-sienna-411",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PW6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Prussian Blue 508",
+			"family": "blue",
+			"code": "PB27",
+			"id": "prussian-blue-508",
+			"rgb": [
+				0.012000000000000455,
+				0.019999999999999574,
+				0.040000000000000924
+			],
+			"s": 1.6,
+			"label": "Prussian Blue",
+			"pureL": 15.351898000702601,
+			"hue": 274.53855691383865,
+			"chroma": 15.73103694088921,
+			"near": null,
+			"comp": "burnt-sienna-411",
+			"recipe": [
+				[
+					"PB27",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Blue 570",
+			"family": "blue",
+			"code": "PB15",
+			"id": "phthalo-blue-570",
+			"rgb": [
+				0.012000000000000455,
+				0.021999999999998465,
+				0.06500000000000039
+			],
+			"s": 1.7,
+			"label": "Phthalo Blue",
+			"pureL": 16.978622464789048,
+			"hue": 283.2084083025654,
+			"chroma": 25.736908698550735,
+			"near": null,
+			"comp": "burnt-sienna-411",
+			"recipe": [
+				[
+					"PB15",
+					1
+				]
+			]
+		},
+		{
+			"name": "Indigo 533",
+			"family": "blue",
+			"code": "PB15, PBk6",
+			"id": "indigo-533",
+			"rgb": [
+				0.01352393633634108,
+				0.02273192341325725,
+				0.05019230732012403
+			],
+			"s": 1.6538461538461537,
+			"label": "Indigo",
+			"pureL": 16.872240805713446,
+			"hue": 277.55232248234495,
+			"chroma": 18.519559373491177,
+			"near": null,
+			"comp": "burnt-sienna-411",
+			"recipe": [
+				[
+					"PB15",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Permanent Yellowish Green 633",
+			"family": "green",
+			"code": "PY154, PG7",
+			"id": "permanent-yellowish-green-633",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Permanent Yellowish Green",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "viridian-616",
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PY154",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker Green Light 644",
+			"family": "green",
+			"code": "PG7, PY154",
+			"id": "hooker-green-light-644",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Hooker Green Light",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "viridian-616",
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Hooker Green Deep 645",
+			"family": "green",
+			"code": "PG7, PY154",
+			"id": "hooker-green-deep-645",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Hooker Green Deep",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "viridian-616",
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Permanent Green 662",
+			"family": "green",
+			"code": "PG7, PY154",
+			"id": "permanent-green-662",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Permanent Green",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "viridian-616",
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Viridian 616",
+			"family": "green",
+			"code": "PG7",
+			"id": "viridian-616",
+			"rgb": [
+				0.012000000000000455,
+				0.0600000000000005,
+				0.04499999999999993
+			],
+			"s": 1.5,
+			"label": "Viridian",
+			"pureL": 26.36467742632321,
+			"hue": 176.98059152964083,
+			"chroma": 20.909206544020186,
+			"near": null,
+			"comp": "madder-lake-deep-331",
+			"recipe": [
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Phthalo Green 675",
+			"family": "green",
+			"code": "PG7",
+			"id": "phthalo-green-675",
+			"rgb": [
+				0.012000000000000455,
+				0.0600000000000005,
+				0.04499999999999993
+			],
+			"s": 1.5,
+			"label": "Phthalo Green",
+			"pureL": 26.36467742632321,
+			"hue": 176.98059152964083,
+			"chroma": 20.909206544020186,
+			"near": null,
+			"comp": "madder-lake-deep-331",
+			"recipe": [
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Sap Green 623",
+			"family": "green",
+			"code": "PY129, PG7",
+			"id": "sap-green-623",
+			"rgb": [
+				0.016955374976660664,
+				0.07602556946062489,
+				0.03219009002683748
+			],
+			"s": 1.1,
+			"label": "Sap Green",
+			"pureL": 29.48861077896116,
+			"hue": 153.37131131627575,
+			"chroma": 30.281044116713044,
+			"near": null,
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PY129",
+					1
+				],
+				[
+					"PG7",
+					1
+				]
+			]
+		},
+		{
+			"name": "Olive Green 620",
+			"family": "green",
+			"code": "PG7, PY154",
+			"id": "olive-green-620",
+			"rgb": [
+				0.018165129209478437,
+				0.08629251889164014,
+				0.038331200688555
+			],
+			"s": 1.15,
+			"label": "Olive Green",
+			"pureL": 31.42732829625976,
+			"hue": 155.45919733587448,
+			"chroma": 30.528743719111247,
+			"near": "viridian-616",
+			"comp": "permanent-blue-violet-568",
+			"recipe": [
+				[
+					"PG7",
+					1
+				],
+				[
+					"PY154",
+					1
+				]
+			]
+		},
+		{
+			"name": "Yellow Ochre 227",
+			"family": "earth",
+			"code": "PY42",
+			"id": "yellow-ochre-227",
+			"rgb": [
+				0.40000000000000013,
+				0.23999999999999977,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Yellow Ochre",
+			"pureL": 57.996782188786014,
+			"hue": 93.62092913305293,
+			"chroma": 41.59427338508828,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Sienna 234",
+			"family": "earth",
+			"code": "PY42",
+			"id": "raw-sienna-234",
+			"rgb": [
+				0.40000000000000013,
+				0.23999999999999977,
+				0.040000000000000924
+			],
+			"s": 0.5,
+			"label": "Raw Sienna",
+			"pureL": 57.996782188786014,
+			"hue": 93.62092913305293,
+			"chroma": 41.59427338508828,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY42",
+					1
+				]
+			]
+		},
+		{
+			"name": "Raw Umber 408",
+			"family": "earth",
+			"code": "PY42, PR101",
+			"id": "raw-umber-408",
+			"rgb": [
+				0.21753256381244235,
+				0.07775056193460905,
+				0.02765521034550389
+			],
+			"s": 0.55,
+			"label": "Raw Umber",
+			"pureL": 38.524958675735405,
+			"hue": 68.09532948152946,
+			"chroma": 31.861395671980887,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PY42",
+					1
+				],
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Sienna 411",
+			"family": "earth",
+			"code": "PR101, PBk11",
+			"id": "burnt-sienna-411",
+			"rgb": [
+				0.09250939558130167,
+				0.04499661840640812,
+				0.02302309136507219
+			],
+			"s": 0.6545454545454544,
+			"label": "Burnt Sienna",
+			"pureL": 27.71259757722286,
+			"hue": 65.87436279710857,
+			"chroma": 21.018996963891123,
+			"near": "sepia-416",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk11",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Light Oxide Red 339",
+			"family": "earth",
+			"code": "PR101",
+			"id": "light-oxide-red-339",
+			"rgb": [
+				0.16000000000000014,
+				0.05000000000000071,
+				0.021999999999998465
+			],
+			"s": 0.6,
+			"label": "Light Oxide Red",
+			"pureL": 32.11552130440018,
+			"hue": 57.78789084329452,
+			"chroma": 30.45012436173601,
+			"near": "burnt-sienna-411",
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR101",
+					1
+				]
+			]
+		},
+		{
+			"name": "Burnt Umber 409",
+			"family": "earth",
+			"code": "PR101, PBk6",
+			"id": "burnt-umber-409",
+			"rgb": [
+				0.049731983152190296,
+				0.03582177609002102,
+				0.023896410993078376
+			],
+			"s": 0.8076923076923075,
+			"label": "Burnt Umber",
+			"pureL": 22.970868275044758,
+			"hue": 75.70868208999389,
+			"chroma": 10.863852685957204,
+			"near": null,
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Sepia 416",
+			"family": "earth",
+			"code": "PBk7, PR101",
+			"id": "sepia-416",
+			"rgb": [
+				0.04536189501847865,
+				0.033744647486532386,
+				0.023239385881495878
+			],
+			"s": 0.8307692307692308,
+			"label": "Sepia",
+			"pureL": 22.1084436643169,
+			"hue": 76.55069538864257,
+			"chroma": 9.828048416554992,
+			"near": null,
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk7",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Vandyke Brown 403",
+			"family": "earth",
+			"code": "PBk6, PR101",
+			"id": "vandyke-brown-403",
+			"rgb": [
+				0.049731983152190296,
+				0.03582177609002102,
+				0.023896410993078376
+			],
+			"s": 0.8076923076923075,
+			"label": "Vandyke Brown",
+			"pureL": 22.970868275044758,
+			"hue": 75.70868208999389,
+			"chroma": 10.863852685957204,
+			"near": null,
+			"comp": "prussian-blue-508",
+			"recipe": [
+				[
+					"PR101",
+					1
+				],
+				[
+					"PBk6",
+					0.3
+				]
+			]
+		},
+		{
+			"name": "Payne's Grey 708",
+			"family": "gray",
+			"code": "PBk6, PV19",
+			"id": "paynes-grey-708",
+			"rgb": [
+				0.02753291882046227,
+				0.025521404916620583,
+				0.028288145764435058
+			],
+			"s": 1.4545454545454546,
+			"label": "Payne's Grey",
+			"pureL": 18.43039251538911,
+			"hue": 317.0105858411164,
+			"chroma": 2.4501459818403415,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				],
+				[
+					"PV19",
+					0.1
+				]
+			]
+		},
+		{
+			"name": "Ivory Black 701",
+			"family": "gray",
+			"code": "PBk6, PBk9",
+			"id": "ivory-black-701",
+			"rgb": [
+				0.02683859341412287,
+				0.02671814981909648,
+				0.027843628769915085
+			],
+			"s": 1.3846153846153846,
+			"label": "Ivory Black",
+			"pureL": 18.72465856802775,
+			"hue": 294.5884695857258,
+			"chroma": 0.8812792679805208,
+			"near": null,
+			"comp": null,
+			"recipe": [
+				[
+					"PBk6",
+					1
+				],
+				[
+					"PBk9",
+					0.3
+				]
+			]
+		}
 	]
 }

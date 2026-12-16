@@ -1,5 +1,5 @@
 // Writes data/paints.json and data/pigments.json from today's paints.js, keeping the
-// computed values exactly, plus the oil, acrylic, student and gouache lines in data/src/. Run from app/ with: npm run data:paints
+// computed values exactly, plus the oil, acrylic, student, gouache and watercolor lines in data/src/. Run from app/ with: npm run data:paints
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -27,14 +27,15 @@ vm.runInContext(
 
 const { P, ARTISAN, COBRA, build } = window.SOURCE;
 
-// The traditional oil, acrylic, student and gouache lines, built and partnered the same way, after the legacy
+// The traditional oil, acrylic, student, gouache and watercolor lines, built and partnered the same way, after the legacy
 // lines so their numbers stay exactly as they were.
 const extraLines = {};
 for (const [file, prefix] of [
 	['oil-lines.js', 'OIL'],
 	['acrylic-lines.js', 'ACRYLIC'],
 	['student-lines.js', 'STUDENT'],
-	['gouache-lines.js', 'GOUACHE']
+	['gouache-lines.js', 'GOUACHE'],
+	['watercolor-lines.js', 'WATERCOLOR']
 ]) {
 	vm.runInContext(await readFile(path.join(repo, 'data/src', file), 'utf8'), context);
 	for (const [code, pigment] of Object.entries(window[`${prefix}_PIGMENTS`])) {

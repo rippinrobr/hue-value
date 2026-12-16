@@ -96,5 +96,33 @@
 		"medium": "gouache",
 		"label": "Talens Gouache",
 		"white": "White 100"
+	},
+	"wn-watercolor": {
+		"brand": "Winsor & Newton",
+		"line": "Professional Watercolour",
+		"medium": "watercolor",
+		"label": "Winsor & Newton Professional Watercolour",
+		"white": "Chinese White"
+	},
+	"cotman": {
+		"brand": "Winsor & Newton",
+		"line": "Cotman Watercolour",
+		"medium": "watercolor",
+		"label": "Winsor & Newton Cotman",
+		"white": "Chinese White"
+	},
+	"rembrandt-watercolor": {
+		"brand": "Royal Talens",
+		"line": "Rembrandt Water Colour",
+		"medium": "watercolor",
+		"label": "Rembrandt Watercolour",
+		"white": "Chinese White 108"
+	},
+	"van-gogh-watercolor": {
+		"brand": "Royal Talens",
+		"line": "Van Gogh Water Colour",
+		"medium": "watercolor",
+		"label": "Van Gogh Watercolour",
+		"white": "Chinese White 108"
 	}
 }
