@@ -17,11 +17,11 @@ kanban-plugin: board
 
 
 ## In progress
-- [ ] Palettes: Palette step and My palettes show the study's medium #phase7
-- [ ] Palettes: editor picks a line within the medium #phase7
-- [ ] Palettes: built-in palettes for every line #phase7
 
 ## Done
+- [x] Palettes: Palette step and My palettes show the study's medium #phase7 (#82)
+- [x] Palettes: editor picks a line within the medium #phase7 (#82)
+- [x] Palettes: built-in palettes for every line, watercolor without white #phase7 (#82)
 - [x] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data (#80, v0.12.0)
 - [x] Watercolor: recipes (paper white, wash strength) and tips #phase6 (#79)
 - [x] Watercolor: wash model over paper #phase6 (#78)
