@@ -5,9 +5,13 @@
 	import { page } from '$app/state';
 	import {
 		BRANDS,
-		LINE_IDS,
+		MEDIA,
+		PAINT_MEDIA,
+		fitLine,
+		lineOptions,
 		matchingPaint,
 		type BrandId,
+		type Medium,
 		type SearchItem
 	} from '#lib/engine/index.ts';
 	import { account } from '#lib/account.svelte.ts';
@@ -37,7 +41,12 @@
 	const isNew = $derived(id === 'new');
 
 	let name = $state('');
-	let line = $state<BrandId>('artisan');
+	// A new palette starts in the study's medium, on its line.
+	let line = $state<BrandId>(
+		fitLine(studio.settings.brand, studio.paletteMedium, studio.hiddenLines)
+	);
+	/** The palette's medium is its line's. */
+	const medium = $derived(BRANDS[line]?.medium ?? PAINT_MEDIA[0]);
 	let kind = $state<PaletteKind>('monochrome');
 	let tubes = $state<PaletteTubeInput[]>([]);
 	let isPublic = $state(false);
@@ -110,6 +119,11 @@
 		kind = next;
 	}
 
+	/** Moves to another medium: its line from the same maker where there is one. */
+	function setMedium(next: Medium) {
+		setLine(fitLine(line, next, studio.hiddenLines));
+	}
+
 	/** Swaps each tube for the same paint in the new line, where it has one. */
 	function setLine(next: BrandId) {
 		note = '';
@@ -168,12 +182,16 @@
 				<span class="visually-hidden">Name</span>
 				<input type="text" bind:value={name} maxlength="60" placeholder="Name this palette" />
 			</label>
+			<Choice
+				label="Medium"
+				options={PAINT_MEDIA.map((id) => ({ id, label: MEDIA[id].label }))}
+				value={medium}
+				onchange={setMedium}
+			/>
 			<div class="pair">
 				<Choice
 					label="Line"
-					options={LINE_IDS.filter((id) => id === line || !studio.hiddenLines.includes(id)).map(
-						(id) => ({ id, label: BRANDS[id].short })
-					)}
+					options={lineOptions(medium, studio.hiddenLines, line)}
 					value={line}
 					onchange={setLine}
 				/>
@@ -304,7 +322,7 @@
 	.pair {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 28px;
+		gap: 16px 28px;
 	}
 
 	.tubes {

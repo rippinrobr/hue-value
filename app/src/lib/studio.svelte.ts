@@ -20,6 +20,8 @@ import {
 	isOffered,
 	isToneStudy,
 	isValueOnly,
+	lineMedium,
+	PAINT_MEDIA,
 	type Medium,
 	type BuiltinPaletteId,
 	type SavedPalette,
@@ -484,9 +486,17 @@ class Studio {
 		return this.change({ palette });
 	}
 
-	/** Uses one of the account's saved palettes. False when it can't be used here. */
+	/** The medium whose palettes fit now: the open study's, or the next study's when none is
+	 * open. Charcoal and graphite have no palettes, so they keep the default line's medium. */
+	get paletteMedium(): Medium {
+		const med = this.photo ? this.settings.med : this.defaultMedium;
+		return PAINT_MEDIA.includes(med) ? med : BRANDS[this.defaultBrand].medium;
+	}
+
+	/** Uses one of the account's saved palettes. False when it can't be used here: a tube the
+	 * app doesn't know, or a line in another medium than the study's. */
 	chooseSaved(palette: Palette) {
-		if (!this.#useSaved(palette)) return false;
+		if (lineMedium(palette.line) !== this.paletteMedium || !this.#useSaved(palette)) return false;
 		this.savePrefsLater();
 		this.refresh();
 		return true;
@@ -496,7 +506,15 @@ class Studio {
 	 * palette up by id, including the id it had before it was sent. */
 	updateSaved(find: (id: string) => Palette | undefined) {
 		const fresh = this.saved && find(this.saved.id);
-		if (fresh && fresh.updatedAt !== this.saved?.updatedAt) this.chooseSaved(fresh);
+		if (!fresh || fresh.updatedAt === this.saved?.updatedAt) return;
+		if (lineMedium(fresh.line) === this.paletteMedium) {
+			this.chooseSaved(fresh);
+			return;
+		}
+		// Moved to a line in another medium, it no longer fits this study.
+		this.#dropSaved();
+		this.savePrefsLater();
+		this.refresh();
 	}
 
 	#useSaved(palette: Palette) {

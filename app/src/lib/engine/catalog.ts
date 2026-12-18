@@ -78,6 +78,11 @@ export const lineOptions = (medium: Medium, hidden: readonly string[] = [], keep
 		label: BRANDS[id].short
 	}));
 
+/** The medium a line is made for, which is also its palettes' medium. Undefined for a line
+ * this version of the app doesn't know. */
+export const lineMedium = (line: string): Medium | undefined =>
+	(BRANDS as Record<string, Line | undefined>)[line]?.medium;
+
 /** A paint to start from in a line: its ultramarine, or its phthalo green. */
 export function startingPaint(line: BrandId, kind: 'blue' | 'green' = 'blue'): string {
 	const [id, code] = kind === 'blue' ? ['blue', 'PB29'] : ['green', 'PG7'];

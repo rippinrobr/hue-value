@@ -255,10 +255,9 @@ test('a new acrylic study puts aside a saved palette from a water-mixable line',
 		.getByRole('button', { name: 'Back to Palette' })
 		.click();
 	await expect(page.getByText('Winsor & Newton Professional Acrylic, plus white')).toBeVisible();
-	await expect(page.getByRole('button', { name: /^Earthy pair/ })).toHaveAttribute(
-		'aria-pressed',
-		'false'
-	);
+	// It isn't offered either: it's for water-mixable oil.
+	await expect(page.getByRole('button', { name: /^Earthy pair/ })).toHaveCount(0);
+	await expect(page.getByText('None in acrylic yet.', { exact: false })).toBeVisible();
 
 	// The picker browses the acrylic lines.
 	await page.getByRole('button', { name: /Change$/ }).click();
@@ -406,4 +405,90 @@ test('signing out warns about unsent palette changes and takes the palettes off 
 			})
 	);
 	expect(left).toBe(0);
+});
+
+test('palettes keep to their medium: the editor, My palettes and the palette step', async ({
+	page
+}) => {
+	const fake = await fakeApi(page);
+	await signUp(page);
+
+	// A watercolor palette: the medium first, then a line of that medium.
+	await page.goto('/palettes/new');
+	await page.getByLabel('name').fill('Wet earths');
+	await page
+		.getByRole('group', { name: 'Medium' })
+		.getByRole('button', { name: 'Watercolor' })
+		.click();
+	const lines = page.getByRole('group', { name: 'Line' }).getByRole('button');
+	await expect(lines).toHaveText([
+		'W&N Professional Watercolour',
+		'W&N Cotman',
+		'Rembrandt Watercolour',
+		'Van Gogh Watercolour'
+	]);
+	await expect(lines.first()).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('button', { name: 'Limited' }).click();
+	await addTube(page, 'PY43', 'Yellow Ochre');
+	await addTube(page, 'PR101', 'Burnt Sienna');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+
+	// And one for water-mixable oil, the medium the next study is in.
+	await page.getByRole('link', { name: 'New palette' }).click();
+	await expect(
+		page.getByRole('group', { name: 'Line' }).getByRole('button', { name: 'W&N Artisan' })
+	).toHaveAttribute('aria-pressed', 'true');
+	await page.getByLabel('name').fill('Oily earths');
+	await page.getByRole('button', { name: 'Limited' }).click();
+	await addTube(page, 'PY42', 'Yellow Ochre');
+	await addTube(page, 'PR101', 'Burnt Sienna');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+
+	// My palettes groups them by medium, the next study's first.
+	await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+		'Water-mixable oil',
+		'Watercolor'
+	]);
+	await expect(page.getByRole('region', { name: 'Watercolor' })).toContainText('Wet earths');
+	expect([...fake.palettes.values()].map((p) => p.line).sort()).toEqual([
+		'artisan',
+		'wn-watercolor'
+	]);
+
+	// The palette step offers only the study's medium.
+	await paletteStep(page);
+	await expect(page.getByText('Winsor & Newton Artisan, plus white')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Oily earths/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Wet earths/ })).toHaveCount(0);
+
+	// A watercolor study: the paper is its white, and its palette is the one offered.
+	await page.goto('/');
+	await page
+		.getByRole('group', { name: 'Working in' })
+		.getByRole('button', { name: 'Watercolor' })
+		.click();
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'Back to Palette' })
+		.click();
+	await expect(
+		page.getByText('Winsor & Newton Professional Watercolour, with the paper for white')
+	).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Oily earths/ })).toHaveCount(0);
+	await page.getByRole('button', { name: /^Wet earths/ }).click();
+	await expect(page.getByRole('button', { name: /^Wet earths/ })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await expect(
+		page.getByText('Uses Yellow Ochre and Burnt Sienna, thinned with water.')
+	).toBeVisible();
+
+	// My palettes now puts watercolor first.
+	await page.getByRole('link', { name: 'All your palettes' }).click();
+	await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+		'Watercolor',
+		'Water-mixable oil'
+	]);
 });
