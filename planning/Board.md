@@ -6,9 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Palettes: Palette step and My palettes show the study's medium #phase7
-- [ ] Palettes: editor picks a line within the medium #phase7
-- [ ] Palettes: built-in palettes for every line #phase7
 - [ ] Golden cases for each medium #phase8
 - [ ] End-to-end: a study in each medium #phase8
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
@@ -20,6 +17,9 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Palettes: Palette step and My palettes show the study's medium #phase7
+- [ ] Palettes: editor picks a line within the medium #phase7
+- [ ] Palettes: built-in palettes for every line #phase7
 
 ## Done
 - [x] Watercolor catalogs: W&N Professional, Cotman, Rembrandt, Van Gogh #phase6 #data (#80, v0.12.0)

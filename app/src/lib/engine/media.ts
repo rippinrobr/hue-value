@@ -150,6 +150,9 @@ export const OFFERED_MEDIA: Medium[] = [
 	'graphite'
 ];
 
+/** The offered media that use paint: the ones with lines, and so with palettes. */
+export const PAINT_MEDIA = OFFERED_MEDIA.filter((id) => MEDIA[id].group !== 'value');
+
 /** The offered media as choices, for the start screen and Settings. */
 export const MEDIUM_OPTIONS = OFFERED_MEDIA.map((id) => ({ id, label: MEDIA[id].label }));
 

@@ -3,6 +3,8 @@
 		withLightener,
 		BRANDS,
 		LIMITED_PALETTES,
+		MEDIA,
+		lineMedium,
 		darksChoice,
 		hex,
 		mix,
@@ -48,6 +50,9 @@
 		p.tubes
 			.toSorted((a, b) => Number(b.role === 'main') - Number(a.role === 'main'))
 			.flatMap((t) => paintById(p.line as BrandId, t.item) ?? []);
+	/** The study's medium, which the account's palettes must be in to be used. */
+	const medium = $derived(MEDIA[studio.paletteMedium]);
+	const mine = $derived(palettes.list.filter((p) => lineMedium(p.line) === medium.id));
 	let cannot = $state('');
 
 	function pickSaved(p: Palette) {
@@ -101,7 +106,11 @@
 
 <div class="step-head">
 	<h1>Pick a palette</h1>
-	<p class="muted">{BRANDS[brand].brand}, plus white</p>
+	<p class="muted">
+		{BRANDS[brand].brand}, {medium.group === 'transparent'
+			? 'with the paper for white'
+			: 'plus white'}
+	</p>
 </div>
 
 <div class="palettes">
@@ -117,9 +126,9 @@
 		<h2>Yours</h2>
 		<a class="hand-link" href={resolve('/palettes')} aria-label="All your palettes">All</a>
 	</div>
-	{#if palettes.list.length}
+	{#if mine.length}
 		<div class="palettes">
-			{#each palettes.list as p (p.id)}
+			{#each mine as p (p.id)}
 				{@render row(p.name, savedTubes(p), saved?.id === p.id, () => pickSaved(p))}
 			{/each}
 		</div>
@@ -127,6 +136,8 @@
 		<p class="muted small">Looking for your palettes…</p>
 	{:else if palettes.message}
 		<p class="muted small">{palettes.message}</p>
+	{:else if palettes.list.length}
+		<p class="muted small">None in {medium.noun} yet. Build one from All and it shows up here.</p>
 	{:else}
 		<p class="muted small">None yet. Build one from All and it shows up here.</p>
 	{/if}

@@ -6,7 +6,8 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { BRANDS, LINE_IDS } from '#lib/engine/index.ts';
+	import { BRANDS, LINE_IDS, MEDIA, PAINT_MEDIA, lineMedium } from '#lib/engine/index.ts';
+	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
 	import Overlay from '#lib/components/Overlay.svelte';
@@ -28,6 +29,19 @@
 	const LINES: Record<string, string> = Object.fromEntries(
 		LINE_IDS.map((id) => [id, BRANDS[id].short])
 	);
+
+	/** The palettes by medium, the study's first, then the rest in the start screen's order.
+	 * Palettes on a line this app doesn't know yet come last. */
+	const groups = $derived.by(() => {
+		const order = [studio.paletteMedium, ...PAINT_MEDIA.filter((m) => m !== studio.paletteMedium)];
+		const known = order.map((m) => ({
+			id: m as string,
+			title: MEDIA[m].label,
+			list: palettes.list.filter((p) => lineMedium(p.line) === m)
+		}));
+		const other = palettes.list.filter((p) => !lineMedium(p.line));
+		return [...known, { id: 'other', title: 'Other', list: other }].filter((g) => g.list.length);
+	});
 
 	/** "One color · Artisan · shared", or "3 tubes · Cobra · not sent yet". */
 	function meta(p: (typeof palettes.list)[number]) {
@@ -62,20 +76,23 @@
 		{#if palettes.loaded && !palettes.list.length}
 			<p class="muted small">No palettes yet. Make one from the tubes you own.</p>
 		{/if}
-		{#if palettes.list.length}
-			<div class="list">
-				{#each palettes.list as p (p.id)}
-					<a class="palette" href={resolve('/palettes/[id]', { id: p.id })}>
-						<span class="title">
-							<span class="name">{p.name}</span>
-							<span class="muted small" aria-hidden="true">›</span>
-						</span>
-						<span class="muted small">{meta(p)}</span>
-						<PaletteTubes line={p.line} tubes={p.tubes} />
-					</a>
-				{/each}
-			</div>
-		{/if}
+		{#each groups as group (group.id)}
+			<section class="group" aria-labelledby="medium-{group.id}">
+				<h2 id="medium-{group.id}">{group.title}</h2>
+				<div class="list">
+					{#each group.list as p (p.id)}
+						<a class="palette" href={resolve('/palettes/[id]', { id: p.id })}>
+							<span class="title">
+								<span class="name">{p.name}</span>
+								<span class="muted small" aria-hidden="true">›</span>
+							</span>
+							<span class="muted small">{meta(p)}</span>
+							<PaletteTubes line={p.line} tubes={p.tubes} />
+						</a>
+					{/each}
+				</div>
+			</section>
+		{/each}
 		<a class="hand-link left" href={resolve('/palettes/public')}>Browse palettes others share</a>
 		<div class="end">
 			<a class="button" href={resolve('/palettes/[id]', { id: 'new' })}>New palette</a>
@@ -91,6 +108,12 @@
 	.small {
 		font-size: 14px;
 		line-height: 1.5;
+	}
+
+	.group h2 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
 	}
 
 	.list {
