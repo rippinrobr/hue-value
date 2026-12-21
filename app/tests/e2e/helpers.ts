@@ -10,9 +10,10 @@ interface GoldenCase {
 	zones: { text: { main: string } }[];
 }
 
-/** The recipes today's app gave for this image and settings case. */
-export function recipes(image: string, name: string) {
-	const file = readFileSync(path.join(golden, `cases/${image}.json`), 'utf8');
+/** The recipes for this image and settings case: from the app before media, or with `media`
+ * from the golden cases by medium. */
+export function recipes(image: string, name: string, set: 'cases' | 'media' = 'cases') {
+	const file = readFileSync(path.join(golden, `${set}/${image}.json`), 'utf8');
 	const { cases } = JSON.parse(file) as { cases: GoldenCase[] };
 	const found = cases.find((c) => c.name === name);
 	if (!found) throw new Error(`No golden case ${name}`);
@@ -30,8 +31,9 @@ export async function openExample(page: Page) {
 	await page.getByRole('heading', { name: 'Value study' }).waitFor();
 }
 
-export async function choosePhoto(page: Page) {
-	await start(page);
+/** Chooses the still life on the start screen, opening it first unless it's already there. */
+export async function choosePhoto(page: Page, open = true) {
+	if (open) await start(page);
 	await page.locator('input[type=file]').first().setInputFiles(stillLife);
 }
 

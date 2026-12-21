@@ -64,7 +64,25 @@ const CASES = [
 	{ name: 'mono-brighten', settings: { palette: 'mono' }, brighten },
 	{ name: 'zorn', settings: { palette: 'zorn' } },
 	{ name: 'primary-cobra-map', settings: { palette: 'primary', brand: 'cobra', show: 'map' } },
-	{ name: 'warmcool-brighten', settings: { palette: 'warmcool' }, brighten }
+	{ name: 'warmcool-brighten', settings: { palette: 'warmcool' }, brighten },
+	// One sheet for each medium, on its first line. A one-color study starts on that line's
+	// ultramarine.
+	{ name: 'oil-zorn', settings: { med: 'oil', brand: 'gamblin', palette: 'zorn' } },
+	{ name: 'acrylic-mono', settings: { med: 'acrylic', brand: 'wn-acrylic', palette: 'mono' } },
+	{
+		name: 'gouache-primary',
+		settings: { med: 'gouache', brand: 'wn-gouache', palette: 'primary' }
+	},
+	{
+		name: 'watercolor-mono',
+		settings: { med: 'watercolor', brand: 'wn-watercolor', palette: 'mono' }
+	},
+	{
+		name: 'watercolor-zorn',
+		settings: { med: 'watercolor', brand: 'wn-watercolor', palette: 'zorn' }
+	},
+	{ name: 'charcoal', settings: { med: 'charcoal' } },
+	{ name: 'graphite', settings: { med: 'graphite', n: 7 } }
 ];
 
 const browser = await chromium.launch();
@@ -104,6 +122,9 @@ for (const [name, cases] of Object.entries(PHOTOS)) {
 			const out = [];
 			for (const c of CASES) {
 				const settings = { ...window.Engine.DEFAULT_SETTINGS, label: 'case', ...c.settings };
+				if (c.settings.brand && !c.settings.pig) {
+					settings.pig = window.Engine.startingPaint(settings.brand);
+				}
 				const channels = window.Engine.imageChannels(pixels, width, height);
 				if (c.brighten) {
 					const b = c.brighten;
