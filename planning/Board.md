@@ -22,6 +22,8 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Color reader: Munsell notation from RIT's renotation data #reader
+- [x] Color reader: Keep saves the paint recipe with the color #reader
 - [x] Color reader: paint recipes you can save, and Command or Ctrl + scroll for the circle #reader
 - [x] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
 - [x] Color reader: published with its own Cloudflare Worker #reader

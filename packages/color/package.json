@@ -5,6 +5,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
-		"./reading": "./src/reading.ts"
+		"./reading": "./src/reading.ts",
+		"./munsell": "./src/munsell.ts"
 	}
 }

@@ -1,4 +1,4 @@
-// Paint recipes for colors in the photo. Saved ones stay on the device.
+// Paint recipes for colors in the photo.
 import { hex, type RGB } from '@huevalue/color';
 import {
 	BRANDS,
@@ -8,37 +8,21 @@ import {
 	type BrandId,
 	type Medium
 } from '@huevalue/paints';
-import { loadList, save } from './stored';
 
-export interface SavedRecipe {
-	id: string;
+export interface PaintRecipe {
 	/** The photo's color, and its mix once dry. */
 	hex: string;
 	mix: string;
-	/** "Winsor & Newton Artisan", as it was named when saved. */
+	/** "Winsor & Newton Artisan", as it was named when kept. */
 	line: string;
 	main: string;
 	sub: string;
 	match: string;
 }
 
-const KEY = 'color-reader.recipes';
 const LINE_KEY = 'color-reader.line';
 
-const isHex = (v: unknown) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
-const isRecipe = (r: unknown): r is SavedRecipe => {
-	const s = r as SavedRecipe;
-	return (
-		isHex(s?.hex) &&
-		isHex(s.mix) &&
-		[s.id, s.line, s.main, s.sub, s.match].every((v) => typeof v === 'string')
-	);
-};
-
-export const loadRecipes = () => loadList(KEY, isRecipe);
-export const saveRecipes = (list: SavedRecipe[]) => save(KEY, list);
-
-export function recipeFor(color: RGB, line: BrandId): Omit<SavedRecipe, 'id'> {
+export function recipeFor(color: RGB, line: BrandId): PaintRecipe {
 	const { mix, err, recipe } = colorRecipe(color, line);
 	return {
 		hex: hex(color),
@@ -84,7 +68,3 @@ export function saveLine(line: BrandId) {
 		// Kept for this visit.
 	}
 }
-
-/** The list as text, to paste or share. */
-export const recipesAsText = (list: SavedRecipe[]) =>
-	list.map((r) => `${r.hex.toUpperCase()}  ${r.main}\n${r.line}. ${r.match}.`).join('\n\n');
