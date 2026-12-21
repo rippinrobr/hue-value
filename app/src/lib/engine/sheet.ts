@@ -1,8 +1,9 @@
 // The painting sheet: one tall image with the photo, map, tones, mixes, settings and tips.
 // This module draws on a canvas, so it only runs in the browser.
 import { adjustedLightness, hasBrightenedArea } from './analysis';
-import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './catalog';
-import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
+import { BRANDS, requirePaint } from '@huevalue/paints';
+import { darkPartner, studyPalette, studyTubes } from './palette';
+import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from '@huevalue/color';
 import { isToneStudy, studyMedium } from './media';
 import { drawingMedium } from './drawing';
 import {

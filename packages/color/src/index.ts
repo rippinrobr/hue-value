@@ -1,4 +1,5 @@
-import type { RGB } from './types';
+// Color conversions the apps share: sRGB, linear light and CIELAB. Linear channels run 0 to 1.
+export type RGB = [number, number, number];
 
 export const ks = (r: number) => ((1 - r) * (1 - r)) / (2 * r);
 export const rFromKs = (k: number) => 1 + k - Math.sqrt(k * k + 2 * k);

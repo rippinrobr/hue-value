@@ -2,12 +2,21 @@ import { describe, expect, it } from 'vitest';
 import {
 	MEDIA,
 	OFFERED_MEDIA,
+	PAINT_MEDIA,
 	isOffered,
 	isToneStudy,
 	isValueOnly,
 	studyMedium,
 	type Medium
 } from './media';
+import {
+	BRANDS,
+	LIMITED_PALETTES,
+	LINE_IDS,
+	fitLine,
+	lineMedium,
+	linesFor
+} from '@huevalue/paints';
 import { lineAndMedium } from './text';
 import { DEFAULT_SETTINGS, type BrandId } from './types';
 
@@ -112,5 +121,36 @@ describe('the line and medium in the sheet’s header', () => {
 
 	it('names only the medium for a drawing', () => {
 		expect(header('artisan', 'charcoal')).toBe('Charcoal');
+	});
+});
+
+describe('palettes by medium', () => {
+	it('gives each paint medium lines, and its palettes their medium from the line', () => {
+		expect(PAINT_MEDIA).toEqual(['water-mixable-oil', 'oil', 'acrylic', 'gouache', 'watercolor']);
+		for (const m of PAINT_MEDIA) expect(linesFor(m).every((id) => lineMedium(id) === m)).toBe(true);
+		expect(lineMedium('cotman')).toBe('watercolor');
+		expect(lineMedium('artisan')).toBe('water-mixable-oil');
+		expect(lineMedium('not-a-line')).toBeUndefined();
+	});
+
+	it('has every built-in palette in every line, in that line', () => {
+		for (const palette of Object.values(LIMITED_PALETTES)) {
+			for (const brand of LINE_IDS) {
+				expect(palette.tubes[brand].length).toBe(palette.roles.length);
+				expect(new Set(palette.tubes[brand]).size).toBe(palette.roles.length);
+			}
+		}
+		// Watercolor's white is the paper, so no built-in watercolor palette has a white tube.
+		for (const brand of LINE_IDS.filter((id) => MEDIA[BRANDS[id].medium].group === 'transparent')) {
+			for (const palette of Object.values(LIMITED_PALETTES)) {
+				for (const id of palette.tubes[brand]) expect(id).not.toMatch(/white/);
+			}
+		}
+	});
+
+	it('moves a palette to another medium on the same maker’s line', () => {
+		expect(fitLine('artisan', 'watercolor')).toBe('wn-watercolor');
+		expect(fitLine('cobra', 'gouache')).toBe('talens-gouache');
+		expect(fitLine('wn-watercolor', 'water-mixable-oil')).toBe('artisan');
 	});
 });

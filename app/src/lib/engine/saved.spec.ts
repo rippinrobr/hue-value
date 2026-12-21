@@ -5,7 +5,7 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { analyze, imageChannels } from './analysis';
-import { LIMITED_PALETTES } from './catalog';
+import { LIMITED_PALETTES } from '@huevalue/paints';
 import { paintList, sheetText, studyTitle, workingTips, darksChoice } from './text';
 import { DEFAULT_SETTINGS, type StudySettings } from './types';
 

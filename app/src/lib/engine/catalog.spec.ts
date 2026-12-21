@@ -5,17 +5,15 @@ import {
 	FAMILIES,
 	fitLine,
 	LIMITED_PALETTES,
-	lineMedium,
 	lineOptions,
 	linesFor,
 	matchingPaint,
 	shownLines,
 	startingPaint
-} from './catalog';
-import { searchPaints } from './search';
-import { MEDIA, PAINT_MEDIA } from './media';
-import { ks, rFromKs } from './color';
-import type { BrandId, Paint } from './types';
+} from '@huevalue/paints';
+import { searchPaints } from '@huevalue/paints';
+import { ks, rFromKs } from '@huevalue/color';
+import type { BrandId, Paint } from '@huevalue/paints';
 
 const library = pigments as Record<string, { rgb: number[]; s: number }>;
 const brandIds = Object.keys(BRANDS) as BrandId[];
@@ -90,37 +88,6 @@ describe('catalog', () => {
 			expect(p.fav).toBe(1);
 			expect(p.rgb).toHaveLength(3);
 		}
-	});
-});
-
-describe('palettes by medium', () => {
-	it('gives each paint medium lines, and its palettes their medium from the line', () => {
-		expect(PAINT_MEDIA).toEqual(['water-mixable-oil', 'oil', 'acrylic', 'gouache', 'watercolor']);
-		for (const m of PAINT_MEDIA) expect(linesFor(m).every((id) => lineMedium(id) === m)).toBe(true);
-		expect(lineMedium('cotman')).toBe('watercolor');
-		expect(lineMedium('artisan')).toBe('water-mixable-oil');
-		expect(lineMedium('not-a-line')).toBeUndefined();
-	});
-
-	it('has every built-in palette in every line, in that line', () => {
-		for (const palette of Object.values(LIMITED_PALETTES)) {
-			for (const brand of brandIds) {
-				expect(palette.tubes[brand].length).toBe(palette.roles.length);
-				expect(new Set(palette.tubes[brand]).size).toBe(palette.roles.length);
-			}
-		}
-		// Watercolor's white is the paper, so no built-in watercolor palette has a white tube.
-		for (const brand of brandIds.filter((id) => MEDIA[BRANDS[id].medium].group === 'transparent')) {
-			for (const palette of Object.values(LIMITED_PALETTES)) {
-				for (const id of palette.tubes[brand]) expect(id).not.toMatch(/white/);
-			}
-		}
-	});
-
-	it('moves a palette to another medium on the same maker’s line', () => {
-		expect(fitLine('artisan', 'watercolor')).toBe('wn-watercolor');
-		expect(fitLine('cobra', 'gouache')).toBe('talens-gouache');
-		expect(fitLine('wn-watercolor', 'water-mixable-oil')).toBe('artisan');
 	});
 });
 

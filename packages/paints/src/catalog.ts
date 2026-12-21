@@ -1,17 +1,8 @@
 // Bundled with the app, so every paint is there offline and with no API.
-import brands from '../../../../data/brands.json';
-import paints from '../../../../data/paints.json';
+import brands from '../../../data/brands.json';
+import paints from '../../../data/paints.json';
 import { WHITE } from './mixing';
-import type { Medium } from './media';
-import type {
-	BrandId,
-	Darks,
-	LimitedPaletteId,
-	Paint,
-	PaletteId,
-	Pigment,
-	StudySettings
-} from './types';
+import type { BrandId, LimitedPaletteId, Medium, Paint, PaletteId, Pigment } from './types';
 
 const catalog = paints as unknown as Record<BrandId, Paint[]>;
 
@@ -264,31 +255,6 @@ export const limitedDef = (palette: PaletteId) => {
 
 export const paletteTubes = (palette: PaletteId, brand: BrandId) =>
 	limitedDef(palette).tubes[brand].map((id) => requirePaint(brand, id));
-
-/** The tubes a limited study mixes from, built-in or saved, without white. */
-export function studyTubes(settings: StudySettings) {
-	if (settings.palette !== 'custom') return paletteTubes(settings.palette, settings.brand);
-	if (!settings.saved) throw new Error('A custom palette needs its saved tubes');
-	return settings.saved.tubes.map((id) => requirePaint(settings.brand, id));
-}
-
-/** A limited study's palette as the text names it: its name, title and each tube's role. */
-export function studyPalette(settings: StudySettings): {
-	name: string;
-	title: string;
-	roles: string[];
-} {
-	if (settings.palette !== 'custom') return limitedDef(settings.palette);
-	const name = settings.saved?.name ?? 'Your palette';
-	return { name, title: name, roles: studyTubes(settings).map(() => 'From your palette.') };
-}
-
-/** The tube that deepens a one-color study's darks, `key` choosing which: its catalog
- * partners, or a saved palette's own darkener and partner. */
-export function darkPartner(settings: StudySettings, key: Darks = settings.darks) {
-	const id = settings.saved ? settings.saved[key] : paintById(settings.brand, settings.pig)?.[key];
-	return paintById(settings.brand, id);
-}
 
 /** The same tube in another line, so switching lines keeps the color when it can. */
 export function matchingPaint(id: string, from: BrandId, to: BrandId) {

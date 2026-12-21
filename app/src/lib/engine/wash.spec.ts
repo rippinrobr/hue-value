@@ -4,10 +4,10 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { analyze, imageChannels } from './analysis';
-import { requirePaint } from './catalog';
-import { LfromY, labOf, lumY } from './color';
+import { requirePaint } from '@huevalue/paints';
+import { LfromY, labOf, lumY } from '@huevalue/color';
 import { MEDIA } from './media';
-import { PAPER, solveWash, solveWashRecipe, wash, washN } from './mixing';
+import { PAPER, solveWash, solveWashRecipe, wash, washN } from '@huevalue/paints';
 import {
 	mixWarning,
 	paintList,

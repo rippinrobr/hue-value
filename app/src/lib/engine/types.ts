@@ -1,48 +1,22 @@
-export type RGB = [number, number, number];
-import type brands from '../../../../data/brands.json';
+import type { RGB } from '@huevalue/color';
+import type { BrandId, Medium, PaletteId, Pigment } from '@huevalue/paints';
 
-/** A product line's id, such as artisan or gamblin. */
-export type BrandId = keyof typeof brands;
-/** 'custom' is a limited palette the painter saved; its tubes are in `StudySettings.saved`. */
-export type PaletteId = 'mono' | 'zorn' | 'primary' | 'warmcool' | 'custom';
-/** The palettes every study offers, as the account's settings name them. */
-export type BuiltinPaletteId = Exclude<PaletteId, 'custom'>;
-/** The built-in limited palettes. */
-export type LimitedPaletteId = 'zorn' | 'primary' | 'warmcool';
+export type { RGB };
+export type {
+	BrandId,
+	BuiltinPaletteId,
+	LimitedPaletteId,
+	Paint,
+	PaletteId,
+	Pigment
+} from '@huevalue/paints';
+
 export type Darks = 'near' | 'comp';
 export type Contrast = 'soft' | 'natural' | 'punchy' | 'bold';
 export type Key = 'darker' | 'natural' | 'brighter';
 export type ToneMode = 'fit' | 'even';
-import type { Medium } from './media';
 
 export type MapView = 'photo' | 'values' | 'map';
-
-export interface Paint {
-	id: string;
-	name: string;
-	family: string;
-	code: string;
-	rgb: number[];
-	s: number;
-	label: string;
-	pureL: number;
-	hue: number;
-	chroma: number;
-	near: string | null;
-	comp: string | null;
-	/** Pigment codes and parts, or null when the color was set by hand. */
-	recipe: [string, number][] | null;
-	fav?: number;
-	note?: string;
-}
-
-/** Anything the Kubelka–Munk model can mix: a paint from the catalog, or white. */
-export interface Pigment {
-	id: string;
-	name: string;
-	rgb: number[];
-	s: number;
-}
 
 /**
  * A palette the painter saved, as a study uses it. A one-color one keeps its main tube in

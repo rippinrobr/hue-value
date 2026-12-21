@@ -1,10 +1,9 @@
 // What a study can be made with, and how each medium changes the study: how a value is
 // reached, how the paint shifts as it dries, and what the paint list and tips say.
+import type { Medium } from '@huevalue/paints';
 import type { StudySettings } from './types';
 
-/** Everything a study can be made with. `OFFERED_MEDIA` lists the ones a study can choose. */
-export type Medium =
-	'oil' | 'water-mixable-oil' | 'acrylic' | 'gouache' | 'watercolor' | 'charcoal' | 'graphite';
+export type { Medium };
 
 /**
  * How a value is reached. opaque: tubes mixed with white. transparent: paint thinned with
