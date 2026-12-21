@@ -19,6 +19,8 @@ Paints cover the full **Winsor & Newton Artisan** and **Cobra Artist** water-mix
 | `app/src/lib/engine/` | The study engine: grouping a photo, recipes, painting sheet |
 | `packages/color/` | Color conversions the apps share |
 | `packages/paints/` | The paint catalog, pigment search and mixing model the apps share |
+| `packages/gauges/` | The hue, value and chroma gauges |
+| `reader/` | The color reader, an app of its own |
 | `data/` | Catalog data: paints, pigments and brands |
 | `legacy/` | The previous single-file app, kept as the reference for the golden tests |
 | `wrangler.jsonc` | The Cloudflare Worker that serves `app/dist` |

@@ -1,0 +1,22 @@
+/* Hue & Value's page and text colors, following the device's light or dark. */
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#ffffff, #0f0f10);
+	--text: light-dark(#111111, #f2f2f2);
+	--text-secondary: light-dark(#6b6b6b, #a3a3a3);
+	--line: light-dark(#ececec, #262628);
+	--danger: light-dark(#b3261e, #ff8a80);
+	--ring: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.14));
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Inter Variable', system-ui, sans-serif;
+	line-height: 1.4;
+}

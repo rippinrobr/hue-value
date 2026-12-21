@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Color reader: its own app, tap a photo for hue, value and chroma #reader
 - [ ] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
 - [ ] Inventory: API module with its own database and backups #inventory #api
 - [ ] Inventory: its own app, on the shared account #inventory
@@ -20,6 +19,7 @@ kanban-plugin: board
 
 
 ## In progress
+- [ ] Color reader: its own app, tap a photo for hue, value and chroma #reader
 
 ## Done
 - [x] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader (#86)
