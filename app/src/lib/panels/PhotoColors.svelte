@@ -4,7 +4,7 @@
 	import { untrack } from 'svelte';
 	import { hex } from '@huevalue/color';
 	import { averageArea, chromaName, hueName, readingOf, valueName } from '@huevalue/color/reading';
-	import { Gauges, Photo, pixelsOf } from '@huevalue/gauges';
+	import { Gauges, MAX_CIRCLE, MIN_CIRCLE, Photo, circleRadius, pixelsOf } from '@huevalue/gauges';
 	import { lineOptions, matchName, requirePaint, type BrandId } from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
@@ -32,7 +32,7 @@
 	let message = $state('');
 
 	const med = $derived(studio.settings.med);
-	const radius = $derived((Math.max(image.width, image.height) * size) / 200);
+	const radius = $derived(circleRadius(image, size));
 	const color = $derived(
 		averageArea(image.data, image.width, image.height, spot.x, spot.y, radius)
 	);
@@ -43,8 +43,8 @@
 	$effect(() => {
 		// Runs again when a color or the line changes.
 		void photoColors.list;
-		const [brand, medium] = [line, med];
-		untrack(() => photoColors.find(brand, medium));
+		const brand = line;
+		untrack(() => photoColors.find(brand));
 	});
 
 	const describe = (c: ArrayLike<number>) => {
@@ -92,16 +92,16 @@
 
 <Overlay title="Colors from the photo">
 	<p class="muted small">Tap the colors that matter most, and get the few tubes that mix them.</p>
-	<div class="photo"><Photo {image} bind:spot {radius} /></div>
+	<div class="photo"><Photo {image} bind:spot bind:size /></div>
 	<label class="size">
 		Circle size
 		<input
 			type="range"
-			min="1"
-			max="20"
+			min={MIN_CIRCLE}
+			max={MAX_CIRCLE}
 			step="0.5"
 			bind:value={size}
-			aria-valuetext="{size}% of the photo"
+			aria-valuetext="{Math.round(size)}% of the photo"
 		/>
 	</label>
 

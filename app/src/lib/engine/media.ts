@@ -1,6 +1,6 @@
 // What a study can be made with, and how each medium changes the study: how a value is
 // reached, how the paint shifts as it dries, and what the paint list and tips say.
-import type { Medium } from '@huevalue/paints';
+import { WET_SHIFT, type Medium } from '@huevalue/paints';
 import type { StudySettings } from './types';
 
 export type { Medium };
@@ -32,23 +32,13 @@ export interface MediumInfo {
 	dryTip?: (kind: StudyKind) => string;
 }
 
-const none = () => 0;
-
-/** Watercolor dries lighter, so a wash is mixed up to 3 L* darker. Nothing near the paper, so the
- * lightest tone stays bare paper. A starting guess, to be tuned. */
-const watercolorShift = (L: number) => -Math.min(3, Math.max(0, (92 - L) / 3)) || 0;
-
-/** Gouache dries lighter in the darks and darker in the lights, most at the ends. A starting
- * guess, up to 3 L*, to be tuned. */
-const gouacheShift = (L: number) => Math.max(-3, Math.min(3, ((L - 50) / 50) * 3));
-
 export const MEDIA: Record<Medium, MediumInfo> = {
 	oil: {
 		id: 'oil',
 		group: 'opaque',
 		label: 'Oil',
 		noun: 'oil',
-		wetShift: none,
+		wetShift: WET_SHIFT.oil,
 		drying: 'dries close to its wet color, so mixes match the target directly',
 		extra: {
 			name: 'Linseed oil or painting medium',
@@ -65,7 +55,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'opaque',
 		label: 'Water-mixable oil',
 		noun: 'water-mixable oil',
-		wetShift: none,
+		wetShift: WET_SHIFT['water-mixable-oil'],
 		drying: 'dries close to its wet color, so mixes match the target directly',
 		extra: {
 			name: 'Water-mixable linseed oil or medium',
@@ -81,7 +71,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'opaque',
 		label: 'Acrylic',
 		noun: 'acrylic',
-		wetShift: () => 3,
+		wetShift: WET_SHIFT.acrylic,
 		drying: 'dries a little darker, so wet mixes are set slightly lighter than the target',
 		extra: {
 			name: 'Acrylic retarder or slow-drying medium',
@@ -95,7 +85,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'opaque',
 		label: 'Gouache',
 		noun: 'gouache',
-		wetShift: gouacheShift,
+		wetShift: WET_SHIFT.gouache,
 		drying:
 			'lights dry darker and darks dry lighter, so wet mixes are set a little past the target',
 		extra: {
@@ -111,7 +101,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'transparent',
 		label: 'Watercolor',
 		noun: 'watercolor',
-		wetShift: watercolorShift,
+		wetShift: WET_SHIFT.watercolor,
 		drying: 'dries a little lighter; the paper is your white',
 		extra: {
 			name: 'Two jars of water',
@@ -125,7 +115,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'value',
 		label: 'Charcoal',
 		noun: 'charcoal',
-		wetShift: none,
+		wetShift: WET_SHIFT.charcoal,
 		drying: 'the paper is your lightest tone'
 	},
 	graphite: {
@@ -133,7 +123,7 @@ export const MEDIA: Record<Medium, MediumInfo> = {
 		group: 'value',
 		label: 'Graphite',
 		noun: 'graphite',
-		wetShift: none,
+		wetShift: WET_SHIFT.graphite,
 		drying: 'the paper is your lightest tone'
 	}
 };

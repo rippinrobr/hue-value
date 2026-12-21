@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parts } from './parts';
+import { parts } from '@huevalue/paints';
 
 describe('parts', () => {
 	it('uses the singular for one part', () => {

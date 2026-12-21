@@ -75,7 +75,13 @@ function dE(lin: RGB, t: number[]) {
 	return Math.hypot(1.4 * (l[0] - t[0]), l[1] - t[1], l[2] - t[2]);
 }
 
-export function solveRecipe(target: number[], comps: Pigment[]) {
+/** Shares to try for a paint the coarse search left out. Strong pigments tint white at well under
+ * 1%, so a pale color needs these. */
+const TRACES = [0.0003, 0.001, 0.003];
+
+/** `fine` finds pale tints, for colors read from a photo. Studies don't use it yet: their golden
+ * cases were approved without it. */
+export function solveRecipe(target: number[], comps: Pigment[], fine = false) {
 	const m = comps.length;
 	const T = 12;
 	const w: number[] = new Array(m).fill(0);
@@ -103,17 +109,19 @@ export function solveRecipe(target: number[], comps: Pigment[]) {
 	for (let it = 0; it < 60; it++) {
 		let improved = false;
 		for (let j = 0; j < m; j++) {
-			for (const f of steps) {
+			const attempt = (share: number) => {
 				const t = cur.slice();
-				t[j] = cur[j] === 0 ? (f > 1 ? 0.01 : 0) : cur[j] * f;
-				if (!t.some((v) => v > 0)) continue;
+				t[j] = share;
+				if (!t.some((v) => v > 0)) return;
 				const e = dE(mixN(comps, t), target);
 				if (e < be - 1e-6) {
 					be = e;
 					cur = t;
 					improved = true;
 				}
-			}
+			};
+			if (fine && cur[j] === 0) TRACES.forEach(attempt);
+			for (const f of steps) attempt(cur[j] === 0 ? (f > 1 ? 0.01 : 0) : cur[j] * f);
 		}
 		if (!improved) break;
 	}
@@ -123,11 +131,13 @@ export function solveRecipe(target: number[], comps: Pigment[]) {
 	};
 	cur = norm(cur);
 	// Drop specks that barely change the mix: fewer paints is easier at the easel.
+	// In a pale tint the specks are the color, so there they go only when it hardly shows.
+	const spare = fine ? 0.5 : 1.5;
 	for (let j = 0; j < m; j++) {
 		if (cur[j] > 0 && cur[j] < 0.03) {
 			const t = norm(cur.map((v, k) => (k === j ? 0 : v)));
 			const e = dE(mixN(comps, t), target);
-			if (e < be + 1.5) {
+			if (e < be + spare) {
 				cur = t;
 				be = e;
 			}

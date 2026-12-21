@@ -1,16 +1,30 @@
 <script lang="ts">
 	import { hex } from '@huevalue/color';
 	import { averageArea, readingOf } from '@huevalue/color/reading';
-	import { Gauges, Photo, pixelsOf } from '@huevalue/gauges';
+	import { Gauges, MAX_CIRCLE, MIN_CIRCLE, Photo, circleRadius, pixelsOf } from '@huevalue/gauges';
 	import { exampleCanvas } from './example';
 	import { asText, describe, loadKept, numbers, saveKept, type Kept } from './kept';
 	import { openPhoto } from './photo';
+	import {
+		LINE_GROUPS,
+		loadLine,
+		loadRecipes,
+		recipeFor,
+		recipesAsText,
+		saveLine,
+		saveRecipes,
+		type SavedRecipe
+	} from './recipes';
 
 	let image = $state.raw<ImageData | null>(null);
 	let spot = $state({ x: 0, y: 0 });
 	/** The circle's width, as a percentage of the photo's longer side. */
 	let size = $state(4);
 	let kept = $state.raw<Kept[]>(loadKept());
+	let line = $state(loadLine());
+	/** The color a recipe was asked for. Moving off it puts the recipe away. */
+	let asked = $state('');
+	let recipes = $state.raw<SavedRecipe[]>(loadRecipes());
 	let opening = $state(false);
 	let problem = $state('');
 	let status = $state('');
@@ -18,12 +32,19 @@
 	let library: HTMLInputElement;
 	let camera: HTMLInputElement;
 
-	const radius = $derived(image ? (Math.max(image.width, image.height) * size) / 200 : 0);
+	const radius = $derived(image ? circleRadius(image, size) : 0);
 	const color = $derived(
 		image && averageArea(image.data, image.width, image.height, spot.x, spot.y, radius)
 	);
 	const reading = $derived(color && readingOf(color));
 	const code = $derived(color ? hex(color) : '');
+	const recipe = $derived(color && asked === code ? recipeFor(color, line) : null);
+	const recipeSaved = $derived(
+		!!recipe &&
+			recipes.some((r) => r.hex === recipe.hex && r.line === recipe.line && r.main === recipe.main)
+	);
+	/** The key that turns the wheel into a size control, on a computer with a mouse. */
+	const wheelKey = /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl';
 	const canShare = typeof navigator.share === 'function';
 
 	function show(next: ImageData, at = { x: next.width / 2, y: next.height / 2 }) {
@@ -79,23 +100,72 @@
 		if (confirm('Remove every kept color?')) change([], 'Removed every kept color.');
 	}
 
-	async function copy() {
+	function changeRecipes(next: SavedRecipe[], said: string) {
+		recipes = next;
+		status = saveRecipes(next)
+			? said
+			: 'This browser won’t store recipes, so they end with this visit.';
+	}
+
+	function saveRecipe() {
+		if (!recipe || recipeSaved) return;
+		changeRecipes([{ id: crypto.randomUUID(), ...recipe }, ...recipes], 'Saved the recipe.');
+	}
+
+	const removeRecipe = (r: SavedRecipe) =>
+		changeRecipes(
+			recipes.filter((other) => other.id !== r.id),
+			'Removed the recipe.'
+		);
+
+	function clearRecipes() {
+		if (confirm('Remove every saved recipe?')) changeRecipes([], 'Removed every saved recipe.');
+	}
+
+	async function copy(text: string) {
 		try {
-			await navigator.clipboard.writeText(asText(kept));
+			await navigator.clipboard.writeText(text);
 			status = 'Copied the list.';
 		} catch {
 			status = 'This browser didn’t allow copying.';
 		}
 	}
 
-	async function share() {
+	async function share(title: string, text: string) {
 		try {
-			await navigator.share({ title: 'Colors', text: asText(kept) });
+			await navigator.share({ title, text });
 		} catch (error) {
 			if ((error as Error).name !== 'AbortError') status = 'Sharing didn’t work here. Try Copy.';
 		}
 	}
 </script>
+
+{#snippet cross(label: string, onclick: () => void)}
+	<button type="button" class="remove" aria-label={label} {onclick}>
+		<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
+			><path d="M6 6l12 12M18 6L6 18"></path></svg
+		>
+	</button>
+{/snippet}
+
+{#snippet listHead(id: string, title: string, text: () => string, clear: () => void)}
+	<div class="kept-head">
+		<h2 {id}>{title}</h2>
+		<button type="button" class="link" onclick={() => copy(text())}>Copy</button>
+		{#if canShare}
+			<button type="button" class="link" onclick={() => share(title, text())}>Share</button>
+		{/if}
+		<button type="button" class="link" onclick={clear}>Clear</button>
+	</div>
+{/snippet}
+
+<!-- The photo's color beside its mix, touching, so a difference shows. -->
+{#snippet pair(r: Omit<SavedRecipe, 'id'>)}
+	<span class="pair" aria-hidden="true">
+		<span style:background={r.hex}></span>
+		<span style:background={r.mix}></span>
+	</span>
+{/snippet}
 
 <main class={{ reading: image }}>
 	<header>
@@ -107,18 +177,19 @@
 
 	{#if image}
 		<div class="picture">
-			<Photo {image} bind:spot {radius} />
+			<Photo {image} bind:spot bind:size />
 			<label class="size">
 				Circle size
 				<input
 					type="range"
-					min="1"
-					max="20"
+					min={MIN_CIRCLE}
+					max={MAX_CIRCLE}
 					step="0.5"
 					bind:value={size}
-					aria-valuetext="{size}% of the photo"
+					aria-valuetext="{Math.round(size)}% of the photo"
 				/>
 			</label>
+			<p class="muted wheel">{wheelKey} + scroll over the photo changes it too.</p>
 		</div>
 	{:else}
 		<div class="start">
@@ -167,16 +238,63 @@
 					This reads the photo, not the scene. Light and the camera shift colors.
 				</p>
 			</section>
+
+			<section aria-labelledby="recipe">
+				<h2 id="recipe">Paint recipe</h2>
+				<label class="line">
+					Paint line
+					<select bind:value={line} onchange={() => saveLine(line)}>
+						{#each LINE_GROUPS as group (group.label)}
+							<optgroup label={group.label}>
+								{#each group.lines as option (option.id)}
+									<option value={option.id}>{option.label}</option>
+								{/each}
+							</optgroup>
+						{/each}
+					</select>
+				</label>
+				{#if recipe}
+					<div class="recipe" role="status">
+						{@render pair(recipe)}
+						<span class="words">
+							<span class="main">{recipe.main}</span>
+							<span class="muted">{recipe.sub}</span>
+							<span class="muted">{recipe.match}</span>
+						</span>
+					</div>
+					<button type="button" class="pill quiet" disabled={recipeSaved} onclick={saveRecipe}>
+						{recipeSaved ? 'Recipe saved' : 'Save recipe'}
+					</button>
+					<p class="muted note">Calculated from the pigments. Test a dab before mixing a lot.</p>
+				{:else}
+					<button type="button" class="pill quiet" onclick={() => (asked = code)}>
+						Get paint recipe
+					</button>
+				{/if}
+			</section>
+		{/if}
+
+		{#if recipes.length}
+			<section aria-labelledby="recipes">
+				{@render listHead('recipes', 'Saved recipes', () => recipesAsText(recipes), clearRecipes)}
+				<ul>
+					{#each recipes as r (r.id)}
+						<li>
+							{@render pair(r)}
+							<span class="words">
+								<span>{r.main}</span>
+								<span class="muted">{r.line} · {r.match}</span>
+							</span>
+							{@render cross(`Remove ${r.main}`, () => removeRecipe(r))}
+						</li>
+					{/each}
+				</ul>
+			</section>
 		{/if}
 
 		{#if kept.length}
 			<section aria-labelledby="kept">
-				<div class="kept-head">
-					<h2 id="kept">Kept</h2>
-					<button type="button" class="link" onclick={copy}>Copy</button>
-					{#if canShare}<button type="button" class="link" onclick={share}>Share</button>{/if}
-					<button type="button" class="link" onclick={clear}>Clear</button>
-				</div>
+				{@render listHead('kept', 'Kept', () => asText(kept), clear)}
 				<ul>
 					{#each kept as k (k.id)}
 						<li>
@@ -185,16 +303,7 @@
 								<span>{describe(k)}</span>
 								<span class="muted">{k.hex.toUpperCase()} · {numbers(k)}</span>
 							</span>
-							<button
-								type="button"
-								class="remove"
-								aria-label="Remove {describe(k)}"
-								onclick={() => remove(k)}
-							>
-								<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
-									><path d="M6 6l12 12M18 6L6 18"></path></svg
-								>
-							</button>
+							{@render cross(`Remove ${describe(k)}`, () => remove(k))}
 						</li>
 					{/each}
 				</ul>
@@ -320,7 +429,7 @@
 		text-underline-offset: 4px;
 	}
 
-	:is(button, input):focus-visible {
+	:is(button, input, select):focus-visible {
 		outline: 3px solid var(--text);
 		outline-offset: 3px;
 	}
@@ -364,6 +473,63 @@
 		height: 36px;
 		border-radius: 50%;
 		box-shadow: inset 0 0 0 1px var(--ring);
+	}
+
+	.wheel {
+		display: none;
+		margin-top: -16px;
+		text-align: center;
+	}
+
+	/* Only where there's a mouse or trackpad. */
+	@media (hover: hover) and (pointer: fine) {
+		.wheel {
+			display: block;
+		}
+	}
+
+	.line {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		font-size: 14px;
+	}
+
+	select {
+		flex: 1;
+		min-width: 0;
+		height: 44px;
+		padding: 0 8px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: var(--bg);
+		color: var(--text);
+		font: inherit;
+		font-size: 16px;
+	}
+
+	.recipe {
+		display: flex;
+		gap: 16px;
+	}
+
+	.main {
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.pair {
+		display: flex;
+		flex: none;
+		width: 72px;
+		height: 44px;
+		overflow: hidden;
+		border-radius: 8px;
+		box-shadow: inset 0 0 0 1px var(--ring);
+	}
+
+	.pair span {
+		flex: 1;
 	}
 
 	.note {

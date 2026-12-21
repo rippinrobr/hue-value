@@ -4,10 +4,10 @@ name: Color reader
 
 on:
   pull_request:
-    paths: ['reader/**', 'packages/**', 'app/tests/golden/images/**', '.github/workflows/reader.yml']
+    paths: ['reader/**', 'packages/**', 'data/**', 'app/tests/golden/images/**', '.github/workflows/reader.yml']
   push:
     branches: [main]
-    paths: ['reader/**', 'packages/**', 'app/tests/golden/images/**', '.github/workflows/reader.yml']
+    paths: ['reader/**', 'packages/**', 'data/**', 'app/tests/golden/images/**', '.github/workflows/reader.yml']
 
 concurrency:
   group: reader-${{ github.ref }}

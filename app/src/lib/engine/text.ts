@@ -4,8 +4,18 @@ import { BRANDS, paintById, requirePaint } from '@huevalue/paints';
 import { darkPartner, studyPalette, studyTubes } from './palette';
 import { isToneStudy, studyMedium, type StudyKind } from './media';
 import { drawingMedium, toneTool, toneToolText, type DrawingMedium } from './drawing';
-import { PAPER, WHITE, mix, wash } from '@huevalue/paints';
-import { fmt, nice, parts } from './parts';
+import {
+	PAPER,
+	PAPER_RECIPE,
+	WHITE,
+	fmt,
+	mix,
+	mixtureText,
+	nice,
+	parts,
+	wash,
+	washStrength
+} from '@huevalue/paints';
 import type {
 	Contrast,
 	Paint,
@@ -27,26 +37,6 @@ const short = (t: Paint) => (t.fav ? t.label.toLowerCase() : t.label);
 
 /** Watercolor: paint thinned with water over the paper, and no white paint. */
 const washes = (settings: StudySettings) => studyMedium(settings).group === 'transparent';
-
-/** How strong a wash is, in the words painters use for it, from the palest to paint with
- * barely any water. The bounds are wash strengths from the model. */
-const STRENGTHS: [number, string, string][] = [
-	[0.06, 'very pale wash', 'Like weak tea: a touch of paint in a lot of water.'],
-	[0.15, 'pale wash', 'Like tea: a little paint in plenty of water.'],
-	[0.35, 'medium wash', 'Like milk: paint and water in about equal measure.'],
-	[0.7, 'strong wash', 'Like cream: more paint than water.'],
-	[Infinity, 'full strength', 'Like butter: paint with barely any water.']
-];
-
-export function washStrength(c: number) {
-	const [, name, like] = STRENGTHS.find(([upTo]) => c < upTo) as [number, string, string];
-	return { name, like };
-}
-
-const PAPER_RECIPE: Recipe = {
-	main: 'Leave the paper white',
-	sub: 'Lightest tone. No paint: the paper is your white.'
-};
 
 const and = (a: string[]) =>
 	a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
@@ -138,32 +128,7 @@ export function ratioText(z: Zone, p: Paint, settings: StudySettings): Recipe {
 export function recipeText(z: Zone, settings?: StudySettings): Recipe {
 	const watercolor = settings ? washes(settings) : false;
 	if (watercolor && (z.lim === 'paper' || !z.c)) return PAPER_RECIPE;
-	const weights = z.w as number[];
-	const items = (z.comps ?? []).map((c, j) => ({ c, w: weights[j] })).filter((x) => x.w > 0.001);
-	const nm = (x: { c: { id: string; name: string } }) => (x.c.id === 'white' ? 'white' : x.c.name);
-	const strength = watercolor ? washStrength(z.c as number) : null;
-	if (items.length === 1) {
-		if (strength) return { main: `${items[0].c.name}, ${strength.name}`, sub: strength.like };
-		return {
-			main: items[0].c.id === 'white' ? 'Titanium White only' : `${items[0].c.name} only`,
-			sub: 'Straight from the tube.'
-		};
-	}
-	items.sort((a, b) => +(a.c.id === 'white') - +(b.c.id === 'white') || b.w - a.w);
-	const maxW = Math.max(...items.map((x) => x.w));
-	const main = items.filter((x) => x.w >= maxW / 25);
-	const touch = items.filter((x) => x.w < maxW / 25);
-	const base = Math.min(...main.map((x) => x.w));
-	let text =
-		main.length === 1
-			? nm(main[0]).replace(/^white$/, 'Titanium White')
-			: main.map((x) => `${parts(nice(x.w / base))} ${nm(x)}`).join(' : ');
-	if (touch.length) text += ` + a touch of ${and(touch.map(nm))}`;
-	const pc = (v: number) => (v < 0.01 ? 'under 1%' : `${Math.round(v * 100)}%`);
-	const shares = `${items.map((x) => `${x.c.id === 'white' ? 'White' : x.c.name} ${pc(x.w)}`).join(', ')} by volume`;
-	if (strength)
-		return { main: `${text}, ${strength.name}`, sub: `${strength.like} Paints ${shares}.` };
-	return { main: text, sub: shares };
+	return mixtureText(z.comps ?? [], z.w as number[], watercolor ? (z.c ?? 0) : undefined);
 }
 
 export function gamutNote(z: Zone) {
