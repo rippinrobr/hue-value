@@ -470,6 +470,16 @@ export function studyTitle(settings: StudySettings) {
 		: `${studyPalette(settings).title} study`;
 }
 
+/** The study's line and medium, for the sheet's header: "Gamblin oil". A line whose own name
+ * says the medium stands alone: "Rembrandt Acrylic", "Van Gogh Watercolour". */
+export function lineAndMedium(settings: StudySettings) {
+	const medium = studyMedium(settings);
+	if (drawn(settings)) return medium.label;
+	const { brand } = BRANDS[settings.brand];
+	const says = brand.toLowerCase().replace('watercolour', 'watercolor').endsWith(` ${medium.noun}`);
+	return says ? brand : `${brand} ${medium.noun}`;
+}
+
 export function studyMeta(zones: Zone[], settings: StudySettings) {
 	// A line from another medium, as a palette saved in an oil line used in acrylic, is
 	// followed by the study's medium.

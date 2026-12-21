@@ -5,7 +5,15 @@ import { BRANDS, darkPartner, requirePaint, studyPalette, studyTubes } from './c
 import { LIN, LfromY, YfromL, grayHex, hex, labOf, toSRGB } from './color';
 import { isToneStudy, studyMedium } from './media';
 import { drawingMedium } from './drawing';
-import { gamutNote, paintList, studyTitle, withLightener, workingTips, zoneRecipe } from './text';
+import {
+	gamutNote,
+	lineAndMedium,
+	paintList,
+	studyTitle,
+	withLightener,
+	workingTips,
+	zoneRecipe
+} from './text';
 import type { PhotoMask, Study, StudySettings } from './types';
 
 export interface SheetInput {
@@ -211,14 +219,7 @@ export async function drawSheet(input: SheetInput) {
 	y = wrap(studyTitle(settings), PAD, y, CW, 64);
 	const when = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 	font(400, 22);
-	y = wrap(
-		`${when} · ${settings.label} · ${drawn ? studyMedium(settings).label : `${pal.brand} ${studyMedium(settings).noun}`}`,
-		PAD,
-		y + 8,
-		CW,
-		30,
-		C.muted
-	);
+	y = wrap(`${when} · ${settings.label} · ${lineAndMedium(settings)}`, PAD, y + 8, CW, 30, C.muted);
 	y += 28;
 
 	// photo and value map
