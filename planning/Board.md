@@ -22,7 +22,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
-- [x] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader (#PR)
+- [x] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader (#86)
 - [x] Golden cases for each medium #phase8 (#84)
 - [x] End-to-end: a study in each medium #phase8 (#84)
 - [x] Palettes: Palette step and My palettes show the study's medium #phase7 (#82)
