@@ -1,0 +1,10 @@
+{
+	// The Worker that serves the color reader, apart from Hue & Value's. In Cloudflare, its root
+	// directory is reader/.
+	"name": "color-reader",
+	"compatibility_date": "2026-10-01",
+	"build": { "command": "npm ci && npm run build" },
+	"assets": { "directory": "./dist" },
+	"preview_urls": true,
+	"previews": {}
+}

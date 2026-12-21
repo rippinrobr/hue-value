@@ -34,6 +34,11 @@ export default defineConfig(
 		}
 	},
 	{
+		// What `lint:others` checks from the repo root isn't in the app's TypeScript project.
+		files: ['packages/**/*.svelte', 'reader/**/*.svelte'],
+		languageOptions: { parserOptions: { projectService: false } }
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}
