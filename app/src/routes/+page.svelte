@@ -9,6 +9,7 @@
 	import MixStep from '#lib/steps/MixStep.svelte';
 	import StudyShell from '#lib/components/StudyShell.svelte';
 	import ColorPicker from '#lib/panels/ColorPicker.svelte';
+	import PhotoColors from '#lib/panels/PhotoColors.svelte';
 	import FineTune from '#lib/panels/FineTune.svelte';
 	import PaintsTips from '#lib/panels/PaintsTips.svelte';
 	import Lightbox from '#lib/panels/Lightbox.svelte';
@@ -59,6 +60,8 @@
 
 {#if overlay === 'picker'}
 	<ColorPicker />
+{:else if overlay === 'colors'}
+	<PhotoColors />
 {:else if overlay === 'tune'}
 	<FineTune />
 {:else if overlay === 'paints'}

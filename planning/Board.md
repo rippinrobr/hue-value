@@ -6,8 +6,7 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Color reader: publish it, with its own Cloudflare Worker and address #reader
-- [ ] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
+- [ ] Color reader: try the camera and Share on a phone, then add reader.huevalue.com #reader
 - [ ] Inventory: API module with its own database and backups #inventory #api
 - [ ] Inventory: its own app, on the shared account #inventory
 - [ ] Inventory in Hue & Value: only what I own, missing tubes, palettes from owned tubes #inventory
@@ -22,6 +21,8 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
+- [x] Color reader: published with its own Cloudflare Worker #reader
 - [x] Color reader: its own app, tap a photo for hue, value and chroma #reader (#87)
 - [x] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader (#86)
 - [x] Golden cases for each medium #phase8 (#84)

@@ -54,6 +54,13 @@ export function localPalette(id: string, input: PaletteInput, at: string, was?: 
 	};
 }
 
+/** A palette built from a photo and used without saving it to an account has an id of its own
+ * kind, since there's no page to edit it on. */
+const FROM_PHOTO = 'photo-';
+export const isFromPhoto = (id: string) => id.startsWith(FROM_PHOTO);
+export const photoPalette = (input: PaletteInput) =>
+	localPalette(`${FROM_PHOTO}${crypto.randomUUID()}`, input, new Date().toISOString());
+
 /** The account's list with this device's unsent changes on top, newest first. */
 export function withChanges(list: Palette[], queue: Change[]): Palette[] {
 	let out = [...list];

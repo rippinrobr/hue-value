@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { hex } from '@huevalue/color';
 	import { averageArea, readingOf } from '@huevalue/color/reading';
-	import { Gauges } from '@huevalue/gauges';
+	import { Gauges, Photo, pixelsOf } from '@huevalue/gauges';
 	import { exampleCanvas } from './example';
 	import { asText, describe, loadKept, numbers, saveKept, type Kept } from './kept';
-	import { openPhoto, pixelsOf } from './photo';
-	import Photo from './Photo.svelte';
+	import { openPhoto } from './photo';
 
 	let image = $state.raw<ImageData | null>(null);
 	let spot = $state({ x: 0, y: 0 });

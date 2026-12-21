@@ -61,6 +61,7 @@
 	"dependencies": {
 		"@fontsource-variable/inter": "^5.3.1",
 		"@huevalue/color": "file:../packages/color",
+		"@huevalue/gauges": "file:../packages/gauges",
 		"@huevalue/paints": "file:../packages/paints",
 		"openapi-fetch": "^0.17.0"
 	}

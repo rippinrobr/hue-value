@@ -8,5 +8,6 @@ export * from './palette';
 export * from './parts';
 export * from './photo';
 export * from './sheet';
+export * from './suggest';
 export * from './text';
 export * from './types';
