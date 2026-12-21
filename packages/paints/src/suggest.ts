@@ -50,7 +50,25 @@ export interface Suggestion {
 	/** 2 to 6 tubes, the most used first. */
 	tubes: Paint[];
 	/** Each color's mix from those tubes, in the order the colors were given. */
-	mixes: { mix: RGB; err: number }[];
+	mixes: SolvedMix[];
+}
+
+export interface SolvedMix {
+	mix: RGB;
+	err: number;
+	/** What it's mixed from, white included, and each one's share. */
+	comps: Pigment[];
+	w: number[];
+	/** The wash's strength, for washes only. */
+	c?: number;
+}
+
+function solveMix(target: readonly number[], tubes: Paint[], washes: boolean): SolvedMix {
+	const comps: Pigment[] = washes ? tubes : [...tubes, WHITE];
+	const r: { w: number[]; mix: RGB; err: number; c?: number } = washes
+		? solveWashRecipe([...target], comps)
+		: solveRecipe([...target], comps, true);
+	return { mix: r.mix, err: r.err, comps, w: r.w, c: r.c };
 }
 
 /**
@@ -133,11 +151,9 @@ export function suggestTubes(
 	const tubes = chosen.set.map((i) => paints[i]);
 	const used = tubes.map(() => 0);
 	const mixes = targets.map((target) => {
-		const r = washes
-			? solveWashRecipe([...target], tubes)
-			: solveRecipe([...target], [...tubes, WHITE]);
-		tubes.forEach((_, i) => (used[i] += r.w[i] ?? 0));
-		return { mix: r.mix, err: r.err };
+		const mix = solveMix(target, tubes, washes);
+		tubes.forEach((_, i) => (used[i] += mix.w[i] ?? 0));
+		return mix;
 	});
 	const order = tubes.map((_, i) => i).sort((x, y) => used[y] - used[x]);
 	return { tubes: order.map((i) => tubes[i]), mixes };

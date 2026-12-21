@@ -18,6 +18,7 @@ async function openExample(page: Page) {
 
 /** Taps the example at a place in its own 720 by 480 pixels. */
 async function tap(page: Page, x: number, y: number) {
+	await page.locator('canvas').scrollIntoViewIfNeeded();
 	const box = await page.locator('canvas').boundingBox();
 	if (!box) throw new Error('No photo');
 	await page.mouse.click(box.x + (x / 720) * box.width, box.y + (y / 480) * box.height);
@@ -103,6 +104,65 @@ test('kept colors stay after a reload, copy as text, and can be removed', async 
 	await expect(kept(page)).toHaveCount(0);
 });
 
+test('the wheel changes the circle with Command or Ctrl, and scrolls without', async ({ page }) => {
+	await openExample(page);
+	const size = page.getByRole('slider', { name: 'Circle size' });
+	const spot = page.locator('.spot');
+	await page.locator('canvas').hover();
+	const width = async () => (await spot.boundingBox())!.width;
+	const before = await width();
+	for (const key of ['Meta', 'Control']) {
+		await size.fill('4');
+		await page.keyboard.down(key);
+		await page.mouse.wheel(0, -100);
+		await expect.poll(width).toBeGreaterThan(before * 1.1);
+		for (let i = 0; i < 20; i++) await page.mouse.wheel(0, 100);
+		await expect(size).toHaveValue('1');
+		for (let i = 0; i < 20; i++) await page.mouse.wheel(0, -100);
+		await expect(size).toHaveValue('20');
+		await page.keyboard.up(key);
+	}
+	expect(await page.evaluate(() => scrollY)).toBe(0);
+	await page.mouse.wheel(0, 100);
+	await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+	await expect(size).toHaveValue('20');
+});
+
+test('a recipe for the color, saved on its own, copied and removed', async ({ page, context }) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await openExample(page);
+	const section = page.getByRole('region', { name: 'Paint recipe' });
+	const saved = page.getByRole('region', { name: 'Saved recipes' });
+	await section.getByRole('button', { name: 'Get paint recipe' }).click();
+	await expect(section.locator('.main')).toContainText(/part|only|touch/);
+	await expect(section).toContainText(/Close match|A little off/);
+	// Getting a recipe doesn't save it.
+	await expect(saved).toHaveCount(0);
+
+	// Another line gives its own recipe: watercolor is a wash, with no white.
+	await section.getByLabel('Paint line').selectOption({ label: 'Winsor & Newton Cotman' });
+	await expect(section.locator('.main')).toContainText(/wash|full strength/);
+	const recipe = await section.locator('.main').innerText();
+	await section.getByRole('button', { name: 'Save recipe' }).click();
+	await expect(section.getByRole('button', { name: 'Recipe saved' })).toBeDisabled();
+	await expect(kept(page)).toHaveCount(0);
+
+	// Another color asks again.
+	await tap(page, 640, 150);
+	await expect(section.getByRole('button', { name: 'Get paint recipe' })).toBeVisible();
+
+	await page.reload();
+	await expect(saved.getByRole('listitem')).toContainText(recipe);
+	await expect(saved.getByRole('listitem')).toContainText('Winsor & Newton Cotman');
+	await saved.getByRole('button', { name: 'Copy' }).click();
+	await expect(page.getByText('Copied the list.')).toBeVisible();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`#8C1420  ${recipe}`);
+	await saved.getByRole('button', { name: /^Remove/ }).click();
+	await expect(saved).toHaveCount(0);
+	await page.getByRole('button', { name: 'Try the example' }).click();
+	await expect(section.getByLabel('Paint line')).toHaveValue('cotman');
+});
+
 test('works offline once it has been opened', async ({ page, context }) => {
 	await page.goto('/');
 	await page.evaluate(() => navigator.serviceWorker.ready);
@@ -145,6 +205,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await check();
 			await openExample(page);
 			await page.getByRole('button', { name: 'Keep' }).click();
+			await page.getByRole('button', { name: 'Get paint recipe' }).click();
+			await page.getByRole('button', { name: 'Save recipe' }).click();
 			await check();
 		});
 	});

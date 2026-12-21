@@ -13,6 +13,7 @@ kanban-plugin: board
 - [ ] Later: palettes that mix lines #later
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
 
+- [ ] Studies: use the finer search for pale colors, and approve the changed golden cases #mixing
 
 ## Questions
 
@@ -21,6 +22,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Color reader: paint recipes you can save, and Command or Ctrl + scroll for the circle #reader
 - [x] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
 - [x] Color reader: published with its own Cloudflare Worker #reader
 - [x] Color reader: its own app, tap a photo for hue, value and chroma #reader (#87)

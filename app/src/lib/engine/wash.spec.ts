@@ -7,7 +7,7 @@ import { analyze, imageChannels } from './analysis';
 import { requirePaint } from '@huevalue/paints';
 import { LfromY, labOf, lumY } from '@huevalue/color';
 import { MEDIA } from './media';
-import { PAPER, solveWash, solveWashRecipe, wash, washN } from '@huevalue/paints';
+import { PAPER, solveWash, solveWashRecipe, wash, washN, washStrength } from '@huevalue/paints';
 import {
 	mixWarning,
 	paintList,
@@ -15,7 +15,6 @@ import {
 	ratioText,
 	recipeText,
 	sheetText,
-	washStrength,
 	withLightener,
 	workingTips
 } from './text';

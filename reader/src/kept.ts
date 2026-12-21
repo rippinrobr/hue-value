@@ -1,5 +1,6 @@
 // The readings a painter keeps. They stay on the device; the photo is never stored.
 import { chromaName, hueName, valueName, type Reading } from '@huevalue/color/reading';
+import { loadList, save } from './stored';
 
 export interface Kept extends Reading {
 	id: string;
@@ -19,24 +20,8 @@ const isKept = (k: unknown): k is Kept => {
 	);
 };
 
-export function loadKept(): Kept[] {
-	try {
-		const list: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-		return Array.isArray(list) ? list.filter(isKept) : [];
-	} catch {
-		return [];
-	}
-}
-
-/** False when the device won't store them, as in some private windows. */
-export function saveKept(list: Kept[]) {
-	try {
-		localStorage.setItem(KEY, JSON.stringify(list));
-		return true;
-	} catch {
-		return false;
-	}
-}
+export const loadKept = () => loadList(KEY, isKept);
+export const saveKept = (list: Kept[]) => save(KEY, list);
 
 /** "Red, dark, strong", or "Gray, middle" for a color with no hue. */
 export function describe(r: Reading) {

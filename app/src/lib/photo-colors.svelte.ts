@@ -1,7 +1,7 @@
 // The colors a painter picks from a study's photo, and the palette found for them. They last as
 // long as the photo is open.
 import type { RGB } from '@huevalue/color';
-import type { BrandId, Medium, PhotoPalette, SuggestRequest } from '#lib/engine/index.ts';
+import type { BrandId, PhotoPalette, SuggestRequest } from '#lib/engine/index.ts';
 
 export const MIN_COLORS = 2;
 export const MAX_COLORS = 6;
@@ -50,7 +50,7 @@ class PhotoColors {
 	}
 
 	/** Finds the palette for the list in this line. A newer call replaces one under way. */
-	find(brand: BrandId, med: Medium) {
+	find(brand: BrandId) {
 		this.#stop();
 		this.failed = false;
 		this.palette = null;
@@ -70,7 +70,7 @@ class PhotoColors {
 			this.#stop();
 			this.failed = true;
 		};
-		const request: SuggestRequest = { colors: this.list.map((c) => c.color), brand, med };
+		const request: SuggestRequest = { colors: this.list.map((c) => c.color), brand };
 		worker.postMessage(request);
 	}
 }

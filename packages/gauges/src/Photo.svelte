@@ -1,10 +1,20 @@
 <script lang="ts">
-	// The photo, with a circle over the area being read. Tap, drag, or use the arrow keys.
+	// The photo, with a circle over the area being read. Tap, drag, or use the arrow keys. Command
+	// or Ctrl with the mouse wheel, or a trackpad pinch, changes the circle's size.
+	import { circleRadius, resized } from './circle';
+
 	let {
 		image,
 		spot = $bindable(),
-		radius
-	}: { image: ImageData; spot: { x: number; y: number }; radius: number } = $props();
+		size = $bindable()
+	}: {
+		image: ImageData;
+		spot: { x: number; y: number };
+		/** The circle's width, as a percentage of the photo's longer side. */
+		size: number;
+	} = $props();
+
+	const radius = $derived(circleRadius(image, size));
 
 	let canvas: HTMLCanvasElement;
 
@@ -26,6 +36,13 @@
 			((event.clientX - box.left) / box.width) * image.width,
 			((event.clientY - box.top) / box.height) * image.height
 		);
+	}
+
+	function wheel(event: WheelEvent) {
+		// On its own the wheel still scrolls the page.
+		if (!event.metaKey && !event.ctrlKey) return;
+		event.preventDefault();
+		size = resized(size, event);
 	}
 
 	function key(event: KeyboardEvent) {
@@ -50,6 +67,7 @@
 	tabindex="0"
 	style:--ratio={image.width / image.height}
 	onkeydown={key}
+	onwheel={wheel}
 >
 	<canvas bind:this={canvas} onpointerdown={read} onpointermove={read}></canvas>
 	<span
