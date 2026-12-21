@@ -1679,13 +1679,13 @@
 					"a": 0.712907,
 					"b": 6.295814,
 					"w": [
-						0.081428,
-						0.022865,
-						0.081428,
-						0.814279
+						0.081447,
+						0.022641,
+						0.081447,
+						0.814465
 					],
-					"err": 0.795346,
-					"mix": "#847c72",
+					"err": 0.798314,
+					"mix": "#847d72",
 					"text": {
 						"main": "1 part Yellow Ochre : 1 part Ivory Black : 10 parts white + a touch of Cadmium Red Light",
 						"sub": "Yellow Ochre 8%, Ivory Black 8%, Cadmium Red Light 2%, White 81% by volume"
@@ -1697,16 +1697,16 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.043423,
-						0.011876,
-						0.044986,
-						0.899715
+						0.052604,
+						0.006565,
+						0.049048,
+						0.891783
 					],
-					"err": 0.49431,
-					"mix": "#9b948a",
+					"err": 0.723382,
+					"mix": "#989389",
 					"text": {
-						"main": "1 part Ivory Black : 1 part Yellow Ochre : 20 parts white + a touch of Cadmium Red Light",
-						"sub": "Ivory Black 4%, Yellow Ochre 4%, Cadmium Red Light 1%, White 90% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 18 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 5%, Ivory Black 5%, Cadmium Red Light under 1%, White 89% by volume"
 					}
 				},
 				{
@@ -1715,13 +1715,13 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.025364,
-						0.005375,
-						0.020359,
-						0.948902
+						0.027986,
+						0.003748,
+						0.02178,
+						0.946486
 					],
-					"err": 0.057025,
-					"mix": "#b5afa5",
+					"err": 0.681061,
+					"mix": "#b3aea4",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
 						"sub": "Yellow Ochre 3%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume"
@@ -1733,16 +1733,16 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.014261,
-						0.003442,
-						0.008242,
-						0.974055
+						0.015004,
+						0.003488,
+						0.008267,
+						0.973241
 					],
-					"err": 0.186751,
-					"mix": "#ccc5bb",
+					"err": 0.233476,
+					"mix": "#ccc5ba",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
-						"sub": "Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume"
+						"sub": "Yellow Ochre 2%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume"
 					}
 				},
 				{
@@ -1751,20 +1751,20 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
-						0,
-						0.002033,
-						0,
-						0.997967
+						0.003969,
+						0.001087,
+						0.000946,
+						0.993998
 					],
-					"err": 3.936799,
-					"mix": "#f3e8e3",
+					"err": 0.042995,
+					"mix": "#e9e4db",
 					"text": {
-						"main": "Titanium White + a touch of Cadmium Red Light",
-						"sub": "Cadmium Red Light under 1%, White 100% by volume"
+						"main": "Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black",
+						"sub": "Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 7 parts Ivory Black : 2 parts Cadmium Red Light : 1 part Yellow Ochre (Ivory Black 70%, Cadmium Red Light 19%, Yellow Ochre 10% by volume)\nColor 2 | value 3.3 | 19% of image | 5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 6 parts white (Ivory Black 29%, Yellow Ochre 27%, Cadmium Red Light 6%, White 38% by volume)\nColor 3 | value 4.1 | 17% of image | 5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 18 parts white (Ivory Black 18%, Yellow Ochre 15%, Cadmium Red Light 4%, White 64% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Yellow Ochre : 1 part Ivory Black : 10 parts white + a touch of Cadmium Red Light (Yellow Ochre 8%, Ivory Black 8%, Cadmium Red Light 2%, White 81% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Ivory Black : 1 part Yellow Ochre : 20 parts white + a touch of Cadmium Red Light (Ivory Black 4%, Yellow Ochre 4%, Cadmium Red Light 1%, White 90% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 3%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Cadmium Red Light (Cadmium Red Light under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 7 parts Ivory Black : 2 parts Cadmium Red Light : 1 part Yellow Ochre (Ivory Black 70%, Cadmium Red Light 19%, Yellow Ochre 10% by volume)\nColor 2 | value 3.3 | 19% of image | 5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 6 parts white (Ivory Black 29%, Yellow Ochre 27%, Cadmium Red Light 6%, White 38% by volume)\nColor 3 | value 4.1 | 17% of image | 5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 18 parts white (Ivory Black 18%, Yellow Ochre 15%, Cadmium Red Light 4%, White 64% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Yellow Ochre : 1 part Ivory Black : 10 parts white + a touch of Cadmium Red Light (Yellow Ochre 8%, Ivory Black 8%, Cadmium Red Light 2%, White 81% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Yellow Ochre : 1 part Ivory Black : 18 parts white + a touch of Cadmium Red Light (Yellow Ochre 5%, Ivory Black 5%, Cadmium Red Light under 1%, White 89% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 3%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black (Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 99% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -1836,16 +1836,16 @@
 					"a": 0.712907,
 					"b": 6.295814,
 					"w": [
-						0.067155,
-						0.020176,
-						0.090445,
-						0.822224
+						0.064803,
+						0.020615,
+						0.090634,
+						0.823948
 					],
-					"err": 0.573432,
+					"err": 0.578644,
 					"mix": "#817b71",
 					"text": {
-						"main": "1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 12 parts white + a touch of Cadmium Red Light 303",
-						"sub": "Ivory Black 701 9%, Yellow Ochre 227 7%, Cadmium Red Light 303 2%, White 82% by volume"
+						"main": "1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 13 parts white + a touch of Cadmium Red Light 303",
+						"sub": "Ivory Black 701 9%, Yellow Ochre 227 6%, Cadmium Red Light 303 2%, White 82% by volume"
 					}
 				},
 				{
@@ -1854,16 +1854,16 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.057489,
-						0,
-						0.049136,
-						0.893376
+						0.039486,
+						0.009396,
+						0.049584,
+						0.901534
 					],
-					"err": 1.652237,
-					"mix": "#98958b",
+					"err": 0.722911,
+					"mix": "#989389",
 					"text": {
-						"main": "1 part Yellow Ochre 227 : 1 part Ivory Black 701 : 18 parts white",
-						"sub": "Yellow Ochre 227 6%, Ivory Black 701 5%, White 89% by volume"
+						"main": "1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 25 parts white + a touch of Cadmium Red Light 303",
+						"sub": "Ivory Black 701 5%, Yellow Ochre 227 4%, Cadmium Red Light 303 under 1%, White 90% by volume"
 					}
 				},
 				{
@@ -1872,16 +1872,16 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.017022,
-						0.007287,
-						0.020495,
-						0.955197
+						0.02296,
+						0.004442,
+						0.021877,
+						0.950721
 					],
-					"err": 0.151492,
-					"mix": "#b5afa4",
+					"err": 0.696953,
+					"mix": "#b3aea4",
 					"text": {
-						"main": "Titanium White + a touch of Ivory Black 701, Yellow Ochre 227 and Cadmium Red Light 303",
-						"sub": "Ivory Black 701 2%, Yellow Ochre 227 2%, Cadmium Red Light 303 under 1%, White 96% by volume"
+						"main": "Titanium White + a touch of Yellow Ochre 227, Ivory Black 701 and Cadmium Red Light 303",
+						"sub": "Yellow Ochre 227 2%, Ivory Black 701 2%, Cadmium Red Light 303 under 1%, White 95% by volume"
 					}
 				},
 				{
@@ -1890,12 +1890,12 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.007457,
-						0.005084,
-						0.008285,
-						0.979174
+						0.007992,
+						0.004909,
+						0.008314,
+						0.978785
 					],
-					"err": 0.306511,
+					"err": 0.236669,
 					"mix": "#ccc5bb",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black 701, Yellow Ochre 227 and Cadmium Red Light 303",
@@ -1908,12 +1908,12 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
-						0.002676,
-						0.001239,
-						0.00105,
-						0.995034
+						0.002498,
+						0.001294,
+						0.000995,
+						0.995213
 					],
-					"err": 0.201369,
+					"err": 0.13481,
 					"mix": "#e9e4db",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre 227, Cadmium Red Light 303 and Ivory Black 701",
@@ -1921,7 +1921,7 @@
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Yellow Ochre 227 (PY42): The palette's yellow. With black it makes muted olive greens. Used in 7 of 8 mixes.\n- Cobra Cadmium Red Light 303 (PR108): The palette's red. Warms skin, lips and shadows. Used in 7 of 8 mixes.\n- Cobra Ivory Black 701 (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 8 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 3 parts Ivory Black 701 : 1 part Cadmium Red Light 303 (Ivory Black 701 75%, Cadmium Red Light 303 25% by volume)\nColor 2 | value 3.3 | 19% of image | 4 parts Ivory Black 701 : 2.5 parts Yellow Ochre 227 : 1 part Cadmium Red Light 303 : 6 parts white (Ivory Black 701 30%, Yellow Ochre 227 20%, Cadmium Red Light 303 8%, White 42% by volume)\nColor 3 | value 4.1 | 17% of image | 3 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 1 part Cadmium Red Light 303 : 12 parts white (Ivory Black 701 17%, Yellow Ochre 227 7%, Cadmium Red Light 303 6%, White 70% by volume)\nColor 4 | value 5.2 | 15% of image | 1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 12 parts white + a touch of Cadmium Red Light 303 (Ivory Black 701 9%, Yellow Ochre 227 7%, Cadmium Red Light 303 2%, White 82% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Yellow Ochre 227 : 1 part Ivory Black 701 : 18 parts white (Yellow Ochre 227 6%, Ivory Black 701 5%, White 89% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Ivory Black 701, Yellow Ochre 227 and Cadmium Red Light 303 (Ivory Black 701 2%, Yellow Ochre 227 2%, Cadmium Red Light 303 under 1%, White 96% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Ivory Black 701, Yellow Ochre 227 and Cadmium Red Light 303 (Ivory Black 701 under 1%, Yellow Ochre 227 under 1%, Cadmium Red Light 303 under 1%, White 98% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Yellow Ochre 227, Cadmium Red Light 303 and Ivory Black 701 (Yellow Ochre 227 under 1%, Cadmium Red Light 303 under 1%, Ivory Black 701 under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black 701 with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre 227, Cadmium Red Light 303 and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Yellow Ochre 227 (PY42): The palette's yellow. With black it makes muted olive greens. Used in 7 of 8 mixes.\n- Cobra Cadmium Red Light 303 (PR108): The palette's red. Warms skin, lips and shadows. Used in 8 of 8 mixes.\n- Cobra Ivory Black 701 (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 3 parts Ivory Black 701 : 1 part Cadmium Red Light 303 (Ivory Black 701 75%, Cadmium Red Light 303 25% by volume)\nColor 2 | value 3.3 | 19% of image | 4 parts Ivory Black 701 : 2.5 parts Yellow Ochre 227 : 1 part Cadmium Red Light 303 : 6 parts white (Ivory Black 701 30%, Yellow Ochre 227 20%, Cadmium Red Light 303 8%, White 42% by volume)\nColor 3 | value 4.1 | 17% of image | 3 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 1 part Cadmium Red Light 303 : 12 parts white (Ivory Black 701 17%, Yellow Ochre 227 7%, Cadmium Red Light 303 6%, White 70% by volume)\nColor 4 | value 5.2 | 15% of image | 1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 13 parts white + a touch of Cadmium Red Light 303 (Ivory Black 701 9%, Yellow Ochre 227 6%, Cadmium Red Light 303 2%, White 82% by volume)\nColor 5 | value 6.1 | 9% of image | 1.5 parts Ivory Black 701 : 1 part Yellow Ochre 227 : 25 parts white + a touch of Cadmium Red Light 303 (Ivory Black 701 5%, Yellow Ochre 227 4%, Cadmium Red Light 303 under 1%, White 90% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Yellow Ochre 227, Ivory Black 701 and Cadmium Red Light 303 (Yellow Ochre 227 2%, Ivory Black 701 2%, Cadmium Red Light 303 under 1%, White 95% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Ivory Black 701, Yellow Ochre 227 and Cadmium Red Light 303 (Ivory Black 701 under 1%, Yellow Ochre 227 under 1%, Cadmium Red Light 303 under 1%, White 98% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Yellow Ochre 227, Cadmium Red Light 303 and Ivory Black 701 (Yellow Ochre 227 under 1%, Cadmium Red Light 303 under 1%, Ivory Black 701 under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black 701 with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre 227, Cadmium Red Light 303 and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -1975,12 +1975,12 @@
 					"a": 0.753232,
 					"b": 5.660621,
 					"w": [
-						0.25877,
-						0.073988,
-						0.034691,
-						0.63255
+						0.258962,
+						0.073303,
+						0.034717,
+						0.633018
 					],
-					"err": 0.716677,
+					"err": 0.726717,
 					"mix": "#686159",
 					"text": {
 						"main": "7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 18 parts white",
@@ -1993,13 +1993,13 @@
 					"a": 0.712907,
 					"b": 6.295814,
 					"w": [
-						0.139313,
-						0.037294,
-						0.017632,
-						0.805761
+						0.138256,
+						0.035974,
+						0.018048,
+						0.807722
 					],
-					"err": 0.536381,
-					"mix": "#827b70",
+					"err": 0.69564,
+					"mix": "#817b71",
 					"text": {
 						"main": "4 parts Cadmium Yellow Light : 1 part Permanent Rose : 20 parts white + a touch of Phthalo Blue (Red Shade)",
 						"sub": "Cadmium Yellow Light 14%, Permanent Rose 4%, Phthalo Blue (Red Shade) 2%, White 81% by volume"
@@ -2011,16 +2011,16 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.074673,
-						0.019175,
-						0.01007,
-						0.896081
+						0.069006,
+						0.018062,
+						0.009584,
+						0.903348
 					],
-					"err": 1.010857,
-					"mix": "#979288",
+					"err": 0.808269,
+					"mix": "#99948b",
 					"text": {
-						"main": "1 part Cadmium Yellow Light : 12 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade)",
-						"sub": "Cadmium Yellow Light 7%, Permanent Rose 2%, Phthalo Blue (Red Shade) 1%, White 90% by volume"
+						"main": "1 part Cadmium Yellow Light : 13 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light 7%, Permanent Rose 2%, Phthalo Blue (Red Shade) under 1%, White 90% by volume"
 					}
 				},
 				{
@@ -2029,16 +2029,16 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.037027,
-						0.009494,
-						0.004057,
-						0.949421
+						0.032874,
+						0.008806,
+						0.004122,
+						0.954198
 					],
-					"err": 0.908419,
-					"mix": "#b5aea2",
+					"err": 0.630243,
+					"mix": "#b4afa6",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade)",
-						"sub": "Cadmium Yellow Light 4%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume"
+						"sub": "Cadmium Yellow Light 3%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume"
 					}
 				},
 				{
@@ -2047,16 +2047,16 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0,
-						0,
-						0,
-						1
+						0.017427,
+						0.004357,
+						0.001736,
+						0.976481
 					],
-					"err": 23.219479,
-					"mix": "#f3f3f2",
+					"err": 0.495058,
+					"mix": "#cbc4ba",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light 2%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 98% by volume"
 					}
 				},
 				{
@@ -2065,20 +2065,20 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
+						0.003165,
+						0.000862,
 						0,
-						0,
-						0,
-						1
+						0.995973
 					],
-					"err": 8.309441,
-					"mix": "#f3f3f2",
+					"err": 3.200886,
+					"mix": "#f2e6de",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Cadmium Yellow Light and Permanent Rose",
+						"sub": "Cadmium Yellow Light under 1%, Permanent Rose under 1%, White 100% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Cadmium Yellow Light (PY35): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Phthalo Blue (Red Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 4 parts Cadmium Yellow Light : 1.5 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) (Cadmium Yellow Light 66%, Permanent Rose 20%, Phthalo Blue (Red Shade) 15% by volume)\nColor 2 | value 3.3 | 19% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 6 parts white (Cadmium Yellow Light 46%, Permanent Rose 13%, Phthalo Blue (Red Shade) 6%, White 35% by volume)\nColor 3 | value 4.1 | 17% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 18 parts white (Cadmium Yellow Light 26%, Permanent Rose 7%, Phthalo Blue (Red Shade) 3%, White 63% by volume)\nColor 4 | value 5.2 | 15% of image | 4 parts Cadmium Yellow Light : 1 part Permanent Rose : 20 parts white + a touch of Phthalo Blue (Red Shade) (Cadmium Yellow Light 14%, Permanent Rose 4%, Phthalo Blue (Red Shade) 2%, White 81% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Cadmium Yellow Light : 12 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 7%, Permanent Rose 2%, Phthalo Blue (Red Shade) 1%, White 90% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 4%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White only (Straight from the tube.) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 8 | value 9.1 | 1% of image | Titanium White only (Straight from the tube.)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Red Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Cadmium Yellow Light (PY35): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Phthalo Blue (Red Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 4 parts Cadmium Yellow Light : 1.5 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) (Cadmium Yellow Light 66%, Permanent Rose 20%, Phthalo Blue (Red Shade) 15% by volume)\nColor 2 | value 3.3 | 19% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 6 parts white (Cadmium Yellow Light 46%, Permanent Rose 13%, Phthalo Blue (Red Shade) 6%, White 35% by volume)\nColor 3 | value 4.1 | 17% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 18 parts white (Cadmium Yellow Light 26%, Permanent Rose 7%, Phthalo Blue (Red Shade) 3%, White 63% by volume)\nColor 4 | value 5.2 | 15% of image | 4 parts Cadmium Yellow Light : 1 part Permanent Rose : 20 parts white + a touch of Phthalo Blue (Red Shade) (Cadmium Yellow Light 14%, Permanent Rose 4%, Phthalo Blue (Red Shade) 2%, White 81% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Cadmium Yellow Light : 13 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 7%, Permanent Rose 2%, Phthalo Blue (Red Shade) under 1%, White 90% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 3%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 2%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 98% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Cadmium Yellow Light and Permanent Rose (Cadmium Yellow Light under 1%, Permanent Rose under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Red Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -2150,13 +2150,13 @@
 					"a": 0.712907,
 					"b": 6.295814,
 					"w": [
-						0.18415,
-						0.039163,
-						0.044438,
-						0.732249
+						0.182916,
+						0.037811,
+						0.044586,
+						0.734687
 					],
-					"err": 0.357284,
-					"mix": "#827b71",
+					"err": 0.635055,
+					"mix": "#827c71",
 					"text": {
 						"main": "5 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 19 parts white",
 						"sub": "Primary Yellow 275 18%, Primary Cyan 572 4%, Primary Magenta 369 4%, White 73% by volume"
@@ -2168,12 +2168,12 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.097088,
-						0.020676,
-						0.02433,
-						0.857906
+						0.09708,
+						0.020754,
+						0.024328,
+						0.857838
 					],
-					"err": 0.217269,
+					"err": 0.198878,
 					"mix": "#99948a",
 					"text": {
 						"main": "1 part Primary Yellow 275 : 9 parts white + a touch of Primary Cyan 572 and Primary Magenta 369",
@@ -2186,12 +2186,12 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.046497,
-						0.009538,
-						0.010185,
-						0.93378
+						0.046933,
+						0.009665,
+						0.010281,
+						0.933121
 					],
-					"err": 0.649193,
+					"err": 0.480491,
 					"mix": "#b6b0a5",
 					"text": {
 						"main": "1 part Primary Yellow 275 : 20 parts white + a touch of Primary Cyan 572 and Primary Magenta 369",
@@ -2204,16 +2204,16 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.022483,
-						0.004562,
-						0.00414,
-						0.968815
+						0.02438,
+						0.00456,
+						0.004677,
+						0.966383
 					],
-					"err": 0.709483,
-					"mix": "#cdc6bc",
+					"err": 0.394754,
+					"mix": "#cac5ba",
 					"text": {
-						"main": "Titanium White + a touch of Primary Yellow 275, Primary Magenta 369 and Primary Cyan 572",
-						"sub": "Primary Yellow 275 2%, Primary Magenta 369 under 1%, Primary Cyan 572 under 1%, White 97% by volume"
+						"main": "Titanium White + a touch of Primary Yellow 275, Primary Cyan 572 and Primary Magenta 369",
+						"sub": "Primary Yellow 275 2%, Primary Cyan 572 under 1%, Primary Magenta 369 under 1%, White 97% by volume"
 					}
 				},
 				{
@@ -2222,20 +2222,20 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
-						0,
-						0,
-						0,
-						1
+						0.005416,
+						0.000852,
+						0.000536,
+						0.993196
 					],
-					"err": 8.309441,
-					"mix": "#f3f3f2",
+					"err": 0.332787,
+					"mix": "#e9e4db",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Primary Yellow 275, Primary Magenta 369 and Primary Cyan 572",
+						"sub": "Primary Yellow 275 under 1%, Primary Magenta 369 under 1%, Primary Cyan 572 under 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Primary Yellow 275 (PY184, PY154): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 7 of 8 mixes.\n- Cobra Primary Magenta 369 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 7 of 8 mixes.\n- Cobra Primary Cyan 572 (PB15, PW7): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 7 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 4 parts Primary Yellow 275 : 1.5 parts Primary Cyan 572 : 1 part Primary Magenta 369 (Primary Yellow 275 58%, Primary Cyan 572 25%, Primary Magenta 369 17% by volume)\nColor 2 | value 3.3 | 19% of image | 5 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 1.5 parts white (Primary Yellow 275 57%, Primary Cyan 572 14%, Primary Magenta 369 12%, White 16% by volume)\nColor 3 | value 4.1 | 17% of image | 4 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 7 parts white (Primary Yellow 275 34%, Primary Cyan 572 8%, Primary Magenta 369 8%, White 50% by volume)\nColor 4 | value 5.2 | 15% of image | 5 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 19 parts white (Primary Yellow 275 18%, Primary Cyan 572 4%, Primary Magenta 369 4%, White 73% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Primary Yellow 275 : 9 parts white + a touch of Primary Cyan 572 and Primary Magenta 369 (Primary Yellow 275 10%, Primary Cyan 572 2%, Primary Magenta 369 2%, White 86% by volume)\nColor 6 | value 7.2 | 11% of image | 1 part Primary Yellow 275 : 20 parts white + a touch of Primary Cyan 572 and Primary Magenta 369 (Primary Yellow 275 5%, Primary Cyan 572 1%, Primary Magenta 369 under 1%, White 93% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Primary Yellow 275, Primary Magenta 369 and Primary Cyan 572 (Primary Yellow 275 2%, Primary Magenta 369 under 1%, Primary Cyan 572 under 1%, White 97% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White only (Straight from the tube.)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Primary Cyan 572 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Primary Yellow 275 (PY184, PY154): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 8 of 8 mixes.\n- Cobra Primary Magenta 369 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 7 of 8 mixes.\n- Cobra Primary Cyan 572 (PB15, PW7): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 7 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 4 parts Primary Yellow 275 : 1.5 parts Primary Cyan 572 : 1 part Primary Magenta 369 (Primary Yellow 275 58%, Primary Cyan 572 25%, Primary Magenta 369 17% by volume)\nColor 2 | value 3.3 | 19% of image | 5 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 1.5 parts white (Primary Yellow 275 57%, Primary Cyan 572 14%, Primary Magenta 369 12%, White 16% by volume)\nColor 3 | value 4.1 | 17% of image | 4 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 7 parts white (Primary Yellow 275 34%, Primary Cyan 572 8%, Primary Magenta 369 8%, White 50% by volume)\nColor 4 | value 5.2 | 15% of image | 5 parts Primary Yellow 275 : 1 part Primary Cyan 572 : 1 part Primary Magenta 369 : 19 parts white (Primary Yellow 275 18%, Primary Cyan 572 4%, Primary Magenta 369 4%, White 73% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Primary Yellow 275 : 9 parts white + a touch of Primary Cyan 572 and Primary Magenta 369 (Primary Yellow 275 10%, Primary Cyan 572 2%, Primary Magenta 369 2%, White 86% by volume)\nColor 6 | value 7.2 | 11% of image | 1 part Primary Yellow 275 : 20 parts white + a touch of Primary Cyan 572 and Primary Magenta 369 (Primary Yellow 275 5%, Primary Cyan 572 1%, Primary Magenta 369 under 1%, White 93% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Primary Yellow 275, Primary Cyan 572 and Primary Magenta 369 (Primary Yellow 275 2%, Primary Cyan 572 under 1%, Primary Magenta 369 under 1%, White 97% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Primary Yellow 275, Primary Magenta 369 and Primary Cyan 572 (Primary Yellow 275 under 1%, Primary Magenta 369 under 1%, Primary Cyan 572 under 1%, White 99% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Primary Cyan 572 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -2321,14 +2321,14 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.037335,
-						0.042189,
-						0.920477
+						0.036647,
+						0.041484,
+						0.921869
 					],
-					"err": 0.924622,
-					"mix": "#9b938a",
+					"err": 0.990388,
+					"mix": "#9c948a",
 					"text": {
-						"main": "1 part Ivory Black : 1 part Burnt Sienna : 25 parts white",
+						"main": "1 part Ivory Black : 20 parts white + a touch of Burnt Sienna",
 						"sub": "Ivory Black 4%, Burnt Sienna 4%, White 92% by volume"
 					}
 				},
@@ -2338,15 +2338,15 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.018943,
-						0.017936,
-						0.963122
+						0.018515,
+						0.018716,
+						0.962769
 					],
-					"err": 0.888195,
-					"mix": "#b7afa5",
+					"err": 0.883074,
+					"mix": "#b6aea5",
 					"text": {
-						"main": "Titanium White + a touch of Burnt Sienna and Ivory Black",
-						"sub": "Burnt Sienna 2%, Ivory Black 2%, White 96% by volume"
+						"main": "Titanium White + a touch of Ivory Black and Burnt Sienna",
+						"sub": "Ivory Black 2%, Burnt Sienna 2%, White 96% by volume"
 					}
 				},
 				{
@@ -2355,12 +2355,12 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.011579,
-						0.007196,
-						0.981225
+						0.011289,
+						0.007514,
+						0.981196
 					],
-					"err": 0.801411,
-					"mix": "#cdc5ba",
+					"err": 0.859548,
+					"mix": "#ccc4ba",
 					"text": {
 						"main": "Titanium White + a touch of Burnt Sienna and Ivory Black",
 						"sub": "Burnt Sienna 1%, Ivory Black under 1%, White 98% by volume"
@@ -2372,19 +2372,19 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
-						0.00387,
-						0,
-						0.99613
+						0.003147,
+						0.000672,
+						0.996181
 					],
-					"err": 2.252484,
-					"mix": "#efe6dc",
+					"err": 0.431868,
+					"mix": "#eae4dc",
 					"text": {
-						"main": "Titanium White + a touch of Burnt Sienna",
-						"sub": "Burnt Sienna under 1%, White 100% by volume"
+						"main": "Titanium White + a touch of Burnt Sienna and Ivory Black",
+						"sub": "Burnt Sienna under 1%, Ivory Black under 1%, White 100% by volume"
 					}
 				}
 			],
-			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Burnt Sienna (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 2 parts Ivory Black : 1 part Burnt Sienna (Ivory Black 65%, Burnt Sienna 35% by volume)\nColor 2 | value 3.3 | 19% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 2.5 parts white (Ivory Black 28%, Burnt Sienna 21%, White 51% by volume)\nColor 3 | value 4.1 | 17% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 6 parts white (Ivory Black 16%, Burnt Sienna 13%, White 71% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Ivory Black : 1 part Burnt Sienna : 12 parts white (Ivory Black 8%, Burnt Sienna 7%, White 85% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Ivory Black : 1 part Burnt Sienna : 25 parts white (Ivory Black 4%, Burnt Sienna 4%, White 92% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna 2%, Ivory Black 2%, White 96% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna 1%, Ivory Black under 1%, White 98% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Burnt Sienna (Burnt Sienna under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Burnt Sienna (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 2 parts Ivory Black : 1 part Burnt Sienna (Ivory Black 65%, Burnt Sienna 35% by volume)\nColor 2 | value 3.3 | 19% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 2.5 parts white (Ivory Black 28%, Burnt Sienna 21%, White 51% by volume)\nColor 3 | value 4.1 | 17% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 6 parts white (Ivory Black 16%, Burnt Sienna 13%, White 71% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Ivory Black : 1 part Burnt Sienna : 12 parts white (Ivory Black 8%, Burnt Sienna 7%, White 85% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Ivory Black : 20 parts white + a touch of Burnt Sienna (Ivory Black 4%, Burnt Sienna 4%, White 92% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Ivory Black and Burnt Sienna (Ivory Black 2%, Burnt Sienna 2%, White 96% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna 1%, Ivory Black under 1%, White 98% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna under 1%, Ivory Black under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -2470,12 +2470,12 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.020901,
-						0.042162,
-						0.936937
+						0.020312,
+						0.042935,
+						0.936753
 					],
-					"err": 0.935368,
-					"mix": "#9c948a",
+					"err": 0.870515,
+					"mix": "#9b938a",
 					"text": {
 						"main": "1 part Ivory Black 701 : 20 parts white + a touch of Transparent Oxide Red 378",
 						"sub": "Ivory Black 701 4%, Transparent Oxide Red 378 2%, White 94% by volume"
@@ -2487,12 +2487,12 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.011164,
-						0.018501,
-						0.970335
+						0.011312,
+						0.019112,
+						0.969576
 					],
-					"err": 0.80308,
-					"mix": "#b6aea5",
+					"err": 0.945216,
+					"mix": "#b5ada4",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black 701 and Transparent Oxide Red 378",
 						"sub": "Ivory Black 701 2%, Transparent Oxide Red 378 1%, White 97% by volume"
@@ -2504,15 +2504,15 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.006725,
-						0.006898,
-						0.986377
+						0.006923,
+						0.006923,
+						0.986154
 					],
-					"err": 0.85216,
-					"mix": "#cdc5bb",
+					"err": 0.884519,
+					"mix": "#cdc5ba",
 					"text": {
-						"main": "Titanium White + a touch of Ivory Black 701 and Transparent Oxide Red 378",
-						"sub": "Ivory Black 701 under 1%, Transparent Oxide Red 378 under 1%, White 99% by volume"
+						"main": "Titanium White + a touch of Transparent Oxide Red 378 and Ivory Black 701",
+						"sub": "Transparent Oxide Red 378 under 1%, Ivory Black 701 under 1%, White 99% by volume"
 					}
 				},
 				{
@@ -2521,19 +2521,19 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
-						0,
-						0,
-						1
+						0.001836,
+						0.000673,
+						0.997491
 					],
-					"err": 8.309441,
-					"mix": "#f3f3f2",
+					"err": 0.402133,
+					"mix": "#eae4db",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Transparent Oxide Red 378 and Ivory Black 701",
+						"sub": "Transparent Oxide Red 378 under 1%, Ivory Black 701 under 1%, White 100% by volume"
 					}
 				}
 			],
-			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Transparent Oxide Red 378 (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 7 of 8 mixes.\n- Cobra Ivory Black 701 (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 2.5 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 (Ivory Black 701 71%, Transparent Oxide Red 378 29% by volume)\nColor 2 | value 3.3 | 19% of image | 2.5 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 4 parts white (Ivory Black 701 30%, Transparent Oxide Red 378 13%, White 58% by volume)\nColor 3 | value 4.1 | 17% of image | 2 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 10 parts white (Ivory Black 701 17%, Transparent Oxide Red 378 8%, White 76% by volume)\nColor 4 | value 5.2 | 15% of image | 2 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 20 parts white (Ivory Black 701 8%, Transparent Oxide Red 378 4%, White 88% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Ivory Black 701 : 20 parts white + a touch of Transparent Oxide Red 378 (Ivory Black 701 4%, Transparent Oxide Red 378 2%, White 94% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Ivory Black 701 and Transparent Oxide Red 378 (Ivory Black 701 2%, Transparent Oxide Red 378 1%, White 97% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Ivory Black 701 and Transparent Oxide Red 378 (Ivory Black 701 under 1%, Transparent Oxide Red 378 under 1%, White 99% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White only (Straight from the tube.)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black 701 and white, and warm red-oranges from Transparent Oxide Red 378 and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Cobra · 8 colors\n\nPAINTS\n- Cobra Transparent Oxide Red 378 (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 8 of 8 mixes.\n- Cobra Ivory Black 701 (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Cobra Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 2.5 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 (Ivory Black 701 71%, Transparent Oxide Red 378 29% by volume)\nColor 2 | value 3.3 | 19% of image | 2.5 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 4 parts white (Ivory Black 701 30%, Transparent Oxide Red 378 13%, White 58% by volume)\nColor 3 | value 4.1 | 17% of image | 2 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 10 parts white (Ivory Black 701 17%, Transparent Oxide Red 378 8%, White 76% by volume)\nColor 4 | value 5.2 | 15% of image | 2 parts Ivory Black 701 : 1 part Transparent Oxide Red 378 : 20 parts white (Ivory Black 701 8%, Transparent Oxide Red 378 4%, White 88% by volume)\nColor 5 | value 6.1 | 9% of image | 1 part Ivory Black 701 : 20 parts white + a touch of Transparent Oxide Red 378 (Ivory Black 701 4%, Transparent Oxide Red 378 2%, White 94% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Ivory Black 701 and Transparent Oxide Red 378 (Ivory Black 701 2%, Transparent Oxide Red 378 1%, White 97% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Transparent Oxide Red 378 and Ivory Black 701 (Transparent Oxide Red 378 under 1%, Ivory Black 701 under 1%, White 99% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Transparent Oxide Red 378 and Ivory Black 701 (Transparent Oxide Red 378 under 1%, Ivory Black 701 under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black 701 and white, and warm red-oranges from Transparent Oxide Red 378 and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -2569,16 +2569,16 @@
 					"a": 0.697762,
 					"b": 6.01177,
 					"w": [
-						0.097774,
-						0.024181,
-						0.104058,
-						0.773987
+						0.096777,
+						0.025359,
+						0.104037,
+						0.773827
 					],
-					"err": 0.29202,
+					"err": 0.310539,
 					"mix": "#7b746a",
 					"text": {
 						"main": "1 part Ivory Black : 1 part Yellow Ochre : 8 parts white + a touch of Cadmium Red Light",
-						"sub": "Ivory Black 10%, Yellow Ochre 10%, Cadmium Red Light 2%, White 77% by volume"
+						"sub": "Ivory Black 10%, Yellow Ochre 10%, Cadmium Red Light 3%, White 77% by volume"
 					}
 				},
 				{
@@ -2587,20 +2587,20 @@
 					"a": 0.283147,
 					"b": 6.020863,
 					"w": [
-						0.019299,
-						0.004813,
-						0.014891,
-						0.960996
+						0.019863,
+						0.004495,
+						0.015012,
+						0.96063
 					],
-					"err": 0.25767,
-					"mix": "#beb7ad",
+					"err": 0.180553,
+					"mix": "#bdb7ad",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
-						"sub": "Yellow Ochre 2%, Ivory Black 1%, Cadmium Red Light under 1%, White 96% by volume"
+						"sub": "Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 3 colors · Winsor & Newton Artisan · 3 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 3 of 3 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.8 | 38% of image | 5 parts Ivory Black : 5 parts Yellow Ochre : 1 part Cadmium Red Light : 2 parts white (Ivory Black 38%, Yellow Ochre 37%, Cadmium Red Light 8%, White 17% by volume)\nColor 2 | value 4.9 | 34% of image | 1 part Ivory Black : 1 part Yellow Ochre : 8 parts white + a touch of Cadmium Red Light (Ivory Black 10%, Yellow Ochre 10%, Cadmium Red Light 2%, White 77% by volume)\nColor 3 | value 7.5 | 29% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black 1%, Cadmium Red Light under 1%, White 96% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "ZORN PALETTE STUDY\ncase · 3 colors · Winsor & Newton Artisan · 3 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 3 of 3 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 3 of 3 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.8 | 38% of image | 5 parts Ivory Black : 5 parts Yellow Ochre : 1 part Cadmium Red Light : 2 parts white (Ivory Black 38%, Yellow Ochre 37%, Cadmium Red Light 8%, White 17% by volume)\nColor 2 | value 4.9 | 34% of image | 1 part Ivory Black : 1 part Yellow Ochre : 8 parts white + a touch of Cadmium Red Light (Ivory Black 10%, Yellow Ochre 10%, Cadmium Red Light 3%, White 77% by volume)\nColor 3 | value 7.5 | 29% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 96% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "b3c2e972b318b04815a580aa96c891bf3cf1c57345e1d12f7509a740ffc3b195"
 		},
 		{
@@ -2636,16 +2636,16 @@
 					"a": 0.907463,
 					"b": 5.046436,
 					"w": [
-						0.469565,
-						0.095652,
-						0.434783,
-						0
+						0.422341,
+						0.105151,
+						0.434507,
+						0.038
 					],
-					"err": 0.625791,
-					"mix": "#413c34",
+					"err": 0.088651,
+					"mix": "#423c35",
 					"text": {
-						"main": "5 parts Yellow Ochre : 5 parts Ivory Black : 1 part Cadmium Red Light",
-						"sub": "Yellow Ochre 47%, Ivory Black 43%, Cadmium Red Light 10% by volume"
+						"main": "11 parts Ivory Black : 11 parts Yellow Ochre : 3 parts Cadmium Red Light : 1 part white",
+						"sub": "Ivory Black 43%, Yellow Ochre 42%, Cadmium Red Light 11%, White 4% by volume"
 					}
 				},
 				{
@@ -2690,16 +2690,16 @@
 					"a": 0.805962,
 					"b": 6.222489,
 					"w": [
-						0.113853,
-						0.029236,
-						0.123725,
-						0.733186
+						0.125032,
+						0.026784,
+						0.123522,
+						0.724662
 					],
-					"err": 0.228928,
-					"mix": "#746d64",
+					"err": 0.181734,
+					"mix": "#736d63",
 					"text": {
-						"main": "1 part Ivory Black : 1 part Yellow Ochre : 6 parts white + a touch of Cadmium Red Light",
-						"sub": "Ivory Black 12%, Yellow Ochre 11%, Cadmium Red Light 3%, White 73% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 6 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 13%, Ivory Black 12%, Cadmium Red Light 3%, White 72% by volume"
 					}
 				},
 				{
@@ -2708,16 +2708,16 @@
 					"a": 0.686566,
 					"b": 6.32731,
 					"w": [
-						0.090082,
-						0,
-						0.08272,
-						0.827198
+						0.089827,
+						0.011903,
+						0.081661,
+						0.816609
 					],
-					"err": 1.886484,
-					"mix": "#848178",
+					"err": 0.948163,
+					"mix": "#847f74",
 					"text": {
-						"main": "1 part Yellow Ochre : 1 part Ivory Black : 10 parts white",
-						"sub": "Yellow Ochre 9%, Ivory Black 8%, White 83% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 10 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 9%, Ivory Black 8%, Cadmium Red Light 1%, White 82% by volume"
 					}
 				},
 				{
@@ -2726,16 +2726,16 @@
 					"a": 0.410049,
 					"b": 5.813768,
 					"w": [
-						0.05046,
-						0,
-						0.052478,
-						0.897062
+						0.053909,
+						0.006784,
+						0.051913,
+						0.887394
 					],
-					"err": 1.80736,
-					"mix": "#95938b",
+					"err": 0.567875,
+					"mix": "#969187",
 					"text": {
-						"main": "1 part Ivory Black : 1 part Yellow Ochre : 18 parts white",
-						"sub": "Ivory Black 5%, Yellow Ochre 5%, White 90% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 17 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 5%, Ivory Black 5%, Cadmium Red Light under 1%, White 89% by volume"
 					}
 				},
 				{
@@ -2744,16 +2744,16 @@
 					"a": 0.392661,
 					"b": 6.088206,
 					"w": [
-						0.032108,
-						0.007623,
-						0.028586,
-						0.931684
+						0.036859,
+						0.004339,
+						0.031609,
+						0.927193
 					],
-					"err": 0.298114,
-					"mix": "#aaa49a",
+					"err": 0.909087,
+					"mix": "#a7a398",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
-						"sub": "Yellow Ochre 3%, Ivory Black 3%, Cadmium Red Light under 1%, White 93% by volume"
+						"sub": "Yellow Ochre 4%, Ivory Black 3%, Cadmium Red Light under 1%, White 93% by volume"
 					}
 				},
 				{
@@ -2762,16 +2762,16 @@
 					"a": 0.275979,
 					"b": 5.98958,
 					"w": [
-						0.028085,
-						0,
-						0.018412,
-						0.953503
+						0.023887,
+						0.002949,
+						0.018436,
+						0.954728
 					],
-					"err": 1.581606,
-					"mix": "#b8b6ab",
+					"err": 0.897475,
+					"mix": "#b8b3a9",
 					"text": {
-						"main": "Titanium White + a touch of Yellow Ochre and Ivory Black",
-						"sub": "Yellow Ochre 3%, Ivory Black 2%, White 95% by volume"
+						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
+						"sub": "Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume"
 					}
 				},
 				{
@@ -2780,13 +2780,13 @@
 					"a": 0.209326,
 					"b": 6.076757,
 					"w": [
-						0.016242,
-						0.003276,
-						0.009708,
-						0.970774
+						0.015129,
+						0.00422,
+						0.009169,
+						0.971483
 					],
-					"err": 0.135741,
-					"mix": "#c8c2b8",
+					"err": 0.475295,
+					"mix": "#c9c2b8",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
 						"sub": "Yellow Ochre 2%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume"
@@ -2798,13 +2798,13 @@
 					"a": 0.249185,
 					"b": 6.1933,
 					"w": [
-						0.011469,
-						0.002828,
-						0.005446,
-						0.980257
+						0.011899,
+						0.003012,
+						0.005463,
+						0.979625
 					],
-					"err": 0.220665,
-					"mix": "#d4cec3",
+					"err": 0.217611,
+					"mix": "#d4cdc2",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
 						"sub": "Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 98% by volume"
@@ -2816,20 +2816,20 @@
 					"a": 0.13831,
 					"b": 4.623871,
 					"w": [
-						0,
-						0,
-						0,
-						1
+						0.003252,
+						0.000881,
+						0.000611,
+						0.995257
 					],
-					"err": 6.786705,
-					"mix": "#f3f3f2",
+					"err": 0.10396,
+					"mix": "#ece7df",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black",
+						"sub": "Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 100% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Artisan · 12 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 10 of 12 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 8 of 12 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 11 of 12 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 10 of 12 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 1.8 | 9% of image | 6 parts Ivory Black : 1 part Cadmium Red Light (Ivory Black 86%, Cadmium Red Light 14% by volume)\nColor 2 | value 2.6 | 9% of image | 5 parts Yellow Ochre : 5 parts Ivory Black : 1 part Cadmium Red Light (Yellow Ochre 47%, Ivory Black 43%, Cadmium Red Light 10% by volume)\nColor 3 | value 3.3 | 14% of image | 4 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 7 parts white (Ivory Black 28%, Yellow Ochre 25%, Cadmium Red Light 6%, White 41% by volume)\nColor 4 | value 3.9 | 13% of image | 4 parts Ivory Black : 3 parts Yellow Ochre : 1 part Cadmium Red Light : 13 parts white (Ivory Black 19%, Yellow Ochre 15%, Cadmium Red Light 5%, White 61% by volume)\nColor 5 | value 4.6 | 9% of image | 1 part Ivory Black : 1 part Yellow Ochre : 6 parts white + a touch of Cadmium Red Light (Ivory Black 12%, Yellow Ochre 11%, Cadmium Red Light 3%, White 73% by volume)\nColor 6 | value 5.4 | 12% of image | 1 part Yellow Ochre : 1 part Ivory Black : 10 parts white (Yellow Ochre 9%, Ivory Black 8%, White 83% by volume)\nColor 7 | value 6.0 | 6% of image | 1 part Ivory Black : 1 part Yellow Ochre : 18 parts white (Ivory Black 5%, Yellow Ochre 5%, White 90% by volume)\nColor 8 | value 6.7 | 6% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 3%, Ivory Black 3%, Cadmium Red Light under 1%, White 93% by volume)\nColor 9 | value 7.4 | 8% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 3%, Ivory Black 2%, White 95% by volume)\nColor 10 | value 7.9 | 7% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume)\nColor 11 | value 8.3 | 5% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 98% by volume)\nColor 12 | value 9.2 | 1% of image | Titanium White only (Straight from the tube.)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Artisan · 12 colors\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 11 of 12 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 11 of 12 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 11 of 12 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 11 of 12 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 1.8 | 9% of image | 6 parts Ivory Black : 1 part Cadmium Red Light (Ivory Black 86%, Cadmium Red Light 14% by volume)\nColor 2 | value 2.6 | 9% of image | 11 parts Ivory Black : 11 parts Yellow Ochre : 3 parts Cadmium Red Light : 1 part white (Ivory Black 43%, Yellow Ochre 42%, Cadmium Red Light 11%, White 4% by volume)\nColor 3 | value 3.3 | 14% of image | 4 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 7 parts white (Ivory Black 28%, Yellow Ochre 25%, Cadmium Red Light 6%, White 41% by volume)\nColor 4 | value 3.9 | 13% of image | 4 parts Ivory Black : 3 parts Yellow Ochre : 1 part Cadmium Red Light : 13 parts white (Ivory Black 19%, Yellow Ochre 15%, Cadmium Red Light 5%, White 61% by volume)\nColor 5 | value 4.6 | 9% of image | 1 part Yellow Ochre : 1 part Ivory Black : 6 parts white + a touch of Cadmium Red Light (Yellow Ochre 13%, Ivory Black 12%, Cadmium Red Light 3%, White 72% by volume)\nColor 6 | value 5.4 | 12% of image | 1 part Yellow Ochre : 1 part Ivory Black : 10 parts white + a touch of Cadmium Red Light (Yellow Ochre 9%, Ivory Black 8%, Cadmium Red Light 1%, White 82% by volume)\nColor 7 | value 6.0 | 6% of image | 1 part Yellow Ochre : 1 part Ivory Black : 17 parts white + a touch of Cadmium Red Light (Yellow Ochre 5%, Ivory Black 5%, Cadmium Red Light under 1%, White 89% by volume)\nColor 8 | value 6.7 | 6% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 4%, Ivory Black 3%, Cadmium Red Light under 1%, White 93% by volume)\nColor 9 | value 7.4 | 8% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume)\nColor 10 | value 7.9 | 7% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume)\nColor 11 | value 8.3 | 5% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 98% by volume)\nColor 12 | value 9.2 | 1% of image | Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black (Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "b964aedc087029d6a180f5d06a811d7bab67225e479460dc667f41b780269b93"
 		},
 		{
@@ -2901,16 +2901,16 @@
 					"a": 0.808478,
 					"b": 6.262333,
 					"w": [
-						0.206153,
-						0.057872,
-						0.028456,
-						0.707519
+						0.19444,
+						0.052051,
+						0.028327,
+						0.725182
 					],
-					"err": 0.796547,
-					"mix": "#6f6a61",
+					"err": 1.47501,
+					"mix": "#706c63",
 					"text": {
-						"main": "7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 25 parts white",
-						"sub": "Cadmium Yellow Light 21%, Permanent Rose 6%, Phthalo Blue (Red Shade) 3%, White 71% by volume"
+						"main": "4 parts Cadmium Yellow Light : 1 part Permanent Rose : 14 parts white + a touch of Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light 19%, Permanent Rose 5%, Phthalo Blue (Red Shade) 3%, White 73% by volume"
 					}
 				},
 				{
@@ -2919,12 +2919,12 @@
 					"a": 0.640232,
 					"b": 6.204946,
 					"w": [
-						0.098477,
-						0.027263,
-						0.012783,
-						0.861477
+						0.098456,
+						0.027363,
+						0.012887,
+						0.861294
 					],
-					"err": 0.386238,
+					"err": 0.518801,
 					"mix": "#8e877d",
 					"text": {
 						"main": "1 part Cadmium Yellow Light : 9 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade)",
@@ -2937,16 +2937,16 @@
 					"a": 0.404571,
 					"b": 5.984844,
 					"w": [
-						0.037367,
-						0.009581,
-						0.004504,
-						0.948548
+						0.03803,
+						0.010329,
+						0.004546,
+						0.947095
 					],
-					"err": 0.731485,
-					"mix": "#b2aca2",
+					"err": 0.326158,
+					"mix": "#b1aba1",
 					"text": {
-						"main": "Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade)",
-						"sub": "Cadmium Yellow Light 4%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume"
+						"main": "1 part Cadmium Yellow Light : 25 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light 4%, Permanent Rose 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume"
 					}
 				},
 				{
@@ -2955,16 +2955,16 @@
 					"a": 0.266927,
 					"b": 6.024585,
 					"w": [
-						0,
-						0,
-						0,
-						1
+						0.014437,
+						0.003594,
+						0.001424,
+						0.980545
 					],
-					"err": 21.151001,
-					"mix": "#f3f3f2",
+					"err": 0.444993,
+					"mix": "#cfc9bf",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light 1%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 98% by volume"
 					}
 				},
 				{
@@ -2973,20 +2973,20 @@
 					"a": 0.227362,
 					"b": 6.012662,
 					"w": [
-						0,
-						0,
-						0,
-						1
+						0.00547,
+						0.001136,
+						0.000284,
+						0.99311
 					],
-					"err": 10.629664,
-					"mix": "#f3f3f2",
+					"err": 0.102852,
+					"mix": "#e6e0d5",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade)",
+						"sub": "Cadmium Yellow Light under 1%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors · punchy contrast\n\nPAINTS\n- Winsor & Newton Artisan Cadmium Yellow Light (PY35): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Phthalo Blue (Red Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 1.3 | 17% of image | 3 parts Cadmium Yellow Light : 1.5 parts Phthalo Blue (Red Shade) : 1 part Permanent Rose (Cadmium Yellow Light 60%, Phthalo Blue (Red Shade) 23%, Permanent Rose 17% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 2.6 | 17% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) (Cadmium Yellow Light 71%, Permanent Rose 19%, Phthalo Blue (Red Shade) 10% by volume)\nColor 3 | value 3.5 | 13% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 7 parts white (Cadmium Yellow Light 41%, Permanent Rose 12%, Phthalo Blue (Red Shade) 6%, White 41% by volume)\nColor 4 | value 4.5 | 9% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 25 parts white (Cadmium Yellow Light 21%, Permanent Rose 6%, Phthalo Blue (Red Shade) 3%, White 71% by volume)\nColor 5 | value 5.7 | 13% of image | 1 part Cadmium Yellow Light : 9 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 10%, Permanent Rose 3%, Phthalo Blue (Red Shade) 1%, White 86% by volume)\nColor 6 | value 7.0 | 8% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 4%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume)\nColor 7 | value 8.1 | 11% of image | Titanium White only (Straight from the tube.) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 8 | value 8.9 | 11% of image | Titanium White only (Straight from the tube.) | This is the closest this palette gets. The hue is a little off from the photo.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Red Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors · punchy contrast\n\nPAINTS\n- Winsor & Newton Artisan Cadmium Yellow Light (PY35): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Phthalo Blue (Red Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 1.3 | 17% of image | 3 parts Cadmium Yellow Light : 1.5 parts Phthalo Blue (Red Shade) : 1 part Permanent Rose (Cadmium Yellow Light 60%, Phthalo Blue (Red Shade) 23%, Permanent Rose 17% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 2.6 | 17% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) (Cadmium Yellow Light 71%, Permanent Rose 19%, Phthalo Blue (Red Shade) 10% by volume)\nColor 3 | value 3.5 | 13% of image | 7 parts Cadmium Yellow Light : 2 parts Permanent Rose : 1 part Phthalo Blue (Red Shade) : 7 parts white (Cadmium Yellow Light 41%, Permanent Rose 12%, Phthalo Blue (Red Shade) 6%, White 41% by volume)\nColor 4 | value 4.5 | 9% of image | 4 parts Cadmium Yellow Light : 1 part Permanent Rose : 14 parts white + a touch of Phthalo Blue (Red Shade) (Cadmium Yellow Light 19%, Permanent Rose 5%, Phthalo Blue (Red Shade) 3%, White 73% by volume)\nColor 5 | value 5.7 | 13% of image | 1 part Cadmium Yellow Light : 9 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 10%, Permanent Rose 3%, Phthalo Blue (Red Shade) 1%, White 86% by volume)\nColor 6 | value 7.0 | 8% of image | 1 part Cadmium Yellow Light : 25 parts white + a touch of Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 4%, Permanent Rose 1%, Phthalo Blue (Red Shade) under 1%, White 95% by volume)\nColor 7 | value 8.1 | 11% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light 1%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 98% by volume)\nColor 8 | value 8.9 | 11% of image | Titanium White + a touch of Cadmium Yellow Light, Permanent Rose and Phthalo Blue (Red Shade) (Cadmium Yellow Light under 1%, Permanent Rose under 1%, Phthalo Blue (Red Shade) under 1%, White 99% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Red Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "cdf0f13b31bc32dcedaf054d1012a2fdaef9da30a60c21b1589c7570d85424bf"
 		},
 		{
@@ -3072,15 +3072,15 @@
 					"a": 0.455057,
 					"b": 5.971076,
 					"w": [
-						0.028929,
-						0.034483,
-						0.936587
+						0.030397,
+						0.035046,
+						0.934558
 					],
-					"err": 0.848037,
-					"mix": "#a39b92",
+					"err": 0.95742,
+					"mix": "#a29a91",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black and Burnt Sienna",
-						"sub": "Ivory Black 3%, Burnt Sienna 3%, White 94% by volume"
+						"sub": "Ivory Black 4%, Burnt Sienna 3%, White 93% by volume"
 					}
 				},
 				{
@@ -3089,12 +3089,12 @@
 					"a": 0.31257,
 					"b": 6.033114,
 					"w": [
-						0.017002,
-						0.012807,
-						0.970192
+						0.016267,
+						0.012993,
+						0.970739
 					],
-					"err": 0.982658,
-					"mix": "#bfb7ac",
+					"err": 0.882692,
+					"mix": "#bfb7ad",
 					"text": {
 						"main": "Titanium White + a touch of Burnt Sienna and Ivory Black",
 						"sub": "Burnt Sienna 2%, Ivory Black 1%, White 97% by volume"
@@ -3106,12 +3106,12 @@
 					"a": 0.222746,
 					"b": 6.120943,
 					"w": [
-						0.008953,
-						0.00444,
-						0.986607
+						0.008418,
+						0.004657,
+						0.986925
 					],
-					"err": 0.749173,
-					"mix": "#d5cdc3",
+					"err": 0.781733,
+					"mix": "#d5cdc4",
 					"text": {
 						"main": "Titanium White + a touch of Burnt Sienna and Ivory Black",
 						"sub": "Burnt Sienna under 1%, Ivory Black under 1%, White 99% by volume"
@@ -3123,19 +3123,19 @@
 					"a": 0.174085,
 					"b": 4.906892,
 					"w": [
+						0.001946,
 						0,
-						0,
-						1
+						0.998054
 					],
-					"err": 5.088432,
-					"mix": "#f3f3f2",
+					"err": 0.700362,
+					"mix": "#f1ece4",
 					"text": {
-						"main": "Titanium White only",
-						"sub": "Straight from the tube."
+						"main": "Titanium White + a touch of Burnt Sienna",
+						"sub": "Burnt Sienna under 1%, White 100% by volume"
 					}
 				}
 			],
-			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Burnt Sienna (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 6 parts Ivory Black : 4 parts Burnt Sienna : 1 part white (Ivory Black 54%, Burnt Sienna 37%, White 9% by volume)\nColor 2 | value 3.3 | 19% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 4 parts white (Ivory Black 23%, Burnt Sienna 17%, White 60% by volume)\nColor 3 | value 4.1 | 17% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 7 parts white (Ivory Black 14%, Burnt Sienna 10%, White 76% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Ivory Black : 1 part Burnt Sienna : 17 parts white (Ivory Black 7%, Burnt Sienna 5%, White 88% by volume)\nColor 5 | value 6.1 | 9% of image | Titanium White + a touch of Ivory Black and Burnt Sienna (Ivory Black 3%, Burnt Sienna 3%, White 94% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna 2%, Ivory Black 1%, White 97% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna under 1%, Ivory Black under 1%, White 99% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White only (Straight from the tube.)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Artisan Burnt Sienna (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 15% of image | 6 parts Ivory Black : 4 parts Burnt Sienna : 1 part white (Ivory Black 54%, Burnt Sienna 37%, White 9% by volume)\nColor 2 | value 3.3 | 19% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 4 parts white (Ivory Black 23%, Burnt Sienna 17%, White 60% by volume)\nColor 3 | value 4.1 | 17% of image | 1.5 parts Ivory Black : 1 part Burnt Sienna : 7 parts white (Ivory Black 14%, Burnt Sienna 10%, White 76% by volume)\nColor 4 | value 5.2 | 15% of image | 1 part Ivory Black : 1 part Burnt Sienna : 17 parts white (Ivory Black 7%, Burnt Sienna 5%, White 88% by volume)\nColor 5 | value 6.1 | 9% of image | Titanium White + a touch of Ivory Black and Burnt Sienna (Ivory Black 4%, Burnt Sienna 3%, White 93% by volume)\nColor 6 | value 7.2 | 11% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna 2%, Ivory Black 1%, White 97% by volume)\nColor 7 | value 8.0 | 13% of image | Titanium White + a touch of Burnt Sienna and Ivory Black (Burnt Sienna under 1%, Ivory Black under 1%, White 99% by volume)\nColor 8 | value 9.1 | 1% of image | Titanium White + a touch of Burnt Sienna (Burnt Sienna under 1%, White 100% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "dd4bde9c6ce32134748a5da93f08f4ad77efdc71681990ba3afa2db228d4bc15"
 		},
 		{
@@ -3193,15 +3193,15 @@
 					"a": 0.720524,
 					"b": 5.498032,
 					"w": [
-						0.147522,
-						0.032909,
-						0.163914,
-						0.655655
+						0.147571,
+						0.032591,
+						0.163968,
+						0.655871
 					],
-					"err": 0.177743,
+					"err": 0.168898,
 					"mix": "#68625a",
 					"text": {
-						"main": "5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 20 parts white",
+						"main": "5 parts Ivory Black : 5 parts Yellow Ochre : 1 part Cadmium Red Light : 20 parts white",
 						"sub": "Ivory Black 16%, Yellow Ochre 15%, Cadmium Red Light 3%, White 66% by volume"
 					}
 				},
@@ -3211,12 +3211,12 @@
 					"a": 0.759484,
 					"b": 6.161419,
 					"w": [
-						0.081209,
-						0.016469,
-						0.082029,
-						0.820293
+						0.081779,
+						0.01708,
+						0.081922,
+						0.819219
 					],
-					"err": 0.290867,
+					"err": 0.311864,
 					"mix": "#847e74",
 					"text": {
 						"main": "1 part Ivory Black : 1 part Yellow Ochre : 10 parts white + a touch of Cadmium Red Light",
@@ -3229,16 +3229,16 @@
 					"a": 0.528651,
 					"b": 5.999,
 					"w": [
-						0.049769,
-						0,
-						0.041314,
-						0.908917
+						0.040481,
+						0.007434,
+						0.037781,
+						0.914304
 					],
-					"err": 1.713838,
-					"mix": "#9e9c91",
+					"err": 0.308321,
+					"mix": "#a19b91",
 					"text": {
-						"main": "1 part Yellow Ochre : 1 part Ivory Black : 20 parts white",
-						"sub": "Yellow Ochre 5%, Ivory Black 4%, White 91% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 25 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 4%, Ivory Black 4%, Cadmium Red Light under 1%, White 91% by volume"
 					}
 				},
 				{
@@ -3247,16 +3247,16 @@
 					"a": 0.331302,
 					"b": 6.033243,
 					"w": [
-						0.028085,
-						0,
-						0.018412,
-						0.953503
+						0.023884,
+						0.003244,
+						0.01825,
+						0.954623
 					],
-					"err": 1.634744,
-					"mix": "#b8b6ab",
+					"err": 0.869969,
+					"mix": "#b8b3a9",
 					"text": {
-						"main": "Titanium White + a touch of Yellow Ochre and Ivory Black",
-						"sub": "Yellow Ochre 3%, Ivory Black 2%, White 95% by volume"
+						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
+						"sub": "Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume"
 					}
 				},
 				{
@@ -3265,16 +3265,16 @@
 					"a": 0.254105,
 					"b": 6.162228,
 					"w": [
-						0.014275,
-						0.003258,
-						0.0075,
-						0.974968
+						0.013673,
+						0.00326,
+						0.007533,
+						0.975535
 					],
-					"err": 0.180126,
-					"mix": "#cec7bc",
+					"err": 0.055176,
+					"mix": "#cec7bd",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light",
-						"sub": "Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume"
+						"sub": "Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 98% by volume"
 					}
 				},
 				{
@@ -3283,20 +3283,20 @@
 					"a": 0.306702,
 					"b": 5.801978,
 					"w": [
-						0.003824,
-						0.001931,
-						0,
-						0.994245
+						0.004688,
+						0.001294,
+						0.00067,
+						0.993348
 					],
-					"err": 2.469733,
-					"mix": "#f2e7dc",
+					"err": 0.132154,
+					"mix": "#ebe5da",
 					"text": {
-						"main": "Titanium White + a touch of Yellow Ochre and Cadmium Red Light",
-						"sub": "Yellow Ochre under 1%, Cadmium Red Light under 1%, White 99% by volume"
+						"main": "Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black",
+						"sub": "Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors · area brightened\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 6 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 14% of image | 6 parts Ivory Black : 1.5 parts Cadmium Red Light : 1 part Yellow Ochre (Ivory Black 71%, Cadmium Red Light 17%, Yellow Ochre 11% by volume)\nColor 2 | value 3.3 | 18% of image | 4 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 7 parts white (Ivory Black 28%, Yellow Ochre 25%, Cadmium Red Light 6%, White 41% by volume)\nColor 3 | value 4.2 | 15% of image | 5 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 20 parts white (Ivory Black 16%, Yellow Ochre 15%, Cadmium Red Light 3%, White 66% by volume)\nColor 4 | value 5.3 | 17% of image | 1 part Ivory Black : 1 part Yellow Ochre : 10 parts white + a touch of Cadmium Red Light (Ivory Black 8%, Yellow Ochre 8%, Cadmium Red Light 2%, White 82% by volume)\nColor 5 | value 6.4 | 10% of image | 1 part Yellow Ochre : 1 part Ivory Black : 20 parts white (Yellow Ochre 5%, Ivory Black 4%, White 91% by volume)\nColor 6 | value 7.4 | 12% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 3%, Ivory Black 2%, White 95% by volume)\nColor 7 | value 8.1 | 12% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 97% by volume)\nColor 8 | value 9.1 | 2% of image | Titanium White + a touch of Yellow Ochre and Cadmium Red Light (Yellow Ochre under 1%, Cadmium Red Light under 1%, White 99% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artisan · 8 colors · area brightened\n\nPAINTS\n- Winsor & Newton Artisan Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 8 of 8 mixes.\n- Winsor & Newton Artisan Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 8 mixes.\n- Winsor & Newton Artisan Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water-mixable linseed oil or medium: Optional. A drop loosens stiff mixes. Clean brushes with water.\n\nCOLORS (darkest to lightest)\nColor 1 | value 2.1 | 14% of image | 6 parts Ivory Black : 1.5 parts Cadmium Red Light : 1 part Yellow Ochre (Ivory Black 71%, Cadmium Red Light 17%, Yellow Ochre 11% by volume)\nColor 2 | value 3.3 | 18% of image | 4 parts Ivory Black : 4 parts Yellow Ochre : 1 part Cadmium Red Light : 7 parts white (Ivory Black 28%, Yellow Ochre 25%, Cadmium Red Light 6%, White 41% by volume)\nColor 3 | value 4.2 | 15% of image | 5 parts Ivory Black : 5 parts Yellow Ochre : 1 part Cadmium Red Light : 20 parts white (Ivory Black 16%, Yellow Ochre 15%, Cadmium Red Light 3%, White 66% by volume)\nColor 4 | value 5.3 | 17% of image | 1 part Ivory Black : 1 part Yellow Ochre : 10 parts white + a touch of Cadmium Red Light (Ivory Black 8%, Yellow Ochre 8%, Cadmium Red Light 2%, White 82% by volume)\nColor 5 | value 6.4 | 10% of image | 1 part Yellow Ochre : 1 part Ivory Black : 25 parts white + a touch of Cadmium Red Light (Yellow Ochre 4%, Ivory Black 4%, Cadmium Red Light under 1%, White 91% by volume)\nColor 6 | value 7.4 | 12% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 2%, Ivory Black 2%, Cadmium Red Light under 1%, White 95% by volume)\nColor 7 | value 8.1 | 12% of image | Titanium White + a touch of Yellow Ochre, Ivory Black and Cadmium Red Light (Yellow Ochre 1%, Ivory Black under 1%, Cadmium Red Light under 1%, White 98% by volume)\nColor 8 | value 9.1 | 2% of image | Titanium White + a touch of Yellow Ochre, Cadmium Red Light and Ivory Black (Yellow Ochre under 1%, Cadmium Red Light under 1%, Ivory Black under 1%, White 99% by volume)\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference.",
 			"assignHash": "68499a8871d180606198d6cf6e00532dc39cfba065729f8de5bf66464b347c5e"
 		}
 	]

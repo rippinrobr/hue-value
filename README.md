@@ -46,7 +46,7 @@ npm run dev
 | `npm run test:e2e` | The app in a browser, after a build |
 | `npm run test:offline` | Install, offline use, updates and the upgrade from the old app, after a build |
 | `npm run golden:sheet` | The painting sheet against the old app, pixel by pixel |
-| `npm run test:worker` | Large photos through the real Web Worker against the old app |
+| `npm run test:worker` | Large photos through the real Web Worker, against the old app and the engine without it |
 | `npm run test:all` | All of the above, plus types, lint and a build |
 
 ## Deploying

@@ -1,4 +1,6 @@
-// Runs the engine in a real browser worker, with large photos, against today's app.
+// Runs the engine in a real browser worker, with large photos. One-color studies are held to
+// the app before the rewrite. Limited palettes mix closer than it did now, so those are held to
+// the same engine run without the worker.
 // Run from app/ with: npm run test:worker
 import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -79,7 +81,7 @@ for (const photo of PHOTOS) {
 		{ source, width: photo.width, height: photo.height }
 	);
 	largest = png.length > (largest?.length ?? 0) ? png : largest;
-	const before = await page.evaluate(
+	const old = await page.evaluate(
 		async ({ png, CASES }) => {
 			const image = new Image();
 			image.src = png;
@@ -88,6 +90,11 @@ for (const photo of PHOTOS) {
 		},
 		{ png, CASES }
 	);
+	const direct = await test.evaluate(({ png, CASES }) => window.workerTest.run(png, CASES, true), {
+		png,
+		CASES
+	});
+	const before = CASES.map((c, i) => (c.settings.palette === 'mono' ? old[i] : direct[i]));
 	const after = await test.evaluate(({ png, CASES }) => window.workerTest.run(png, CASES), {
 		png,
 		CASES
@@ -121,4 +128,4 @@ server.close();
 await rm(outDir, { recursive: true });
 if (problems.length) console.error(problems);
 if (failed || problems.length) process.exit(1);
-console.log("The worker matches today's app.");
+console.log('The worker matches the app before the rewrite, and the engine without it.');

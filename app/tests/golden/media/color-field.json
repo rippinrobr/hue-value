@@ -462,11 +462,11 @@
 					"b": -14.952467,
 					"w": [
 						0,
-						0.394405,
-						0.018878,
-						0.586718
+						0.394479,
+						0.018692,
+						0.586828
 					],
-					"err": 50.786142,
+					"err": 50.787011,
 					"mix": "#ae6045",
 					"text": {
 						"main": "1 part Cadmium Red Light : 1.5 parts white + a touch of Ivory Black",
@@ -479,16 +479,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.069496,
-						0.010368,
-						0.056159,
-						0.863978
+						0.081769,
+						0.006929,
+						0.055619,
+						0.855683
 					],
-					"err": 0.296166,
-					"mix": "#928d82",
+					"err": 0.41952,
+					"mix": "#928e82",
 					"text": {
-						"main": "1 part Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Red Light",
-						"sub": "Yellow Ochre 7%, Ivory Black 6%, Cadmium Red Light 1%, White 86% by volume"
+						"main": "1.5 parts Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 8%, Ivory Black 6%, Cadmium Red Light under 1%, White 86% by volume"
 					}
 				},
 				{
@@ -533,20 +533,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.043323,
+						0.042559,
 						0,
-						0.011457,
-						0.94522
+						0.011685,
+						0.945756
 					],
-					"err": 36.099448,
-					"mix": "#c3c0b0",
+					"err": 36.101674,
+					"mix": "#c3bfb0",
 					"text": {
 						"main": "1 part Yellow Ochre : 20 parts white + a touch of Ivory Black",
 						"sub": "Yellow Ochre 4%, Ivory Black 1%, White 95% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Gamblin Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 8 mixes.\n- Gamblin Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 6 parts Cadmium Red Light : 1 part white (Cadmium Red Light 86%, White 14% by volume)\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Red Light : 1.5 parts white + a touch of Ivory Black (Cadmium Red Light 39%, Ivory Black 2%, White 59% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Red Light (Yellow Ochre 7%, Ivory Black 6%, Cadmium Red Light 1%, White 86% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 54%, White 46% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 35%, White 65% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Yellow Ochre : 20 parts white + a touch of Ivory Black (Yellow Ochre 4%, Ivory Black 1%, White 95% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Gamblin Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 8 mixes.\n- Gamblin Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 6 parts Cadmium Red Light : 1 part white (Cadmium Red Light 86%, White 14% by volume)\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Red Light : 1.5 parts white + a touch of Ivory Black (Cadmium Red Light 39%, Ivory Black 2%, White 59% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1.5 parts Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Red Light (Yellow Ochre 8%, Ivory Black 6%, Cadmium Red Light under 1%, White 86% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 54%, White 46% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 35%, White 65% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Yellow Ochre : 20 parts white + a touch of Ivory Black (Yellow Ochre 4%, Ivory Black 1%, White 95% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-primary",
@@ -582,15 +582,15 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.445705,
-						0.014046,
-						0.540249
+						0.454779,
+						0.013129,
+						0.532092
 					],
-					"err": 38.027599,
-					"mix": "#864593",
+					"err": 38.025762,
+					"mix": "#874592",
 					"text": {
 						"main": "1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue",
-						"sub": "Quinacridone Magenta 45%, Phthalo Blue 1%, White 54% by volume"
+						"sub": "Quinacridone Magenta 45%, Phthalo Blue 1%, White 53% by volume"
 					}
 				},
 				{
@@ -617,16 +617,16 @@
 					"a": 53.166416,
 					"b": -14.952467,
 					"w": [
-						0.01834,
-						0.284998,
+						0.01816,
+						0.28505,
 						0,
-						0.696662
+						0.69679
 					],
-					"err": 1.26619,
+					"err": 1.2774,
 					"mix": "#c55699",
 					"text": {
 						"main": "1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium",
-						"sub": "Quinacridone Magenta 28%, Hansa Yellow Medium 2%, White 70% by volume"
+						"sub": "Quinacridone Magenta 29%, Hansa Yellow Medium 2%, White 70% by volume"
 					}
 				},
 				{
@@ -635,12 +635,12 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.079971,
-						0.032436,
-						0.013107,
-						0.874485
+						0.079997,
+						0.032122,
+						0.013111,
+						0.874769
 					],
-					"err": 1.119923,
+					"err": 1.180508,
 					"mix": "#908d82",
 					"text": {
 						"main": "1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue",
@@ -653,16 +653,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.878493,
-						0.01142,
-						0.003379,
-						0.106708
+						0.86852,
+						0.011605,
+						0.003381,
+						0.116494
 					],
-					"err": 0.713178,
-					"mix": "#b8ae34",
+					"err": 0.601541,
+					"mix": "#b8ad34",
 					"text": {
-						"main": "8 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue",
-						"sub": "Hansa Yellow Medium 88%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 11% by volume"
+						"main": "7 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue",
+						"sub": "Hansa Yellow Medium 87%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 12% by volume"
 					}
 				},
 				{
@@ -671,16 +671,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.61918,
+						0.604989,
 						0,
-						0.005559,
-						0.375261
+						0.005594,
+						0.389416
 					],
-					"err": 38.182934,
-					"mix": "#acba3e",
+					"err": 38.184139,
+					"mix": "#acba3f",
 					"text": {
 						"main": "1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue",
-						"sub": "Hansa Yellow Medium 62%, Phthalo Blue under 1%, White 38% by volume"
+						"sub": "Hansa Yellow Medium 60%, Phthalo Blue under 1%, White 39% by volume"
 					}
 				},
 				{
@@ -689,20 +689,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.030315,
+						0.031178,
 						0,
-						0.006334,
-						0.963351
+						0.006289,
+						0.962533
 					],
-					"err": 27.966526,
-					"mix": "#aabda6",
+					"err": 27.959238,
+					"mix": "#aabda5",
 					"text": {
 						"main": "Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue",
 						"sub": "Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Hansa Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Gamblin Quinacridone Magenta (PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Gamblin Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 3 parts Quinacridone Magenta : 1 part Phthalo Blue : 11 parts white (Quinacridone Magenta 21%, Phthalo Blue 7%, White 73% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue (Quinacridone Magenta 45%, Phthalo Blue 1%, White 54% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2 parts Hansa Yellow Medium : 1 part Quinacridone Magenta (Hansa Yellow Medium 67%, Quinacridone Magenta 33% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium (Quinacridone Magenta 28%, Hansa Yellow Medium 2%, White 70% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 8%, Quinacridone Magenta 3%, Phthalo Blue 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 8 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 88%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 11% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue (Hansa Yellow Medium 62%, Phthalo Blue under 1%, White 38% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue (Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Hansa Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Gamblin Quinacridone Magenta (PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Gamblin Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 3 parts Quinacridone Magenta : 1 part Phthalo Blue : 11 parts white (Quinacridone Magenta 21%, Phthalo Blue 7%, White 73% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue (Quinacridone Magenta 45%, Phthalo Blue 1%, White 53% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2 parts Hansa Yellow Medium : 1 part Quinacridone Magenta (Hansa Yellow Medium 67%, Quinacridone Magenta 33% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium (Quinacridone Magenta 29%, Hansa Yellow Medium 2%, White 70% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 8%, Quinacridone Magenta 3%, Phthalo Blue 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 7 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 87%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 12% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue (Hansa Yellow Medium 60%, Phthalo Blue under 1%, White 39% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue (Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-warmcool",
@@ -787,14 +787,14 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.026811,
-						0.048676,
-						0.924513
+						0.025913,
+						0.051268,
+						0.922819
 					],
-					"err": 1.544225,
-					"mix": "#968d83",
+					"err": 1.397957,
+					"mix": "#958c83",
 					"text": {
-						"main": "1 part Ivory Black : 19 parts white + a touch of Transparent Earth Red",
+						"main": "1 part Ivory Black : 18 parts white + a touch of Transparent Earth Red",
 						"sub": "Ivory Black 5%, Transparent Earth Red 3%, White 92% by volume"
 					}
 				},
@@ -839,18 +839,18 @@
 					"b": 1.325129,
 					"w": [
 						0,
-						0.014239,
-						0.985761
+						0.013208,
+						0.986792
 					],
-					"err": 37.755917,
-					"mix": "#c0bfc0",
+					"err": 37.755181,
+					"mix": "#c2c1c2",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black",
 						"sub": "Ivory Black 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Transparent Earth Red (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 4 of 8 mixes.\n- Gamblin Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 5 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 1 part Transparent Earth Red : 2 parts white (Transparent Earth Red 33%, White 67% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Ivory Black : 9 parts white (Ivory Black 10%, White 90% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Ivory Black : 19 parts white + a touch of Transparent Earth Red (Ivory Black 5%, Transparent Earth Red 3%, White 92% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Transparent Earth Red : 13 parts white (Transparent Earth Red 7%, White 93% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | Titanium White + a touch of Transparent Earth Red (Transparent Earth Red 3%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Ivory Black (Ivory Black 1%, White 99% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Transparent Earth Red and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Gamblin · 8 colors\n\nPAINTS\n- Gamblin Transparent Earth Red (PR101): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 4 of 8 mixes.\n- Gamblin Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 5 of 8 mixes.\n- Gamblin Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 1 part Transparent Earth Red : 2 parts white (Transparent Earth Red 33%, White 67% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Ivory Black : 9 parts white (Ivory Black 10%, White 90% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Ivory Black : 18 parts white + a touch of Transparent Earth Red (Ivory Black 5%, Transparent Earth Red 3%, White 92% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Transparent Earth Red : 13 parts white (Transparent Earth Red 7%, White 93% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | Titanium White + a touch of Transparent Earth Red (Transparent Earth Red 3%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Ivory Black (Ivory Black 1%, White 99% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Transparent Earth Red and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Keep the oil content low in early layers (fat over lean).\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-zorn-colors-12",
@@ -959,12 +959,12 @@
 					"b": -17.972522,
 					"w": [
 						0,
-						0.480968,
-						0.018189,
-						0.500843
+						0.48405,
+						0.016938,
+						0.499012
 					],
-					"err": 55.978069,
-					"mix": "#ac593f",
+					"err": 55.977827,
+					"mix": "#ae593f",
 					"text": {
 						"main": "1 part Cadmium Red Light : 1 part white + a touch of Ivory Black",
 						"sub": "Cadmium Red Light 48%, Ivory Black 2%, White 50% by volume"
@@ -976,12 +976,12 @@
 					"a": 17.128503,
 					"b": 57.719601,
 					"w": [
-						0.536355,
-						0.033236,
+						0.536534,
+						0.032915,
 						0,
-						0.430409
+						0.430552
 					],
-					"err": 22.653004,
+					"err": 22.652474,
 					"mix": "#be9458",
 					"text": {
 						"main": "16 parts Yellow Ochre : 1 part Cadmium Red Light : 13 parts white",
@@ -995,12 +995,12 @@
 					"b": 6.903159,
 					"w": [
 						0,
-						0.022186,
-						0.013673,
-						0.964141
+						0.021961,
+						0.014051,
+						0.963988
 					],
-					"err": 5.760308,
-					"mix": "#c0afa0",
+					"err": 5.745209,
+					"mix": "#bfafa0",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Red Light and Ivory Black",
 						"sub": "Cadmium Red Light 2%, Ivory Black 1%, White 96% by volume"
@@ -1066,13 +1066,13 @@
 					"a": -44.45675,
 					"b": 14.386101,
 					"w": [
-						0.10708,
+						0.10801,
 						0,
-						0.007965,
-						0.884956
+						0.008272,
+						0.883718
 					],
-					"err": 41.43183,
-					"mix": "#c7c09e",
+					"err": 41.434039,
+					"mix": "#c6bf9d",
 					"text": {
 						"main": "1 part Yellow Ochre : 8 parts white + a touch of Ivory Black",
 						"sub": "Yellow Ochre 11%, Ivory Black under 1%, White 88% by volume"
@@ -1115,12 +1115,12 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.246475,
-						0.014098,
-						0.739426
+						0.246624,
+						0.013504,
+						0.739872
 					],
-					"err": 46.867582,
-					"mix": "#864a88",
+					"err": 46.869085,
+					"mix": "#874a88",
 					"text": {
 						"main": "1 part Permanent Rose : 3 parts white + a touch of Winsor Blue (Green Shade)",
 						"sub": "Permanent Rose 25%, Winsor Blue (Green Shade) 1%, White 74% by volume"
@@ -1168,12 +1168,12 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.073899,
-						0.023056,
-						0.012596,
-						0.890449
+						0.073916,
+						0.022831,
+						0.012599,
+						0.890654
 					],
-					"err": 0.756086,
+					"err": 0.768412,
 					"mix": "#928e84",
 					"text": {
 						"main": "1 part Winsor Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue (Green Shade)",
@@ -1186,16 +1186,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.801106,
-						0.008011,
-						0.003424,
-						0.187459
+						0.887179,
+						0.007536,
+						0.003578,
+						0.101707
 					],
-					"err": 0.300923,
-					"mix": "#b8ae36",
+					"err": 0.818604,
+					"mix": "#b7ae34",
 					"text": {
-						"main": "4 parts Winsor Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Green Shade)",
-						"sub": "Winsor Yellow 80%, Permanent Rose under 1%, Winsor Blue (Green Shade) under 1%, White 19% by volume"
+						"main": "9 parts Winsor Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Green Shade)",
+						"sub": "Winsor Yellow 89%, Permanent Rose under 1%, Winsor Blue (Green Shade) under 1%, White 10% by volume"
 					}
 				},
 				{
@@ -1204,16 +1204,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.608573,
+						0.604651,
 						0,
-						0.006133,
-						0.385295
+						0.00615,
+						0.389199
 					],
-					"err": 37.353567,
+					"err": 37.355495,
 					"mix": "#a9ba3f",
 					"text": {
 						"main": "1.5 parts Winsor Yellow : 1 part white + a touch of Winsor Blue (Green Shade)",
-						"sub": "Winsor Yellow 61%, Winsor Blue (Green Shade) under 1%, White 39% by volume"
+						"sub": "Winsor Yellow 60%, Winsor Blue (Green Shade) under 1%, White 39% by volume"
 					}
 				},
 				{
@@ -1222,12 +1222,12 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.031162,
+						0.031458,
 						0,
-						0.007055,
-						0.961783
+						0.007051,
+						0.961491
 					],
-					"err": 27.208817,
+					"err": 27.207344,
 					"mix": "#a7bca4",
 					"text": {
 						"main": "Titanium White + a touch of Winsor Yellow and Winsor Blue (Green Shade)",
@@ -1235,7 +1235,7 @@
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artists' Oil · 8 colors\n\nPAINTS\n- Winsor & Newton Artists' Oil Winsor Yellow (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Artists' Oil Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Artists' Oil Winsor Blue (Green Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Artists' Oil Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Winsor Blue (Green Shade) : 14 parts white (Permanent Rose 14%, Winsor Blue (Green Shade) 6%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Winsor Blue (Green Shade) (Permanent Rose 25%, Winsor Blue (Green Shade) 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Winsor Yellow : 1 part Permanent Rose (Winsor Yellow 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Winsor Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue (Green Shade) (Winsor Yellow 7%, Permanent Rose 2%, Winsor Blue (Green Shade) 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 4 parts Winsor Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Green Shade) (Winsor Yellow 80%, Permanent Rose under 1%, Winsor Blue (Green Shade) under 1%, White 19% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Winsor Yellow : 1 part white + a touch of Winsor Blue (Green Shade) (Winsor Yellow 61%, Winsor Blue (Green Shade) under 1%, White 39% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Winsor Yellow and Winsor Blue (Green Shade) (Winsor Yellow 3%, Winsor Blue (Green Shade) under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Winsor Blue (Green Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Artists' Oil · 8 colors\n\nPAINTS\n- Winsor & Newton Artists' Oil Winsor Yellow (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Artists' Oil Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Artists' Oil Winsor Blue (Green Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Artists' Oil Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Winsor Blue (Green Shade) : 14 parts white (Permanent Rose 14%, Winsor Blue (Green Shade) 6%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Winsor Blue (Green Shade) (Permanent Rose 25%, Winsor Blue (Green Shade) 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Winsor Yellow : 1 part Permanent Rose (Winsor Yellow 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Winsor Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue (Green Shade) (Winsor Yellow 7%, Permanent Rose 2%, Winsor Blue (Green Shade) 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 9 parts Winsor Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Green Shade) (Winsor Yellow 89%, Permanent Rose under 1%, Winsor Blue (Green Shade) under 1%, White 10% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Winsor Yellow : 1 part white + a touch of Winsor Blue (Green Shade) (Winsor Yellow 60%, Winsor Blue (Green Shade) under 1%, White 39% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Winsor Yellow and Winsor Blue (Green Shade) (Winsor Yellow 3%, Winsor Blue (Green Shade) under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Winsor Blue (Green Shade) is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-primary-rembrandt",
@@ -1271,12 +1271,12 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.246475,
-						0.014098,
-						0.739426
+						0.246624,
+						0.013504,
+						0.739872
 					],
-					"err": 46.919255,
-					"mix": "#864a88",
+					"err": 46.91913,
+					"mix": "#874a88",
 					"text": {
 						"main": "1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue Green 576",
 						"sub": "Quinacridone Rose 366 25%, Phthalo Blue Green 576 1%, White 74% by volume"
@@ -1324,16 +1324,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.096984,
-						0.023043,
-						0.012275,
-						0.867698
+						0.08907,
+						0.02251,
+						0.011842,
+						0.876579
 					],
-					"err": 0.733718,
-					"mix": "#928e82",
+					"err": 0.904795,
+					"mix": "#938f85",
 					"text": {
-						"main": "1 part Permanent Yellow Light 283 : 9 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576",
-						"sub": "Permanent Yellow Light 283 10%, Quinacridone Rose 366 2%, Phthalo Blue Green 576 1%, White 87% by volume"
+						"main": "1 part Permanent Yellow Light 283 : 10 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576",
+						"sub": "Permanent Yellow Light 283 9%, Quinacridone Rose 366 2%, Phthalo Blue Green 576 1%, White 88% by volume"
 					}
 				},
 				{
@@ -1342,16 +1342,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.991084,
-						0.006057,
-						0.002859,
-						0
+						0.959283,
+						0.006061,
+						0.002878,
+						0.031779
 					],
-					"err": 1.250597,
-					"mix": "#b7ad32",
+					"err": 0.989112,
+					"mix": "#b7ae33",
 					"text": {
-						"main": "Permanent Yellow Light 283 + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576",
-						"sub": "Permanent Yellow Light 283 99%, Quinacridone Rose 366 under 1%, Phthalo Blue Green 576 under 1% by volume"
+						"main": "Permanent Yellow Light 283 + a touch of Quinacridone Rose 366, Phthalo Blue Green 576 and white",
+						"sub": "Permanent Yellow Light 283 96%, Quinacridone Rose 366 under 1%, Phthalo Blue Green 576 under 1%, White 3% by volume"
 					}
 				},
 				{
@@ -1360,16 +1360,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.65747,
+						0.649594,
 						0,
-						0.005367,
-						0.337164
+						0.005451,
+						0.344955
 					],
-					"err": 37.579717,
-					"mix": "#aaba40",
+					"err": 37.58087,
+					"mix": "#a9b940",
 					"text": {
 						"main": "2 parts Permanent Yellow Light 283 : 1 part white + a touch of Phthalo Blue Green 576",
-						"sub": "Permanent Yellow Light 283 66%, Phthalo Blue Green 576 under 1%, White 34% by volume"
+						"sub": "Permanent Yellow Light 283 65%, Phthalo Blue Green 576 under 1%, White 34% by volume"
 					}
 				},
 				{
@@ -1378,20 +1378,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.038664,
+						0.038343,
 						0,
-						0.006676,
-						0.95466
+						0.006771,
+						0.954886
 					],
-					"err": 27.065302,
-					"mix": "#a9bda5",
+					"err": 27.056996,
+					"mix": "#a8bda5",
 					"text": {
 						"main": "1 part Permanent Yellow Light 283 : 25 parts white + a touch of Phthalo Blue Green 576",
 						"sub": "Permanent Yellow Light 283 4%, Phthalo Blue Green 576 under 1%, White 95% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Rembrandt · 8 colors\n\nPAINTS\n- Rembrandt Permanent Yellow Light 283 (PY154): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Rembrandt Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Rembrandt Phthalo Blue Green 576 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Rembrandt Titanium White 105: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Quinacridone Rose 366 : 1 part Phthalo Blue Green 576 : 14 parts white (Quinacridone Rose 366 14%, Phthalo Blue Green 576 6%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue Green 576 (Quinacridone Rose 366 25%, Phthalo Blue Green 576 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Permanent Yellow Light 283 : 1 part Quinacridone Rose 366 (Permanent Yellow Light 283 80%, Quinacridone Rose 366 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 5 parts white (Quinacridone Rose 366 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Permanent Yellow Light 283 : 9 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576 (Permanent Yellow Light 283 10%, Quinacridone Rose 366 2%, Phthalo Blue Green 576 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | Permanent Yellow Light 283 + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576 (Permanent Yellow Light 283 99%, Quinacridone Rose 366 under 1%, Phthalo Blue Green 576 under 1% by volume)\nColor 7 | value 7.5 | 10% of image | 2 parts Permanent Yellow Light 283 : 1 part white + a touch of Phthalo Blue Green 576 (Permanent Yellow Light 283 66%, Phthalo Blue Green 576 under 1%, White 34% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Permanent Yellow Light 283 : 25 parts white + a touch of Phthalo Blue Green 576 (Permanent Yellow Light 283 4%, Phthalo Blue Green 576 under 1%, White 95% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue Green 576 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Rembrandt · 8 colors\n\nPAINTS\n- Rembrandt Permanent Yellow Light 283 (PY154): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Rembrandt Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Rembrandt Phthalo Blue Green 576 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Rembrandt Titanium White 105: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Quinacridone Rose 366 : 1 part Phthalo Blue Green 576 : 14 parts white (Quinacridone Rose 366 14%, Phthalo Blue Green 576 6%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue Green 576 (Quinacridone Rose 366 25%, Phthalo Blue Green 576 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Permanent Yellow Light 283 : 1 part Quinacridone Rose 366 (Permanent Yellow Light 283 80%, Quinacridone Rose 366 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 5 parts white (Quinacridone Rose 366 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Permanent Yellow Light 283 : 10 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue Green 576 (Permanent Yellow Light 283 9%, Quinacridone Rose 366 2%, Phthalo Blue Green 576 1%, White 88% by volume)\nColor 6 | value 7.0 | 12% of image | Permanent Yellow Light 283 + a touch of Quinacridone Rose 366, Phthalo Blue Green 576 and white (Permanent Yellow Light 283 96%, Quinacridone Rose 366 under 1%, Phthalo Blue Green 576 under 1%, White 3% by volume)\nColor 7 | value 7.5 | 10% of image | 2 parts Permanent Yellow Light 283 : 1 part white + a touch of Phthalo Blue Green 576 (Permanent Yellow Light 283 65%, Phthalo Blue Green 576 under 1%, White 34% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Permanent Yellow Light 283 : 25 parts white + a touch of Phthalo Blue Green 576 (Permanent Yellow Light 283 4%, Phthalo Blue Green 576 under 1%, White 95% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue Green 576 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-primary-winton",
@@ -1427,11 +1427,11 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.24644,
-						0.014239,
-						0.739321
+						0.246461,
+						0.014156,
+						0.739383
 					],
-					"err": 46.629473,
+					"err": 46.629955,
 					"mix": "#854a88",
 					"text": {
 						"main": "1 part Permanent Rose : 3 parts white + a touch of Phthalo Blue",
@@ -1480,12 +1480,12 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.073447,
-						0.021545,
-						0.012624,
-						0.892384
+						0.073463,
+						0.021334,
+						0.012626,
+						0.892577
 					],
-					"err": 1.089414,
+					"err": 1.084112,
 					"mix": "#918e84",
 					"text": {
 						"main": "1 part Cadmium Yellow Pale Hue : 12 parts white + a touch of Permanent Rose and Phthalo Blue",
@@ -1498,16 +1498,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.852863,
-						0.007753,
-						0.003313,
-						0.13607
+						0.872131,
+						0.007408,
+						0.003482,
+						0.116979
 					],
-					"err": 0.616215,
-					"mix": "#b9ad35",
+					"err": 0.540275,
+					"mix": "#b7ad34",
 					"text": {
-						"main": "6 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue",
-						"sub": "Cadmium Yellow Pale Hue 85%, Permanent Rose under 1%, Phthalo Blue under 1%, White 14% by volume"
+						"main": "7 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue",
+						"sub": "Cadmium Yellow Pale Hue 87%, Permanent Rose under 1%, Phthalo Blue under 1%, White 12% by volume"
 					}
 				},
 				{
@@ -1516,16 +1516,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.61918,
+						0.604989,
 						0,
-						0.005559,
-						0.375261
+						0.005594,
+						0.389416
 					],
-					"err": 38.182934,
-					"mix": "#acba3e",
+					"err": 38.184139,
+					"mix": "#acba3f",
 					"text": {
 						"main": "1.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue",
-						"sub": "Cadmium Yellow Pale Hue 62%, Phthalo Blue under 1%, White 38% by volume"
+						"sub": "Cadmium Yellow Pale Hue 60%, Phthalo Blue under 1%, White 39% by volume"
 					}
 				},
 				{
@@ -1534,20 +1534,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.030315,
+						0.031178,
 						0,
-						0.006334,
-						0.963351
+						0.006289,
+						0.962533
 					],
-					"err": 27.966526,
-					"mix": "#aabda6",
+					"err": 27.959238,
+					"mix": "#aabda5",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue",
 						"sub": "Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Winton · 8 colors\n\nPAINTS\n- Winsor & Newton Winton Cadmium Yellow Pale Hue (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Winton Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Winton Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Winton Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Permanent Rose : 1 part Phthalo Blue : 13 parts white (Permanent Rose 13%, Phthalo Blue 6%, White 80% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Phthalo Blue (Permanent Rose 25%, Phthalo Blue 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Cadmium Yellow Pale Hue : 1 part Permanent Rose (Cadmium Yellow Pale Hue 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Cadmium Yellow Pale Hue : 12 parts white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 7%, Permanent Rose 2%, Phthalo Blue 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 6 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 85%, Permanent Rose under 1%, Phthalo Blue under 1%, White 14% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue (Cadmium Yellow Pale Hue 62%, Phthalo Blue under 1%, White 38% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue (Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Winton · 8 colors\n\nPAINTS\n- Winsor & Newton Winton Cadmium Yellow Pale Hue (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Winton Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Winton Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Winton Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Permanent Rose : 1 part Phthalo Blue : 13 parts white (Permanent Rose 13%, Phthalo Blue 6%, White 80% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Phthalo Blue (Permanent Rose 25%, Phthalo Blue 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Cadmium Yellow Pale Hue : 1 part Permanent Rose (Cadmium Yellow Pale Hue 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Cadmium Yellow Pale Hue : 12 parts white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 7%, Permanent Rose 2%, Phthalo Blue 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 7 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 87%, Permanent Rose under 1%, Phthalo Blue under 1%, White 12% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue (Cadmium Yellow Pale Hue 60%, Phthalo Blue under 1%, White 39% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue (Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-primary-gamblin-1980",
@@ -1583,15 +1583,15 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.445705,
-						0.014046,
-						0.540249
+						0.454779,
+						0.013129,
+						0.532092
 					],
-					"err": 38.027599,
-					"mix": "#864593",
+					"err": 38.025762,
+					"mix": "#874592",
 					"text": {
 						"main": "1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue",
-						"sub": "Quinacridone Magenta 45%, Phthalo Blue 1%, White 54% by volume"
+						"sub": "Quinacridone Magenta 45%, Phthalo Blue 1%, White 53% by volume"
 					}
 				},
 				{
@@ -1618,16 +1618,16 @@
 					"a": 53.166416,
 					"b": -14.952467,
 					"w": [
-						0.01834,
-						0.284998,
+						0.01816,
+						0.28505,
 						0,
-						0.696662
+						0.69679
 					],
-					"err": 1.26619,
+					"err": 1.2774,
 					"mix": "#c55699",
 					"text": {
 						"main": "1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium",
-						"sub": "Quinacridone Magenta 28%, Hansa Yellow Medium 2%, White 70% by volume"
+						"sub": "Quinacridone Magenta 29%, Hansa Yellow Medium 2%, White 70% by volume"
 					}
 				},
 				{
@@ -1636,12 +1636,12 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.079971,
-						0.032436,
-						0.013107,
-						0.874485
+						0.079997,
+						0.032122,
+						0.013111,
+						0.874769
 					],
-					"err": 1.119923,
+					"err": 1.180508,
 					"mix": "#908d82",
 					"text": {
 						"main": "1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue",
@@ -1654,16 +1654,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.878493,
-						0.01142,
-						0.003379,
-						0.106708
+						0.86852,
+						0.011605,
+						0.003381,
+						0.116494
 					],
-					"err": 0.713178,
-					"mix": "#b8ae34",
+					"err": 0.601541,
+					"mix": "#b8ad34",
 					"text": {
-						"main": "8 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue",
-						"sub": "Hansa Yellow Medium 88%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 11% by volume"
+						"main": "7 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue",
+						"sub": "Hansa Yellow Medium 87%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 12% by volume"
 					}
 				},
 				{
@@ -1672,16 +1672,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.61918,
+						0.604989,
 						0,
-						0.005559,
-						0.375261
+						0.005594,
+						0.389416
 					],
-					"err": 38.182934,
-					"mix": "#acba3e",
+					"err": 38.184139,
+					"mix": "#acba3f",
 					"text": {
 						"main": "1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue",
-						"sub": "Hansa Yellow Medium 62%, Phthalo Blue under 1%, White 38% by volume"
+						"sub": "Hansa Yellow Medium 60%, Phthalo Blue under 1%, White 39% by volume"
 					}
 				},
 				{
@@ -1690,20 +1690,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.030315,
+						0.031178,
 						0,
-						0.006334,
-						0.963351
+						0.006289,
+						0.962533
 					],
-					"err": 27.966526,
-					"mix": "#aabda6",
+					"err": 27.959238,
+					"mix": "#aabda5",
 					"text": {
 						"main": "Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue",
 						"sub": "Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Gamblin 1980 · 8 colors\n\nPAINTS\n- Gamblin 1980 Hansa Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Gamblin 1980 Quinacridone Magenta (PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Gamblin 1980 Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Gamblin 1980 Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 3 parts Quinacridone Magenta : 1 part Phthalo Blue : 11 parts white (Quinacridone Magenta 21%, Phthalo Blue 7%, White 73% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue (Quinacridone Magenta 45%, Phthalo Blue 1%, White 54% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2 parts Hansa Yellow Medium : 1 part Quinacridone Magenta (Hansa Yellow Medium 67%, Quinacridone Magenta 33% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium (Quinacridone Magenta 28%, Hansa Yellow Medium 2%, White 70% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 8%, Quinacridone Magenta 3%, Phthalo Blue 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 8 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 88%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 11% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue (Hansa Yellow Medium 62%, Phthalo Blue under 1%, White 38% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue (Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Gamblin 1980 · 8 colors\n\nPAINTS\n- Gamblin 1980 Hansa Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Gamblin 1980 Quinacridone Magenta (PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Gamblin 1980 Phthalo Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Gamblin 1980 Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 3 parts Quinacridone Magenta : 1 part Phthalo Blue : 11 parts white (Quinacridone Magenta 21%, Phthalo Blue 7%, White 73% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Magenta : 1 part white + a touch of Phthalo Blue (Quinacridone Magenta 45%, Phthalo Blue 1%, White 53% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2 parts Hansa Yellow Medium : 1 part Quinacridone Magenta (Hansa Yellow Medium 67%, Quinacridone Magenta 33% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Magenta : 2.5 parts white + a touch of Hansa Yellow Medium (Quinacridone Magenta 29%, Hansa Yellow Medium 2%, White 70% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Hansa Yellow Medium : 11 parts white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 8%, Quinacridone Magenta 3%, Phthalo Blue 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 7 parts Hansa Yellow Medium : 1 part white + a touch of Quinacridone Magenta and Phthalo Blue (Hansa Yellow Medium 87%, Quinacridone Magenta 1%, Phthalo Blue under 1%, White 12% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Hansa Yellow Medium : 1 part white + a touch of Phthalo Blue (Hansa Yellow Medium 60%, Phthalo Blue under 1%, White 39% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Hansa Yellow Medium and Phthalo Blue (Hansa Yellow Medium 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "oil-primary-van-gogh-oil",
@@ -1739,11 +1739,11 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.24644,
-						0.014239,
-						0.739321
+						0.246461,
+						0.014156,
+						0.739383
 					],
-					"err": 46.629473,
+					"err": 46.629955,
 					"mix": "#854a88",
 					"text": {
 						"main": "1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue 570",
@@ -1792,13 +1792,13 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.09098,
-						0.022272,
-						0.01181,
-						0.874938
+						0.09113,
+						0.021171,
+						0.012852,
+						0.874847
 					],
-					"err": 0.444394,
-					"mix": "#948e83",
+					"err": 1.027125,
+					"mix": "#918e83",
 					"text": {
 						"main": "1 part Azo Yellow Medium 269 : 10 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
 						"sub": "Azo Yellow Medium 269 9%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 87% by volume"
@@ -1810,13 +1810,13 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.98909,
-						0.007388,
-						0.003522,
+						0.988775,
+						0.007635,
+						0.003589,
 						0
 					],
-					"err": 0.297672,
-					"mix": "#b7ae36",
+					"err": 0.512607,
+					"mix": "#b7ad36",
 					"text": {
 						"main": "Azo Yellow Medium 269 + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
 						"sub": "Azo Yellow Medium 269 99%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1% by volume"
@@ -1828,16 +1828,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.742397,
+						0.719889,
 						0,
-						0.005555,
-						0.252048
+						0.005594,
+						0.274518
 					],
-					"err": 38.182942,
-					"mix": "#acba3e",
+					"err": 38.185465,
+					"mix": "#acba3f",
 					"text": {
-						"main": "3 parts Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 74%, Phthalo Blue 570 under 1%, White 25% by volume"
+						"main": "2.5 parts Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570",
+						"sub": "Azo Yellow Medium 269 72%, Phthalo Blue 570 under 1%, White 27% by volume"
 					}
 				},
 				{
@@ -1846,20 +1846,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.038664,
+						0.03798,
 						0,
-						0.006676,
-						0.95466
+						0.006614,
+						0.955406
 					],
-					"err": 27.964355,
-					"mix": "#a8bba4",
+					"err": 27.964501,
+					"mix": "#a9bba4",
 					"text": {
-						"main": "1 part Azo Yellow Medium 269 : 25 parts white + a touch of Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 4%, Phthalo Blue 570 under 1%, White 95% by volume"
+						"main": "Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570",
+						"sub": "Azo Yellow Medium 269 4%, Phthalo Blue 570 under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Van Gogh Oil · 8 colors\n\nPAINTS\n- Van Gogh Oil Azo Yellow Medium 269 (PY74, PW6): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Van Gogh Oil Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Van Gogh Oil Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Van Gogh Oil Titanium White 105: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 13 parts white (Quinacridone Rose 366 13%, Phthalo Blue 570 6%, White 80% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 25%, Phthalo Blue 570 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Azo Yellow Medium 269 : 1 part Quinacridone Rose 366 (Azo Yellow Medium 269 80%, Quinacridone Rose 366 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 5 parts white (Quinacridone Rose 366 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 10 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 9%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | Azo Yellow Medium 269 + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 99%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1% by volume)\nColor 7 | value 7.5 | 10% of image | 3 parts Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570 (Azo Yellow Medium 269 74%, Phthalo Blue 570 under 1%, White 25% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Azo Yellow Medium 269 : 25 parts white + a touch of Phthalo Blue 570 (Azo Yellow Medium 269 4%, Phthalo Blue 570 under 1%, White 95% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Van Gogh Oil · 8 colors\n\nPAINTS\n- Van Gogh Oil Azo Yellow Medium 269 (PY74, PW6): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Van Gogh Oil Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Van Gogh Oil Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Van Gogh Oil Titanium White 105: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Linseed oil or painting medium: Optional. A drop loosens stiff mixes. Clean brushes with odorless mineral spirits.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 13 parts white (Quinacridone Rose 366 13%, Phthalo Blue 570 6%, White 80% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 3 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 25%, Phthalo Blue 570 1%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Azo Yellow Medium 269 : 1 part Quinacridone Rose 366 (Azo Yellow Medium 269 80%, Quinacridone Rose 366 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 5 parts white (Quinacridone Rose 366 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 10 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 9%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | Azo Yellow Medium 269 + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 99%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1% by volume)\nColor 7 | value 7.5 | 10% of image | 2.5 parts Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570 (Azo Yellow Medium 269 72%, Phthalo Blue 570 under 1%, White 27% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570 (Azo Yellow Medium 269 4%, Phthalo Blue 570 under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Keep the oil content low in early layers (fat over lean).\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-mono",
@@ -2322,12 +2322,12 @@
 					"b": -14.952467,
 					"w": [
 						0,
-						0.323834,
-						0.013778,
-						0.662388
+						0.323617,
+						0.014439,
+						0.661944
 					],
-					"err": 51.205708,
-					"mix": "#b6684b",
+					"err": 51.205104,
+					"mix": "#b5684b",
 					"text": {
 						"main": "1 part Cadmium Red Light : 2 parts white + a touch of Ivory Black",
 						"sub": "Cadmium Red Light 32%, Ivory Black 1%, White 66% by volume"
@@ -2339,16 +2339,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.08097,
-						0,
-						0.047911,
-						0.871118
+						0.060713,
+						0.007901,
+						0.044352,
+						0.887034
 					],
-					"err": 1.210475,
-					"mix": "#97958a",
+					"err": 0.248684,
+					"mix": "#9b968a",
 					"text": {
-						"main": "1.5 parts Yellow Ochre : 1 part Ivory Black : 18 parts white",
-						"sub": "Yellow Ochre 8%, Ivory Black 5%, White 87% by volume"
+						"main": "1.5 parts Yellow Ochre : 1 part Ivory Black : 20 parts white + a touch of Cadmium Red Light",
+						"sub": "Yellow Ochre 6%, Ivory Black 4%, Cadmium Red Light under 1%, White 89% by volume"
 					}
 				},
 				{
@@ -2393,20 +2393,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.034382,
+						0.035508,
 						0,
-						0.007836,
-						0.957781
+						0.008057,
+						0.956435
 					],
-					"err": 36.056251,
-					"mix": "#ccc9b8",
+					"err": 36.054928,
+					"mix": "#cbc8b8",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre and Ivory Black",
-						"sub": "Yellow Ochre 3%, Ivory Black under 1%, White 96% by volume"
+						"sub": "Yellow Ochre 4%, Ivory Black under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Professional Acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Winsor & Newton Professional Acrylic Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 2 of 8 mixes.\n- Winsor & Newton Professional Acrylic Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2.5 parts Cadmium Red Light : 1 part white (Cadmium Red Light 71%, White 29% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Red Light : 2 parts white + a touch of Ivory Black (Cadmium Red Light 32%, Ivory Black 1%, White 66% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1.5 parts Yellow Ochre : 1 part Ivory Black : 18 parts white (Yellow Ochre 8%, Ivory Black 5%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 48%, White 52% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 3%, Ivory Black under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Professional Acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Winsor & Newton Professional Acrylic Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 8 mixes.\n- Winsor & Newton Professional Acrylic Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 2.5 parts Cadmium Red Light : 1 part white (Cadmium Red Light 71%, White 29% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Red Light : 2 parts white + a touch of Ivory Black (Cadmium Red Light 32%, Ivory Black 1%, White 66% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1.5 parts Yellow Ochre : 1 part Ivory Black : 20 parts white + a touch of Cadmium Red Light (Yellow Ochre 6%, Ivory Black 4%, Cadmium Red Light under 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 48%, White 52% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 4%, Ivory Black under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-primary",
@@ -2442,15 +2442,15 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.228006,
-						0.011976,
-						0.760018
+						0.211811,
+						0.01155,
+						0.776639
 					],
-					"err": 46.497421,
-					"mix": "#8b4d8b",
+					"err": 46.499337,
+					"mix": "#8d4f8e",
 					"text": {
-						"main": "1 part Permanent Rose : 3 parts white + a touch of Phthalo Blue (Green Shade)",
-						"sub": "Permanent Rose 23%, Phthalo Blue (Green Shade) 1%, White 76% by volume"
+						"main": "1 part Permanent Rose : 4 parts white + a touch of Phthalo Blue (Green Shade)",
+						"sub": "Permanent Rose 21%, Phthalo Blue (Green Shade) 1%, White 78% by volume"
 					}
 				},
 				{
@@ -2495,16 +2495,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.062834,
-						0.018878,
-						0.009737,
-						0.908551
+						0.062741,
+						0.019953,
+						0.010096,
+						0.907209
 					],
-					"err": 0.497046,
-					"mix": "#9b968a",
+					"err": 0.675213,
+					"mix": "#9a948a",
 					"text": {
 						"main": "1 part Azo Yellow Medium : 14 parts white + a touch of Permanent Rose and Phthalo Blue (Green Shade)",
-						"sub": "Azo Yellow Medium 6%, Permanent Rose 2%, Phthalo Blue (Green Shade) under 1%, White 91% by volume"
+						"sub": "Azo Yellow Medium 6%, Permanent Rose 2%, Phthalo Blue (Green Shade) 1%, White 91% by volume"
 					}
 				},
 				{
@@ -2513,16 +2513,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.673056,
-						0.006217,
-						0.002641,
-						0.318086
+						0.614246,
+						0.006506,
+						0.002528,
+						0.37672
 					],
-					"err": 0.921928,
-					"mix": "#c0b63c",
+					"err": 0.188134,
+					"mix": "#c1b63e",
 					"text": {
-						"main": "2 parts Azo Yellow Medium : 1 part white + a touch of Permanent Rose and Phthalo Blue (Green Shade)",
-						"sub": "Azo Yellow Medium 67%, Permanent Rose under 1%, Phthalo Blue (Green Shade) under 1%, White 32% by volume"
+						"main": "1.5 parts Azo Yellow Medium : 1 part white + a touch of Permanent Rose and Phthalo Blue (Green Shade)",
+						"sub": "Azo Yellow Medium 61%, Permanent Rose under 1%, Phthalo Blue (Green Shade) under 1%, White 38% by volume"
 					}
 				},
 				{
@@ -2531,16 +2531,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.54203,
+						0.538007,
 						0,
-						0.004991,
-						0.452979
+						0.004876,
+						0.457117
 					],
-					"err": 37.828006,
-					"mix": "#b0bf42",
+					"err": 37.828021,
+					"mix": "#b0bf43",
 					"text": {
 						"main": "1 part Azo Yellow Medium : 1 part white + a touch of Phthalo Blue (Green Shade)",
-						"sub": "Azo Yellow Medium 54%, Phthalo Blue (Green Shade) under 1%, White 45% by volume"
+						"sub": "Azo Yellow Medium 54%, Phthalo Blue (Green Shade) under 1%, White 46% by volume"
 					}
 				},
 				{
@@ -2549,20 +2549,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.026149,
+						0.025938,
 						0,
-						0.00538,
-						0.968471
+						0.005137,
+						0.968925
 					],
-					"err": 27.906819,
-					"mix": "#b0c3aa",
+					"err": 27.917512,
+					"mix": "#b1c4ab",
 					"text": {
 						"main": "Titanium White + a touch of Azo Yellow Medium and Phthalo Blue (Green Shade)",
 						"sub": "Azo Yellow Medium 3%, Phthalo Blue (Green Shade) under 1%, White 97% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Professional Acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Azo Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Professional Acrylic Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Professional Acrylic Phthalo Blue (Green Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Phthalo Blue (Green Shade) : 17 parts white (Permanent Rose 12%, Phthalo Blue (Green Shade) 5%, White 83% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Phthalo Blue (Green Shade) (Permanent Rose 23%, Phthalo Blue (Green Shade) 1%, White 76% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium : 2.5 parts Permanent Rose : 1 part white (Azo Yellow Medium 72%, Permanent Rose 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 6 parts white (Permanent Rose 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium : 14 parts white + a touch of Permanent Rose and Phthalo Blue (Green Shade) (Azo Yellow Medium 6%, Permanent Rose 2%, Phthalo Blue (Green Shade) under 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 2 parts Azo Yellow Medium : 1 part white + a touch of Permanent Rose and Phthalo Blue (Green Shade) (Azo Yellow Medium 67%, Permanent Rose under 1%, Phthalo Blue (Green Shade) under 1%, White 32% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium : 1 part white + a touch of Phthalo Blue (Green Shade) (Azo Yellow Medium 54%, Phthalo Blue (Green Shade) under 1%, White 45% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium and Phthalo Blue (Green Shade) (Azo Yellow Medium 3%, Phthalo Blue (Green Shade) under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Green Shade) is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Professional Acrylic · 8 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Azo Yellow Medium (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Professional Acrylic Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Professional Acrylic Phthalo Blue (Green Shade) (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Phthalo Blue (Green Shade) : 17 parts white (Permanent Rose 12%, Phthalo Blue (Green Shade) 5%, White 83% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 4 parts white + a touch of Phthalo Blue (Green Shade) (Permanent Rose 21%, Phthalo Blue (Green Shade) 1%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium : 2.5 parts Permanent Rose : 1 part white (Azo Yellow Medium 72%, Permanent Rose 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 6 parts white (Permanent Rose 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium : 14 parts white + a touch of Permanent Rose and Phthalo Blue (Green Shade) (Azo Yellow Medium 6%, Permanent Rose 2%, Phthalo Blue (Green Shade) 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 1.5 parts Azo Yellow Medium : 1 part white + a touch of Permanent Rose and Phthalo Blue (Green Shade) (Azo Yellow Medium 61%, Permanent Rose under 1%, Phthalo Blue (Green Shade) under 1%, White 38% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium : 1 part white + a touch of Phthalo Blue (Green Shade) (Azo Yellow Medium 54%, Phthalo Blue (Green Shade) under 1%, White 46% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium and Phthalo Blue (Green Shade) (Azo Yellow Medium 3%, Phthalo Blue (Green Shade) under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue (Green Shade) is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-warmcool",
@@ -2647,12 +2647,12 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.037003,
-						0.041469,
-						0.921528
+						0.036972,
+						0.042275,
+						0.920753
 					],
-					"err": 1.444207,
-					"mix": "#9c948a",
+					"err": 1.565413,
+					"mix": "#9b938a",
 					"text": {
 						"main": "1 part Ivory Black : 1 part Burnt Sienna : 25 parts white",
 						"sub": "Ivory Black 4%, Burnt Sienna 4%, White 92% by volume"
@@ -2699,11 +2699,11 @@
 					"b": 1.325129,
 					"w": [
 						0,
-						0.009901,
-						0.990099
+						0.00935,
+						0.99065
 					],
-					"err": 37.660767,
-					"mix": "#c9c8c9",
+					"err": 37.661537,
+					"mix": "#cac9ca",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black",
 						"sub": "Ivory Black under 1%, White 99% by volume"
@@ -2819,15 +2819,15 @@
 					"b": -17.972522,
 					"w": [
 						0,
-						0.4,
-						0,
-						0.6
+						0.394769,
+						0.013078,
+						0.592153
 					],
-					"err": 57.661626,
-					"mix": "#d06345",
+					"err": 56.421876,
+					"mix": "#b56145",
 					"text": {
-						"main": "1 part Cadmium Red Light : 1.5 parts white",
-						"sub": "Cadmium Red Light 40%, White 60% by volume"
+						"main": "1 part Cadmium Red Light : 1.5 parts white + a touch of Ivory Black",
+						"sub": "Cadmium Red Light 39%, Ivory Black 1%, White 59% by volume"
 					}
 				},
 				{
@@ -2836,16 +2836,16 @@
 					"a": 17.128503,
 					"b": 57.719601,
 					"w": [
-						0.50761,
+						0.478673,
+						0.027458,
 						0,
-						0,
-						0.49239
+						0.493869
 					],
-					"err": 25.193996,
-					"mix": "#c2a863",
+					"err": 23.755617,
+					"mix": "#c39a5e",
 					"text": {
-						"main": "1 part Yellow Ochre : 1 part white",
-						"sub": "Yellow Ochre 51%, White 49% by volume"
+						"main": "17 parts Yellow Ochre : 1 part Cadmium Red Light : 18 parts white",
+						"sub": "Yellow Ochre 48%, Cadmium Red Light 3%, White 49% by volume"
 					}
 				},
 				{
@@ -2855,12 +2855,12 @@
 					"b": 6.903159,
 					"w": [
 						0,
-						0.017352,
-						0.010604,
-						0.972044
+						0.017023,
+						0.010018,
+						0.97296
 					],
-					"err": 5.781829,
-					"mix": "#c6b7a9",
+					"err": 5.783447,
+					"mix": "#c8b8aa",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Red Light and Ivory Black",
 						"sub": "Cadmium Red Light 2%, Ivory Black 1%, White 97% by volume"
@@ -2874,11 +2874,11 @@
 					"w": [
 						0,
 						0,
-						0.015513,
-						0.984487
+						0.015942,
+						0.984058
 					],
-					"err": 27.037612,
-					"mix": "#bebdbe",
+					"err": 27.03339,
+					"mix": "#bdbcbd",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black",
 						"sub": "Ivory Black 2%, White 98% by volume"
@@ -2926,20 +2926,20 @@
 					"a": -44.45675,
 					"b": 14.386101,
 					"w": [
-						0.087689,
+						0.089716,
 						0,
-						0.005441,
-						0.90687
+						0.005645,
+						0.904639
 					],
-					"err": 41.421607,
-					"mix": "#cfc8a6",
+					"err": 41.42479,
+					"mix": "#cec7a5",
 					"text": {
 						"main": "1 part Yellow Ochre : 10 parts white + a touch of Ivory Black",
-						"sub": "Yellow Ochre 9%, Ivory Black under 1%, White 91% by volume"
+						"sub": "Yellow Ochre 9%, Ivory Black under 1%, White 90% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Professional Acrylic · 12 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 5 of 12 mixes.\n- Winsor & Newton Professional Acrylic Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 4 of 12 mixes.\n- Winsor & Newton Professional Acrylic Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 7 of 12 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 10 of 12 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.0 | 5% of image | 8 parts Cadmium Red Light : 1 part Ivory Black (Cadmium Red Light 89%, Ivory Black 11% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 3.4 | 7% of image | 11 parts Yellow Ochre : 1 part Ivory Black (Yellow Ochre 92%, Ivory Black 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 3.7 | 11% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 3.9 | 9% of image | 1 part Ivory Black : 4 parts white (Ivory Black 22%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 4.9 | 8% of image | 3 parts Cadmium Red Light : 1 part white (Cadmium Red Light 77%, White 23% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 6 | value 5.2 | 8% of image | 1 part Cadmium Red Light : 1.5 parts white (Cadmium Red Light 40%, White 60% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 7 | value 6.8 | 5% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 51%, White 49% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.2 | 13% of image | Titanium White + a touch of Cadmium Red Light and Ivory Black (Cadmium Red Light 2%, Ivory Black 1%, White 97% by volume)\nColor 9 | value 7.3 | 10% of image | Titanium White + a touch of Ivory Black (Ivory Black 2%, White 98% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 10 | value 7.5 | 8% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 11 | value 7.5 | 7% of image | 1 part Yellow Ochre : 1.5 parts white (Yellow Ochre 39%, White 61% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 12 | value 7.7 | 9% of image | 1 part Yellow Ochre : 10 parts white + a touch of Ivory Black (Yellow Ochre 9%, Ivory Black under 1%, White 91% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Professional Acrylic · 12 colors\n\nPAINTS\n- Winsor & Newton Professional Acrylic Yellow Ochre (PY43): The palette's yellow. With black it makes muted olive greens. Used in 5 of 12 mixes.\n- Winsor & Newton Professional Acrylic Cadmium Red Light (PR108): The palette's red. Warms skin, lips and shadows. Used in 5 of 12 mixes.\n- Winsor & Newton Professional Acrylic Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 8 of 12 mixes.\n- Winsor & Newton Professional Acrylic Titanium White: Lightens every mix. Used in 10 of 12 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.0 | 5% of image | 8 parts Cadmium Red Light : 1 part Ivory Black (Cadmium Red Light 89%, Ivory Black 11% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 3.4 | 7% of image | 11 parts Yellow Ochre : 1 part Ivory Black (Yellow Ochre 92%, Ivory Black 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 3.7 | 11% of image | 1 part Ivory Black : 3 parts white (Ivory Black 23%, White 77% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 3.9 | 9% of image | 1 part Ivory Black : 4 parts white (Ivory Black 22%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 4.9 | 8% of image | 3 parts Cadmium Red Light : 1 part white (Cadmium Red Light 77%, White 23% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 6 | value 5.2 | 8% of image | 1 part Cadmium Red Light : 1.5 parts white + a touch of Ivory Black (Cadmium Red Light 39%, Ivory Black 1%, White 59% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 6.8 | 5% of image | 17 parts Yellow Ochre : 1 part Cadmium Red Light : 18 parts white (Yellow Ochre 48%, Cadmium Red Light 3%, White 49% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.2 | 13% of image | Titanium White + a touch of Cadmium Red Light and Ivory Black (Cadmium Red Light 2%, Ivory Black 1%, White 97% by volume)\nColor 9 | value 7.3 | 10% of image | Titanium White + a touch of Ivory Black (Ivory Black 2%, White 98% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 10 | value 7.5 | 8% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 11 | value 7.5 | 7% of image | 1 part Yellow Ochre : 1.5 parts white (Yellow Ochre 39%, White 61% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 12 | value 7.7 | 9% of image | 1 part Yellow Ochre : 10 parts white + a touch of Ivory Black (Yellow Ochre 9%, Ivory Black under 1%, White 90% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Red Light and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-primary-rembrandt-acrylic",
@@ -2975,12 +2975,12 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.211665,
-						0.01223,
-						0.776105
+						0.213224,
+						0.011416,
+						0.77536
 					],
-					"err": 46.272299,
-					"mix": "#8b4f8e",
+					"err": 46.272414,
+					"mix": "#8c4f8e",
 					"text": {
 						"main": "1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570",
 						"sub": "Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume"
@@ -3028,16 +3028,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.063405,
-						0.018859,
-						0.010101,
-						0.907635
+						0.062852,
+						0.018793,
+						0.009546,
+						0.90881
 					],
-					"err": 0.767816,
-					"mix": "#99948a",
+					"err": 0.326217,
+					"mix": "#9b958b",
 					"text": {
 						"main": "1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 91% by volume"
+						"sub": "Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 under 1%, White 91% by volume"
 					}
 				},
 				{
@@ -3046,16 +3046,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.650422,
-						0.006058,
-						0.002574,
-						0.340946
+						0.640653,
+						0.006057,
+						0.002588,
+						0.350701
 					],
-					"err": 0.541382,
+					"err": 0.407482,
 					"mix": "#c0b63d",
 					"text": {
 						"main": "2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 65%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 34% by volume"
+						"sub": "Azo Yellow Medium 269 64%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 35% by volume"
 					}
 				},
 				{
@@ -3064,16 +3064,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.2,
+						0.538201,
 						0,
-						0,
-						0.8
+						0.004516,
+						0.457283
 					],
-					"err": 49.061108,
-					"mix": "#f1ea65",
+					"err": 38.603157,
+					"mix": "#b2bf43",
 					"text": {
-						"main": "1 part Azo Yellow Medium 269 : 4 parts white",
-						"sub": "Azo Yellow Medium 269 20%, White 80% by volume"
+						"main": "1 part Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570",
+						"sub": "Azo Yellow Medium 269 54%, Phthalo Blue 570 under 1%, White 46% by volume"
 					}
 				},
 				{
@@ -3082,20 +3082,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.026419,
+						0.025948,
 						0,
-						0.004892,
-						0.968689
+						0.004758,
+						0.969294
 					],
-					"err": 28.602546,
-					"mix": "#b2c3ab",
+					"err": 28.606985,
+					"mix": "#b3c4ab",
 					"text": {
 						"main": "Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570",
 						"sub": "Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Rembrandt Acrylic · 8 colors\n\nPAINTS\n- Rembrandt Acrylic Azo Yellow Medium 269 (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Rembrandt Acrylic Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Rembrandt Acrylic Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 5 of 8 mixes.\n- Rembrandt Acrylic Titanium White 105: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 17 parts white (Quinacridone Rose 366 11%, Phthalo Blue 570 5%, White 84% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium 269 : 2.5 parts Quinacridone Rose 366 : 1 part white (Azo Yellow Medium 269 72%, Quinacridone Rose 366 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 6 parts white (Quinacridone Rose 366 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 65%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 34% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium 269 : 4 parts white (Azo Yellow Medium 269 20%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570 (Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Rembrandt Acrylic · 8 colors\n\nPAINTS\n- Rembrandt Acrylic Azo Yellow Medium 269 (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Rembrandt Acrylic Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Rembrandt Acrylic Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Rembrandt Acrylic Titanium White 105: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 17 parts white (Quinacridone Rose 366 11%, Phthalo Blue 570 5%, White 84% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium 269 : 2.5 parts Quinacridone Rose 366 : 1 part white (Azo Yellow Medium 269 72%, Quinacridone Rose 366 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 6 parts white (Quinacridone Rose 366 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 under 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 64%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 35% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570 (Azo Yellow Medium 269 54%, Phthalo Blue 570 under 1%, White 46% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570 (Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-primary-galeria",
@@ -3131,12 +3131,12 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.265265,
-						0.011286,
-						0.723449
+						0.265119,
+						0.011829,
+						0.723052
 					],
-					"err": 44.682949,
-					"mix": "#8d4c8e",
+					"err": 44.681314,
+					"mix": "#8b4c8e",
 					"text": {
 						"main": "1 part Permanent Rose : 2.5 parts white + a touch of Phthalo Blue",
 						"sub": "Permanent Rose 27%, Phthalo Blue 1%, White 72% by volume"
@@ -3184,13 +3184,13 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.080654,
-						0.020711,
-						0.009888,
-						0.888747
+						0.0821,
+						0.021452,
+						0.009769,
+						0.886679
 					],
-					"err": 0.660285,
-					"mix": "#9a968b",
+					"err": 0.340184,
+					"mix": "#9a958b",
 					"text": {
 						"main": "1 part Cadmium Yellow Pale Hue : 11 parts white + a touch of Permanent Rose and Phthalo Blue",
 						"sub": "Cadmium Yellow Pale Hue 8%, Permanent Rose 2%, Phthalo Blue under 1%, White 89% by volume"
@@ -3202,16 +3202,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.72434,
-						0.006879,
-						0.002165,
-						0.266617
+						0.779885,
+						0.006624,
+						0.002166,
+						0.211324
 					],
-					"err": 0.22491,
-					"mix": "#c1b63e",
+					"err": 0.8776,
+					"mix": "#c0b63c",
 					"text": {
-						"main": "2.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue",
-						"sub": "Cadmium Yellow Pale Hue 72%, Permanent Rose under 1%, Phthalo Blue under 1%, White 27% by volume"
+						"main": "4 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue",
+						"sub": "Cadmium Yellow Pale Hue 78%, Permanent Rose under 1%, Phthalo Blue under 1%, White 21% by volume"
 					}
 				},
 				{
@@ -3220,16 +3220,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.709138,
+						0.700498,
 						0,
-						0.004341,
-						0.286521
+						0.004372,
+						0.29513
 					],
-					"err": 37.202246,
+					"err": 37.200575,
 					"mix": "#afbf3f",
 					"text": {
 						"main": "2.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue",
-						"sub": "Cadmium Yellow Pale Hue 71%, Phthalo Blue under 1%, White 29% by volume"
+						"sub": "Cadmium Yellow Pale Hue 70%, Phthalo Blue under 1%, White 30% by volume"
 					}
 				},
 				{
@@ -3238,20 +3238,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.034842,
+						0.034696,
 						0,
-						0.005332,
-						0.959826
+						0.005237,
+						0.960067
 					],
-					"err": 27.882939,
-					"mix": "#b0c3aa",
+					"err": 27.885086,
+					"mix": "#b0c3ab",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue",
 						"sub": "Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Galeria · 8 colors\n\nPAINTS\n- Winsor & Newton Galeria Cadmium Yellow Pale Hue (PY3, PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Galeria Permanent Rose (PR122, PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Galeria Phthalo Blue (PB15, PG7): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Galeria Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Phthalo Blue : 16 parts white (Permanent Rose 14%, Phthalo Blue 5%, White 81% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 2.5 parts white + a touch of Phthalo Blue (Permanent Rose 27%, Phthalo Blue 1%, White 72% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Cadmium Yellow Pale Hue : 1 part Permanent Rose (Cadmium Yellow Pale Hue 80%, Permanent Rose 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 17%, White 83% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Cadmium Yellow Pale Hue : 11 parts white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 8%, Permanent Rose 2%, Phthalo Blue under 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 2.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 72%, Permanent Rose under 1%, Phthalo Blue under 1%, White 27% by volume)\nColor 7 | value 7.5 | 10% of image | 2.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue (Cadmium Yellow Pale Hue 71%, Phthalo Blue under 1%, White 29% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue (Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Galeria · 8 colors\n\nPAINTS\n- Winsor & Newton Galeria Cadmium Yellow Pale Hue (PY3, PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Galeria Permanent Rose (PR122, PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Galeria Phthalo Blue (PB15, PG7): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Galeria Titanium White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose : 1 part Phthalo Blue : 16 parts white (Permanent Rose 14%, Phthalo Blue 5%, White 81% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 2.5 parts white + a touch of Phthalo Blue (Permanent Rose 27%, Phthalo Blue 1%, White 72% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Cadmium Yellow Pale Hue : 1 part Permanent Rose (Cadmium Yellow Pale Hue 80%, Permanent Rose 20% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 17%, White 83% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Cadmium Yellow Pale Hue : 11 parts white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 8%, Permanent Rose 2%, Phthalo Blue under 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 4 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Permanent Rose and Phthalo Blue (Cadmium Yellow Pale Hue 78%, Permanent Rose under 1%, Phthalo Blue under 1%, White 21% by volume)\nColor 7 | value 7.5 | 10% of image | 2.5 parts Cadmium Yellow Pale Hue : 1 part white + a touch of Phthalo Blue (Cadmium Yellow Pale Hue 70%, Phthalo Blue under 1%, White 30% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Cadmium Yellow Pale Hue and Phthalo Blue (Cadmium Yellow Pale Hue 3%, Phthalo Blue under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "acrylic-primary-van-gogh-acrylic",
@@ -3287,12 +3287,12 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.211665,
-						0.01223,
-						0.776105
+						0.213224,
+						0.011416,
+						0.77536
 					],
-					"err": 46.272299,
-					"mix": "#8b4f8e",
+					"err": 46.272414,
+					"mix": "#8c4f8e",
 					"text": {
 						"main": "1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570",
 						"sub": "Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume"
@@ -3340,16 +3340,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.063405,
-						0.018859,
-						0.010101,
-						0.907635
+						0.062852,
+						0.018793,
+						0.009546,
+						0.90881
 					],
-					"err": 0.767816,
-					"mix": "#99948a",
+					"err": 0.326217,
+					"mix": "#9b958b",
 					"text": {
 						"main": "1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 91% by volume"
+						"sub": "Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 under 1%, White 91% by volume"
 					}
 				},
 				{
@@ -3358,16 +3358,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.650422,
-						0.006058,
-						0.002574,
-						0.340946
+						0.640653,
+						0.006057,
+						0.002588,
+						0.350701
 					],
-					"err": 0.541382,
+					"err": 0.407482,
 					"mix": "#c0b63d",
 					"text": {
 						"main": "2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570",
-						"sub": "Azo Yellow Medium 269 65%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 34% by volume"
+						"sub": "Azo Yellow Medium 269 64%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 35% by volume"
 					}
 				},
 				{
@@ -3376,16 +3376,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.2,
+						0.538201,
 						0,
-						0,
-						0.8
+						0.004516,
+						0.457283
 					],
-					"err": 49.061108,
-					"mix": "#f1ea65",
+					"err": 38.603157,
+					"mix": "#b2bf43",
 					"text": {
-						"main": "1 part Azo Yellow Medium 269 : 4 parts white",
-						"sub": "Azo Yellow Medium 269 20%, White 80% by volume"
+						"main": "1 part Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570",
+						"sub": "Azo Yellow Medium 269 54%, Phthalo Blue 570 under 1%, White 46% by volume"
 					}
 				},
 				{
@@ -3394,20 +3394,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.026419,
+						0.025948,
 						0,
-						0.004892,
-						0.968689
+						0.004758,
+						0.969294
 					],
-					"err": 28.602546,
-					"mix": "#b2c3ab",
+					"err": 28.606985,
+					"mix": "#b3c4ab",
 					"text": {
 						"main": "Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570",
 						"sub": "Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Van Gogh Acrylic · 8 colors\n\nPAINTS\n- Van Gogh Acrylic Azo Yellow Medium 269 (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Van Gogh Acrylic Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Van Gogh Acrylic Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 5 of 8 mixes.\n- Van Gogh Acrylic Titanium White 105: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 17 parts white (Quinacridone Rose 366 11%, Phthalo Blue 570 5%, White 84% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium 269 : 2.5 parts Quinacridone Rose 366 : 1 part white (Azo Yellow Medium 269 72%, Quinacridone Rose 366 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 6 parts white (Quinacridone Rose 366 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 65%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 34% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium 269 : 4 parts white (Azo Yellow Medium 269 20%, White 80% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570 (Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Van Gogh Acrylic · 8 colors\n\nPAINTS\n- Van Gogh Acrylic Azo Yellow Medium 269 (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Van Gogh Acrylic Quinacridone Rose 366 (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Van Gogh Acrylic Phthalo Blue 570 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Van Gogh Acrylic Titanium White 105: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Acrylic retarder or slow-drying medium: Optional. Keeps your color puddles workable longer on the palette.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Quinacridone Rose 366 : 1 part Phthalo Blue 570 : 17 parts white (Quinacridone Rose 366 11%, Phthalo Blue 570 5%, White 84% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Quinacridone Rose 366 : 4 parts white + a touch of Phthalo Blue 570 (Quinacridone Rose 366 21%, Phthalo Blue 570 1%, White 78% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 9 parts Azo Yellow Medium 269 : 2.5 parts Quinacridone Rose 366 : 1 part white (Azo Yellow Medium 269 72%, Quinacridone Rose 366 20%, White 8% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Quinacridone Rose 366 : 6 parts white (Quinacridone Rose 366 14%, White 86% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Azo Yellow Medium 269 : 14 parts white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 6%, Quinacridone Rose 366 2%, Phthalo Blue 570 under 1%, White 91% by volume)\nColor 6 | value 7.0 | 12% of image | 2 parts Azo Yellow Medium 269 : 1 part white + a touch of Quinacridone Rose 366 and Phthalo Blue 570 (Azo Yellow Medium 269 64%, Quinacridone Rose 366 under 1%, Phthalo Blue 570 under 1%, White 35% by volume)\nColor 7 | value 7.5 | 10% of image | 1 part Azo Yellow Medium 269 : 1 part white + a touch of Phthalo Blue 570 (Azo Yellow Medium 269 54%, Phthalo Blue 570 under 1%, White 46% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Azo Yellow Medium 269 and Phthalo Blue 570 (Azo Yellow Medium 269 3%, Phthalo Blue 570 under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Phthalo Blue 570 is the strongest paint here. Add it in specks.\n5. Let a test dab dry for a minute before judging it. Acrylic darkens as it dries.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "gouache-mono",
@@ -3870,12 +3870,12 @@
 					"b": -14.952467,
 					"w": [
 						0,
-						0.394695,
-						0.019182,
-						0.586123
+						0.394771,
+						0.018994,
+						0.586235
 					],
-					"err": 50.810015,
-					"mix": "#ad6045",
+					"err": 50.810308,
+					"mix": "#ae6045",
 					"text": {
 						"main": "1 part Cadmium Scarlet : 1.5 parts white + a touch of Ivory Black",
 						"sub": "Cadmium Scarlet 39%, Ivory Black 2%, White 59% by volume"
@@ -3887,16 +3887,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.071895,
-						0,
-						0.056645,
-						0.87146
+						0.058627,
+						0.007033,
+						0.057025,
+						0.877315
 					],
-					"err": 1.273663,
-					"mix": "#929084",
+					"err": 0.762522,
+					"mix": "#928e83",
 					"text": {
-						"main": "1.5 parts Yellow Ochre : 1 part Ivory Black : 15 parts white",
-						"sub": "Yellow Ochre 7%, Ivory Black 6%, White 87% by volume"
+						"main": "1 part Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Scarlet",
+						"sub": "Yellow Ochre 6%, Ivory Black 6%, Cadmium Scarlet under 1%, White 88% by volume"
 					}
 				},
 				{
@@ -3941,20 +3941,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.032068,
+						0.032536,
 						0,
-						0.009583,
-						0.958348
+						0.009859,
+						0.957604
 					],
-					"err": 35.784113,
-					"mix": "#c8c5b3",
+					"err": 35.782354,
+					"mix": "#c7c5b3",
 					"text": {
 						"main": "Titanium White + a touch of Yellow Ochre and Ivory Black",
 						"sub": "Yellow Ochre 3%, Ivory Black under 1%, White 96% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Winsor & Newton Designers Gouache Cadmium Scarlet (PR108): The palette's red. Warms skin, lips and shadows. Used in 2 of 8 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2 parts white (Ivory Black 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 7 parts Cadmium Scarlet : 1 part white (Cadmium Scarlet 87%, White 13% by volume)\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Scarlet : 1.5 parts white + a touch of Ivory Black (Cadmium Scarlet 39%, Ivory Black 2%, White 59% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1.5 parts Yellow Ochre : 1 part Ivory Black : 15 parts white (Yellow Ochre 7%, Ivory Black 6%, White 87% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 52%, White 48% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 3%, Ivory Black under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Scarlet and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "ZORN PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 4 of 8 mixes.\n- Winsor & Newton Designers Gouache Cadmium Scarlet (PR108): The palette's red. Warms skin, lips and shadows. Used in 3 of 8 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2 parts white (Ivory Black 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 7 parts Cadmium Scarlet : 1 part white (Cadmium Scarlet 87%, White 13% by volume)\nColor 4 | value 5.3 | 10% of image | 1 part Cadmium Scarlet : 1.5 parts white + a touch of Ivory Black (Cadmium Scarlet 39%, Ivory Black 2%, White 59% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Yellow Ochre : 1 part Ivory Black : 15 parts white + a touch of Cadmium Scarlet (Yellow Ochre 6%, Ivory Black 6%, Cadmium Scarlet under 1%, White 88% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Yellow Ochre : 1 part white (Yellow Ochre 52%, White 48% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Yellow Ochre : 2 parts white (Yellow Ochre 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Yellow Ochre and Ivory Black (Yellow Ochre 3%, Ivory Black under 1%, White 96% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Scarlet and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "gouache-primary",
@@ -3990,15 +3990,15 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.244268,
-						0.015525,
-						0.740207
+						0.246113,
+						0.015549,
+						0.738338
 					],
-					"err": 46.752977,
+					"err": 46.750663,
 					"mix": "#824a88",
 					"text": {
 						"main": "1 part Permanent Rose : 3 parts white + a touch of Winsor Blue",
-						"sub": "Permanent Rose 24%, Winsor Blue 2%, White 74% by volume"
+						"sub": "Permanent Rose 25%, Winsor Blue 2%, White 74% by volume"
 					}
 				},
 				{
@@ -4043,13 +4043,13 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.074685,
-						0.022399,
-						0.011997,
-						0.890919
+						0.074,
+						0.022857,
+						0.011467,
+						0.891675
 					],
-					"err": 0.71141,
-					"mix": "#938e84",
+					"err": 0.714318,
+					"mix": "#958e84",
 					"text": {
 						"main": "1 part Spectrum Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue",
 						"sub": "Spectrum Yellow 7%, Permanent Rose 2%, Winsor Blue 1%, White 89% by volume"
@@ -4061,16 +4061,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.755922,
-						0.00697,
-						0.002961,
-						0.234146
+						0.743632,
+						0.007089,
+						0.002999,
+						0.246279
 					],
-					"err": 0.556083,
-					"mix": "#bcb138",
+					"err": 0.311392,
+					"mix": "#bcb139",
 					"text": {
 						"main": "3 parts Spectrum Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue",
-						"sub": "Spectrum Yellow 76%, Permanent Rose under 1%, Winsor Blue under 1%, White 23% by volume"
+						"sub": "Spectrum Yellow 74%, Permanent Rose under 1%, Winsor Blue under 1%, White 25% by volume"
 					}
 				},
 				{
@@ -4079,16 +4079,16 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.57152,
+						0.561305,
 						0,
-						0.005131,
-						0.423348
+						0.005138,
+						0.433557
 					],
-					"err": 38.377026,
+					"err": 38.379711,
 					"mix": "#aebc41",
 					"text": {
 						"main": "1.5 parts Spectrum Yellow : 1 part white + a touch of Winsor Blue",
-						"sub": "Spectrum Yellow 57%, Winsor Blue under 1%, White 42% by volume"
+						"sub": "Spectrum Yellow 56%, Winsor Blue under 1%, White 43% by volume"
 					}
 				},
 				{
@@ -4097,20 +4097,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.02897,
+						0.02895,
 						0,
-						0.005365,
-						0.965665
+						0.005792,
+						0.965259
 					],
-					"err": 28.310811,
-					"mix": "#afc1a8",
+					"err": 28.305943,
+					"mix": "#adbfa7",
 					"text": {
 						"main": "Titanium White + a touch of Spectrum Yellow and Winsor Blue",
 						"sub": "Spectrum Yellow 3%, Winsor Blue under 1%, White 97% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Spectrum Yellow (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Designers Gouache Winsor Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Permanent Rose : 1 part Winsor Blue : 12 parts white (Permanent Rose 14%, Winsor Blue 7%, White 79% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Winsor Blue (Permanent Rose 24%, Winsor Blue 2%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Spectrum Yellow : 1 part Permanent Rose (Spectrum Yellow 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Spectrum Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue (Spectrum Yellow 7%, Permanent Rose 2%, Winsor Blue 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 3 parts Spectrum Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Spectrum Yellow 76%, Permanent Rose under 1%, Winsor Blue under 1%, White 23% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Spectrum Yellow : 1 part white + a touch of Winsor Blue (Spectrum Yellow 57%, Winsor Blue under 1%, White 42% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Spectrum Yellow and Winsor Blue (Spectrum Yellow 3%, Winsor Blue under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Winsor Blue is the strongest paint here. Add it in specks.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Spectrum Yellow (PY74): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent Rose (PV19): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Winsor & Newton Designers Gouache Winsor Blue (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 7 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2 parts Permanent Rose : 1 part Winsor Blue : 12 parts white (Permanent Rose 14%, Winsor Blue 7%, White 79% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose : 3 parts white + a touch of Winsor Blue (Permanent Rose 25%, Winsor Blue 2%, White 74% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 4 parts Spectrum Yellow : 1 part Permanent Rose (Spectrum Yellow 79%, Permanent Rose 21% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose : 5 parts white (Permanent Rose 18%, White 82% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Spectrum Yellow : 12 parts white + a touch of Permanent Rose and Winsor Blue (Spectrum Yellow 7%, Permanent Rose 2%, Winsor Blue 1%, White 89% by volume)\nColor 6 | value 7.0 | 12% of image | 3 parts Spectrum Yellow : 1 part white + a touch of Permanent Rose and Winsor Blue (Spectrum Yellow 74%, Permanent Rose under 1%, Winsor Blue under 1%, White 25% by volume)\nColor 7 | value 7.5 | 10% of image | 1.5 parts Spectrum Yellow : 1 part white + a touch of Winsor Blue (Spectrum Yellow 56%, Winsor Blue under 1%, White 43% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Spectrum Yellow and Winsor Blue (Spectrum Yellow 3%, Winsor Blue under 1%, White 97% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Winsor Blue is the strongest paint here. Add it in specks.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "gouache-warmcool",
@@ -4195,11 +4195,11 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.048567,
-						0.048044,
-						0.903389
+						0.048104,
+						0.048067,
+						0.903828
 					],
-					"err": 1.09911,
+					"err": 1.102334,
 					"mix": "#978f85",
 					"text": {
 						"main": "1 part Burnt Sienna : 1 part Ivory Black : 19 parts white",
@@ -4247,18 +4247,18 @@
 					"b": 1.325129,
 					"w": [
 						0,
-						0.009901,
-						0.990099
+						0.010378,
+						0.989622
 					],
-					"err": 37.739458,
-					"mix": "#c9c8c9",
+					"err": 37.719494,
+					"mix": "#c8c7c8",
 					"text": {
 						"main": "Titanium White + a touch of Ivory Black",
-						"sub": "Ivory Black under 1%, White 99% by volume"
+						"sub": "Ivory Black 1%, White 99% by volume"
 					}
 				}
 			],
-			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Burnt Sienna (PR101, PY42): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 4 of 8 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2 parts white (Ivory Black 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 1.5 parts Burnt Sienna : 1 part white (Burnt Sienna 58%, White 42% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Ivory Black : 9 parts white (Ivory Black 10%, White 90% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Burnt Sienna : 1 part Ivory Black : 19 parts white (Burnt Sienna 5%, Ivory Black 5%, White 90% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Burnt Sienna : 7 parts white (Burnt Sienna 13%, White 87% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Burnt Sienna : 15 parts white (Burnt Sienna 6%, White 94% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Ivory Black (Ivory Black under 1%, White 99% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "WARM & COOL PALETTE STUDY\ncase · 8 colors · Winsor & Newton Designers Gouache · 8 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Burnt Sienna (PR101, PY42): The warm string. Makes the red-oranges and, mixed with the grays, the skin tones. Used in 4 of 8 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): The cool string. With white it makes the cool grays. Used in 5 of 8 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 8 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 1 part Ivory Black : 2 parts white (Ivory Black 31%, White 69% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 2 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 1.5 parts Burnt Sienna : 1 part white (Burnt Sienna 58%, White 42% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Ivory Black : 9 parts white (Ivory Black 10%, White 90% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 5.9 | 20% of image | 1 part Burnt Sienna : 1 part Ivory Black : 19 parts white (Burnt Sienna 5%, Ivory Black 5%, White 90% by volume)\nColor 6 | value 7.0 | 12% of image | 1 part Burnt Sienna : 7 parts white (Burnt Sienna 13%, White 87% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 7.5 | 10% of image | 1 part Burnt Sienna : 15 parts white (Burnt Sienna 6%, White 94% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | Titanium White + a touch of Ivory Black (Ivory Black 1%, White 99% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Mix two strings first, at values 1, 3, 5, 7 and 9: cool grays from Ivory Black and white, and warm red-oranges from Burnt Sienna and white.\n4. For basic skin tones, mix 2 parts of a red-orange with 1 part of the gray at the same value.\n5. Blend toward the red-oranges for warmer cheeks and lips, and toward the grays for hair and cooler notes. Use the grays for blue eyes and backgrounds.\n6. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n7. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "gouache-zorn-colors-12",
@@ -4367,12 +4367,12 @@
 					"b": -17.972522,
 					"w": [
 						0,
-						0.480968,
-						0.018189,
-						0.500843
+						0.483967,
+						0.017106,
+						0.498926
 					],
-					"err": 55.996265,
-					"mix": "#ac593f",
+					"err": 55.994789,
+					"mix": "#ae593f",
 					"text": {
 						"main": "1 part Cadmium Scarlet : 1 part white + a touch of Ivory Black",
 						"sub": "Cadmium Scarlet 48%, Ivory Black 2%, White 50% by volume"
@@ -4384,16 +4384,16 @@
 					"a": 17.128503,
 					"b": 57.719601,
 					"w": [
-						0.544165,
-						0.028863,
+						0.54786,
+						0.030084,
 						0,
-						0.426972
+						0.422055
 					],
-					"err": 17.882631,
-					"mix": "#c49852",
+					"err": 17.876641,
+					"mix": "#c49751",
 					"text": {
-						"main": "19 parts Yellow Ochre : 1 part Cadmium Scarlet : 15 parts white",
-						"sub": "Yellow Ochre 54%, Cadmium Scarlet 3%, White 43% by volume"
+						"main": "18 parts Yellow Ochre : 1 part Cadmium Scarlet : 14 parts white",
+						"sub": "Yellow Ochre 55%, Cadmium Scarlet 3%, White 42% by volume"
 					}
 				},
 				{
@@ -4403,11 +4403,11 @@
 					"b": 6.903159,
 					"w": [
 						0,
-						0.020031,
-						0.012767,
-						0.967202
+						0.02003,
+						0.012816,
+						0.967154
 					],
-					"err": 5.770947,
+					"err": 5.77369,
 					"mix": "#c2b2a3",
 					"text": {
 						"main": "Titanium White + a touch of Cadmium Scarlet and Ivory Black",
@@ -4438,13 +4438,13 @@
 					"a": -62.780612,
 					"b": 60.117962,
 					"w": [
-						0.292035,
+						0.294118,
 						0,
 						0,
-						0.707965
+						0.705882
 					],
-					"err": 62.993319,
-					"mix": "#d6c074",
+					"err": 62.991689,
+					"mix": "#d5c073",
 					"text": {
 						"main": "1 part Yellow Ochre : 2.5 parts white",
 						"sub": "Yellow Ochre 29%, White 71% by volume"
@@ -4474,20 +4474,20 @@
 					"a": -44.45675,
 					"b": 14.386101,
 					"w": [
-						0.084413,
+						0.079196,
 						0,
-						0.00743,
-						0.908156
+						0.006998,
+						0.913805
 					],
-					"err": 40.595655,
-					"mix": "#cbc59e",
+					"err": 40.596358,
+					"mix": "#ccc6a1",
 					"text": {
-						"main": "1 part Yellow Ochre : 11 parts white + a touch of Ivory Black",
+						"main": "1 part Yellow Ochre : 12 parts white + a touch of Ivory Black",
 						"sub": "Yellow Ochre 8%, Ivory Black under 1%, White 91% by volume"
 					}
 				}
 			],
-			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Designers Gouache · 12 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 5 of 12 mixes.\n- Winsor & Newton Designers Gouache Cadmium Scarlet (PR108): The palette's red. Warms skin, lips and shadows. Used in 5 of 12 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 8 of 12 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 10 of 12 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.0 | 5% of image | 7 parts Cadmium Scarlet : 1 part Ivory Black (Cadmium Scarlet 88%, Ivory Black 12% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 3.4 | 7% of image | 8 parts Yellow Ochre : 1 part Ivory Black (Yellow Ochre 89%, Ivory Black 11% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 3.9 | 9% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 4.9 | 8% of image | 9 parts Cadmium Scarlet : 1 part white (Cadmium Scarlet 90%, White 10% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 6 | value 5.2 | 8% of image | 1 part Cadmium Scarlet : 1 part white + a touch of Ivory Black (Cadmium Scarlet 48%, Ivory Black 2%, White 50% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 6.8 | 5% of image | 19 parts Yellow Ochre : 1 part Cadmium Scarlet : 15 parts white (Yellow Ochre 54%, Cadmium Scarlet 3%, White 43% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.2 | 13% of image | Titanium White + a touch of Cadmium Scarlet and Ivory Black (Cadmium Scarlet 2%, Ivory Black 1%, White 97% by volume)\nColor 9 | value 7.3 | 10% of image | Titanium White + a touch of Ivory Black (Ivory Black 2%, White 98% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 10 | value 7.5 | 8% of image | 1 part Yellow Ochre : 2.5 parts white (Yellow Ochre 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 11 | value 7.5 | 7% of image | 1 part Yellow Ochre : 1.5 parts white (Yellow Ochre 42%, White 58% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 12 | value 7.7 | 9% of image | 1 part Yellow Ochre : 11 parts white + a touch of Ivory Black (Yellow Ochre 8%, Ivory Black under 1%, White 91% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Scarlet and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "ZORN PALETTE STUDY\ncase · 12 colors · Winsor & Newton Designers Gouache · 12 colors\n\nPAINTS\n- Winsor & Newton Designers Gouache Yellow Ochre (PY42): The palette's yellow. With black it makes muted olive greens. Used in 5 of 12 mixes.\n- Winsor & Newton Designers Gouache Cadmium Scarlet (PR108): The palette's red. Warms skin, lips and shadows. Used in 5 of 12 mixes.\n- Winsor & Newton Designers Gouache Ivory Black (PBk9): Stands in for blue. With white it reads as a cool blue-gray next to the warm paints. Used in 8 of 12 mixes.\n- Winsor & Newton Designers Gouache Permanent White: Lightens every mix. Used in 10 of 12 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.0 | 5% of image | 7 parts Cadmium Scarlet : 1 part Ivory Black (Cadmium Scarlet 88%, Ivory Black 12% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 2 | value 3.4 | 7% of image | 8 parts Yellow Ochre : 1 part Ivory Black (Yellow Ochre 89%, Ivory Black 11% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 3.7 | 11% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 3.9 | 9% of image | 1 part Ivory Black : 2.5 parts white (Ivory Black 27%, White 73% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 5 | value 4.9 | 8% of image | 9 parts Cadmium Scarlet : 1 part white (Cadmium Scarlet 90%, White 10% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 6 | value 5.2 | 8% of image | 1 part Cadmium Scarlet : 1 part white + a touch of Ivory Black (Cadmium Scarlet 48%, Ivory Black 2%, White 50% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 7 | value 6.8 | 5% of image | 18 parts Yellow Ochre : 1 part Cadmium Scarlet : 14 parts white (Yellow Ochre 55%, Cadmium Scarlet 3%, White 42% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.2 | 13% of image | Titanium White + a touch of Cadmium Scarlet and Ivory Black (Cadmium Scarlet 2%, Ivory Black 1%, White 97% by volume)\nColor 9 | value 7.3 | 10% of image | Titanium White + a touch of Ivory Black (Ivory Black 2%, White 98% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 10 | value 7.5 | 8% of image | 1 part Yellow Ochre : 2.5 parts white (Yellow Ochre 29%, White 71% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 11 | value 7.5 | 7% of image | 1 part Yellow Ochre : 1.5 parts white (Yellow Ochre 42%, White 58% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 12 | value 7.7 | 9% of image | 1 part Yellow Ochre : 12 parts white + a touch of Ivory Black (Yellow Ochre 8%, Ivory Black under 1%, White 91% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Zorn has no real blue. Ivory Black with white looks blue-gray next to the warm ochre and red, so let it do the job of blue in skies, eyes and shadows.\n4. For skin, start from Yellow Ochre, Cadmium Scarlet and white, then cool the shadow side with a little of the black-and-white gray.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "gouache-primary-talens-gouache",
@@ -4523,15 +4523,15 @@
 					"b": -64.666817,
 					"w": [
 						0,
-						0.363177,
-						0.015388,
-						0.621435
+						0.363638,
+						0.014138,
+						0.622224
 					],
-					"err": 42.330382,
-					"mix": "#82468c",
+					"err": 42.327974,
+					"mix": "#85468c",
 					"text": {
 						"main": "1 part Permanent Rose (Magenta) 397 : 1.5 parts white + a touch of Prussian Blue (Phthalo) 566",
-						"sub": "Permanent Rose (Magenta) 397 36%, Prussian Blue (Phthalo) 566 2%, White 62% by volume"
+						"sub": "Permanent Rose (Magenta) 397 36%, Prussian Blue (Phthalo) 566 1%, White 62% by volume"
 					}
 				},
 				{
@@ -4558,16 +4558,16 @@
 					"a": 53.166416,
 					"b": -14.952467,
 					"w": [
-						0.021304,
-						0.227604,
+						0.020676,
+						0.24299,
 						0,
-						0.751092
+						0.736334
 					],
-					"err": 2.2941,
-					"mix": "#c4579a",
+					"err": 2.321652,
+					"mix": "#c25598",
 					"text": {
 						"main": "1 part Permanent Rose (Magenta) 397 : 3 parts white + a touch of Lemon Yellow 205",
-						"sub": "Permanent Rose (Magenta) 397 23%, Lemon Yellow 205 2%, White 75% by volume"
+						"sub": "Permanent Rose (Magenta) 397 24%, Lemon Yellow 205 2%, White 74% by volume"
 					}
 				},
 				{
@@ -4576,16 +4576,16 @@
 					"a": 0.02748,
 					"b": 6.451436,
 					"w": [
-						0.142413,
-						0.02578,
-						0.011506,
-						0.820301
+						0.151646,
+						0.027989,
+						0.011584,
+						0.808781
 					],
-					"err": 0.850025,
-					"mix": "#938f85",
+					"err": 0.853824,
+					"mix": "#928d83",
 					"text": {
-						"main": "1 part Lemon Yellow 205 : 6 parts white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566",
-						"sub": "Lemon Yellow 205 14%, Permanent Rose (Magenta) 397 3%, Prussian Blue (Phthalo) 566 1%, White 82% by volume"
+						"main": "1 part Lemon Yellow 205 : 5 parts white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566",
+						"sub": "Lemon Yellow 205 15%, Permanent Rose (Magenta) 397 3%, Prussian Blue (Phthalo) 566 1%, White 81% by volume"
 					}
 				},
 				{
@@ -4594,16 +4594,16 @@
 					"a": -10.257966,
 					"b": 59.604381,
 					"w": [
-						0.884461,
-						0.007745,
-						0,
-						0.107794
+						0.922523,
+						0.007611,
+						0.001935,
+						0.067931
 					],
-					"err": 15.795909,
-					"mix": "#e3bc3e",
+					"err": 1.052165,
+					"mix": "#bcb13c",
 					"text": {
-						"main": "8 parts Lemon Yellow 205 : 1 part white + a touch of Permanent Rose (Magenta) 397",
-						"sub": "Lemon Yellow 205 88%, Permanent Rose (Magenta) 397 under 1%, White 11% by volume"
+						"main": "14 parts Lemon Yellow 205 : 1 part white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566",
+						"sub": "Lemon Yellow 205 92%, Permanent Rose (Magenta) 397 under 1%, Prussian Blue (Phthalo) 566 under 1%, White 7% by volume"
 					}
 				},
 				{
@@ -4612,13 +4612,13 @@
 					"a": -59.168233,
 					"b": 59.682643,
 					"w": [
-						0.996805,
+						0.996711,
 						0,
-						0.003195,
+						0.003289,
 						0
 					],
-					"err": 36.237283,
-					"mix": "#aebf38",
+					"err": 36.237679,
+					"mix": "#adbe38",
 					"text": {
 						"main": "Lemon Yellow 205 + a touch of Prussian Blue (Phthalo) 566",
 						"sub": "Lemon Yellow 205 100%, Prussian Blue (Phthalo) 566 under 1% by volume"
@@ -4630,20 +4630,20 @@
 					"a": -37.116368,
 					"b": 1.325129,
 					"w": [
-						0.056286,
+						0.059935,
 						0,
-						0.005607,
-						0.938107
+						0.005551,
+						0.934514
 					],
-					"err": 28.234611,
-					"mix": "#adbfa8",
+					"err": 28.228541,
+					"mix": "#aec0a6",
 					"text": {
-						"main": "1 part Lemon Yellow 205 : 17 parts white + a touch of Prussian Blue (Phthalo) 566",
-						"sub": "Lemon Yellow 205 6%, Prussian Blue (Phthalo) 566 under 1%, White 94% by volume"
+						"main": "1 part Lemon Yellow 205 : 16 parts white + a touch of Prussian Blue (Phthalo) 566",
+						"sub": "Lemon Yellow 205 6%, Prussian Blue (Phthalo) 566 under 1%, White 93% by volume"
 					}
 				}
 			],
-			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Talens Gouache · 8 colors\n\nPAINTS\n- Talens Gouache Lemon Yellow 205 (PY3): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Talens Gouache Permanent Rose (Magenta) 397 (PV19, PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Talens Gouache Prussian Blue (Phthalo) 566 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 5 of 8 mixes.\n- Talens Gouache White 100: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose (Magenta) 397 : 1 part Prussian Blue (Phthalo) 566 : 11 parts white (Permanent Rose (Magenta) 397 18%, Prussian Blue (Phthalo) 566 7%, White 75% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose (Magenta) 397 : 1.5 parts white + a touch of Prussian Blue (Phthalo) 566 (Permanent Rose (Magenta) 397 36%, Prussian Blue (Phthalo) 566 2%, White 62% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 5 parts Lemon Yellow 205 : 1 part Permanent Rose (Magenta) 397 (Lemon Yellow 205 82%, Permanent Rose (Magenta) 397 18% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose (Magenta) 397 : 3 parts white + a touch of Lemon Yellow 205 (Permanent Rose (Magenta) 397 23%, Lemon Yellow 205 2%, White 75% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Lemon Yellow 205 : 6 parts white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566 (Lemon Yellow 205 14%, Permanent Rose (Magenta) 397 3%, Prussian Blue (Phthalo) 566 1%, White 82% by volume)\nColor 6 | value 7.0 | 12% of image | 8 parts Lemon Yellow 205 : 1 part white + a touch of Permanent Rose (Magenta) 397 (Lemon Yellow 205 88%, Permanent Rose (Magenta) 397 under 1%, White 11% by volume) | This is the closest this palette gets. The hue is a little off from the photo.\nColor 7 | value 7.5 | 10% of image | Lemon Yellow 205 + a touch of Prussian Blue (Phthalo) 566 (Lemon Yellow 205 100%, Prussian Blue (Phthalo) 566 under 1% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Lemon Yellow 205 : 17 parts white + a touch of Prussian Blue (Phthalo) 566 (Lemon Yellow 205 6%, Prussian Blue (Phthalo) 566 under 1%, White 94% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Prussian Blue (Phthalo) 566 is the strongest paint here. Add it in specks.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
+			"sheet": "PRIMARY PALETTE STUDY\ncase · 8 colors · Talens Gouache · 8 colors\n\nPAINTS\n- Talens Gouache Lemon Yellow 205 (PY3): Primary yellow. With the blue it makes greens; with the red, oranges. Used in 6 of 8 mixes.\n- Talens Gouache Permanent Rose (Magenta) 397 (PV19, PR122): Primary red, leaning magenta. With the blue it makes violets. Used in 6 of 8 mixes.\n- Talens Gouache Prussian Blue (Phthalo) 566 (PB15): Primary blue, leaning cyan. Very strong, so add it in small amounts. Used in 6 of 8 mixes.\n- Talens Gouache White 100: Lightens every mix. Used in 6 of 8 mixes, so have plenty.\n- Water, and a spray bottle: Keeps the puddles moist. Gouache re-wets, so lay the lights last and keep layers thin.\n\nCOLORS (darkest to lightest)\nColor 1 | value 3.7 | 10% of image | 2.5 parts Permanent Rose (Magenta) 397 : 1 part Prussian Blue (Phthalo) 566 : 11 parts white (Permanent Rose (Magenta) 397 18%, Prussian Blue (Phthalo) 566 7%, White 75% by volume)\nColor 2 | value 3.7 | 11% of image | 1 part Permanent Rose (Magenta) 397 : 1.5 parts white + a touch of Prussian Blue (Phthalo) 566 (Permanent Rose (Magenta) 397 36%, Prussian Blue (Phthalo) 566 1%, White 62% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 3 | value 4.8 | 12% of image | 5 parts Lemon Yellow 205 : 1 part Permanent Rose (Magenta) 397 (Lemon Yellow 205 82%, Permanent Rose (Magenta) 397 18% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 4 | value 5.3 | 10% of image | 1 part Permanent Rose (Magenta) 397 : 3 parts white + a touch of Lemon Yellow 205 (Permanent Rose (Magenta) 397 24%, Lemon Yellow 205 2%, White 74% by volume)\nColor 5 | value 5.9 | 20% of image | 1 part Lemon Yellow 205 : 5 parts white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566 (Lemon Yellow 205 15%, Permanent Rose (Magenta) 397 3%, Prussian Blue (Phthalo) 566 1%, White 81% by volume)\nColor 6 | value 7.0 | 12% of image | 14 parts Lemon Yellow 205 : 1 part white + a touch of Permanent Rose (Magenta) 397 and Prussian Blue (Phthalo) 566 (Lemon Yellow 205 92%, Permanent Rose (Magenta) 397 under 1%, Prussian Blue (Phthalo) 566 under 1%, White 7% by volume)\nColor 7 | value 7.5 | 10% of image | Lemon Yellow 205 + a touch of Prussian Blue (Phthalo) 566 (Lemon Yellow 205 100%, Prussian Blue (Phthalo) 566 under 1% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\nColor 8 | value 7.7 | 15% of image | 1 part Lemon Yellow 205 : 16 parts white + a touch of Prussian Blue (Phthalo) 566 (Lemon Yellow 205 6%, Prussian Blue (Phthalo) 566 under 1%, White 93% by volume) | This palette cannot mix a color this vivid. This is the closest it gets.\n\nTIPS\n1. Mix every color before you start, in separate puddles. Make more of the colors with the largest share of the picture.\n2. Match value first, then hue. Dab each mix on a card next to the same area of your photo and squint. A mix with the right value but slightly off hue still reads correctly.\n3. Primaries make the brightest mixes of these palettes. Browns and grays come from mixing all three, so add the third color a little at a time to dull a mix.\n4. Prussian Blue (Phthalo) 566 is the strongest paint here. Add it in specks.\n5. Let a test dab dry before judging it, especially the middle tones: gouache shifts most there.\n6. Paint from dark to light: block in the darkest shapes first, then work up to the lights.\n\nRatios are model estimates by volume. Test each mix on a card against your reference."
 		},
 		{
 			"name": "watercolor-mono",

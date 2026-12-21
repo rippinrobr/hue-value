@@ -79,9 +79,7 @@ function dE(lin: RGB, t: number[]) {
  * 1%, so a pale color needs these. */
 const TRACES = [0.0003, 0.001, 0.003];
 
-/** `fine` finds pale tints, for colors read from a photo. Studies don't use it yet: their golden
- * cases were approved without it. */
-export function solveRecipe(target: number[], comps: Pigment[], fine = false) {
+export function solveRecipe(target: number[], comps: Pigment[]) {
 	const m = comps.length;
 	const T = 12;
 	const w: number[] = new Array(m).fill(0);
@@ -120,7 +118,7 @@ export function solveRecipe(target: number[], comps: Pigment[], fine = false) {
 					improved = true;
 				}
 			};
-			if (fine && cur[j] === 0) TRACES.forEach(attempt);
+			if (cur[j] === 0) TRACES.forEach(attempt);
 			for (const f of steps) attempt(cur[j] === 0 ? (f > 1 ? 0.01 : 0) : cur[j] * f);
 		}
 		if (!improved) break;
@@ -132,7 +130,7 @@ export function solveRecipe(target: number[], comps: Pigment[], fine = false) {
 	cur = norm(cur);
 	// Drop specks that barely change the mix: fewer paints is easier at the easel.
 	// In a pale tint the specks are the color, so there they go only when it hardly shows.
-	const spare = fine ? 0.5 : 1.5;
+	const spare = 0.5;
 	for (let j = 0; j < m; j++) {
 		if (cur[j] > 0 && cur[j] < 0.03) {
 			const t = norm(cur.map((v, k) => (k === j ? 0 : v)));

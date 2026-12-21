@@ -13,7 +13,6 @@ kanban-plugin: board
 - [ ] Later: palettes that mix lines #later
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
 
-- [ ] Studies: use the finer search for pale colors, and approve the changed golden cases #mixing
 
 ## Questions
 
@@ -22,6 +21,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Studies: use the finer search for pale colors, and approve the changed golden cases #mixing
 - [x] Color reader: Munsell notation from RIT's renotation data #reader
 - [x] Color reader: Keep saves the paint recipe with the color #reader
 - [x] Color reader: paint recipes you can save, and Command or Ctrl + scroll for the circle #reader
