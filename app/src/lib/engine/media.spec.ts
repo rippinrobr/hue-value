@@ -8,6 +8,8 @@ import {
 	studyMedium,
 	type Medium
 } from './media';
+import { lineAndMedium } from './text';
+import { DEFAULT_SETTINGS, type BrandId } from './types';
 
 const ALL: Medium[] = [
 	'oil',
@@ -86,5 +88,29 @@ describe('isValueOnly and isToneStudy', () => {
 		expect(isToneStudy({ med: 'graphite', palette: 'zorn' })).toBe(true);
 		expect(isToneStudy({ med: 'acrylic', palette: 'mono' })).toBe(true);
 		expect(isToneStudy({ med: 'acrylic', palette: 'zorn' })).toBe(false);
+	});
+});
+
+describe('the line and medium in the sheet’s header', () => {
+	const header = (brand: BrandId, med: Medium) =>
+		lineAndMedium({ ...DEFAULT_SETTINGS, brand, med });
+
+	it('adds the medium to a line whose name leaves it out', () => {
+		expect(header('artisan', 'water-mixable-oil')).toBe(
+			'Winsor & Newton Artisan water-mixable oil'
+		);
+		expect(header('gamblin', 'oil')).toBe('Gamblin oil');
+		expect(header('cotman', 'watercolor')).toBe('Winsor & Newton Cotman watercolor');
+	});
+
+	it('doesn’t repeat a medium the name already says', () => {
+		expect(header('wn-watercolor', 'watercolor')).toBe('Winsor & Newton Professional Watercolour');
+		expect(header('rembrandt-acrylic', 'acrylic')).toBe('Rembrandt Acrylic');
+		expect(header('van-gogh-oil', 'oil')).toBe('Van Gogh Oil');
+		expect(header('talens-gouache', 'gouache')).toBe('Talens Gouache');
+	});
+
+	it('names only the medium for a drawing', () => {
+		expect(header('artisan', 'charcoal')).toBe('Charcoal');
 	});
 });

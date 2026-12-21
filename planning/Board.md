@@ -6,8 +6,14 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader
+- [ ] Color reader: its own app, tap a photo for hue, value and chroma #reader
+- [ ] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
+- [ ] Inventory: API module with its own database and backups #inventory #api
+- [ ] Inventory: its own app, on the shared account #inventory
+- [ ] Inventory in Hue & Value: only what I own, missing tubes, palettes from owned tubes #inventory
+- [ ] Later: palettes that mix lines #later
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
-- [ ] Later: inventory #later
 
 
 ## Questions
