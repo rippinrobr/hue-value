@@ -25,6 +25,10 @@ Paints cover the full **Winsor & Newton Artisan** and **Cobra Artist** water-mix
 | `legacy/` | The previous single-file app, kept as the reference for the golden tests |
 | `wrangler.jsonc` | The Cloudflare Worker that serves `app/dist` |
 
+## Munsell data
+
+`data/munsell-real.dat` is the Munsell renotation data from RIT's Munsell Color Science Lab. The color reader uses it to write Munsell notation. `data/munsell.json` is made from it by `node packages/color/scripts/munsell.mjs`.
+
 ## Working on it
 
 Node 24 is pinned in `app/.nvmrc`.

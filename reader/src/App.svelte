@@ -3,18 +3,9 @@
 	import { averageArea, readingOf } from '@huevalue/color/reading';
 	import { Gauges, MAX_CIRCLE, MIN_CIRCLE, Photo, circleRadius, pixelsOf } from '@huevalue/gauges';
 	import { exampleCanvas } from './example';
-	import { asText, describe, loadKept, numbers, saveKept, type Kept } from './kept';
+	import { asText, describe, munsell, loadKept, numbers, saveKept, type Kept } from './kept';
 	import { openPhoto } from './photo';
-	import {
-		LINE_GROUPS,
-		loadLine,
-		loadRecipes,
-		recipeFor,
-		recipesAsText,
-		saveLine,
-		saveRecipes,
-		type SavedRecipe
-	} from './recipes';
+	import { LINE_GROUPS, loadLine, recipeFor, saveLine, type PaintRecipe } from './recipes';
 
 	let image = $state.raw<ImageData | null>(null);
 	let spot = $state({ x: 0, y: 0 });
@@ -24,7 +15,6 @@
 	let line = $state(loadLine());
 	/** The color a recipe was asked for. Moving off it puts the recipe away. */
 	let asked = $state('');
-	let recipes = $state.raw<SavedRecipe[]>(loadRecipes());
 	let opening = $state(false);
 	let problem = $state('');
 	let status = $state('');
@@ -39,10 +29,6 @@
 	const reading = $derived(color && readingOf(color));
 	const code = $derived(color ? hex(color) : '');
 	const recipe = $derived(color && asked === code ? recipeFor(color, line) : null);
-	const recipeSaved = $derived(
-		!!recipe &&
-			recipes.some((r) => r.hex === recipe.hex && r.line === recipe.line && r.main === recipe.main)
-	);
 	/** The key that turns the wheel into a size control, on a computer with a mouse. */
 	const wheelKey = /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl';
 	const canShare = typeof navigator.share === 'function';
@@ -84,8 +70,11 @@
 
 	function keep() {
 		if (!reading) return;
+		// With its recipe in the chosen line, as Get paint recipe would give it.
+		const { mix, line: lineName, main, sub, match } = recipeFor(color!, line);
+		const recipe = { mix, line: lineName, main, sub, match };
 		change(
-			[{ id: crypto.randomUUID(), hex: code, ...reading }, ...kept],
+			[{ id: crypto.randomUUID(), hex: code, ...reading, recipe }, ...kept],
 			`Kept ${describe(reading)}.`
 		);
 	}
@@ -98,28 +87,6 @@
 
 	function clear() {
 		if (confirm('Remove every kept color?')) change([], 'Removed every kept color.');
-	}
-
-	function changeRecipes(next: SavedRecipe[], said: string) {
-		recipes = next;
-		status = saveRecipes(next)
-			? said
-			: 'This browser won’t store recipes, so they end with this visit.';
-	}
-
-	function saveRecipe() {
-		if (!recipe || recipeSaved) return;
-		changeRecipes([{ id: crypto.randomUUID(), ...recipe }, ...recipes], 'Saved the recipe.');
-	}
-
-	const removeRecipe = (r: SavedRecipe) =>
-		changeRecipes(
-			recipes.filter((other) => other.id !== r.id),
-			'Removed the recipe.'
-		);
-
-	function clearRecipes() {
-		if (confirm('Remove every saved recipe?')) changeRecipes([], 'Removed every saved recipe.');
 	}
 
 	async function copy(text: string) {
@@ -160,7 +127,7 @@
 {/snippet}
 
 <!-- The photo's color beside its mix, touching, so a difference shows. -->
-{#snippet pair(r: Omit<SavedRecipe, 'id'>)}
+{#snippet pair(r: Pick<PaintRecipe, 'hex' | 'mix'>)}
 	<span class="pair" aria-hidden="true">
 		<span style:background={r.hex}></span>
 		<span style:background={r.mix}></span>
@@ -230,7 +197,10 @@
 			<section aria-label="Reading">
 				<div class="color">
 					<span class="swatch" style:background={code}></span>
-					<span class="code">{code.toUpperCase()}</span>
+					<span class="words">
+						<span class="code">{code.toUpperCase()}</span>
+						<span class="muted">Munsell {munsell(code)}</span>
+					</span>
 					<button type="button" class="pill small" onclick={keep}>Keep</button>
 				</div>
 				<Gauges {reading} swatch={code} />
@@ -262,33 +232,15 @@
 							<span class="muted">{recipe.match}</span>
 						</span>
 					</div>
-					<button type="button" class="pill quiet" disabled={recipeSaved} onclick={saveRecipe}>
-						{recipeSaved ? 'Recipe saved' : 'Save recipe'}
-					</button>
-					<p class="muted note">Calculated from the pigments. Test a dab before mixing a lot.</p>
+					<p class="muted note">
+						Keep saves it with the color. Calculated from the pigments: test a dab before mixing a
+						lot.
+					</p>
 				{:else}
 					<button type="button" class="pill quiet" onclick={() => (asked = code)}>
 						Get paint recipe
 					</button>
 				{/if}
-			</section>
-		{/if}
-
-		{#if recipes.length}
-			<section aria-labelledby="recipes">
-				{@render listHead('recipes', 'Saved recipes', () => recipesAsText(recipes), clearRecipes)}
-				<ul>
-					{#each recipes as r (r.id)}
-						<li>
-							{@render pair(r)}
-							<span class="words">
-								<span>{r.main}</span>
-								<span class="muted">{r.line} · {r.match}</span>
-							</span>
-							{@render cross(`Remove ${r.main}`, () => removeRecipe(r))}
-						</li>
-					{/each}
-				</ul>
 			</section>
 		{/if}
 
@@ -298,10 +250,20 @@
 				<ul>
 					{#each kept as k (k.id)}
 						<li>
-							<span class="swatch" style:background={k.hex}></span>
+							{#if k.recipe}
+								{@render pair({ hex: k.hex, ...k.recipe })}
+							{:else}
+								<span class="swatch" style:background={k.hex}></span>
+							{/if}
 							<span class="words">
 								<span>{describe(k)}</span>
-								<span class="muted">{k.hex.toUpperCase()} · {numbers(k)}</span>
+								<span class="muted"
+									>{k.hex.toUpperCase()} · {numbers(k)} · Munsell {munsell(k.hex)}</span
+								>
+								{#if k.recipe}
+									<span class="kept-recipe">{k.recipe.main}</span>
+									<span class="muted">{k.recipe.line} · {k.recipe.match}</span>
+								{/if}
 							</span>
 							{@render cross(`Remove ${describe(k)}`, () => remove(k))}
 						</li>
@@ -526,6 +488,10 @@
 		overflow: hidden;
 		border-radius: 8px;
 		box-shadow: inset 0 0 0 1px var(--ring);
+	}
+
+	.kept-recipe {
+		margin-top: 4px;
 	}
 
 	.pair span {
