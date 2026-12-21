@@ -56,6 +56,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.getByRole('button', { name: /Change$/ }).click();
 		await look('color picker');
 		await page.goBack();
+		await page.getByRole('button', { name: 'Build one from the photo' }).click();
+		await page.getByRole('button', { name: 'Add color' }).click();
+		await page.getByRole('application').press('Shift+ArrowUp');
+		await page.getByRole('button', { name: 'Add color' }).click();
+		await expect(page.getByRole('button', { name: 'Use this palette' })).toBeEnabled();
+		await look('colors from the photo');
+		await page.goBack();
 		await page.getByRole('button', { name: 'Forward to Values' }).click();
 		await toMixes(page);
 		await page.locator('.recipe').first().waitFor();

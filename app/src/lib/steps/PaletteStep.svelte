@@ -24,6 +24,7 @@
 	import { palettes, type Palette } from '#lib/palettes.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { goToStep, openPanel } from '#lib/nav.ts';
+	import { isFromPhoto } from '#lib/palette-queue.ts';
 	import Choice from '#lib/components/Choice.svelte';
 
 	const OPTIONS: { id: BuiltinPaletteId; name: string }[] = [
@@ -40,6 +41,8 @@
 	const selected = $derived(studio.settings.palette);
 	/** The saved palette in use, if any. */
 	const saved = $derived(studio.saved);
+	/** The palette in use when it was built from the photo and never saved to an account. */
+	const unkept = $derived(saved && isFromPhoto(saved.id) ? saved : null);
 	const limited = $derived(
 		selected === 'mono' || selected === 'custom' ? undefined : LIMITED_PALETTES[selected]
 	);
@@ -121,6 +124,16 @@
 	{/each}
 </div>
 
+<!-- A palette built from the photo and not saved to an account shows here while it's in use. -->
+{#if unkept}
+	<div class="palettes">
+		{@render row(unkept.name, savedTubes(unkept), true, () => {})}
+	</div>
+{/if}
+<button type="button" class="hand-link from-photo" onclick={() => openPanel('colors')}>
+	Build one from the photo
+</button>
+
 {#if account.signedIn}
 	<div class="mine-head">
 		<h2>Yours</h2>
@@ -166,7 +179,9 @@
 			studyTubes(studio.settings).map((t) => t.name),
 			studio.settings
 		)}.
-		<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>Edit</a>
+		{#if !unkept}
+			<a class="hand-link" href={resolve('/palettes/[id]', { id: saved.id })}>Edit</a>
+		{/if}
 	</p>
 {:else if selected === 'mono'}
 	<button type="button" class="paint" onclick={() => openPanel('picker')}>
@@ -322,6 +337,11 @@
 		display: inline;
 		min-height: 0;
 		font-size: inherit;
+	}
+
+	.from-photo {
+		align-self: flex-start;
+		margin: -8px 0;
 	}
 
 	.mine-head {

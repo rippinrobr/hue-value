@@ -2,4 +2,5 @@
 export * from './catalog';
 export * from './mixing';
 export * from './search';
+export * from './suggest';
 export * from './types';

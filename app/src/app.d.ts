@@ -8,7 +8,7 @@ declare global {
 		// interface PageData {}
 		interface PageState {
 			step?: 'palette' | 'values' | 'mix';
-			overlay?: 'picker' | 'tune' | 'paints' | 'lightbox';
+			overlay?: 'picker' | 'colors' | 'tune' | 'paints' | 'lightbox';
 		}
 		// interface Platform {}
 	}
