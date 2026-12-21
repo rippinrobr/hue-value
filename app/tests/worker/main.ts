@@ -43,13 +43,15 @@ async function decode(png: string) {
 	return image;
 }
 
-async function run(png: string, cases: Case[]) {
+/** The cases through the worker, or with `direct` on this page without it. */
+async function run(png: string, cases: Case[], direct = false) {
 	const image = await decode(png);
 	const out = [];
 	const client = createAnalysisClient();
 	for (const c of cases) {
 		const settings = { ...DEFAULT_SETTINGS, label: 'case', ...c.settings };
 		const { pixels, width, height } = photoPixels(image, image.width, image.height);
+		const copy = pixels.slice();
 		await client.load(pixels, width, height);
 		const mask = new Float32Array(width * height);
 		if (c.brighten) {
@@ -61,7 +63,9 @@ async function run(png: string, cases: Case[]) {
 			}
 			await client.setMask(mask);
 		}
-		const study = await client.analyze(settings);
+		const channels = imageChannels(copy, width, height);
+		channels.mask.set(mask);
+		const study = direct ? analyze(channels, settings) : await client.analyze(settings);
 		if (!study) throw new Error('A lone request was dropped');
 		out.push({
 			name: c.name,

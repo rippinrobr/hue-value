@@ -67,7 +67,7 @@ function solveMix(target: readonly number[], tubes: Paint[], washes: boolean): S
 	const comps: Pigment[] = washes ? tubes : [...tubes, WHITE];
 	const r: { w: number[]; mix: RGB; err: number; c?: number } = washes
 		? solveWashRecipe([...target], comps)
-		: solveRecipe([...target], comps, true);
+		: solveRecipe([...target], comps);
 	return { mix: r.mix, err: r.err, comps, w: r.w, c: r.c };
 }
 

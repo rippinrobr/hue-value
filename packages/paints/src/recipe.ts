@@ -36,15 +36,10 @@ const and = (a: string[]) =>
 	a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 
 /** Paints in their shares as a recipe: "2 parts Burnt Sienna : 1 part white". A wash gives its
- * strength too, 0 for bare paper. Shares under `least` go unsaid. */
-export function mixtureText(
-	comps: Pigment[],
-	weights: number[],
-	wash?: number,
-	least = 0.001
-): RecipeWords {
+ * strength too, 0 for bare paper. */
+export function mixtureText(comps: Pigment[], weights: number[], wash?: number): RecipeWords {
 	if (wash === 0) return PAPER_RECIPE;
-	const items = comps.map((c, j) => ({ c, w: weights[j] })).filter((x) => x.w > least);
+	const items = comps.map((c, j) => ({ c, w: weights[j] })).filter((x) => x.w > 0);
 	const nm = (x: { c: Pigment }) => (x.c.id === 'white' ? 'white' : x.c.name);
 	const strength = wash === undefined ? null : washStrength(wash);
 	if (items.length === 1) {
@@ -108,7 +103,7 @@ export function mixColors(
 			return {
 				mix: linOfLab(Math.max(0, L - targets[i].shift), a, b),
 				err,
-				recipe: mixtureText(comps, w, c, 0)
+				recipe: mixtureText(comps, w, c)
 			};
 		})
 	};
