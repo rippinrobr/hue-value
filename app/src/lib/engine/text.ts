@@ -1,9 +1,10 @@
 // Everything the app says about a study: recipes, paint lists, tips and the sheet text.
-import { grayHex, hex, labOf } from './color';
-import { BRANDS, darkPartner, paintById, requirePaint, studyPalette, studyTubes } from './catalog';
+import { grayHex, hex, labOf } from '@huevalue/color';
+import { BRANDS, paintById, requirePaint } from '@huevalue/paints';
+import { darkPartner, studyPalette, studyTubes } from './palette';
 import { isToneStudy, studyMedium, type StudyKind } from './media';
 import { drawingMedium, toneTool, toneToolText, type DrawingMedium } from './drawing';
-import { PAPER, WHITE, mix, wash } from './mixing';
+import { PAPER, WHITE, mix, wash } from '@huevalue/paints';
 import { fmt, nice, parts } from './parts';
 import type {
 	Contrast,

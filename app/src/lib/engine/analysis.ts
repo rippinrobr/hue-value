@@ -1,6 +1,7 @@
 // Turns a photo's pixels into tone or color groups, then solves a mix for each group.
-import { LIN, LfromY, YfromL, labOf, linOfLab, lumY } from './color';
-import { WHITE_TUBE, darkPartner, requirePaint, studyTubes } from './catalog';
+import { LIN, LfromY, YfromL, labOf, linOfLab, lumY } from '@huevalue/color';
+import { WHITE_TUBE, requirePaint } from '@huevalue/paints';
+import { darkPartner, studyTubes } from './palette';
 import { isToneStudy, isValueOnly, studyMedium } from './media';
 import { drawingMedium, toneTool } from './drawing';
 import {
@@ -13,7 +14,7 @@ import {
 	solveWashRecipe,
 	wash,
 	wash2
-} from './mixing';
+} from '@huevalue/paints';
 import type {
 	Contrast,
 	Darks,

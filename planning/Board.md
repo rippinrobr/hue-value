@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader
 - [ ] Color reader: its own app, tap a photo for hue, value and chroma #reader
 - [ ] Color reader in Hue & Value: tap colors in a study, get a palette from a line #reader
 - [ ] Inventory: API module with its own database and backups #inventory #api
@@ -23,6 +22,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Shared packages: color, and paints with the mixing engine [[Inventory and color reader plan|plan]] #reader (#86)
 - [x] Golden cases for each medium #phase8 (#84)
 - [x] End-to-end: a study in each medium #phase8 (#84)
 - [x] Palettes: Palette step and My palettes show the study's medium #phase7 (#82)

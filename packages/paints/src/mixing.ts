@@ -1,6 +1,7 @@
 // Kubelka–Munk paint mixing and the recipe solvers.
-import { YfromL, ks, labOf, lumY, rFromKs } from './color';
-import type { Pigment, RGB } from './types';
+import { YfromL, ks, labOf, lumY, rFromKs } from '../../color/src/index';
+import type { RGB } from '../../color/src/index';
+import type { Pigment } from './types';
 
 export const WHITE = { name: 'Titanium White', rgb: [0.9, 0.9, 0.885], s: 1, id: 'white' };
 

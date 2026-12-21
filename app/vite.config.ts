@@ -62,7 +62,7 @@ export default defineConfig({
 			}
 		)
 	],
-	// The catalog in ../data is shared with the API.
+	// The catalog in ../data is shared with the API, and ../packages with the other apps.
 	server: { fs: { allow: ['..'] } },
 	test: {
 		expect: { requireAssertions: true },

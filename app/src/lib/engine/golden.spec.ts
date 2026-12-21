@@ -5,9 +5,9 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { analyze, imageChannels } from './analysis';
-import { hex } from './color';
+import { hex } from '@huevalue/color';
 import { sheetText, zoneRecipe } from './text';
-import { searchPaints } from './search';
+import { searchPaints } from '@huevalue/paints';
 import { DEFAULT_SETTINGS, type StudySettings } from './types';
 
 const root = path.resolve(import.meta.dirname, '../../../tests/golden');

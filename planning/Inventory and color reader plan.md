@@ -48,10 +48,15 @@ The apps stay in this repo, so one change can cover a package and everything tha
 ## Color reader
 
 - Open or take a photo, then tap. A circle of adjustable size averages the area, since a single pixel is mostly noise.
-- Shows Munsell notation, which is how painters write hue, value and chroma: `5YR 6/4`. A swatch and a plain name go with it.
+- Shows the reading on three gauges, each with its number and a short line saying what it means:
+  - **Hue:** a needle on a color wheel.
+  - **Value:** an arrow on a ladder from 0 to 10, in steps of the tapped color.
+  - **Chroma:** a needle on a dial from neutral to strong, colored in the tapped hue.
+  They use Hue & Value's own look, in light and dark.
+- A swatch, its hex code and a plain name go with it.
 - Keep several readings as a list, and copy or share it.
 - Works offline with no account. The photo never leaves the device.
-- Munsell needs a lookup table (the published renotation data). Check its terms of use before including it.
+- The numbers come from Lab, which `packages/color` already has: the hue angle, lightness out of 10, and chroma scaled to roughly Munsell's steps. Munsell notation (`5YR 6/4`) needs the published renotation table. RIT's page has no clear license for it, so ask them before including it.
 - A reading describes the photo, not the object: lighting and the camera shift it. The app says so. Tapping something known to be white or gray to correct the photo can come later.
 
 ## Inventory
