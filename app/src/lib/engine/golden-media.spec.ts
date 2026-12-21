@@ -73,7 +73,8 @@ for (const image of ['app-sample', 'still-life', 'color-field']) {
 	describe(`golden by medium: ${image}`, () => {
 		const png = PNG.sync.read(readFileSync(path.join(root, 'images', `${image}.png`)));
 
-		it('matches the approved studies', async () => {
+		// Every case is one test, which takes seconds on a slow machine.
+		it('matches the approved studies', { timeout: 60_000 }, async () => {
 			const out = CASES.map((c) => {
 				const settings: StudySettings = { ...DEFAULT_SETTINGS, label: 'case', ...c.settings };
 				const channels = imageChannels(png.data, png.width, png.height);
