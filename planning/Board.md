@@ -6,8 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] Golden cases for each medium #phase8
-- [ ] End-to-end: a study in each medium #phase8
 - [ ] Later: pastel pencils, pastel sticks, colored pencils (after inventory) #later
 - [ ] Later: inventory #later
 
@@ -19,6 +17,8 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Golden cases for each medium #phase8 (#84)
+- [x] End-to-end: a study in each medium #phase8 (#84)
 - [x] Palettes: Palette step and My palettes show the study's medium #phase7 (#82)
 - [x] Palettes: editor picks a line within the medium #phase7 (#82)
 - [x] Palettes: built-in palettes for every line, watercolor without white #phase7 (#82)
