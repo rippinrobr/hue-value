@@ -9,6 +9,7 @@ bun.lockb
 /static/
 dist
 tests/golden/cases
+tests/golden/media
 tests/golden/still-life.svg
 test-results
 playwright-report
