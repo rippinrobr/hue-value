@@ -182,18 +182,18 @@ describe('watercolor wording', () => {
 			blue,
 			settings
 		);
-		expect(deep.main).toBe('4 parts French Ultramarine : 1 part Indanthrene Blue, full strength');
+		expect(deep.main).toBe('Parts: 4 French Ultramarine, 1 Indanthrene Blue; full strength');
 		expect(deep.sub).toMatch(/^Barely any water\./);
 		// Oil is unchanged: parts of white.
 		expect(ratioText(tone({ c: 0.25, lim: null }), blue, oil).main).toBe(
-			'1 part French Ultramarine : 3 parts white'
+			'Parts: 1 French Ultramarine, 3 white'
 		);
 	});
 
 	it('gives a palette color its paints and a wash strength, with no white', () => {
 		const comps = [blue, tube('burnt-sienna')];
 		const r = recipeText(tone({ comps, w: [0.5, 0.5], c: 0.5 }), settings);
-		expect(r.main).toBe('1 part French Ultramarine : 1 part Burnt Sienna, strong wash');
+		expect(r.main).toBe('Parts: 1 French Ultramarine, 1 Burnt Sienna; strong wash');
 		expect(r.sub).toBe(
 			'Like cream: more paint than water. Paints French Ultramarine 50%, Burnt Sienna 50% by volume.'
 		);

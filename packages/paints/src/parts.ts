@@ -12,3 +12,7 @@ export function nice(n: number) {
 	if (n < 60) return Math.round(n / 5) * 5;
 	return Math.round(n / 10) * 10;
 }
+
+/** Paints and their parts as one short line: "Parts: 2 Burnt Sienna, 1 white". */
+export const partsLine = (...items: [number, string][]) =>
+	`Parts: ${items.map(([n, name]) => `${fmt(n)} ${name}`).join(', ')}`;

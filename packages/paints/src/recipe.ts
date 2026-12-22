@@ -2,7 +2,7 @@
 import { labOf, linOfLab, type RGB } from '../../color/src/index';
 import { BRANDS } from './catalog';
 import { WET_SHIFT } from './drying';
-import { nice, parts } from './parts';
+import { nice, partsLine } from './parts';
 import { suggestTubes } from './suggest';
 import type { BrandId, Paint, Pigment } from './types';
 
@@ -35,7 +35,7 @@ export const PAPER_RECIPE: RecipeWords = {
 const and = (a: string[]) =>
 	a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 
-/** Paints in their shares as a recipe: "2 parts Burnt Sienna : 1 part white". A wash gives its
+/** Paints in their shares as a recipe: "Parts: 2 Burnt Sienna, 1 white". A wash gives its
  * strength too, 0 for bare paper. */
 export function mixtureText(comps: Pigment[], weights: number[], wash?: number): RecipeWords {
 	if (wash === 0) return PAPER_RECIPE;
@@ -57,12 +57,15 @@ export function mixtureText(comps: Pigment[], weights: number[], wash?: number):
 	let text =
 		main.length === 1
 			? nm(main[0]).replace(/^white$/, 'Titanium White')
-			: main.map((x) => `${parts(nice(x.w / base))} ${nm(x)}`).join(' : ');
+			: partsLine(...main.map((x): [number, string] => [nice(x.w / base), nm(x)]));
 	if (touch.length) text += ` + a touch of ${and(touch.map(nm))}`;
 	const pc = (v: number) => (v < 0.01 ? 'under 1%' : `${Math.round(v * 100)}%`);
 	const shares = `${items.map((x) => `${x.c.id === 'white' ? 'White' : x.c.name} ${pc(x.w)}`).join(', ')} by volume`;
 	if (strength)
-		return { main: `${text}, ${strength.name}`, sub: `${strength.like} Paints ${shares}.` };
+		return {
+			main: `${text}${main.length > 1 ? ';' : ','} ${strength.name}`,
+			sub: `${strength.like} Paints ${shares}.`
+		};
 	return { main: text, sub: shares };
 }
 

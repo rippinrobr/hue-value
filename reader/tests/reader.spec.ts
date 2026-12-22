@@ -95,7 +95,7 @@ test('kept colors stay after a reload, copy as text, and can be removed', async 
 	await expect(page.getByRole('status')).toHaveText('Copied the list.');
 	// Each with its recipe in the line chosen when it was kept.
 	await expect(kept(page).last()).toContainText('Winsor & Newton Artisan');
-	await expect(kept(page).last()).toContainText(/part|only|touch/);
+	await expect(kept(page).last()).toContainText(/Parts|only|touch/);
 	const text = (await page.evaluate(() => navigator.clipboard.readText())).split('\n');
 	expect(text).toHaveLength(4);
 	expect(text[0]).toBe('#77787A  Gray, middle  (No hue · Value 5.0 · Chroma 0.2 · Munsell N 4.9/)');
@@ -143,7 +143,7 @@ test('a recipe for the color in the chosen line, kept with it by Keep', async ({
 	await openExample(page);
 	const section = page.getByRole('region', { name: 'Paint recipe' });
 	await section.getByRole('button', { name: 'Get paint recipe' }).click();
-	await expect(section.locator('.main')).toContainText(/part|only|touch/);
+	await expect(section.locator('.main')).toContainText(/Parts|only|touch/);
 	await expect(section).toContainText(/Close match|A little off/);
 	await expect(page.getByRole('button', { name: 'Save recipe' })).toHaveCount(0);
 
@@ -200,10 +200,12 @@ test('works offline once it has been opened', async ({ page, context }) => {
 	await expect(page.getByText('#8C1420')).toBeVisible();
 });
 
-test('a photo is never sent anywhere', async ({ page }) => {
+test('a photo is never sent anywhere', async ({ page, baseURL }) => {
 	const sent: string[] = [];
+	const home = new URL(baseURL!).origin + '/';
 	page.on('request', (r) => {
-		if (r.method() !== 'GET' || !/^(blob:|data:|http:\/\/localhost:4191\/)/.test(r.url())) {
+		const url = r.url();
+		if (r.method() !== 'GET' || (!/^(blob:|data:)/.test(url) && !url.startsWith(home))) {
 			sent.push(`${r.method()} ${r.url()}`);
 		}
 	});

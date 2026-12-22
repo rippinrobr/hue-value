@@ -1,6 +1,6 @@
-// Runs the engine in a real browser worker, with large photos. One-color studies are held to
-// the app before the rewrite. Limited palettes mix closer than it did now, so those are held to
-// the same engine run without the worker.
+// Runs the engine in a real browser worker, with large photos, and holds it to the same engine
+// run without the worker. One-color studies are also held to the app before the rewrite, all but
+// the recipe wording, which is shorter now. Limited palettes mix closer than it did.
 // Run from app/ with: npm run test:worker
 import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -94,20 +94,24 @@ for (const photo of PHOTOS) {
 		png,
 		CASES
 	});
-	const before = CASES.map((c, i) => (c.settings.palette === 'mono' ? old[i] : direct[i]));
 	const after = await test.evaluate(({ png, CASES }) => window.workerTest.run(png, CASES), {
 		png,
 		CASES
 	});
-	before.forEach((old, i) => {
-		const now = after[i];
+	const same = (a, b) => JSON.stringify(JSON.parse(JSON.stringify(a))) === JSON.stringify(b);
+	const unworded = (zones) => zones.map((zone) => ({ ...zone, text: undefined }));
+	after.forEach((now, i) => {
 		const keys = ['width', 'height', 'assign', 'zones', 'sheet'];
-		const bad = keys.filter(
-			(k) => JSON.stringify(JSON.parse(JSON.stringify(old[k]))) !== JSON.stringify(now[k])
-		);
+		const bad = keys.filter((k) => !same(direct[i][k], now[k]));
+		if (CASES[i].settings.palette === 'mono') {
+			const was = old[i];
+			if (!['width', 'height', 'assign'].every((k) => same(was[k], now[k])))
+				bad.push('the app before');
+			else if (!same(unworded(was.zones), unworded(now.zones))) bad.push('zones before');
+		}
 		report(
 			!bad.length,
-			`${photo.width}×${photo.height} ${old.name}, read at ${now.width}×${now.height}${bad.length ? ` (${bad.join(', ')})` : ''}`
+			`${photo.width}×${photo.height} ${CASES[i].name}, read at ${now.width}×${now.height}${bad.length ? ` (${bad.join(', ')})` : ''}`
 		);
 	});
 }

@@ -69,7 +69,7 @@ describe('a recipe for one color', () => {
 	});
 
 	it('names the paints in parts with white, or as a wash', () => {
-		expect(colorRecipe(lin('#e8c4a8'), 'artisan').recipe.main).toMatch(/part.*white/);
+		expect(colorRecipe(lin('#e8c4a8'), 'artisan').recipe.main).toMatch(/^Parts: .*white/);
 		const wash = colorRecipe(lin('#e8c4a8'), 'cotman').recipe;
 		expect(wash.main).toMatch(/wash/);
 		expect(wash.main).not.toContain('white');
