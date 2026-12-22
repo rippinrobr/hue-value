@@ -443,9 +443,9 @@ test('a watercolor study mixes washes, with the paper as its white', async ({ pa
 	await expect(shownRecipes(page).filter({ hasText: /wash|full strength|paper/ })).not.toHaveCount(
 		0
 	);
-	await expect(
-		page.getByText(/white/i).filter({ hasText: /parts? white|Titanium White/ })
-	).toHaveCount(0);
+	await expect(page.getByText(/white/i).filter({ hasText: /\d white|Titanium White/ })).toHaveCount(
+		0
+	);
 	await page.getByRole('button', { name: 'Paints to set out' }).click();
 	await expect(page.getByText('Watercolor paper', { exact: true })).toBeVisible();
 	await expect(page.getByText('Two jars of water')).toBeVisible();

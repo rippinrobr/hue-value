@@ -21,6 +21,8 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Recipes on one shorter line: "Parts: 4 Cadmium Yellow Light, 1.5 Permanent Rose, 1 Phthalo Blue" #mixing
+- [x] Color reader: browser tests run against the live address #reader
 - [x] Studies: use the finer search for pale colors, and approve the changed golden cases #mixing
 - [x] Color reader: Munsell notation from RIT's renotation data #reader
 - [x] Color reader: Keep saves the paint recipe with the color #reader

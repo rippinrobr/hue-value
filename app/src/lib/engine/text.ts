@@ -13,6 +13,7 @@ import {
 	mixtureText,
 	nice,
 	parts,
+	partsLine,
 	wash,
 	washStrength
 } from '@huevalue/paints';
@@ -60,13 +61,16 @@ function washText(z: Zone, p: Paint, settings: StudySettings): Recipe {
 			n >= 40
 				? `${p.name} with a touch of ${b.name}`
 				: n < 1
-					? `1 part ${p.name} : ${parts(nice(deep / (1 - deep)))} ${b.name}`
-					: `${parts(n)} ${p.name} : 1 part ${b.name}`;
+					? partsLine([1, p.name], [nice(deep / (1 - deep)), b.name])
+					: partsLine([n, p.name], [1, b.name]);
 		const why =
 			settings.darks === 'comp'
 				? `The ${short(b)} is the complement: it darkens and slightly grays the ${short(p)}.`
 				: `The ${short(b)} darkens the ${short(p)} and keeps it in the same color family.`;
-		return { main: `${mixed}, full strength`, sub: `Barely any water. ${why}` };
+		return {
+			main: `${mixed}${n >= 40 ? ',' : ';'} full strength`,
+			sub: `Barely any water. ${why}`
+		};
 	}
 	if (z.lim === 'paper' || (z.c as number) < 0.002) return PAPER_RECIPE;
 	const strength = washStrength(z.c as number);
@@ -92,11 +96,14 @@ export function ratioText(z: Zone, p: Paint, settings: StudySettings): Recipe {
 		}
 		if (n < 1) {
 			return {
-				main: `1 part ${p.name} : ${parts(nice(deep / (1 - deep)))} ${b.name}`,
+				main: partsLine([1, p.name], [nice(deep / (1 - deep)), b.name]),
 				sub: `No white. ${why}`
 			};
 		}
-		return { main: `${parts(n)} ${p.name} : 1 part ${b.name}`, sub: `No white. ${why}` };
+		return {
+			main: partsLine([n, p.name], [1, b.name]),
+			sub: `No white. ${why}`
+		};
 	}
 	if (z.lim === 'white' || c < 0.002) {
 		return {
@@ -109,18 +116,20 @@ export function ratioText(z: Zone, p: Paint, settings: StudySettings): Recipe {
 	}
 	if (c < 0.5) {
 		const n = nice((1 - c) / c);
-		const part = `1 part ${p.name} : ${parts(n)} white`;
 		if (n >= 60) {
 			return {
 				main: `White with a trace of ${p.name}`,
-				sub: `About ${part}. Pick up a pin-head of dark on the knife tip.`
+				sub: `About 1 part ${p.name} to ${parts(n)} white. Pick up a pin-head of dark on the knife tip.`
 			};
 		}
-		return { main: part, sub: `${Math.round(c * 100)}% ${p.name} by volume` };
+		return {
+			main: partsLine([1, p.name], [n, 'white']),
+			sub: `${Math.round(c * 100)}% ${p.name} by volume`
+		};
 	}
 	const n = nice(c / (1 - c));
 	return {
-		main: `${parts(n)} ${p.name} : 1 part white`,
+		main: partsLine([n, p.name], [1, 'white']),
 		sub: `${Math.round(c * 100)}% ${p.name} by volume`
 	};
 }
