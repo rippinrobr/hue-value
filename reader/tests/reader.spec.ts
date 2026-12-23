@@ -215,6 +215,56 @@ test('a photo is never sent anywhere', async ({ page, baseURL }) => {
 	expect(sent).toEqual([]);
 });
 
+test('Keep says it worked, and keeps a color once', async ({ page }) => {
+	await openExample(page);
+	await page.getByRole('button', { name: 'Keep' }).click();
+	await expect(page.getByRole('button', { name: 'Kept ✓' })).toBeDisabled();
+	await expect(kept(page)).toHaveCount(1);
+	// Another color can be kept.
+	await tap(page, 640, 150);
+	await page.getByRole('button', { name: 'Keep' }).click();
+	await expect(kept(page)).toHaveCount(2);
+});
+
+test('the circle size shows how big it is', async ({ page }) => {
+	await openExample(page);
+	await expect(page.locator('.size')).toContainText('4%');
+	await page.getByRole('slider', { name: 'Circle size' }).fill('10');
+	await expect(page.locator('.size')).toContainText('10%');
+});
+
+test('the recipe pair says which half is the photo and which the mix', async ({ page }) => {
+	await openExample(page);
+	await page.getByRole('button', { name: 'Get paint recipe' }).click();
+	await expect(page.locator('.recipe .captions')).toHaveText('PhotoMix');
+});
+
+test('text grows with the browser’s text size', async ({ page }) => {
+	await openExample(page);
+	const sizes = () =>
+		page.evaluate(() =>
+			['h1', '.code', '.number', '.about', '.size', 'svg text'].map((q) =>
+				parseFloat(getComputedStyle(document.querySelector(q)!).fontSize)
+			)
+		);
+	const before = await sizes();
+	await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+	const after = await sizes();
+	// The scale numbers in the gauges grow a little, within their drawing.
+	after.forEach((size, i) => expect(size).toBeGreaterThan(before[i] * (i === 5 ? 1.05 : 1.5)));
+});
+
+test('a forced-colors theme keeps the colors and the circle', async ({ page }) => {
+	await page.emulateMedia({ forcedColors: 'active' });
+	await openExample(page);
+	await page.getByRole('button', { name: 'Get paint recipe' }).click();
+	await page.getByRole('button', { name: 'Keep' }).click();
+	for (const q of ['.color .swatch', '.recipe .halves span', 'li .halves span', '.spot']) {
+		await expect(page.locator(q).first()).toHaveCSS('forced-color-adjust', 'none');
+	}
+	await expect(page.locator('.color .swatch')).toHaveCSS('background-color', 'rgb(140, 20, 32)');
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
 	test.describe(colorScheme, () => {
 		test.use({ colorScheme });

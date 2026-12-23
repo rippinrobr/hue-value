@@ -32,6 +32,8 @@
 	/** The key that turns the wheel into a size control, on a computer with a mouse. */
 	const wheelKey = /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl';
 	const canShare = typeof navigator.share === 'function';
+	/** Kept just now: the button says so, and keeping it again would only repeat it. */
+	const justKept = $derived(!!code && kept[0]?.hex === code);
 
 	function show(next: ImageData, at = { x: next.width / 2, y: next.height / 2 }) {
 		image = next;
@@ -69,7 +71,7 @@
 	}
 
 	function keep() {
-		if (!reading) return;
+		if (!reading || justKept) return;
 		// With its recipe in the chosen line, as Get paint recipe would give it.
 		const { mix, line: lineName, main, sub, match } = recipeFor(color!, line);
 		const recipe = { mix, line: lineName, main, sub, match };
@@ -129,8 +131,11 @@
 <!-- The photo's color beside its mix, touching, so a difference shows. -->
 {#snippet pair(r: Pick<PaintRecipe, 'hex' | 'mix'>)}
 	<span class="pair" aria-hidden="true">
-		<span style:background={r.hex}></span>
-		<span style:background={r.mix}></span>
+		<span class="halves">
+			<span style:background={r.hex}></span>
+			<span style:background={r.mix}></span>
+		</span>
+		<span class="captions"><span>Photo</span><span>Mix</span></span>
 	</span>
 {/snippet}
 
@@ -155,6 +160,7 @@
 					bind:value={size}
 					aria-valuetext="{Math.round(size)}% of the photo"
 				/>
+				<span class="amount" aria-hidden="true">{Math.round(size)}%</span>
 			</label>
 			<p class="muted wheel">{wheelKey} + scroll over the photo changes it too.</p>
 		</div>
@@ -199,9 +205,11 @@
 					<span class="swatch" style:background={code}></span>
 					<span class="words">
 						<span class="code">{code.toUpperCase()}</span>
-						<span class="muted">Munsell {munsell(code)}</span>
+						<span class="muted">Munsell <span class="nowrap">{munsell(code)}</span></span>
 					</span>
-					<button type="button" class="pill small" onclick={keep}>Keep</button>
+					<button type="button" class="pill small" disabled={justKept} onclick={keep}>
+						{justKept ? 'Kept ✓' : 'Keep'}
+					</button>
 				</div>
 				<Gauges {reading} swatch={code} />
 				<p class="muted note">
@@ -258,7 +266,8 @@
 							<span class="words">
 								<span>{describe(k)}</span>
 								<span class="muted"
-									>{k.hex.toUpperCase()} · {numbers(k)} · Munsell {munsell(k.hex)}</span
+									>{k.hex.toUpperCase()} · {numbers(k)} · Munsell
+									<span class="nowrap">{munsell(k.hex)}</span></span
 								>
 								{#if k.recipe}
 									<span class="kept-recipe">{k.recipe.main}</span>
@@ -301,14 +310,14 @@
 
 	h1 {
 		margin: 0;
-		font-size: 28px;
+		font-size: 1.75rem;
 		line-height: 1.2;
 	}
 
 	h2 {
 		flex: 1;
 		margin: 0;
-		font-size: 17px;
+		font-size: 1.0625rem;
 	}
 
 	p {
@@ -316,7 +325,7 @@
 	}
 
 	.muted {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -332,7 +341,7 @@
 
 	.start p:first-child {
 		margin-bottom: 12px;
-		font-size: 17px;
+		font-size: 1.0625rem;
 	}
 
 	.start .link {
@@ -361,7 +370,7 @@
 		border-radius: 28px;
 		background: var(--text);
 		color: var(--bg);
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
@@ -374,7 +383,7 @@
 		min-height: 44px;
 		margin-left: auto;
 		padding: 0 22px;
-		font-size: 15px;
+		font-size: 0.9375rem;
 	}
 
 	.link {
@@ -382,7 +391,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
@@ -413,7 +422,7 @@
 		display: flex;
 		align-items: center;
 		gap: 16px;
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.size input {
@@ -425,7 +434,7 @@
 	}
 
 	.code {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
@@ -454,7 +463,7 @@
 		display: flex;
 		align-items: center;
 		gap: 16px;
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	select {
@@ -462,12 +471,12 @@
 		min-width: 0;
 		height: 44px;
 		padding: 0 8px;
-		border: 1px solid var(--line);
+		border: 1px solid var(--text-secondary);
 		border-radius: 8px;
 		background: var(--bg);
 		color: var(--text);
 		font: inherit;
-		font-size: 16px;
+		font-size: 1rem;
 	}
 
 	.recipe {
@@ -476,26 +485,70 @@
 	}
 
 	.main {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
 	.pair {
 		display: flex;
 		flex: none;
-		width: 72px;
-		height: 44px;
+		flex-direction: column;
+		gap: 2px;
+		width: 4.5rem;
+	}
+
+	.halves {
+		display: flex;
+		height: 2.75rem;
 		overflow: hidden;
 		border-radius: 8px;
 		box-shadow: inset 0 0 0 1px var(--ring);
+	}
+
+	.captions {
+		display: flex;
+		font-size: 0.75rem;
+		color: var(--text-secondary);
+		text-align: center;
 	}
 
 	.kept-recipe {
 		margin-top: 4px;
 	}
 
-	.pair span {
+	.halves span,
+	.captions span {
 		flex: 1;
+	}
+
+	/* The colors are the point, so a forced-colors theme keeps them, with an edge it can see. */
+	.swatch,
+	.halves span {
+		forced-color-adjust: none;
+	}
+
+	@media (forced-colors: active) {
+		.swatch,
+		.halves {
+			outline: 1px solid CanvasText;
+		}
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	.amount {
+		min-width: 2.5em;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Kept just now: says so plainly, not faded like a disabled button. */
+	.pill.small:disabled {
+		background: none;
+		color: var(--text);
+		opacity: 1;
 	}
 
 	.note {
@@ -541,6 +594,35 @@
 		stroke: currentColor;
 		stroke-width: 2;
 		stroke-linecap: round;
+	}
+
+	/* On a narrow screen, zoomed in, or with large text, the words get the whole width. In em, a
+	 * media query follows the browser's text size. */
+	@media (max-width: 23em) {
+		.line {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 6px;
+		}
+
+		.recipe {
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		li {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 8px 12px;
+		}
+
+		li .words {
+			grid-column: 1 / -1;
+		}
+
+		li .remove {
+			grid-area: 1 / 2;
+		}
 	}
 
 	/* On a wide window the photo stays put at the left while the readings scroll. */

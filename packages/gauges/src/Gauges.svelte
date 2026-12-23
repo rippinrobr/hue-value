@@ -72,24 +72,24 @@
 	}
 
 	dt {
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 
 	.number {
-		font-size: 28px;
+		font-size: 1.75rem;
 		font-weight: 600;
 		line-height: 1.25;
 		font-variant-numeric: tabular-nums;
 	}
 
 	.word {
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.about {
 		margin-top: 2px;
-		font-size: 12px;
+		font-size: 0.75rem;
 		color: var(--text-secondary);
 	}
 </style>
