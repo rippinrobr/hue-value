@@ -111,5 +111,6 @@
 			inset 0 0 0 1px rgb(0 0 0 / 0.6);
 		transform: translate(-50%, -50%);
 		pointer-events: none;
+		forced-color-adjust: none;
 	}
 </style>

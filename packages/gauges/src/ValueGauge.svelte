@@ -41,7 +41,8 @@
 
 	text {
 		fill: var(--text-secondary);
-		font-size: 14px;
+		/* Drawing units: about 11px on a phone, and more with larger text. */
+		font-size: min(1.25rem, 22px);
 		text-anchor: end;
 		font-variant-numeric: tabular-nums;
 	}

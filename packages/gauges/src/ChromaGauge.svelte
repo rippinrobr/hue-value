@@ -20,7 +20,7 @@
 			.map((v) => v.toFixed(2))
 			.join(' ');
 	const marks = [0, 4, 8, 12, 16, 20].map((n) => {
-		const [x, y] = point(angle(n), 50);
+		const [x, y] = point(angle(n), 47);
 		return { n, x, y };
 	});
 	// Middle values hold the most chroma, so a very dark or light reading borrows one.
@@ -59,7 +59,8 @@
 
 	text {
 		fill: var(--text-secondary);
-		font-size: 14px;
+		/* Drawing units: about 11px on a phone, and more with larger text. */
+		font-size: min(1.25rem, 22px);
 		text-anchor: middle;
 		font-variant-numeric: tabular-nums;
 	}
