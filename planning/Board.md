@@ -21,6 +21,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Designer agent and /design-review skill: ease of use, looks, and low vision and color blindness #design
 - [x] Recipes on one shorter line: "Parts: 4 Cadmium Yellow Light, 1.5 Permanent Rose, 1 Phthalo Blue" #mixing
 - [x] Color reader: browser tests run against the live address #reader
 - [x] Studies: use the finer search for pale colors, and approve the changed golden cases #mixing
