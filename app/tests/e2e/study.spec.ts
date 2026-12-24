@@ -332,7 +332,7 @@ test('a tapped tone stays lit through another palette and tone count', async ({ 
 	await openExample(page);
 	await toMixes(page);
 	const lit = page.locator('.tones [aria-pressed="true"]');
-	await page.getByRole('button', { name: /^Tone 2 / }).click();
+	await page.getByRole('button', { name: /^Tone 2,/ }).click();
 	await expect(lit).toHaveCount(1);
 	await page
 		.getByRole('navigation', { name: 'Study steps' })
@@ -593,4 +593,36 @@ test('on a wide window a bar across the top holds New photo, Sign in and Setting
 	await page.getByRole('button', { name: 'New photo' }).click();
 	await page.getByRole('heading', { name: 'What are we creating today?' }).waitFor();
 	await context.close();
+});
+
+test('a limited palette names each color and how close its mix gets', async ({ page }) => {
+	await openExample(page);
+	await page
+		.getByRole('navigation', { name: 'Study steps' })
+		.getByRole('button', { name: 'Back to Palette' })
+		.click();
+	await page.getByRole('button', { name: /^Zorn/ }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
+	await toMixes(page);
+	const rows = page.locator('.tones .mix');
+	// Every row names its color; the ones the palette reaches say how close. Waits for the
+	// Zorn mixes to replace the one-color ones.
+	await expect
+		.poll(async () => {
+			const texts = await rows.allInnerTexts();
+			return (
+				texts.length > 0 &&
+				texts.every((t) => /[a-z]+, (very )?(dark|middle|light)/i.test(t)) &&
+				texts.some((t) => /Close match|A little off/.test(t))
+			);
+		})
+		.toBe(true);
+	await expect(page.getByText('Each swatch is the photo color on top')).toBeVisible();
+});
+
+test('a one-color study names the paint its darkest tones add', async ({ page }) => {
+	await openExample(page);
+	await toMixes(page);
+	await expect(page.getByText(/^Darkest tones also use /)).toBeVisible();
+	await expect(page.getByText('Each swatch is the target value on top')).toBeVisible();
 });

@@ -51,17 +51,19 @@
 				const v = toSRGB(YfromL(z.L));
 				return [v, v, v];
 			});
+			// The rest of the picture fades toward the page while a mix is tapped.
+			const fadeTo = document.documentElement.dataset.theme === 'dark' ? 40 : 236;
 			const sharp = study.sharp;
 			if (sharp && sharp.width === W && sharp.height === H) {
 				const image = g.createImageData(W, H);
-				fillMap(image, sharp.assign, colors, selected);
+				fillMap(image, sharp.assign, colors, selected, fadeTo);
 				g.putImageData(image, 0, 0);
 			} else {
 				// Until the sharp map arrives, scale up the analysis map with hard edges.
 				const small = new OffscreenCanvas(size.width, size.height);
 				const sg = small.getContext('2d') as OffscreenCanvasRenderingContext2D;
 				const image = sg.createImageData(size.width, size.height);
-				fillMap(image, study.assign, colors, selected);
+				fillMap(image, study.assign, colors, selected, fadeTo);
 				sg.putImageData(image, 0, 0);
 				g.imageSmoothingEnabled = false;
 				g.drawImage(small, 0, 0, W, H);

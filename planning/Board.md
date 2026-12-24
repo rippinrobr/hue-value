@@ -21,6 +21,7 @@ kanban-plugin: board
 ## In progress
 
 ## Done
+- [x] Mixes: color words and how close, the darkening paint, the key above the list, and a faded picture around a tapped mix (design review findings 4, 5, 10, 11) #design
 - [x] Hue & Value: forced colors and text size (design review findings 1, 2, 3, 6, 7) #design
 - [x] Color reader: fix the design review's 9 high and medium findings (forced colors, text size, gauge labels, Keep, captions, select edge, 320px, circle size) #reader #design
 - [x] Designer agent and /design-review skill: ease of use, looks, and low vision and color blindness #design

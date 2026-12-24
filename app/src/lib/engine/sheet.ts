@@ -9,6 +9,7 @@ import { drawingMedium } from './drawing';
 import {
 	gamutNote,
 	lineAndMedium,
+	mixWords,
 	paintList,
 	studyTitle,
 	withLightener,
@@ -314,6 +315,20 @@ export async function drawSheet(input: SheetInput) {
 
 	// mixes
 	y = section(drawn ? 'What to draw each tone with' : 'Mixing recipes · parts by volume', y);
+	font(400, 20);
+	y = wrap(
+		drawn
+			? 'Swatch top: target value in gray · bottom: as dark as it can be drawn'
+			: mono
+				? 'Swatch top: target value in gray · bottom: predicted mix'
+				: 'Swatch top: photo color · bottom: predicted mix',
+		PAD,
+		y,
+		CW,
+		28,
+		C.muted
+	);
+	y += 18;
 	zones.forEach((z, i) => {
 		const r = zoneRecipe(z, settings);
 		const sw = 104;
@@ -330,6 +345,8 @@ export async function drawSheet(input: SheetInput) {
 			26,
 			C.muted
 		);
+		const words = mixWords(z, settings);
+		if (words) yy = wrap(words, x, yy, w, 26, C.muted);
 		font(600, 28);
 		yy = wrap(r.main, x, yy + 4, w, 36);
 		font(400, 20);
@@ -358,18 +375,7 @@ export async function drawSheet(input: SheetInput) {
 		y += 18;
 		canBreak(y - 9);
 	});
-	font(400, 20);
-	g.fillStyle = C.muted;
-	g.fillText(
-		drawn
-			? 'Swatch top: target value in gray · bottom: as dark as it can be drawn'
-			: mono
-				? 'Swatch top: target value in gray · bottom: predicted mix'
-				: 'Swatch top: photo color · bottom: predicted mix',
-		PAD,
-		y
-	);
-	y += 50;
+	y += 32;
 
 	// settings
 	y = section('Settings', y);

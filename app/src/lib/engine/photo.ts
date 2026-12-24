@@ -76,17 +76,25 @@ export function exampleCanvas() {
 	return c;
 }
 
-/** Fills an image with each pixel's group color, marking the selected group. */
+/** How far the rest of the picture fades toward the page's gray while one group is marked, so
+ * the mark stands out by lightness as well as by hue. */
+const FADE = 0.65;
+
+/** Fills an image with each pixel's group color, marking the selected group in pink and
+ * fading the rest toward `fadeTo`: a pale gray on a light page, a dark one on a dark page. */
 export function fillMap(
 	image: ImageData,
 	assign: Uint8Array,
 	colors: ArrayLike<number>[],
-	selected: number
+	selected: number,
+	fadeTo = 236
 ) {
 	const highlight = [255, 61, 127];
+	const faded =
+		selected < 0 ? colors : colors.map((c) => [0, 1, 2].map((k) => c[k] + (fadeTo - c[k]) * FADE));
 	const d = image.data;
 	for (let i = 0, j = 0; j < assign.length; i += 4, j++) {
-		const c = selected === assign[j] ? highlight : colors[assign[j]];
+		const c = selected === assign[j] ? highlight : faded[assign[j]];
 		d[i] = c[0];
 		d[i + 1] = c[1];
 		d[i + 2] = c[2];
