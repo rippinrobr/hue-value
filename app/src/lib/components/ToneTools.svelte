@@ -82,17 +82,17 @@
 	}
 
 	.tool {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 	}
 
 	.pressure {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
 	.warning {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--danger);
 	}
 </style>

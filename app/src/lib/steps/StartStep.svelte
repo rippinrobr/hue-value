@@ -326,7 +326,7 @@
 	}
 
 	.brand {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 600;
 	}
 
@@ -395,7 +395,7 @@
 	}
 
 	.medium-note {
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.45;
 		color: var(--text-secondary);
 	}
@@ -428,7 +428,7 @@
 
 	.saved h2 {
 		margin-bottom: 8px;
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 500;
 		color: var(--text-secondary);
 	}
@@ -496,7 +496,7 @@
 	}
 
 	.meta {
-		font-size: 13px;
+		font-size: 0.8125rem;
 		color: var(--text-secondary);
 	}
 
@@ -521,13 +521,13 @@
 
 	.privacy {
 		text-align: center;
-		font-size: 13px;
+		font-size: 0.8125rem;
 		color: var(--text-secondary);
 	}
 
 	.empty {
 		margin: 0;
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.45;
 		color: var(--text-secondary);
 	}
@@ -581,7 +581,7 @@
 
 		.saved h2 {
 			margin-bottom: 16px;
-			font-size: 22px;
+			font-size: 1.375rem;
 			font-weight: 600;
 			color: var(--text);
 		}

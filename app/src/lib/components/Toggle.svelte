@@ -69,12 +69,12 @@
 	}
 
 	.name {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 	}
 
 	.note {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -105,5 +105,32 @@
 
 	[aria-checked='true'] .knob {
 		background: var(--bg);
+	}
+
+	/* Forced colors drops both backgrounds: an outlined track, and a knob in the theme's colors,
+	 * filled when on. */
+	@media (forced-colors: active) {
+		.track,
+		.knob {
+			forced-color-adjust: none;
+		}
+
+		.track {
+			border: 1px solid ButtonText;
+			background: Canvas;
+		}
+
+		.knob {
+			border: 2px solid ButtonText;
+			background: Canvas;
+		}
+
+		[aria-checked='true'] .track {
+			background: Canvas;
+		}
+
+		[aria-checked='true'] .knob {
+			background: Highlight;
+		}
 	}
 </style>

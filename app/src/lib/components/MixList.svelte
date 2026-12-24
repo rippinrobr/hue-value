@@ -80,7 +80,7 @@
 	.number {
 		grid-column: 3;
 		grid-row: 1;
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -110,17 +110,17 @@
 	}
 
 	.recipe {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 500;
 	}
 
 	.meta {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
 	.warning {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--danger);
 	}
 </style>

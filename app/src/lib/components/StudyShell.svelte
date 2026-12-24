@@ -260,7 +260,7 @@
 	}
 
 	.count {
-		font-size: 15px;
+		font-size: 0.9375rem;
 		text-align: center;
 	}
 
@@ -345,7 +345,7 @@
 		border-radius: 22px;
 		background: var(--m-on-picture);
 		color: var(--m-on-picture-text);
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
@@ -365,7 +365,7 @@
 	}
 
 	.initial {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 		line-height: 1;
 	}
@@ -427,7 +427,7 @@
 	}
 
 	.brand {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 600;
 	}
 
@@ -445,7 +445,7 @@
 		border: 0;
 		background: none;
 		color: var(--text);
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 		text-decoration: none;
 	}
@@ -527,6 +527,20 @@
 			max-width: none;
 			gap: 24px;
 			padding: 20px max(28px, env(safe-area-inset-right)) 0 28px;
+		}
+	}
+
+	/* Large text, or a short window, in portrait: few lines fit, so the whole page scrolls rather
+	 * than only the step under the picture. In em, this follows the browser's text size. */
+	@media (orientation: portrait) and (max-height: 40em) {
+		.study {
+			height: auto;
+			min-height: 100dvh;
+			overflow: visible;
+		}
+
+		.content {
+			overflow-y: visible;
 		}
 	}
 

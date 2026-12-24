@@ -106,7 +106,7 @@
 <style>
 	h2 {
 		margin: 8px 0 0;
-		font-size: 20px;
+		font-size: 1.25rem;
 	}
 
 	.end {

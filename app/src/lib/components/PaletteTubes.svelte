@@ -40,7 +40,7 @@
 	}
 
 	.codes {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 </style>

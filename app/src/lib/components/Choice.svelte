@@ -56,7 +56,7 @@
 	}
 
 	.label {
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 400;
 		color: var(--text-secondary);
 	}
@@ -67,7 +67,7 @@
 		border: 0;
 		background: transparent;
 		color: var(--text-secondary);
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 400;
 		text-align: left;
 	}
@@ -108,7 +108,7 @@
 		min-height: 52px;
 		border-bottom: 1px solid var(--line);
 		color: var(--text);
-		font-size: 17px;
+		font-size: 1.0625rem;
 	}
 
 	.rows svg {
