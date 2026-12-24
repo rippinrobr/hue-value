@@ -156,7 +156,7 @@
 		border-radius: 24px;
 		background: var(--control);
 		color: var(--text);
-		font-size: 16px;
+		font-size: 1rem;
 	}
 
 	.search::placeholder {
@@ -171,7 +171,7 @@
 
 	h2 {
 		margin-top: 4px;
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 400;
 		color: var(--text-secondary);
 	}
@@ -212,11 +212,11 @@
 	}
 
 	.name {
-		font-size: 16px;
+		font-size: 1rem;
 	}
 
 	.meta {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 

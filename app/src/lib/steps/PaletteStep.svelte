@@ -262,7 +262,7 @@
 	}
 
 	.name {
-		font-size: 17px;
+		font-size: 1.0625rem;
 	}
 
 	.palette[aria-pressed='true'] .name {
@@ -305,7 +305,7 @@
 	}
 
 	.codes {
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -324,12 +324,12 @@
 	}
 
 	.paint-name {
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
 	.small {
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	/* "Edit" inside a sentence sits on its line rather than standing 44px tall. */
@@ -354,12 +354,12 @@
 
 	.mine-head h2 {
 		margin: 0;
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
 	.mine-head .hand-link {
-		font-size: 15px;
+		font-size: 0.9375rem;
 	}
 
 	.about {

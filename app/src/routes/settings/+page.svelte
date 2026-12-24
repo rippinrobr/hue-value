@@ -109,13 +109,13 @@
 
 	.lines h2 {
 		margin: 8px 0 0;
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
 	.note {
 		margin: 4px 0 8px;
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -127,13 +127,13 @@
 
 	legend {
 		padding: 0;
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
 	.saved {
 		margin: auto 0 0;
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 </style>

@@ -105,7 +105,7 @@
 	}
 
 	.label {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 	}
 
@@ -125,7 +125,7 @@
 		align-items: center;
 		gap: 12px;
 		min-height: 44px;
-		font-size: 14px;
+		font-size: 0.875rem;
 		color: var(--text-secondary);
 	}
 
@@ -142,7 +142,7 @@
 
 	output {
 		text-align: right;
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-variant-numeric: tabular-nums;
 	}
 

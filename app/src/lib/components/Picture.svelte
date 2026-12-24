@@ -242,7 +242,7 @@
 		border: 0;
 		background: none;
 		color: var(--text-secondary);
-		font-size: 15px;
+		font-size: 0.9375rem;
 	}
 
 	.views button[aria-pressed='true'] {

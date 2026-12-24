@@ -106,13 +106,13 @@
 	}
 
 	.small {
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.5;
 	}
 
 	.group h2 {
 		margin: 0;
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
@@ -139,7 +139,7 @@
 	}
 
 	.name {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 500;
 	}
 

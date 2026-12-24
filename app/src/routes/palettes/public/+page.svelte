@@ -215,7 +215,7 @@
 	}
 
 	.small {
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.5;
 	}
 
@@ -240,7 +240,7 @@
 	}
 
 	.name {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 500;
 	}
 
@@ -252,7 +252,7 @@
 		border-radius: 18px;
 		background: var(--control);
 		color: var(--text);
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 
@@ -269,7 +269,7 @@
 
 	.copied .hand-link {
 		min-height: 36px;
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.more {

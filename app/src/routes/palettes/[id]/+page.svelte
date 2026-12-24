@@ -298,7 +298,7 @@
 
 <style>
 	.small {
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.4;
 	}
 
@@ -311,7 +311,7 @@
 		border-radius: 0;
 		background: transparent;
 		color: var(--text);
-		font-size: 22px;
+		font-size: 1.375rem;
 		font-weight: 600;
 	}
 
@@ -359,7 +359,7 @@
 	}
 
 	.name {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 	}
 
@@ -377,7 +377,7 @@
 		border: 0;
 		background: none;
 		color: var(--text-secondary);
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.roles button[aria-pressed='true'] {

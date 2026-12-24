@@ -61,12 +61,12 @@
 	}
 
 	.name {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
 	.note {
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.controls {
@@ -83,7 +83,7 @@
 		border-radius: 22px;
 		background: var(--control);
 		color: var(--text);
-		font-size: 22px;
+		font-size: 1.375rem;
 		line-height: 1;
 	}
 
@@ -94,7 +94,7 @@
 	output {
 		min-width: 28px;
 		text-align: center;
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 </style>

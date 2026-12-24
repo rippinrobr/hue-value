@@ -115,7 +115,7 @@
 
 	/* The title, and Close or Done as a plain link at the right. */
 	header h1 {
-		font-size: 28px;
+		font-size: 1.75rem;
 		line-height: 1.15;
 		letter-spacing: -0.02em;
 	}

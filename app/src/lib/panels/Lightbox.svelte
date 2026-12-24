@@ -106,6 +106,6 @@
 		background: var(--control);
 		color: var(--text);
 		font: inherit;
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 </style>

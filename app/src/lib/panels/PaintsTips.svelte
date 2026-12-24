@@ -89,12 +89,12 @@
 	}
 
 	.name {
-		font-size: 16px;
+		font-size: 1rem;
 		font-weight: 500;
 	}
 
 	.desc {
-		font-size: 14px;
+		font-size: 0.875rem;
 		line-height: 1.4;
 		color: var(--text-secondary);
 	}
@@ -107,12 +107,12 @@
 	}
 
 	.tips h2 {
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
 	.tips p {
-		font-size: 16px;
+		font-size: 1rem;
 		line-height: 1.5;
 	}
 </style>

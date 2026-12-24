@@ -210,7 +210,7 @@
 
 <style>
 	.small {
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.photo {
@@ -229,7 +229,7 @@
 		align-items: center;
 		gap: 16px;
 		margin: -8px 0;
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 
 	.size input {
@@ -248,7 +248,7 @@
 
 	h2 {
 		margin: 0;
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 600;
 	}
 
@@ -291,7 +291,7 @@
 		border-radius: 22px;
 		background: var(--primary);
 		color: var(--on-primary);
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
