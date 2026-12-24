@@ -1,5 +1,6 @@
 // Everything the app says about a study: recipes, paint lists, tips and the sheet text.
 import { grayHex, hex, labOf } from '@huevalue/color';
+import { chromaName, hueName, readingOf, valueName } from '@huevalue/color/reading';
 import { BRANDS, paintById, requirePaint } from '@huevalue/paints';
 import { darkPartner, studyPalette, studyTubes } from './palette';
 import { isToneStudy, studyMedium, type StudyKind } from './media';
@@ -9,6 +10,7 @@ import {
 	PAPER_RECIPE,
 	WHITE,
 	fmt,
+	matchName,
 	mix,
 	mixtureText,
 	nice,
@@ -138,6 +140,36 @@ export function recipeText(z: Zone, settings?: StudySettings): Recipe {
 	const watercolor = settings ? washes(settings) : false;
 	if (watercolor && (z.lim === 'paper' || !z.c)) return PAPER_RECIPE;
 	return mixtureText(z.comps ?? [], z.w as number[], watercolor ? (z.c ?? 0) : undefined);
+}
+
+/** A color in a painter's words: "blue, dark, muted". A gray has no hue or chroma to name. */
+export function colorWords(c: ArrayLike<number>) {
+	const r = readingOf(c);
+	const words = [hueName(r.hue), valueName(r.value)];
+	if (r.hue !== null) words.push(chromaName(r.chroma));
+	return words.join(', ');
+}
+
+/** A mix's photo color in words, and how close the mix gets: "Orange, dark, muted · Close
+ * match". A mix the palette can't reach says so in its warning instead. Tone studies are
+ * described by their values, so they have none. */
+export function mixWords(z: Zone, settings: StudySettings) {
+	if (isToneStudy(settings) || !z.target) return '';
+	const words = colorWords(z.target);
+	const named = words[0].toUpperCase() + words.slice(1);
+	return gamutNote(z) ? named : `${named} · ${matchName(z.err ?? 0)}`;
+}
+
+/** The paints a one-color study's darkest tones add, as the Mixes heading names them. */
+export function darkenerNote(zones: Zone[], settings: StudySettings) {
+	if (!isToneStudy(settings) || drawingMedium(settings)) return '';
+	const names = new Set(
+		zones
+			.filter((z) => (z.deep ?? 0) > 0 && z.partner)
+			.map((z) => paintById(settings.brand, z.partner as string)?.name)
+			.filter((name) => name !== undefined)
+	);
+	return names.size ? `Darkest tones also use ${and([...names])}` : '';
 }
 
 export function gamutNote(z: Zone) {
@@ -504,8 +536,9 @@ export function sheetText(study: Study, channels: PhotoMask, settings: StudySett
 	zones.forEach((z, i) => {
 		const r = zoneRecipe(z, settings);
 		const warn = toneWarning(z, settings);
+		const words = mixWords(z, settings);
 		out.push(
-			`${unit} ${i + 1} | value ${(z.L / 10).toFixed(1)} | ${Math.round(z.area * 100)}% of image | ${r.main} (${r.sub})${warn ? ` | ${warn}` : ''}`
+			`${unit} ${i + 1} | value ${(z.L / 10).toFixed(1)} | ${Math.round(z.area * 100)}% of image | ${r.main} (${r.sub})${words ? ` | ${words}` : ''}${warn ? ` | ${warn}` : ''}`
 		);
 	});
 	out.push('', 'TIPS');

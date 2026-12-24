@@ -4,6 +4,7 @@
 		hex,
 		isToneStudy,
 		mixWarning,
+		mixWords,
 		targetSwatch,
 		zoneRecipe,
 		type StudySettings,
@@ -31,14 +32,16 @@
 		{@const warning = mixWarning(zone, settings)}
 		{@const chosen = selected === i}
 		<button type="button" class="mix" aria-pressed={chosen} onclick={() => onselect(i)}>
-			<span class="number"><span class="visually-hidden">{unit} </span>{i + 1}</span>
+			<span class="number" aria-hidden="true">{i + 1}</span>
 			<!-- The target on top, your mix below. -->
 			<span class="swatch" aria-hidden="true">
 				<span style:background={top(zone)}></span>
 				<span style:background={hex(zone.mix)}></span>
 			</span>
 			<span class="words">
+				<span class="visually-hidden">{unit} {i + 1},</span>
 				<span class="recipe">{recipe.main}</span>
+				{#if mixWords(zone, settings)}<span class="meta">{mixWords(zone, settings)}</span>{/if}
 				<span class="meta">
 					Value {(zone.L / 10).toFixed(1)} · {Math.round(zone.area * 100)}% of the picture
 				</span>
@@ -76,7 +79,7 @@
 		background: var(--control);
 	}
 
-	/* First for screen readers ("Tone 2, …"), last on screen. */
+	/* Screen readers hear "Tone 2," first, from the words; on screen it's last. */
 	.number {
 		grid-column: 3;
 		grid-row: 1;

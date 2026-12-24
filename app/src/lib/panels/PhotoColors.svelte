@@ -3,9 +3,15 @@
 	// that mix them.
 	import { untrack } from 'svelte';
 	import { hex } from '@huevalue/color';
-	import { averageArea, chromaName, hueName, readingOf, valueName } from '@huevalue/color/reading';
+	import { averageArea, readingOf } from '@huevalue/color/reading';
 	import { Gauges, MAX_CIRCLE, MIN_CIRCLE, Photo, circleRadius, pixelsOf } from '@huevalue/gauges';
-	import { lineOptions, matchName, requirePaint, type BrandId } from '#lib/engine/index.ts';
+	import {
+		colorWords,
+		lineOptions,
+		matchName,
+		requirePaint,
+		type BrandId
+	} from '#lib/engine/index.ts';
 	import { studio } from '#lib/studio.svelte.ts';
 	import { account } from '#lib/account.svelte.ts';
 	import { palettes } from '#lib/palettes.svelte.ts';
@@ -47,12 +53,7 @@
 		untrack(() => photoColors.find(brand));
 	});
 
-	const describe = (c: ArrayLike<number>) => {
-		const r = readingOf(c);
-		const words = [hueName(r.hue), valueName(r.value)];
-		if (r.hue !== null) words.push(chromaName(r.chroma));
-		return words.join(', ');
-	};
+	const describe = colorWords;
 
 	async function use() {
 		if (!found) return;
